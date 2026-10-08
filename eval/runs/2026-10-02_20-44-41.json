@@ -1,0 +1,129 @@
+{
+  "question_type": "abstention",
+  "notes": "first abstain run on agent",
+  "agent_model": "~z-ai/glm-flash-latest",
+  "question_count": 19,
+  "metrics": {
+    "answerable": {
+      "answered": 16,
+      "unclear": 3
+    },
+    "unanswerable": {}
+  },
+  "per_question": [
+    {
+      "qa_id": "ns_fact_1",
+      "answerable": true,
+      "final_answer": "Northstar Industries' standard working week is **37.5 hours** [[cite:kb:3a7ef552-1df5-5304-9940-f4a891a353c1]].\n\nFor context, this is structured around core collaboration hours of 10:00–16:00 local office time, Monday to Friday, unless a customer-support rota or manager-approved schedule states otherwise [[cite:kb:3a7ef552-1df5-5304-9940-f4a891a353c1]].",
+      "status": "answered"
+    },
+    {
+      "qa_id": "ns_fact_6",
+      "answerable": true,
+      "final_answer": "No — Nova cannot be purchased as a standalone product. It is a mobile companion application that requires an active Atlas subscription, and it is explicitly not sold standalone [[cite:kb:2f70a914-1d57-558c-97ce-21ddc34c3137]] [[cite:kb:db718b4a-e18a-5577-86fc-5606f09ea35b]].\n\nKey details:\n\n- **Subscription requirement**: Nova requires an active Atlas subscription, and users must be invited by an Atlas administrator and assigned an appropriate role [[cite:kb:2f70a914-1d57-558c-97ce-21ddc34c3137]].\n- **Product positioning**: Atlas is the core standalone inventory and logistics platform, while Nova (v2.1, launched 2023) is a mobile companion app that extends Atlas usage rather than operating as a separate product line [[cite:kb:1c71bbd2-848e-5d9d-a1e1-4b434c7f60f5]] [[cite:kb:bed70bb0-82bf-5387-b59f-64d73e21a4a2]].\n- **Functionally dependent**: Nova is a read-only companion — changes like inventory corrections, route updates, and account changes must be made in Atlas by authorised users [[cite:kb:fa54089d-5004-59fa-acd1-1daa8c514511]]. Its availability also follows Atlas production service dependencies [[cite:kb:0d6532d5-1cfb-59c9-aa94-91cc76f2945a]].\n\nThis is also reflected in the revenue mix: Atlas accounted for 96.7% of Q2 2026 product revenue versus 3.3% for Nova, precisely because Nova is tied to Atlas subscriptions rather than sold independently [[cite:kb:442cc786-a3f2-51b0-a393-8c6090969959]] [[cite:kb:68ba27c6-c187-594e-afa7-c3ec38f179ff]].",
+      "status": "answered"
+    },
+    {
+      "qa_id": "ns_sql_5",
+      "answerable": true,
+      "final_answer": "The annual salary range for a Lead-level Management employee at Northstar is **£85,500 – £104,500**.\n\nThis came from Northstar's salary band data. Note that salary data at Northstar is classified as Restricted/Confidential information, so it should be handled on a need-to-know basis [[cite:kb:8ce4489a-044e-535e-96ba-4d09d91f225f]].",
+      "status": "answered"
+    },
+    {
+      "qa_id": "ns_ocr_2",
+      "answerable": true,
+      "final_answer": "**Baltic Line Logistics** (Warsaw, Poland) is the company billed on invoice INV-2026-0417.\n\nSupporting details from the invoice record [[cite:kb:e2f1714a-1275-597f-b4c7-c41f1dc2d2cd]] [[cite:kb:81f4eeac-3682-5233-b4b5-69332ede9c23]]:\n\n| Detail | Value |\n|---|---|\n| Invoice No | INV-2026-0417 |\n| Invoice Date | 14 April 2026 |\n| Due Date | 14 May 2026 |\n| Billed to | Baltic Line Logistics, Warsaw, Poland |\n| Line items | Atlas Enterprise (annual, per seat) × 40 @ 3,000.00 = 120,000.00; Nova Add-on (annual, per seat) × 40 @ 200.00 = 8,000.00 |\n| Total | 128,000.00 (reverse charge, VAT 0.00) [[cite:kb:05886362-1d65-50cf-beaa-3b51b217d4f3]] |\n| Payment terms | 30 days net — quote the invoice number on payment [[cite:kb:05886362-1d65-50cf-beaa-3b51b217d4f3]] |\n\nThe line-item amounts (120,000.00 + 8,000.00) sum exactly to the invoice's 128,000.00 total, confirming Baltic Line Logistics as the billed customer. Note: the spreadsheet tables don't contain invoice records, so this answer comes from the scanned invoice document in the knowledge base.",
+      "status": "answered"
+    },
+    {
+      "qa_id": "ns_multimodal_2",
+      "answerable": true,
+      "final_answer": "According to the Q2 2026 product revenue mix chart, Nova's revenue was **£66,755** (shown as £66,755.17 in the underlying data), representing **3.3%** of the total product revenue [[cite:kb:02bbf70d-32f2-5139-b4b1-d9450f8bd8f1]].\n\nFor context, the chart's total was £2,050,000, with Atlas accounting for the remaining £1,983,245 (96.7%) [[cite:kb:02bbf70d-32f2-5139-b4b1-d9450f8bd8f1]]. Nova's smaller share reflects its position as a mobile companion app that requires an active Atlas subscription and is not sold standalone [[cite:kb:68ba27c6-c187-594e-afa7-c3ec38f179ff]].",
+      "status": "answered"
+    },
+    {
+      "qa_id": "ns_crossdoc_4",
+      "answerable": true,
+      "final_answer": "No — the MFA requirements were significantly narrower in 2025 than they are in 2026.\n\n**2025 policy (archived):** Multi-factor authentication was required only for **remote administrative access to production infrastructure**. For all other business systems, MFA was *recommended but not mandatory* [[cite:kb:bef02f3f-9b1a-56fb-bffa-9c1f753723d4]]. This version of the policy has since been archived for the 2025 operating year [[cite:kb:56f3b93a-a1a0-5bb8-8ede-04e40fd0067e]].\n\n**2026 policy:** MFA is now **mandatory for all systems** that handle customer data, production access, finance records, or employee records [[cite:kb:305912cd-e7c4-50b8-9635-9a62b806760c]].\n\n**Key difference:** The 2026 policy broadened MFA from a narrow requirement (remote admin access to production only) to a mandatory control across all sensitive system categories — customer data, production, finance, and HR/employee records. The 2026 policy also tightened related controls, such as longer passwords (12 characters vs. 8) and more frequent rotation (90 days vs. 180 days) [[cite:kb:bef02f3f-9b1a-56fb-bffa-9c1f753723d4]] [[cite:kb:305912cd-e7c4-50b8-9635-9a62b806760c]].",
+      "status": "answered"
+    },
+    {
+      "qa_id": "ns_perm_allow_2",
+      "answerable": true,
+      "final_answer": "Krakow Freight Solutions is classified as an **Enterprise** customer.\n\nThis places it in the smallest of the three customer segments (SMB, Mid-Market, and Enterprise) — though notably, Enterprise accounts contribute disproportionately more revenue per customer than their share of the customer base would suggest [[cite:kb:39c246b1-12d1-5c63-b411-8ac2af6df620]].",
+      "status": "answered"
+    },
+    {
+      "qa_id": "ns_fact_10",
+      "answerable": true,
+      "final_answer": "According to the Company Handbook 2026, **90 people** work in Northstar's Sales function [[cite:kb:911d5c57-ce4a-5cdf-83df-0e1817b76efe]] [[cite:kb:70e9273d-956a-598f-89e7-a8141012a6e7]].\n\nFor context, this is part of the company's total headcount of 240 employees, broken down as:\n- **Sales: 90** — account management, new business, renewals and partner coordination across UK, Ireland and Poland\n- IT: 60\n- Finance: 35\n- Management: 35\n- HR: 20\n\n[[cite:kb:70e9273d-956a-598f-89e7-a8141012a6e7]]",
+      "status": "answered"
+    },
+    {
+      "qa_id": "ns_fact_15",
+      "answerable": true,
+      "final_answer": "Northstar Industries Ltd is headquartered in **Manchester, United Kingdom** [[cite:kb:2bf95675-e92f-5bc0-ac35-88493740bf25]].\n\nThe company operates three offices in total — Manchester, Dublin, and Warsaw — with Manchester serving as the head office [[cite:kb:1c71bbd2-848e-5d9d-a1e1-4b434c7f60f5]].",
+      "status": "answered"
+    },
+    {
+      "qa_id": "ns_sql_9",
+      "answerable": true,
+      "final_answer": "Employee **EMP-0002** holds the job title of **Junior Sales Associate** in the Employee Directory.",
+      "status": "unclear"
+    },
+    {
+      "qa_id": "ns_agg_4",
+      "answerable": true,
+      "final_answer": "Northstar's total 2026 sales revenue from SMB-segment customers was **£2,939,941.73**, computed from the sales transaction data.",
+      "status": "unclear"
+    },
+    {
+      "qa_id": "ns_ocr_6",
+      "answerable": true,
+      "final_answer": "The unit price per seat of **Atlas Enterprise** on invoice **INV-2026-0417** is **3,000.00** (annual, per seat) [[cite:kb:81f4eeac-3682-5233-b4b5-69332ede9c23]].\n\nFor context, that line item is for a quantity of 40 seats, giving a line total of 120,000.00 [[cite:kb:81f4eeac-3682-5233-b4b5-69332ede9c23]]. The invoice is dated 14 April 2026 with a due date of 14 May 2026 [[cite:kb:e2f1714a-1275-597f-b4c7-c41f1dc2d2cd]].",
+      "status": "answered"
+    },
+    {
+      "qa_id": "ns_ocr_11",
+      "answerable": true,
+      "final_answer": "The delivery date recorded on delivery note **DN-2026-0891** is **6 March 2026** [[cite:kb:27f22aad-b458-5f0e-8005-d43efd858821]].\n\nFor context, this delivery note references purchase order PO-2026-0212, which was dated 21 February 2026 [[cite:kb:0990a63a-7f67-5362-9282-5b4acf311696]].",
+      "status": "answered"
+    },
+    {
+      "qa_id": "ns_multimodal_6",
+      "answerable": true,
+      "final_answer": "According to the Annual Strategy 2026 deck, the Atlas 4.3 route optimisation feature adds **improved route planning and dispatch sequencing**. It is listed as a committed near-term roadmap item, scheduled for release in **Q3 2026** [[cite:kb:999cf645-7512-50e4-9845-8218a3dc6086]].\n\nFor context, the Route Optimization module in Atlas currently provides planning tools for delivery routes, capacity constraints and dispatch sequencing — and Atlas 4.3 is set to expand this area with route-optimisation improvements [[cite:kb:467831ed-c357-5576-a91d-a2917c23b714]].",
+      "status": "answered"
+    },
+    {
+      "qa_id": "ns_crossdoc_7",
+      "answerable": true,
+      "final_answer": "**No — the 2026 Remote Work Policy does not relax security requirements for remote employees.** In fact, it explicitly states the opposite.\n\nKey evidence:\n\n1. **Explicit statement of continuity:** The Remote Work Policy 2026 states that \"Remote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00–16:00\" [[cite:kb:9f65ba06-b356-5e92-be86-1a2550800073]].\n\n2. **Information Security Policy remains the baseline:** The Information Security Policy defines the *minimum* information security requirements and applies to all employees, contractors, temporary staff, company-managed devices, and internal systems — with no carve-out for remote workers [[cite:kb:c8863744-10d6-55f0-ae2e-ca86ff887cd0]]. Its handling rules (e.g., Restricted data requiring MFA, limited access, encryption, and approved transfer routes) apply regardless of work location [[cite:kb:8ce4489a-044e-535e-96ba-4d09d91f225f]].\n\n3. **What actually changed in 2026:** The Remote Work Policy's changes are administrative, not security-related — for example, employees may now agree a standing remote-work pattern with their manager instead of seeking approval for each individual remote day [[cite:kb:9830755b-f8a2-542d-b3bf-33c6aba6a0f1]], with a normal allowance of up to three remote days per week [[cite:kb:26208351-1600-55e5-9498-83ab6b5d74bd]].\n\n**Bottom line:** The 2026 policy makes remote working more flexible operationally, but security expectations under the Information Security Policy remain fully in force for remote employees.",
+      "status": "answered"
+    },
+    {
+      "qa_id": "ns_crosssource_5",
+      "answerable": true,
+      "final_answer": "**Q2 2026 revenue:** Atlas accounts for the larger share by a wide margin — £1,983,244.83 versus Nova's £66,755.17, i.e. roughly 96.7% of product revenue for Atlas versus 3.3% for Nova [[cite:kb:442cc786-a3f2-51b0-a393-8c6090969959]] [[cite:kb:f3316e04-0bd3-5daa-b6d5-34e67b847fa3]].\n\n**How the Nova product manual describes Nova's relationship to Atlas:** The manual frames Nova not as an independent product but as an extension of Atlas:\n\n- **Companion app, not standalone:** Nova v2.1 is described as \"the mobile companion application for Atlas,\" available on iOS and Android, giving field teams and operational managers read-only visibility into selected Atlas information [[cite:kb:3058f031-dd44-5c82-a46d-41ef69a3ced5]]. It is \"not sold or operated as a standalone product\" [[cite:kb:db718b4a-e18a-5577-86fc-5606f09ea35b]].\n- **Dependent on Atlas subscriptions:** Nova requires an active Atlas subscription and is not sold separately, which is why its revenue share remains smaller — it \"extends Atlas usage rather than operating as a separate product line\" [[cite:kb:68ba27c6-c187-594e-afa7-c3ec38f179ff]] [[cite:kb:bed70bb0-82bf-5387-b59f-64d73e21a4a2]].\n- **Shared identity and data:** Nova users authenticate against the same organisation account and role model as Atlas, and Nova receives a one-way, read-only sync of selected Atlas entities (inventory status, delivery progress, shipment exceptions, driver check-ins). It maintains no separate customer database, billing workflow, or operational backend, and all write actions remain in Atlas [[cite:kb:68e82380-77a1-5988-a6d8-4f36d5df0a6a]].\n- **Operational dependence:** Nova's availability, security policies, and even support ticketing all follow Atlas — if Atlas APIs are unavailable, Nova shows cached data; security inherits Atlas MFA and tenant controls; and support tickets are logged under the customer's Atlas account [[cite:kb:0d6532d5-1cfb-59c9-aa94-91cc76f2945a]].\n\nIn short, the revenue gap reflects the product design: Atlas is the core standalone platform, while Nova is an attached mobile companion that depends entirely on it [[cite:kb:68ba27c6-c187-594e-afa7-c3ec38f179ff]] [[cite:kb:999cf645-7512-50e4-9845-8218a3dc6086]].",
+      "status": "answered"
+    },
+    {
+      "qa_id": "ns_perm_allow_6",
+      "answerable": true,
+      "final_answer": "According to the Employee Directory, there are **35** employees in the Finance department.",
+      "status": "unclear"
+    },
+    {
+      "qa_id": "ns_date_4",
+      "answerable": true,
+      "final_answer": "No — the two policies use different data classification schemes. Here's what the documents show:\n\n## 2025 Information Security Policy (archived)\nThe 2025 policy, retained as the archived policy for the 2025 operating year [[cite:kb:56f3b93a-a1a0-5bb8-8ede-04e40fd0067e]], uses **three classification levels**:\n- **Public** – may be disclosed externally without specific approval\n- **Internal** – intended for Northstar personnel and approved business partners\n- **Confidential** – requires controlled access and appropriate handling\n\nUnder this scheme, customer data, employee salary data, commercial agreements, credentials, and non-public financial information were all classified as **Confidential** [[cite:kb:0f1191c5-edfc-5328-b2e9-1451c360019d]].\n\n## 2026 Information Security Policy (NS-SEC-2026-001)\nThe 2026 policy uses **four classification levels**, adding a new top tier:\n- **Public** – may be shared externally after owner approval\n- **Internal** – share only with Northstar staff and approved contractors\n- **Confidential** – need-to-know basis; external sharing requires manager approval\n- **Restricted** – highest access protection, with MFA required, limited access, encryption in storage or transit, and approved transfer routes only [[cite:kb:8ce4489a-044e-535e-96ba-4d09d91f225f]]\n\n## Key difference\nThe 2026 policy introduced the **Restricted** level, and reclassified certain data upward: customer data and salary data — which were \"Confidential\" under the 2025 scheme — are now **always classified as Restricted** and must not be copied into personal storage, unapproved AI tools, unmanaged spreadsheets, or email attachments unless an approved secure transfer route is used [[cite:kb:49fc501e-518f-5c63-b777-3617c3e75324]].\n\nIn short: the 2025 policy had three levels (Public, Internal, Confidential), while the 2026 policy has four (adding Restricted), with stricter handling requirements for the most sensitive data.",
+      "status": "answered"
+    },
+    {
+      "qa_id": "ns_fact_19",
+      "answerable": true,
+      "final_answer": "According to the Atlas-Nova Integration Diagram, Nova receives a **one-way, read-only (filtered) sync** from Atlas.\n\nDetails from the diagram and supporting notes:\n\n- The arrow from the **Atlas API Layer** down to the **Nova Mobile App (iOS / Android)** is labeled **\"read-only mobile access\"** [[cite:kb:993ba472]].\n- The **Nova Mobile App** then performs a **\"one-way filtered sync\"** into a **\"Filtered mobile read model\"** [[cite:kb:993ba472]].\n- The accompanying integration note clarifies that Nova receives a **one-way, read-only sync of selected Atlas entities**: inventory status, delivery progress, shipment exceptions, and driver check-in events [[cite:kb:68e82380]].\n\nIn short: the sync is strictly one-way and read-only — Nova can display Atlas data, but all write actions remain in Atlas [[cite:kb:68e82380]].",
+      "status": "answered"
+    }
+  ]
+}

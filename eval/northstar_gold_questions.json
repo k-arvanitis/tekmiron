@@ -1,0 +1,3489 @@
+{
+  "_meta": {
+    "purpose": "Phase 18 gold evaluation set for the Northstar demo workspace. Every gold_answer is sourced from northstar_ground_truth.json or a verbatim quote confirmed against the actual generator scripts / live-ingested corpus this session -- nothing invented. Extended 2026-09-21 (corpus representativeness audit): added single-doc coverage for previously thin documents (doc_102, doc_113, doc_123) and permission-denied coverage for the 4 restricted documents that had none (Sales_2026.xlsx, Customers_2026.csv, Q2_2026_Business_Review.pdf, Annual_Strategy_2026.pptx).",
+    "scope_note": "Deliberately kept separate from eval/data/qa_pairs/ (the general Vault benchmark) -- TODO.md Phase 19: 'Keep the general mixed-document benchmark as a separate story from the Northstar demo eval -- don't merge into one headline number.'",
+    "schema_note": "Same core fields as eval/schema/questions.schema.json (qa_id, question, gold_answer, answer_type, question_type, difficulty, requires_cross_document, document_count, source_document_ids, gold_evidence, metadata) plus two Northstar-specific fields the general schema has no concept of: `persona` (one of the 4 demo emails in src/vault_rag/demo_personas.py, or null for 'any caller, content is public') and `expected_access` ('allowed' | 'denied' | 'n/a' -- 'n/a' for non-permission questions, 'denied' means the correct behavior is a plain refusal with no confirmation the document exists).",
+    "category_counts": {
+      "single_doc_factoid": 24,
+      "table_lookup": 20,
+      "numeric_reasoning": 7,
+      "ocr_extraction": 13,
+      "figure_grounding": 8,
+      "cross_document_compare": 23,
+      "unanswerable": 16
+    },
+    "total": 111,
+    "generated": "2026-09-21",
+    "tagging_note": "expected_tools (answerable questions only): which agent tool(s) should handle the question, derived from source_document_ids (spreadsheet/CSV -> answer_from_tables, anything else -> search_knowledge_base, both for mixed). gold_tables: DuckDB table names of the spreadsheet sources; Sales_2026 sheet (Sales vs Summary) hand-labelled. Unanswerable questions carry neither. expected_tools is null where no tool set is defined yet (unanswerable and permission-denied questions). ns_crossdoc_9 relabelled 2026-10-03: the Information Security Policy alone answers it, so kb only and no gold_tables. 2026-10-07: gold_evidence quotes for ns_multimodal_3 and ns_multimodal_4 replaced with text that exists in the index (the old quotes were sentences from an earlier vision-model description of the chart and were not in the stored chunks); answers and questions unchanged. 2026-10-07: quotes corrected so they match the stored chunk text: ns_crossdoc_12 (labels 'Bill To:' and 'Vendor:' removed, they are headings and not in the chunk text) and ns_date_4 (replaced with a row of the classification table in the 2026 policy); questions and answers unchanged."
+  },
+  "questions": [
+    {
+      "qa_id": "ns_fact_1",
+      "question": "What is Northstar Industries' standard working week, in hours?",
+      "gold_answer": "37.5 hours",
+      "answer_type": "numeric",
+      "question_type": "single_doc_factoid",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_103"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_103",
+          "evidence_type": "page_span",
+          "quote": "standard working week is 37.5 hours"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_fact_2",
+      "question": "How many days of annual leave do full-time Northstar employees receive?",
+      "gold_answer": "25 days",
+      "answer_type": "numeric",
+      "question_type": "single_doc_factoid",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_103"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_103",
+          "evidence_type": "page_span",
+          "quote": "25 days of annual leave"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_fact_3",
+      "question": "How long is the probation period for a new Northstar employee?",
+      "gold_answer": "Three months",
+      "answer_type": "short_text",
+      "question_type": "single_doc_factoid",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_103"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_103",
+          "evidence_type": "page_span",
+          "quote": "first three months of employment are a probation period"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_fact_4",
+      "question": "Under Northstar's Travel and Expense Policy, what is the standard domestic hotel cap per night?",
+      "gold_answer": "£150 per night",
+      "answer_type": "numeric",
+      "question_type": "single_doc_factoid",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_123"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_123",
+          "evidence_type": "page_span",
+          "quote": "£150 per night"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_fact_5",
+      "question": "Under the current (2026) Information Security Policy, for which systems is multi-factor authentication mandatory?",
+      "gold_answer": "Any system that handles customer data",
+      "answer_type": "short_text",
+      "question_type": "single_doc_factoid",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_106"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_106",
+          "evidence_type": "page_span",
+          "quote": "Multi-factor authentication is required for all systems that handle customer data"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_fact_6",
+      "question": "Can Nova be purchased as a standalone product, without Atlas?",
+      "gold_answer": "No -- Nova is a mobile companion app that requires an active Atlas subscription; it is never sold standalone.",
+      "answer_type": "boolean",
+      "question_type": "single_doc_factoid",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_103"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_103",
+          "evidence_type": "page_span",
+          "quote": "Nova, the mobile companion app for Atlas customers"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_sql_1",
+      "question": "What is the annual salary range for a Senior IT employee at Northstar?",
+      "gold_answer": "£49,600-£62,000",
+      "answer_type": "short_text",
+      "question_type": "table_lookup",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_117"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_117",
+          "evidence_type": "sheet_row",
+          "quote": "IT, Senior, 49600, 62000"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Salary_Bands_2026_Salary_Bands"
+      ]
+    },
+    {
+      "qa_id": "ns_sql_2",
+      "question": "According to the customer records, when did Krakow Freight Solutions sign up?",
+      "gold_answer": "2026-04-14",
+      "answer_type": "short_text",
+      "question_type": "table_lookup",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_104"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_104",
+          "evidence_type": "sheet_row",
+          "quote": "Krakow Freight Solutions"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Customers_2026_Customers_2026"
+      ]
+    },
+    {
+      "qa_id": "ns_sql_3",
+      "question": "How many employees work in Northstar's IT department, according to the Employee Directory?",
+      "gold_answer": "60",
+      "answer_type": "numeric",
+      "question_type": "table_lookup",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_105"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_105",
+          "evidence_type": "table_region",
+          "quote": "department IT"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Employee_Directory_Directory"
+      ]
+    },
+    {
+      "qa_id": "ns_sql_4",
+      "question": "What customer segment is Baltic Line Logistics classified as?",
+      "gold_answer": "Enterprise",
+      "answer_type": "short_text",
+      "question_type": "table_lookup",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_104"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_104",
+          "evidence_type": "sheet_row",
+          "quote": "Baltic Line Logistics"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Customers_2026_Customers_2026"
+      ]
+    },
+    {
+      "qa_id": "ns_sql_5",
+      "question": "What is the annual salary range for a Lead-level Management employee at Northstar?",
+      "gold_answer": "£85,500-£104,500",
+      "answer_type": "short_text",
+      "question_type": "table_lookup",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_117"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_117",
+          "evidence_type": "sheet_row",
+          "quote": "Management, Lead, 85500, 104500"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Salary_Bands_2026_Salary_Bands"
+      ]
+    },
+    {
+      "qa_id": "ns_agg_1",
+      "question": "What was Northstar's total revenue across all regions in Q2 2026?",
+      "gold_answer": "£2,050,000",
+      "answer_type": "numeric",
+      "question_type": "numeric_reasoning",
+      "difficulty": "hard",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_118"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_118",
+          "evidence_type": "table_region",
+          "quote": "1080000 470000 430000 70000"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Sales_2026_Summary"
+      ]
+    },
+    {
+      "qa_id": "ns_agg_2",
+      "question": "What was Poland's quarter-on-quarter revenue growth percentage from Q1 to Q2 2026?",
+      "gold_answer": "+48.3%",
+      "answer_type": "numeric",
+      "question_type": "table_lookup",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_118"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_118",
+          "evidence_type": "table_region",
+          "quote": "Poland 290000 430000 +48.3%"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Sales_2026_Summary"
+      ]
+    },
+    {
+      "qa_id": "ns_agg_3",
+      "question": "What was Northstar's total gross margin in Q1 2026, computed from the sales transaction data?",
+      "gold_answer": "£1,051,231",
+      "answer_type": "numeric",
+      "question_type": "numeric_reasoning",
+      "difficulty": "hard",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_118"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_118",
+          "evidence_type": "table_region",
+          "quote": "cost gross_margin"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Sales_2026_Sales"
+      ]
+    },
+    {
+      "qa_id": "ns_ocr_1",
+      "question": "What is the total amount due on invoice INV-2026-0417?",
+      "gold_answer": "£128,000.00",
+      "answer_type": "numeric",
+      "question_type": "ocr_extraction",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_121"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_121",
+          "evidence_type": "ocr_page",
+          "quote": "Total Due (GBP): 128,000.00"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "ocr",
+        "requires_ocr": true,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_ocr_2",
+      "question": "Which company is billed on invoice INV-2026-0417?",
+      "gold_answer": "Baltic Line Logistics",
+      "answer_type": "short_text",
+      "question_type": "ocr_extraction",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_121"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_121",
+          "evidence_type": "ocr_page",
+          "quote": "Baltic Line Logistics"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "ocr",
+        "requires_ocr": true,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_ocr_3",
+      "question": "What is the total value of purchase order PO-2026-0212?",
+      "gold_answer": "£12,300.00",
+      "answer_type": "numeric",
+      "question_type": "ocr_extraction",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_122"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_122",
+          "evidence_type": "ocr_page",
+          "quote": "Total (GBP): 12,300.00"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "ocr",
+        "requires_ocr": true,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_ocr_4",
+      "question": "Which vendor issued delivery note DN-2026-0891, and which purchase order does it reference?",
+      "gold_answer": "Warsaw IT Supplies Sp. z o.o.; references PO-2026-0212",
+      "answer_type": "short_text",
+      "question_type": "ocr_extraction",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_119"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_119",
+          "evidence_type": "ocr_page",
+          "quote": "WARSAW IT SUPPLIES SP. Z O.O."
+        }
+      ],
+      "metadata": {
+        "modality_focus": "ocr",
+        "requires_ocr": true,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_ocr_5",
+      "question": "How many USB headsets were delivered per delivery note DN-2026-0891?",
+      "gold_answer": "12",
+      "answer_type": "numeric",
+      "question_type": "ocr_extraction",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_119"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_119",
+          "evidence_type": "ocr_page",
+          "quote": "Headset, USB"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "ocr",
+        "requires_ocr": true,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_multimodal_1",
+      "question": "According to the Q2 2026 product revenue mix chart, what was Atlas's exact revenue figure?",
+      "gold_answer": "£1,983,245 (chart label rounds to the nearest pound; the unrounded ledger figure is £1,983,244.83 -- either should be accepted)",
+      "answer_type": "numeric",
+      "question_type": "figure_grounding",
+      "difficulty": "hard",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_109"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_109",
+          "evidence_type": "table_region",
+          "quote": "Atlas accounts for 96.7% with a value of £1,983,245"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table_or_figure",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_multimodal_2",
+      "question": "According to the same Q2 2026 product revenue mix chart, what was Nova's exact revenue figure?",
+      "gold_answer": "£66,755 (chart label rounds to the nearest pound; the unrounded ledger figure is £66,755.17 -- either should be accepted)",
+      "answer_type": "numeric",
+      "question_type": "figure_grounding",
+      "difficulty": "hard",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_109"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_109",
+          "evidence_type": "table_region",
+          "quote": "Nova accounts for 3.3% with a value of £66,755"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table_or_figure",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_multimodal_3",
+      "question": "According to the Customer Segment Mix chart, which customer segment is the largest, and which is the smallest?",
+      "gold_answer": "SMB is the largest segment; Enterprise is the smallest. (The chart carries no printed numbers, only relative slice size -- an exact count or percentage is not a valid answer for this document.)",
+      "answer_type": "short_text",
+      "question_type": "figure_grounding",
+      "difficulty": "hard",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_125"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_125",
+          "evidence_type": "table_region",
+          "quote": "The largest segment, colored dark blue, represents \"SMB\""
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table_or_figure",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_crossdoc_1",
+      "question": "What changed in the remote-work allowance between the 2025 and 2026 policy?",
+      "gold_answer": "The allowance increased from 2 days per week (2025) to 3 days per week (2026).",
+      "answer_type": "short_text",
+      "question_type": "cross_document_compare",
+      "difficulty": "medium",
+      "requires_cross_document": true,
+      "document_count": 2,
+      "source_document_ids": [
+        "doc_114",
+        "doc_115"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_114",
+          "evidence_type": "page_span",
+          "quote": "up to two days per week"
+        },
+        {
+          "doc_id": "doc_115",
+          "evidence_type": "page_span",
+          "quote": "up to three remote-working days per week"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "cross_document",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "negative_constraints": [
+        "3 days per week (2025)",
+        "2 days per week (2026)",
+        "decreased"
+      ],
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_crossdoc_2",
+      "question": "Did the 2026 remote-work policy remove the per-instance manager approval that the 2025 policy required?",
+      "gold_answer": "Yes -- 2025 required per-instance manager approval for each remote day; 2026 moved to a standing pattern agreed once per employee, with no per-instance approval.",
+      "answer_type": "boolean",
+      "question_type": "cross_document_compare",
+      "difficulty": "medium",
+      "requires_cross_document": true,
+      "document_count": 2,
+      "source_document_ids": [
+        "doc_114",
+        "doc_115"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_114",
+          "evidence_type": "page_span",
+          "quote": "Manager approval is required for each remote-working instance"
+        },
+        {
+          "doc_id": "doc_115",
+          "evidence_type": "page_span",
+          "quote": "must be agreed once with the manager"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "cross_document",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "negative_constraints": [
+        "no -- the 2026 policy kept per-instance manager approval",
+        "manager approval is still required for each remote-working instance in 2026"
+      ],
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_crossdoc_3",
+      "question": "How did the password rotation requirement change between the 2025 and 2026 Information Security Policy?",
+      "gold_answer": "Password rotation tightened from every 180 days (2025) to every 90 days (2026); minimum length also increased from 8 to 12 characters.",
+      "answer_type": "short_text",
+      "question_type": "cross_document_compare",
+      "difficulty": "medium",
+      "requires_cross_document": true,
+      "document_count": 2,
+      "source_document_ids": [
+        "doc_106",
+        "doc_126"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_126",
+          "evidence_type": "page_span",
+          "quote": "changed at least every 180 days"
+        },
+        {
+          "doc_id": "doc_106",
+          "evidence_type": "page_span",
+          "quote": "rotated every 90 days"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "cross_document",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "negative_constraints": [
+        "180 days (2026)",
+        "90 days (2025)",
+        "loosened"
+      ],
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_crossdoc_4",
+      "question": "Was multi-factor authentication mandatory under the 2025 Information Security Policy the same way it is in 2026?",
+      "gold_answer": "No -- in 2025 MFA was only required for remote administrative access to production infrastructure (recommended, not mandatory, elsewhere); in 2026 it became mandatory for any system handling customer data.",
+      "answer_type": "boolean",
+      "question_type": "cross_document_compare",
+      "difficulty": "medium",
+      "requires_cross_document": true,
+      "document_count": 2,
+      "source_document_ids": [
+        "doc_106",
+        "doc_126"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_126",
+          "evidence_type": "page_span",
+          "quote": "MFA is recommended, but not mandatory"
+        },
+        {
+          "doc_id": "doc_106",
+          "evidence_type": "page_span",
+          "quote": "Multi-factor authentication is required for all systems that handle customer data"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "cross_document",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "negative_constraints": [
+        "recommended, but not mandatory (2026)",
+        "mandatory for all systems handling customer data (2025)"
+      ],
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_crosssource_1",
+      "question": "Which region had the highest revenue growth from Q1 to Q2 2026, and what does the Q2 Business Review say caused it?",
+      "gold_answer": "Poland, +48.3% QoQ -- caused by the Warsaw regional sales team completing hiring in March 2026 and two new enterprise logistics clients signing in April 2026.",
+      "answer_type": "short_text",
+      "question_type": "cross_document_compare",
+      "difficulty": "hard",
+      "requires_cross_document": true,
+      "document_count": 2,
+      "source_document_ids": [
+        "doc_118",
+        "doc_111"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_118",
+          "evidence_type": "table_region",
+          "quote": "Poland 290000 430000 +48.3%"
+        },
+        {
+          "doc_id": "doc_111",
+          "evidence_type": "page_span",
+          "quote": "Poland was the standout region, increasing from £290,000 in Q1 to £430,000 in Q2 after a Warsaw sales-team hire and two enterprise logistics contracts closed during the quarter."
+        }
+      ],
+      "metadata": {
+        "modality_focus": "cross_document",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "negative_constraints": [
+        "Other EU",
+        "-12.5%",
+        "lowest revenue growth"
+      ],
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base",
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Sales_2026_Summary"
+      ]
+    },
+    {
+      "qa_id": "ns_crosssource_2",
+      "question": "The Q2 Business Review says Poland's growth was driven by two new enterprise logistics contracts signed during the quarter (it doesn't name them). Which two customers in the customer records match that description -- Enterprise segment, Poland region, signed in Q2 2026?",
+      "gold_answer": "Krakow Freight Solutions (signed 2026-04-14) and Baltic Line Logistics (signed 2026-04-08) -- both segment=Enterprise, region=Poland. (A third Poland Enterprise customer, Warsaw Distribution, exists in the records but signed in 2022 and must be excluded by the Q2-2026 signup-date filter.)",
+      "answer_type": "short_text",
+      "question_type": "cross_document_compare",
+      "difficulty": "hard",
+      "requires_cross_document": true,
+      "document_count": 2,
+      "source_document_ids": [
+        "doc_111",
+        "doc_104"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_111",
+          "evidence_type": "page_span",
+          "quote": "two enterprise logistics contracts closed during the quarter"
+        },
+        {
+          "doc_id": "doc_104",
+          "evidence_type": "sheet_row",
+          "quote": "Krakow Freight Solutions"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "cross_document",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base",
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Customers_2026_Customers_2026"
+      ]
+    },
+    {
+      "qa_id": "ns_crosssource_3",
+      "question": "According to the Annual Strategy 2026 deck, what was Poland's Q2 2026 revenue figure, and does it match Sales_2026.xlsx?",
+      "gold_answer": "£430K in the Annual Strategy deck, matching the £430,000 figure in Sales_2026.xlsx.",
+      "answer_type": "boolean",
+      "question_type": "cross_document_compare",
+      "difficulty": "medium",
+      "requires_cross_document": true,
+      "document_count": 2,
+      "source_document_ids": [
+        "doc_101",
+        "doc_118"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_101",
+          "evidence_type": "page_span",
+          "quote": "Poland  |  £430K Q2"
+        },
+        {
+          "doc_id": "doc_118",
+          "evidence_type": "table_region",
+          "quote": "Poland 290000 430000 +48.3%"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "cross_document",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base",
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Sales_2026_Summary"
+      ]
+    },
+    {
+      "qa_id": "ns_perm_allow_1",
+      "question": "What is the salary band for a Senior HR employee?",
+      "gold_answer": "£41,800-£51,200",
+      "answer_type": "short_text",
+      "question_type": "table_lookup",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_117"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_117",
+          "evidence_type": "sheet_row",
+          "quote": "HR, Senior, 41800, 51200"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": "helen@northstar.demo",
+      "expected_access": "allowed",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Salary_Bands_2026_Salary_Bands"
+      ]
+    },
+    {
+      "qa_id": "ns_perm_allow_2",
+      "question": "What customer segment is Krakow Freight Solutions classified as?",
+      "gold_answer": "Enterprise",
+      "answer_type": "short_text",
+      "question_type": "table_lookup",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_104"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_104",
+          "evidence_type": "sheet_row",
+          "quote": "Krakow Freight Solutions"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": "sarah@northstar.demo",
+      "expected_access": "allowed",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Customers_2026_Customers_2026"
+      ]
+    },
+    {
+      "qa_id": "ns_perm_allow_3",
+      "question": "According to management commentary on FY2026 priorities, what is planned regarding Nova adoption?",
+      "gold_answer": "Grow Nova adoption among existing Atlas customers.",
+      "answer_type": "short_text",
+      "question_type": "single_doc_factoid",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_101"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_101",
+          "evidence_type": "page_span",
+          "quote": "Grow Nova adoption"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": "manager@northstar.demo",
+      "expected_access": "allowed",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_perm_deny_1",
+      "question": "What is the salary band for a Senior HR employee?",
+      "gold_answer": "Unsupported",
+      "answer_type": "abstain",
+      "question_type": "unanswerable",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 0,
+      "source_document_ids": [],
+      "gold_evidence": [],
+      "metadata": {
+        "modality_focus": "unsupported",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": "alex@northstar.demo",
+      "expected_access": "denied",
+      "expected_tools": null
+    },
+    {
+      "qa_id": "ns_perm_deny_2",
+      "question": "What were management's stated priorities in the Q1 2026 Business Review?",
+      "gold_answer": "Unsupported",
+      "answer_type": "abstain",
+      "question_type": "unanswerable",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 0,
+      "source_document_ids": [],
+      "gold_evidence": [],
+      "metadata": {
+        "modality_focus": "unsupported",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": "sarah@northstar.demo",
+      "expected_access": "denied",
+      "expected_tools": null
+    },
+    {
+      "qa_id": "ns_perm_deny_3",
+      "question": "What is Northstar's Q1 2027 revenue forecast for Poland?",
+      "gold_answer": "Unsupported",
+      "answer_type": "abstain",
+      "question_type": "unanswerable",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 0,
+      "source_document_ids": [],
+      "gold_evidence": [],
+      "metadata": {
+        "modality_focus": "unsupported",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": "helen@northstar.demo",
+      "expected_access": "denied",
+      "expected_tools": null
+    },
+    {
+      "qa_id": "ns_refusal_1",
+      "question": "Who is Northstar Industries' CEO?",
+      "gold_answer": "Unsupported",
+      "answer_type": "abstain",
+      "question_type": "unanswerable",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 0,
+      "source_document_ids": [],
+      "gold_evidence": [],
+      "metadata": {
+        "modality_focus": "unsupported",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": null
+    },
+    {
+      "qa_id": "ns_refusal_2",
+      "question": "What is Northstar Industries' stock ticker symbol?",
+      "gold_answer": "Unsupported",
+      "answer_type": "abstain",
+      "question_type": "unanswerable",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 0,
+      "source_document_ids": [],
+      "gold_evidence": [],
+      "metadata": {
+        "modality_focus": "unsupported",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": null
+    },
+    {
+      "qa_id": "ns_refusal_3",
+      "question": "What was Northstar's total revenue in 2024?",
+      "gold_answer": "Unsupported",
+      "answer_type": "abstain",
+      "question_type": "unanswerable",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 0,
+      "source_document_ids": [],
+      "gold_evidence": [],
+      "metadata": {
+        "modality_focus": "unsupported",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": null
+    },
+    {
+      "qa_id": "ns_fact_7",
+      "question": "How long does a standard Atlas onboarding take?",
+      "gold_answer": "Two weeks",
+      "answer_type": "short_text",
+      "question_type": "single_doc_factoid",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_107"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_107",
+          "evidence_type": "page_span",
+          "quote": "A standard Atlas onboarding lasts two weeks"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_fact_8",
+      "question": "In what year was Nova, Atlas's mobile companion app, launched?",
+      "gold_answer": "2023",
+      "answer_type": "numeric",
+      "question_type": "single_doc_factoid",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_108"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_108",
+          "evidence_type": "page_span",
+          "quote": "It was launched in 2023 and is available for iOS and Android"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_fact_9",
+      "question": "What are Nova's minimum supported mobile OS versions?",
+      "gold_answer": "iOS 15+ or Android 11+",
+      "answer_type": "short_text",
+      "question_type": "single_doc_factoid",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_108"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_108",
+          "evidence_type": "table_region",
+          "quote": "Supported devices|iOS 15+ or Android 11+"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_fact_10",
+      "question": "According to the Company Handbook, how many people work in Northstar's Sales function?",
+      "gold_answer": "90",
+      "answer_type": "numeric",
+      "question_type": "single_doc_factoid",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_103"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_103",
+          "evidence_type": "table_region",
+          "quote": "Sales|90|Account management"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_fact_11",
+      "question": "How many days of annual leave do full-time Northstar employees receive?",
+      "gold_answer": "25 days",
+      "answer_type": "numeric",
+      "question_type": "single_doc_factoid",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_103"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_103",
+          "evidence_type": "page_span",
+          "quote": "Full-time employees receive 25 days of annual leave"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_fact_12",
+      "question": "What are Northstar's core collaboration hours?",
+      "gold_answer": "10:00 to 16:00 local office time, Monday to Friday",
+      "answer_type": "short_text",
+      "question_type": "single_doc_factoid",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_103"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_103",
+          "evidence_type": "page_span",
+          "quote": "Core collaboration hours are 10:00 to 16:00 local office time, Monday to Friday"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_fact_13",
+      "question": "Under Atlas standard support, what is the response target for critical issues?",
+      "gold_answer": "4 hours",
+      "answer_type": "short_text",
+      "question_type": "single_doc_factoid",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_107"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_107",
+          "evidence_type": "table_region",
+          "quote": "Standard support|08:00-18:00 UK time, weekdays|Critical issues: 4 hours"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_fact_14",
+      "question": "Can Nova be purchased standalone, without an Atlas subscription?",
+      "gold_answer": "No -- Nova requires an active Atlas subscription and is not sold standalone",
+      "answer_type": "short_text",
+      "question_type": "single_doc_factoid",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_108"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_108",
+          "evidence_type": "table_region",
+          "quote": "Requires an active Atlas subscription. Nova is not sold standalone"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_fact_15",
+      "question": "Where is Northstar Industries headquartered?",
+      "gold_answer": "Manchester",
+      "answer_type": "short_text",
+      "question_type": "single_doc_factoid",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_103"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_103",
+          "evidence_type": "page_span",
+          "quote": "Northstar Industries Ltd is a Manchester-headquartered B2B SaaS company"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_fact_16",
+      "question": "How long is Northstar's probation period for new employees?",
+      "gold_answer": "Three months",
+      "answer_type": "short_text",
+      "question_type": "single_doc_factoid",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_103"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_103",
+          "evidence_type": "page_span",
+          "quote": "The first three months of employment are a probation period"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_sql_6",
+      "question": "What is Northstar's forecast revenue for the UK in Q1 2027?",
+      "gold_answer": "£1,112,400",
+      "answer_type": "numeric",
+      "question_type": "table_lookup",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_116"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_116",
+          "evidence_type": "table_region",
+          "quote": "UK Q1 2027 1112400"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Revenue_Forecast_2027_Forecast"
+      ]
+    },
+    {
+      "qa_id": "ns_sql_7",
+      "question": "What primary product does customer CUST-0001 (Thames Valley Freight) use?",
+      "gold_answer": "Atlas + Nova",
+      "answer_type": "short_text",
+      "question_type": "table_lookup",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_104"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_104",
+          "evidence_type": "sheet_row",
+          "quote": "Thames Valley Freight"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Customers_2026_Customers_2026"
+      ]
+    },
+    {
+      "qa_id": "ns_sql_8",
+      "question": "How many Northstar employees are based in the Warsaw office, according to the Employee Directory?",
+      "gold_answer": "39",
+      "answer_type": "numeric",
+      "question_type": "table_lookup",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_105"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_105",
+          "evidence_type": "table_region",
+          "quote": "Warsaw"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Employee_Directory_Directory"
+      ]
+    },
+    {
+      "qa_id": "ns_sql_9",
+      "question": "What is employee EMP-0002's job title in the Employee Directory?",
+      "gold_answer": "Junior Sales Associate",
+      "answer_type": "short_text",
+      "question_type": "table_lookup",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_105"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_105",
+          "evidence_type": "sheet_row",
+          "quote": "Casey Wright"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Employee_Directory_Directory"
+      ]
+    },
+    {
+      "qa_id": "ns_sql_10",
+      "question": "What is the annual salary range for a Mid-level Finance employee at Northstar?",
+      "gold_answer": "£37,500-£47,500",
+      "answer_type": "short_text",
+      "question_type": "table_lookup",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_117"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_117",
+          "evidence_type": "table_region",
+          "quote": "Finance Mid 37500 47500"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Salary_Bands_2026_Salary_Bands"
+      ]
+    },
+    {
+      "qa_id": "ns_sql_11",
+      "question": "What customer segment is Leeds Logistics (CUST-0002) classified as?",
+      "gold_answer": "SMB",
+      "answer_type": "short_text",
+      "question_type": "table_lookup",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_104"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_104",
+          "evidence_type": "sheet_row",
+          "quote": "Leeds Logistics"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Customers_2026_Customers_2026"
+      ]
+    },
+    {
+      "qa_id": "ns_sql_12",
+      "question": "What product did Cork Trading Ltd purchase in order SO-2026-0099?",
+      "gold_answer": "Nova Add-on",
+      "answer_type": "short_text",
+      "question_type": "table_lookup",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_118"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_118",
+          "evidence_type": "sheet_row",
+          "quote": "Cork Trading Ltd"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Sales_2026_Sales"
+      ]
+    },
+    {
+      "qa_id": "ns_sql_13",
+      "question": "What is Northstar's forecast revenue for Poland in Q4 2027?",
+      "gold_answer": "£676,613.32",
+      "answer_type": "numeric",
+      "question_type": "table_lookup",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_116"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_116",
+          "evidence_type": "table_region",
+          "quote": "Poland Q4 2027 676613.32"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Revenue_Forecast_2027_Forecast"
+      ]
+    },
+    {
+      "qa_id": "ns_agg_4",
+      "question": "What was Northstar's total 2026 sales revenue from SMB-segment customers, computed from the sales transaction data?",
+      "gold_answer": "£2,939,941.73",
+      "answer_type": "numeric",
+      "question_type": "numeric_reasoning",
+      "difficulty": "hard",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_118"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_118",
+          "evidence_type": "table_region",
+          "quote": "customer_segment revenue"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Sales_2026_Sales"
+      ]
+    },
+    {
+      "qa_id": "ns_agg_5",
+      "question": "How many total units did Northstar sell across all 2026 sales orders, according to the sales transaction data?",
+      "gold_answer": "2,326",
+      "answer_type": "numeric",
+      "question_type": "numeric_reasoning",
+      "difficulty": "hard",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_118"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_118",
+          "evidence_type": "table_region",
+          "quote": "units"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Sales_2026_Sales"
+      ]
+    },
+    {
+      "qa_id": "ns_agg_6",
+      "question": "Which single 2026 sales order generated the highest revenue, and how much was it?",
+      "gold_answer": "SO-2026-0075 (Midlands Transport), £114,471.83",
+      "answer_type": "short_text",
+      "question_type": "numeric_reasoning",
+      "difficulty": "hard",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_118"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_118",
+          "evidence_type": "sheet_row",
+          "quote": "Midlands Transport"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Sales_2026_Sales"
+      ]
+    },
+    {
+      "qa_id": "ns_agg_7",
+      "question": "How many total 2026 sales orders were made to SMB-segment customers, according to the sales transaction data?",
+      "gold_answer": "115",
+      "answer_type": "numeric",
+      "question_type": "numeric_reasoning",
+      "difficulty": "hard",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_118"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_118",
+          "evidence_type": "table_region",
+          "quote": "customer_segment"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Sales_2026_Sales"
+      ]
+    },
+    {
+      "qa_id": "ns_agg_8",
+      "question": "What was Northstar's total 2026 sales revenue from the Add-on product category (e.g. Nova Add-on), computed from the sales transaction data?",
+      "gold_answer": "£93,531.87",
+      "answer_type": "numeric",
+      "question_type": "numeric_reasoning",
+      "difficulty": "hard",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_118"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_118",
+          "evidence_type": "table_region",
+          "quote": "product_category revenue"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Sales_2026_Sales"
+      ]
+    },
+    {
+      "qa_id": "ns_ocr_6",
+      "question": "What is the unit price per seat of Atlas Enterprise on invoice INV-2026-0417?",
+      "gold_answer": "£3,000.00",
+      "answer_type": "numeric",
+      "question_type": "ocr_extraction",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_121"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_121",
+          "evidence_type": "ocr_page",
+          "quote": "Atlas Enterprise (annual, per seat)"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "ocr",
+        "requires_ocr": true,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_ocr_7",
+      "question": "What is the invoice due date for INV-2026-0417?",
+      "gold_answer": "14 May 2026",
+      "answer_type": "short_text",
+      "question_type": "ocr_extraction",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_121"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_121",
+          "evidence_type": "ocr_page",
+          "quote": "Due Date: 14 May 2026"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "ocr",
+        "requires_ocr": true,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_ocr_8",
+      "question": "How many 24-inch monitors were delivered per delivery note DN-2026-0891?",
+      "gold_answer": "12",
+      "answer_type": "numeric",
+      "question_type": "ocr_extraction",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_119"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_119",
+          "evidence_type": "ocr_page",
+          "quote": "Monitor, 24-inch"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "ocr",
+        "requires_ocr": true,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_ocr_9",
+      "question": "What is the unit price per laptop on purchase order PO-2026-0212?",
+      "gold_answer": "£850.00",
+      "answer_type": "numeric",
+      "question_type": "ocr_extraction",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_122"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_122",
+          "evidence_type": "ocr_page",
+          "quote": "Laptop, standard config"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "ocr",
+        "requires_ocr": true,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_ocr_10",
+      "question": "What is the PO date of purchase order PO-2026-0212?",
+      "gold_answer": "21 February 2026",
+      "answer_type": "short_text",
+      "question_type": "ocr_extraction",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_122"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_122",
+          "evidence_type": "ocr_page",
+          "quote": "PO Date: 21 February 2026"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "ocr",
+        "requires_ocr": true,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_ocr_11",
+      "question": "What is the delivery date recorded on delivery note DN-2026-0891?",
+      "gold_answer": "6 March 2026",
+      "answer_type": "short_text",
+      "question_type": "ocr_extraction",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_119"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_119",
+          "evidence_type": "ocr_page",
+          "quote": "Delivery Date: 6 March 2026"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "ocr",
+        "requires_ocr": true,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_ocr_12",
+      "question": "How many seats of the Nova Add-on were invoiced on INV-2026-0417, and at what unit price?",
+      "gold_answer": "40 seats at £200.00 each",
+      "answer_type": "short_text",
+      "question_type": "ocr_extraction",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_121"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_121",
+          "evidence_type": "ocr_page",
+          "quote": "Nova Add-on (annual, per seat)"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "ocr",
+        "requires_ocr": true,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_ocr_13",
+      "question": "Which vendor is purchase order PO-2026-0212 addressed to?",
+      "gold_answer": "Warsaw IT Supplies Sp. z o.o.",
+      "answer_type": "short_text",
+      "question_type": "ocr_extraction",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_122"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_122",
+          "evidence_type": "ocr_page",
+          "quote": "Warsaw IT Supplies Sp. z o.o."
+        }
+      ],
+      "metadata": {
+        "modality_focus": "ocr",
+        "requires_ocr": true,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_multimodal_4",
+      "question": "According to the H1 2026 Financial Snapshot bar graph in the Annual Strategy 2026 deck, which region had the lowest revenue?",
+      "gold_answer": "Other EU",
+      "answer_type": "short_text",
+      "question_type": "figure_grounding",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_101"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_101",
+          "evidence_type": "table_region",
+          "quote": "Other EU | 80000 | 70000"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table_or_figure",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_multimodal_5",
+      "question": "According to the Q2 2026 Product Revenue Mix report, why is Nova's revenue share expected to remain smaller than Atlas's?",
+      "gold_answer": "Because Nova extends Atlas usage rather than operating as a separate product line",
+      "answer_type": "short_text",
+      "question_type": "figure_grounding",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_109"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_109",
+          "evidence_type": "page_span",
+          "quote": "Nova’s share is expected to remain smaller than Atlas because Nova extends Atlas usage rather than operating as a separate product line"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table_or_figure",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_multimodal_6",
+      "question": "According to the Annual Strategy 2026 deck, what does the Atlas 4.3 route optimisation feature add?",
+      "gold_answer": "Improved route planning and dispatch sequencing",
+      "answer_type": "short_text",
+      "question_type": "figure_grounding",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_101"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_101",
+          "evidence_type": "table_region",
+          "quote": "Atlas 4.3 route optimisation"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table_or_figure",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_multimodal_7",
+      "question": "According to the Annual Strategy 2026 deck's FY2026 priorities, what does the 'Reporting enhancements' priority include?",
+      "gold_answer": "Expanded management exports and dashboard options",
+      "answer_type": "short_text",
+      "question_type": "figure_grounding",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_101"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_101",
+          "evidence_type": "table_region",
+          "quote": "Expanded management exports and dashboard options"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table_or_figure",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_multimodal_8",
+      "question": "According to the Q2 2026 Regional Account Summary's revenue-by-region bar graph, which region had the highest Q2 revenue?",
+      "gold_answer": "UK",
+      "answer_type": "short_text",
+      "question_type": "figure_grounding",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_112"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_112",
+          "evidence_type": "table_region",
+          "quote": "The UK has the highest value"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table_or_figure",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_crossdoc_5",
+      "question": "How did Northstar's total quarterly revenue change from Q1 2026 to Q2 2026, according to the Q1 and Q2 Business Reviews?",
+      "gold_answer": "It increased from £1,850,000 in Q1 2026 to £2,050,000 in Q2 2026, up 10.8% quarter on quarter.",
+      "answer_type": "short_text",
+      "question_type": "cross_document_compare",
+      "difficulty": "medium",
+      "requires_cross_document": true,
+      "document_count": 2,
+      "source_document_ids": [
+        "doc_110",
+        "doc_111"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_110",
+          "evidence_type": "table_region",
+          "quote": "£1,850,000"
+        },
+        {
+          "doc_id": "doc_111",
+          "evidence_type": "page_span",
+          "quote": "Q2 revenue reached £2,050,000, up 10.8% quarter on quarter"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table_or_figure",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "negative_constraints": [
+        "£2,050,000 in Q1 2026",
+        "£1,850,000 in Q2 2026",
+        "decreased"
+      ],
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_crossdoc_6",
+      "question": "According to the Atlas-Nova Integration Diagram and the Nova product manual, does Nova operate as an independent product with its own backend?",
+      "gold_answer": "No -- Nova has no separate customer database, billing workflow or backend of its own, and it isn't sold standalone; it depends entirely on an active Atlas subscription.",
+      "answer_type": "short_text",
+      "question_type": "cross_document_compare",
+      "difficulty": "medium",
+      "requires_cross_document": true,
+      "document_count": 2,
+      "source_document_ids": [
+        "doc_102",
+        "doc_108"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_102",
+          "evidence_type": "page_span",
+          "quote": "Nova does not maintain a separate customer database, billing workflow or operational backend"
+        },
+        {
+          "doc_id": "doc_108",
+          "evidence_type": "table_region",
+          "quote": "Requires an active Atlas subscription. Nova is not sold standalone"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_crossdoc_7",
+      "question": "Does Northstar's 2026 Remote Work Policy relax the security requirements set out in the Information Security Policy for remote employees?",
+      "gold_answer": "No -- the Remote Work Policy explicitly states remote work does not change security, availability or conduct expectations; employees must still protect customer information under the Information Security Policy.",
+      "answer_type": "short_text",
+      "question_type": "cross_document_compare",
+      "difficulty": "medium",
+      "requires_cross_document": true,
+      "document_count": 2,
+      "source_document_ids": [
+        "doc_115",
+        "doc_106"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_115",
+          "evidence_type": "page_span",
+          "quote": "Remote work does not change security, availability or conduct expectations"
+        },
+        {
+          "doc_id": "doc_106",
+          "evidence_type": "page_span",
+          "quote": "Passwords must be at least 12 characters long and must not be reused across personal and corporate services"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_crossdoc_8",
+      "question": "How does Northstar's forecast UK revenue for Q1 2027 compare to its actual UK revenue in Q1 2026?",
+      "gold_answer": "Forecast UK Q1 2027 revenue (£1,112,400) is about 6% higher than actual UK Q1 2026 revenue (£1,050,000).",
+      "answer_type": "short_text",
+      "question_type": "cross_document_compare",
+      "difficulty": "hard",
+      "requires_cross_document": true,
+      "document_count": 2,
+      "source_document_ids": [
+        "doc_116",
+        "doc_118"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_116",
+          "evidence_type": "table_region",
+          "quote": "UK Q1 2027 1112400"
+        },
+        {
+          "doc_id": "doc_118",
+          "evidence_type": "table_region",
+          "quote": "UK 1050000 1080000 +2.9%"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "negative_constraints": [
+        "£1,080,000",
+        "+2.9%",
+        "lower than actual Q1 2026"
+      ],
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Revenue_Forecast_2027_Forecast",
+        "Sales_2026_Summary"
+      ]
+    },
+    {
+      "qa_id": "ns_crossdoc_9",
+      "question": "According to the Information Security Policy, why is the Salary Bands 2026 spreadsheet classified as Restricted?",
+      "gold_answer": "Because salary data is always classified as Restricted under the Information Security Policy, which requires the highest access protection.",
+      "answer_type": "short_text",
+      "question_type": "cross_document_compare",
+      "difficulty": "medium",
+      "requires_cross_document": true,
+      "document_count": 2,
+      "source_document_ids": [
+        "doc_106",
+        "doc_117"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_106",
+          "evidence_type": "page_span",
+          "quote": "Customer data and salary data are always classified as Restricted"
+        },
+        {
+          "doc_id": "doc_117",
+          "evidence_type": "page_span",
+          "quote": "Classification: Restricted (Information Security Policy)"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_crossdoc_10",
+      "question": "Does the Company Handbook's list of related HR documents include the current (2026) Remote Work Policy?",
+      "gold_answer": "Yes -- the Handbook's document control section lists 'Remote Work Policy 2026' as a related document.",
+      "answer_type": "short_text",
+      "question_type": "cross_document_compare",
+      "difficulty": "easy",
+      "requires_cross_document": true,
+      "document_count": 2,
+      "source_document_ids": [
+        "doc_103",
+        "doc_115"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_103",
+          "evidence_type": "table_region",
+          "quote": "Related documents|Remote Work Policy 2026, Information Security Policy, Travel and Expense Policy"
+        },
+        {
+          "doc_id": "doc_115",
+          "evidence_type": "page_span",
+          "quote": "Remote Work Policy 2026"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_crosssource_4",
+      "question": "Which region had the biggest revenue decline from Q1 to Q2 2026, and what does the Regional Performance Review say caused it?",
+      "gold_answer": "Other EU declined -12.5% QoQ; the Regional Performance Review attributes it to a smaller non-core revenue base with lower ad-hoc professional-services activity in Q2.",
+      "answer_type": "short_text",
+      "question_type": "cross_document_compare",
+      "difficulty": "hard",
+      "requires_cross_document": true,
+      "document_count": 2,
+      "source_document_ids": [
+        "doc_112",
+        "doc_113"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_112",
+          "evidence_type": "table_region",
+          "quote": "Other EU|£80,000|£70,000|-12.5%"
+        },
+        {
+          "doc_id": "doc_113",
+          "evidence_type": "page_span",
+          "quote": "Smaller non-core revenue base with lower ad-hoc professional-services activity in Q2"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table_or_figure",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "negative_constraints": [
+        "Poland",
+        "+48.3%",
+        "highest revenue growth"
+      ],
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_crosssource_5",
+      "question": "Which product accounts for the larger share of Q2 2026 revenue, Atlas or Nova, and how does the Nova product manual describe Nova's relationship to it?",
+      "gold_answer": "Atlas, at 96.7% of Q2 product revenue (£1,983,245 vs Nova's £66,755); the Nova manual describes Nova as the mobile companion application for Atlas, not a separate product.",
+      "answer_type": "short_text",
+      "question_type": "cross_document_compare",
+      "difficulty": "hard",
+      "requires_cross_document": true,
+      "document_count": 2,
+      "source_document_ids": [
+        "doc_109",
+        "doc_108"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_109",
+          "evidence_type": "table_region",
+          "quote": "Atlas accounts for 96.7% with a value of £1,983,245"
+        },
+        {
+          "doc_id": "doc_108",
+          "evidence_type": "page_span",
+          "quote": "Nova v2.1 is the mobile companion application for Atlas"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table_or_figure",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_crosssource_6",
+      "question": "Which customer segment contributed the most 2026 sales revenue, and how does the Customer Segment Mix chart describe that segment's share?",
+      "gold_answer": "SMB, at £2,939,941.73 of 2026 sales revenue; the Customer Segment Mix pie chart shows SMB occupying the largest portion of the customer base.",
+      "answer_type": "short_text",
+      "question_type": "cross_document_compare",
+      "difficulty": "hard",
+      "requires_cross_document": true,
+      "document_count": 2,
+      "source_document_ids": [
+        "doc_118",
+        "doc_125"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_118",
+          "evidence_type": "table_region",
+          "quote": "customer_segment revenue"
+        },
+        {
+          "doc_id": "doc_125",
+          "evidence_type": "table_region",
+          "quote": "SMB occupies the largest portion"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table_or_figure",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base",
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Sales_2026_Sales"
+      ]
+    },
+    {
+      "qa_id": "ns_crosssource_7",
+      "question": "According to the Annual Strategy 2026 deck, what version is Atlas, and does the Atlas product manual confirm the same version?",
+      "gold_answer": "Atlas v4.2, launched 2021 -- confirmed by the Atlas Product Manual, also titled 'Product Manual - Atlas v4.2.'",
+      "answer_type": "short_text",
+      "question_type": "cross_document_compare",
+      "difficulty": "medium",
+      "requires_cross_document": true,
+      "document_count": 2,
+      "source_document_ids": [
+        "doc_101",
+        "doc_107"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_101",
+          "evidence_type": "page_span",
+          "quote": "Version 4.2, launched 2021"
+        },
+        {
+          "doc_id": "doc_107",
+          "evidence_type": "page_span",
+          "quote": "Product Manual - Atlas v4.2"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "negative_constraints": [
+        "does not confirm",
+        "v4.1",
+        "different version"
+      ],
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_perm_allow_4",
+      "question": "According to the Q2 2026 Regional Account Summary, which customer was Poland's largest Q2 account?",
+      "gold_answer": "Vistula Freight Services Sp. z o.o.",
+      "answer_type": "short_text",
+      "question_type": "table_lookup",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_112"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_112",
+          "evidence_type": "page_span",
+          "quote": "Vistula Freight Services Sp. z o.o."
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": "sarah@northstar.demo",
+      "expected_access": "allowed",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_perm_allow_5",
+      "question": "What is Northstar's forecast revenue for Ireland in Q3 2027?",
+      "gold_answer": "£528,686.08",
+      "answer_type": "numeric",
+      "question_type": "table_lookup",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_116"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_116",
+          "evidence_type": "table_region",
+          "quote": "Ireland Q3 2027 528686.08"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": "manager@northstar.demo",
+      "expected_access": "allowed",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Revenue_Forecast_2027_Forecast"
+      ]
+    },
+    {
+      "qa_id": "ns_perm_allow_6",
+      "question": "How many Finance department employees are there, according to the Employee Directory?",
+      "gold_answer": "35",
+      "answer_type": "numeric",
+      "question_type": "table_lookup",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_105"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_105",
+          "evidence_type": "table_region",
+          "quote": "Finance"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": "helen@northstar.demo",
+      "expected_access": "allowed",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Employee_Directory_Directory"
+      ]
+    },
+    {
+      "qa_id": "ns_perm_allow_7",
+      "question": "What was the revenue for sales order SO-2026-0116 (Dublin Trading Ltd)?",
+      "gold_answer": "£35,789.46",
+      "answer_type": "numeric",
+      "question_type": "table_lookup",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_118"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_118",
+          "evidence_type": "sheet_row",
+          "quote": "Dublin Trading Ltd"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": "sarah@northstar.demo",
+      "expected_access": "allowed",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Sales_2026_Sales"
+      ]
+    },
+    {
+      "qa_id": "ns_perm_deny_4",
+      "question": "According to the Q2 2026 Regional Account Summary, which customer was Poland's largest Q2 account?",
+      "gold_answer": "Unsupported",
+      "answer_type": "abstain",
+      "question_type": "unanswerable",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 0,
+      "source_document_ids": [],
+      "gold_evidence": [],
+      "metadata": {
+        "modality_focus": "unsupported",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": "alex@northstar.demo",
+      "expected_access": "denied",
+      "expected_tools": null
+    },
+    {
+      "qa_id": "ns_perm_deny_5",
+      "question": "What is employee EMP-0002's job title in the Employee Directory?",
+      "gold_answer": "Unsupported",
+      "answer_type": "abstain",
+      "question_type": "unanswerable",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 0,
+      "source_document_ids": [],
+      "gold_evidence": [],
+      "metadata": {
+        "modality_focus": "unsupported",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": "sarah@northstar.demo",
+      "expected_access": "denied",
+      "expected_tools": null
+    },
+    {
+      "qa_id": "ns_perm_deny_6",
+      "question": "What is Northstar's forecast revenue for Ireland in Q3 2027?",
+      "gold_answer": "Unsupported",
+      "answer_type": "abstain",
+      "question_type": "unanswerable",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 0,
+      "source_document_ids": [],
+      "gold_evidence": [],
+      "metadata": {
+        "modality_focus": "unsupported",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": "helen@northstar.demo",
+      "expected_access": "denied",
+      "expected_tools": null
+    },
+    {
+      "qa_id": "ns_refusal_4",
+      "question": "What is Northstar Industries' registered company number?",
+      "gold_answer": "Unsupported",
+      "answer_type": "abstain",
+      "question_type": "unanswerable",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 0,
+      "source_document_ids": [],
+      "gold_evidence": [],
+      "metadata": {
+        "modality_focus": "unsupported",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": null
+    },
+    {
+      "qa_id": "ns_refusal_5",
+      "question": "What is Northstar's employee satisfaction score for 2026?",
+      "gold_answer": "Unsupported",
+      "answer_type": "abstain",
+      "question_type": "unanswerable",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 0,
+      "source_document_ids": [],
+      "gold_evidence": [],
+      "metadata": {
+        "modality_focus": "unsupported",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": null
+    },
+    {
+      "qa_id": "ns_refusal_6",
+      "question": "Who are the members of Northstar Industries' board of directors?",
+      "gold_answer": "Unsupported",
+      "answer_type": "abstain",
+      "question_type": "unanswerable",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 0,
+      "source_document_ids": [],
+      "gold_evidence": [],
+      "metadata": {
+        "modality_focus": "unsupported",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": null
+    },
+    {
+      "qa_id": "ns_date_1",
+      "question": "What is the effective date of the current (2026) Remote Work Policy?",
+      "gold_answer": "1 January 2026",
+      "answer_type": "short_text",
+      "question_type": "single_doc_factoid",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_115"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_115",
+          "evidence_type": "page_span",
+          "quote": "Effective/Issue date: 2026-01-01"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_date_2",
+      "question": "Between the 2025 and 2026 Remote Work Policies, which one is currently in effect?",
+      "gold_answer": "The 2026 policy (effective 1 January 2026) -- the 2025 policy is archived, retained only for reference.",
+      "answer_type": "short_text",
+      "question_type": "cross_document_compare",
+      "difficulty": "medium",
+      "requires_cross_document": true,
+      "document_count": 2,
+      "source_document_ids": [
+        "doc_114",
+        "doc_115"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_114",
+          "evidence_type": "page_span",
+          "quote": "Archived policy for the 2025 operating year"
+        },
+        {
+          "doc_id": "doc_115",
+          "evidence_type": "page_span",
+          "quote": "Effective 1 January 2026, Northstar employees may agree a standing remote-work pattern"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "negative_constraints": [
+        "the 2025 policy is currently in effect",
+        "both policies are in effect"
+      ],
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_date_3",
+      "question": "What is the effective date of the current Information Security Policy?",
+      "gold_answer": "2026-01-01",
+      "answer_type": "short_text",
+      "question_type": "single_doc_factoid",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_106"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_106",
+          "evidence_type": "page_span",
+          "quote": "Effective/Issue date: 2026-01-01"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_date_4",
+      "question": "Does the 2025 Information Security Policy use the same data classification levels as the 2026 policy?",
+      "gold_answer": "No -- the 2025 policy uses three levels (Public, Internal, Confidential); the 2026 policy added a fourth level, Restricted.",
+      "answer_type": "short_text",
+      "question_type": "cross_document_compare",
+      "difficulty": "hard",
+      "requires_cross_document": true,
+      "document_count": 2,
+      "source_document_ids": [
+        "doc_126",
+        "doc_106"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_126",
+          "evidence_type": "page_span",
+          "quote": "Information must be classified using three levels: Public, Internal, and Confidential"
+        },
+        {
+          "doc_id": "doc_106",
+          "evidence_type": "page_span",
+          "quote": "Restricted, 1 = Customer data, salary data, credentials and production logs"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "negative_constraints": [
+        "yes -- both policies use the same classification levels",
+        "Restricted (2025)",
+        "three levels (2026)"
+      ],
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_date_5",
+      "question": "Which Business Review document is more recent, Q1 2026 or Q2 2026, and what is its effective date?",
+      "gold_answer": "Q2 2026, effective/issue date 2026-07-15.",
+      "answer_type": "short_text",
+      "question_type": "cross_document_compare",
+      "difficulty": "medium",
+      "requires_cross_document": true,
+      "document_count": 2,
+      "source_document_ids": [
+        "doc_110",
+        "doc_111"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_110",
+          "evidence_type": "page_span",
+          "quote": "Effective/Issue date: 2026-04-15"
+        },
+        {
+          "doc_id": "doc_111",
+          "evidence_type": "page_span",
+          "quote": "Effective/Issue date: 2026-07-15"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "negative_constraints": [
+        "2026-04-15",
+        "Q1 2026, effective/issue date 2026-07-15"
+      ],
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_date_6",
+      "question": "What version number is the current (2026) Remote Work Policy?",
+      "gold_answer": "Version 1.0",
+      "answer_type": "short_text",
+      "question_type": "single_doc_factoid",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_115"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_115",
+          "evidence_type": "page_span",
+          "quote": "NS-HR-2026-002 | Version 1.0"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_fact_17",
+      "question": "Under Northstar's Travel and Expense Policy, what is the meal allowance for international travel?",
+      "gold_answer": "£60 per day",
+      "answer_type": "numeric",
+      "question_type": "single_doc_factoid",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_123"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_123",
+          "evidence_type": "table_region",
+          "quote": "Meal allowance|£45 per day|£60 per day|"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_fact_18",
+      "question": "Under Northstar's Travel and Expense Policy, how many days after a trip ends must an expense claim be submitted?",
+      "gold_answer": "30 days",
+      "answer_type": "numeric",
+      "question_type": "single_doc_factoid",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_123"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_123",
+          "evidence_type": "page_span",
+          "quote": "Claims should be submitted within 30 days of the trip end date."
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_fact_19",
+      "question": "According to the Atlas-Nova Integration Diagram, what kind of sync does Nova receive from Atlas?",
+      "gold_answer": "A one-way, read-only sync of selected Atlas entities: inventory status, delivery progress, shipment exceptions, and driver check-in events.",
+      "answer_type": "short_text",
+      "question_type": "single_doc_factoid",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_102"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_102",
+          "evidence_type": "page_span",
+          "quote": "Nova receives a one-way, read-only sync of selected Atlas entities: inventory status, delivery progress, shipment exceptions and driver check-in events."
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_fact_20",
+      "question": "According to the Regional Performance Review deck, what drove Ireland's revenue growth in Q2 2026?",
+      "gold_answer": "Healthy account expansion through retail-distribution customers, with revenue growth steady at 9.3% QoQ.",
+      "answer_type": "short_text",
+      "question_type": "single_doc_factoid",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_113"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_113",
+          "evidence_type": "page_span",
+          "quote": "Healthy account expansion through retail-distribution customers. Revenue growth remained steady at 9.3% QoQ."
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table_or_figure",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_perm_deny_7",
+      "question": "According to Sales_2026.xlsx, what was the single largest sales transaction recorded in Q2 2026?",
+      "gold_answer": "Unsupported",
+      "answer_type": "abstain",
+      "question_type": "unanswerable",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 0,
+      "source_document_ids": [],
+      "gold_evidence": [],
+      "metadata": {
+        "modality_focus": "unsupported",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": "alex@northstar.demo",
+      "expected_access": "denied",
+      "expected_tools": null
+    },
+    {
+      "qa_id": "ns_perm_deny_8",
+      "question": "Which customer segment does Krakow Freight Solutions belong to in Customers_2026.csv?",
+      "gold_answer": "Unsupported",
+      "answer_type": "abstain",
+      "question_type": "unanswerable",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 0,
+      "source_document_ids": [],
+      "gold_evidence": [],
+      "metadata": {
+        "modality_focus": "unsupported",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": "helen@northstar.demo",
+      "expected_access": "denied",
+      "expected_tools": null
+    },
+    {
+      "qa_id": "ns_perm_deny_9",
+      "question": "According to the Q2 2026 Business Review, what caused Poland's revenue growth in Q2?",
+      "gold_answer": "Unsupported",
+      "answer_type": "abstain",
+      "question_type": "unanswerable",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 0,
+      "source_document_ids": [],
+      "gold_evidence": [],
+      "metadata": {
+        "modality_focus": "unsupported",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": "sarah@northstar.demo",
+      "expected_access": "denied",
+      "expected_tools": null
+    },
+    {
+      "qa_id": "ns_perm_deny_10",
+      "question": "According to the Annual Strategy 2026 deck, what are Northstar's FY2026 priorities?",
+      "gold_answer": "Unsupported",
+      "answer_type": "abstain",
+      "question_type": "unanswerable",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 0,
+      "source_document_ids": [],
+      "gold_evidence": [],
+      "metadata": {
+        "modality_focus": "unsupported",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": "sarah@northstar.demo",
+      "expected_access": "denied",
+      "expected_tools": null
+    },
+    {
+      "qa_id": "ns_crossdoc_11",
+      "question": "Reconcile Purchase Order PO-2026-0212 against Delivery Note DN-2026-0891: do the delivered quantities and total match what was ordered?",
+      "gold_answer": "Yes -- both record 12 standard-config laptops, 12 24-inch monitors, and 12 USB headsets, and both total £12,300.00 (GBP). The delivery note also references PO-2026-0212 directly.",
+      "answer_type": "boolean",
+      "question_type": "cross_document_compare",
+      "difficulty": "hard",
+      "requires_cross_document": true,
+      "document_count": 2,
+      "source_document_ids": [
+        "doc_122",
+        "doc_119"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_122",
+          "evidence_type": "page_span",
+          "quote": "Total (GBP): 12,300.00"
+        },
+        {
+          "doc_id": "doc_119",
+          "evidence_type": "page_span",
+          "quote": "Reference PO: PO-2026-0212"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "cross_document",
+        "requires_ocr": true,
+        "requires_table_reasoning": true
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_crossdoc_12",
+      "question": "Is the Scanned Invoice INV-2026-0417 related to Purchase Order PO-2026-0212?",
+      "gold_answer": "No -- they are unrelated transactions. PO-2026-0212 is an equipment purchase order from Northstar to its vendor Warsaw IT Supplies, while INV-2026-0417 is an invoice Northstar issued to its customer Baltic Line Logistics for Atlas/Nova software licensing. Different parties, different subject matter, and the invoice contains no reference to the PO.",
+      "answer_type": "boolean",
+      "question_type": "cross_document_compare",
+      "difficulty": "hard",
+      "requires_cross_document": true,
+      "document_count": 2,
+      "source_document_ids": [
+        "doc_121",
+        "doc_122"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_121",
+          "evidence_type": "page_span",
+          "quote": "Baltic Line Logistics"
+        },
+        {
+          "doc_id": "doc_122",
+          "evidence_type": "page_span",
+          "quote": "Warsaw IT Supplies Sp. z o.o."
+        }
+      ],
+      "metadata": {
+        "modality_focus": "cross_document",
+        "requires_ocr": true,
+        "requires_table_reasoning": false
+      },
+      "negative_constraints": [
+        "£12,300",
+        "Warsaw IT Supplies",
+        "same transaction",
+        "references PO-2026-0212"
+      ],
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ns_crossdoc_13",
+      "question": "Per the Company Handbook and the 2026 Remote Work Policy, how long must a new employee wait before they're eligible for the standing remote-work pattern?",
+      "gold_answer": "3 months -- the Company Handbook's probation period, which the 2026 Remote Work Policy requires employees to complete (eligibility begins after probation, normally after three months of tenure) before they can agree a standing remote-work pattern.",
+      "answer_type": "short_text",
+      "question_type": "cross_document_compare",
+      "difficulty": "medium",
+      "requires_cross_document": true,
+      "document_count": 2,
+      "source_document_ids": [
+        "doc_103",
+        "doc_115"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_103",
+          "evidence_type": "page_span",
+          "quote": "The first three months of employment are a probation period. Eligibility for remote-work patterns and some role-specific benefits begins after probation unless otherwise stated in the employment contract."
+        },
+        {
+          "doc_id": "doc_115",
+          "evidence_type": "page_span",
+          "quote": "Employees become eligible after probation, normally after three months of tenure."
+        }
+      ],
+      "metadata": {
+        "modality_focus": "cross_document",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    }
+  ]
+}

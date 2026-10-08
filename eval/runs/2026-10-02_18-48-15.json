@@ -1,0 +1,1159 @@
+{
+  "question_type": "agent_routing",
+  "notes": "first eval run of agent on routing with model ~z-ai/glm-flash-latest | ns_multimodal_2 and ns_multimodal_3 errored in the original run and were rerun separately (rows marked rerun: true); metrics recomputed.",
+  "agent_model": "~z-ai/glm-flash-latest",
+  "question_count": 95,
+  "metrics": {
+    "overall": {
+      "exact_match": 0.6526315789473685,
+      "all_expected_called": 0.9894736842105263
+    },
+    "by_expected_tools": {
+      "search_knowledge_base": {
+        "count": 63,
+        "exact_match": 0.6190476190476191,
+        "all_expected_called": 1.0
+      },
+      "answer_from_tables": {
+        "count": 27,
+        "exact_match": 0.7037037037037037,
+        "all_expected_called": 1.0
+      },
+      "answer_from_tables + search_knowledge_base": {
+        "count": 5,
+        "exact_match": 0.8,
+        "all_expected_called": 0.8
+      }
+    }
+  },
+  "per_question": [
+    {
+      "qa_id": "ns_fact_1",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_fact_2",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_fact_3",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_fact_4",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_fact_5",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_fact_6",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_sql_1",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "answer_from_tables"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_sql_2",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_sql_3",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_sql_4",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "answer_from_tables"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_sql_5",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_agg_1",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_agg_2",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_agg_3",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_ocr_1",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_ocr_2",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_ocr_3",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_ocr_4",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_ocr_5",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_multimodal_1",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "answer_from_tables"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_multimodal_2",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "answer_from_tables"
+      ],
+      "exact_match": false,
+      "all_expected_called": true,
+      "rerun": true
+    },
+    {
+      "qa_id": "ns_multimodal_3",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "answer_from_tables"
+      ],
+      "exact_match": false,
+      "all_expected_called": true,
+      "rerun": true
+    },
+    {
+      "qa_id": "ns_crossdoc_1",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_crossdoc_2",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_crossdoc_3",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_crossdoc_4",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_crosssource_1",
+      "expected_tools": [
+        "search_knowledge_base",
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_crosssource_2",
+      "expected_tools": [
+        "search_knowledge_base",
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "answer_from_tables"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_crosssource_3",
+      "expected_tools": [
+        "search_knowledge_base",
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "answer_from_tables"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_perm_allow_1",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_perm_allow_2",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_perm_allow_3",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_fact_7",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_fact_8",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_fact_9",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_fact_10",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "answer_from_tables"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_fact_11",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_fact_12",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_fact_13",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_fact_14",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_fact_15",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_fact_16",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_sql_6",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_sql_7",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_sql_8",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_sql_9",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_sql_10",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_sql_11",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_sql_12",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_sql_13",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_agg_4",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_agg_5",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_agg_6",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_agg_7",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_agg_8",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "answer_from_tables"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_ocr_6",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_ocr_7",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_ocr_8",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_ocr_9",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_ocr_10",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_ocr_11",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_ocr_12",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_ocr_13",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_multimodal_4",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_multimodal_5",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_multimodal_6",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_multimodal_7",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_multimodal_8",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "answer_from_tables"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_crossdoc_5",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_crossdoc_6",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_crossdoc_7",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_crossdoc_8",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_crossdoc_9",
+      "expected_tools": [
+        "search_knowledge_base",
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "exact_match": false,
+      "all_expected_called": false
+    },
+    {
+      "qa_id": "ns_crossdoc_10",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_crosssource_4",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_crosssource_5",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_crosssource_6",
+      "expected_tools": [
+        "search_knowledge_base",
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_crosssource_7",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_perm_allow_4",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base",
+        "answer_from_tables"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_perm_allow_5",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_perm_allow_6",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_perm_allow_7",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_date_1",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_date_2",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_date_3",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_date_4",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_date_5",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_date_6",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_fact_17",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_fact_18",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_fact_19",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_fact_20",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_crossdoc_11",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "answer_from_tables",
+        "answer_from_tables",
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_crossdoc_12",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "answer_from_tables",
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "exact_match": false,
+      "all_expected_called": true
+    },
+    {
+      "qa_id": "ns_crossdoc_13",
+      "expected_tools": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "exact_match": true,
+      "all_expected_called": true
+    }
+  ]
+}

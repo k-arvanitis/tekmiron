@@ -1,0 +1,256 @@
+{
+  "question_type": "kb_single_doc",
+  "notes": "kb retrieval, 46 single-doc questions; after dedup of figure chunks (blocked_meta_names=description, rechunked from document.json, index rebuilt, 189 chunks); gold quotes fixed for ns_multimodal_3/4",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "rerank_model": "BAAI/bge-reranker-base",
+  "question_count": 46,
+  "metrics": {
+    "5": {
+      "hit_at_k": 0.9565217391304348,
+      "full_hit_at_k": 0.9565217391304348,
+      "mrr": 0.8521739130434783
+    },
+    "10": {
+      "hit_at_k": 0.9782608695652174,
+      "full_hit_at_k": 0.9782608695652174,
+      "mrr": 0.8557971014492753
+    },
+    "20": {
+      "hit_at_k": 1.0,
+      "full_hit_at_k": 1.0,
+      "mrr": 0.8574693422519509
+    }
+  },
+  "per_question": [
+    {
+      "qa_id": "ns_fact_1",
+      "question_type": "single_doc_factoid",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_2",
+      "question_type": "single_doc_factoid",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_3",
+      "question_type": "single_doc_factoid",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_4",
+      "question_type": "single_doc_factoid",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_5",
+      "question_type": "single_doc_factoid",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_6",
+      "question_type": "single_doc_factoid",
+      "gold_rank": 4
+    },
+    {
+      "qa_id": "ns_ocr_1",
+      "question_type": "ocr_extraction",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_ocr_2",
+      "question_type": "ocr_extraction",
+      "gold_rank": 6
+    },
+    {
+      "qa_id": "ns_ocr_3",
+      "question_type": "ocr_extraction",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_ocr_4",
+      "question_type": "ocr_extraction",
+      "gold_rank": 13
+    },
+    {
+      "qa_id": "ns_ocr_5",
+      "question_type": "ocr_extraction",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_multimodal_1",
+      "question_type": "figure_grounding",
+      "gold_rank": 2
+    },
+    {
+      "qa_id": "ns_multimodal_2",
+      "question_type": "figure_grounding",
+      "gold_rank": 2
+    },
+    {
+      "qa_id": "ns_multimodal_3",
+      "question_type": "figure_grounding",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_perm_allow_3",
+      "question_type": "single_doc_factoid",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_7",
+      "question_type": "single_doc_factoid",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_8",
+      "question_type": "single_doc_factoid",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_9",
+      "question_type": "single_doc_factoid",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_10",
+      "question_type": "single_doc_factoid",
+      "gold_rank": 5
+    },
+    {
+      "qa_id": "ns_fact_11",
+      "question_type": "single_doc_factoid",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_12",
+      "question_type": "single_doc_factoid",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_13",
+      "question_type": "single_doc_factoid",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_14",
+      "question_type": "single_doc_factoid",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_15",
+      "question_type": "single_doc_factoid",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_16",
+      "question_type": "single_doc_factoid",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_ocr_6",
+      "question_type": "ocr_extraction",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_ocr_7",
+      "question_type": "ocr_extraction",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_ocr_8",
+      "question_type": "ocr_extraction",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_ocr_9",
+      "question_type": "ocr_extraction",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_ocr_10",
+      "question_type": "ocr_extraction",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_ocr_11",
+      "question_type": "ocr_extraction",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_ocr_12",
+      "question_type": "ocr_extraction",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_ocr_13",
+      "question_type": "ocr_extraction",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_multimodal_4",
+      "question_type": "figure_grounding",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_multimodal_5",
+      "question_type": "figure_grounding",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_multimodal_6",
+      "question_type": "figure_grounding",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_multimodal_7",
+      "question_type": "figure_grounding",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_multimodal_8",
+      "question_type": "figure_grounding",
+      "gold_rank": 2
+    },
+    {
+      "qa_id": "ns_perm_allow_4",
+      "question_type": "table_lookup",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_date_1",
+      "question_type": "single_doc_factoid",
+      "gold_rank": 2
+    },
+    {
+      "qa_id": "ns_date_3",
+      "question_type": "single_doc_factoid",
+      "gold_rank": 4
+    },
+    {
+      "qa_id": "ns_date_6",
+      "question_type": "single_doc_factoid",
+      "gold_rank": 2
+    },
+    {
+      "qa_id": "ns_fact_17",
+      "question_type": "single_doc_factoid",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_18",
+      "question_type": "single_doc_factoid",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_19",
+      "question_type": "single_doc_factoid",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_20",
+      "question_type": "single_doc_factoid",
+      "gold_rank": 1
+    }
+  ]
+}

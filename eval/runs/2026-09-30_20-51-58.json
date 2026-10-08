@@ -1,0 +1,475 @@
+{
+  "question_type": "table_lookup",
+  "notes": "first excel run",
+  "tool_model": "~z-ai/glm-flash-latest",
+  "question_count": 20,
+  "metrics": {
+    "table_hit": 0.95,
+    "used_hit": 0.9
+  },
+  "per_question": [
+    {
+      "qa_id": "ns_sql_1",
+      "gold_answer": "\u00a349,600-\u00a362,000",
+      "answer": "\u00a349600-\u00a362000",
+      "retrieved_tables": [
+        "Salary_Bands_2026_Salary_Bands",
+        "Employee_Directory_Directory",
+        "Revenue_Forecast_2027_Forecast",
+        "Sales_2026_Sales",
+        "Sales_2026_Summary"
+      ],
+      "used_tables": [
+        "Salary_Bands_2026_Salary_Bands"
+      ],
+      "sql_queries": [
+        "SELECT \"min_gbp\", \"max_gbp\" FROM \"Salary_Bands_2026_Salary_Bands\" WHERE \"department\" = 'IT' AND \"level\" = 'Senior'"
+      ],
+      "tool_results": [
+        "[(49600, 62000)]"
+      ],
+      "table_hit": true,
+      "used_hit": true
+    },
+    {
+      "qa_id": "ns_sql_2",
+      "gold_answer": "2026-04-14",
+      "answer": "2026-04-14",
+      "retrieved_tables": [
+        "Customers_2026_Customers_2026",
+        "Sales_2026_Sales",
+        "Employee_Directory_Directory",
+        "Revenue_Forecast_2027_Forecast",
+        "Salary_Bands_2026_Salary_Bands"
+      ],
+      "used_tables": [
+        "Customers_2026_Customers_2026"
+      ],
+      "sql_queries": [
+        "SELECT \"customer_name\", \"signup_date\" FROM \"Customers_2026_Customers_2026\" WHERE \"customer_name\" ILIKE '%Krakow%'"
+      ],
+      "tool_results": [
+        "[('Krakow Freight Solutions', datetime.date(2026, 4, 14)), ('Krakow Retail Group', datetime.date(2024, 3, 4)), ('Krakow Trading Ltd', datetime.date(2025, 2, 8)), ('Krakow Warehousing', datetime.date(2022, 5, 23))]"
+      ],
+      "table_hit": true,
+      "used_hit": true
+    },
+    {
+      "qa_id": "ns_sql_3",
+      "gold_answer": "60",
+      "answer": "60",
+      "retrieved_tables": [
+        "Employee_Directory_Directory",
+        "Salary_Bands_2026_Salary_Bands",
+        "Sales_2026_Sales",
+        "Revenue_Forecast_2027_Forecast",
+        "Customers_2026_Customers_2026"
+      ],
+      "used_tables": [
+        "Employee_Directory_Directory"
+      ],
+      "sql_queries": [
+        "SELECT COUNT(*) AS it_employees FROM \"Employee_Directory_Directory\" WHERE \"department\" = 'IT'"
+      ],
+      "tool_results": [
+        "[(60,)]"
+      ],
+      "table_hit": true,
+      "used_hit": true
+    },
+    {
+      "qa_id": "ns_sql_4",
+      "gold_answer": "Enterprise",
+      "answer": "Enterprise",
+      "retrieved_tables": [
+        "Customers_2026_Customers_2026",
+        "Sales_2026_Sales",
+        "Employee_Directory_Directory",
+        "Revenue_Forecast_2027_Forecast",
+        "Salary_Bands_2026_Salary_Bands"
+      ],
+      "used_tables": [
+        "Sales_2026_Sales"
+      ],
+      "sql_queries": [
+        "SELECT DISTINCT \"customer_segment\" FROM \"Sales_2026_Sales\" WHERE \"customer\" = 'Baltic Line Logistics'"
+      ],
+      "tool_results": [
+        "[('Enterprise',)]"
+      ],
+      "table_hit": true,
+      "used_hit": false
+    },
+    {
+      "qa_id": "ns_sql_5",
+      "gold_answer": "\u00a385,500-\u00a3104,500",
+      "answer": "\u00a385500-\u00a3104500",
+      "retrieved_tables": [
+        "Salary_Bands_2026_Salary_Bands",
+        "Employee_Directory_Directory",
+        "Revenue_Forecast_2027_Forecast",
+        "Sales_2026_Sales",
+        "Sales_2026_Summary"
+      ],
+      "used_tables": [
+        "Salary_Bands_2026_Salary_Bands"
+      ],
+      "sql_queries": [
+        "SELECT \"min_gbp\", \"max_gbp\" FROM \"Salary_Bands_2026_Salary_Bands\" WHERE \"department\" = 'Management' AND \"level\" = 'Lead'"
+      ],
+      "tool_results": [
+        "[(85500, 104500)]"
+      ],
+      "table_hit": true,
+      "used_hit": true
+    },
+    {
+      "qa_id": "ns_agg_2",
+      "gold_answer": "+48.3%",
+      "answer": "+48.3%",
+      "retrieved_tables": [
+        "Sales_2026_Summary",
+        "Revenue_Forecast_2027_Forecast",
+        "Sales_2026_Sales",
+        "Salary_Bands_2026_Salary_Bands",
+        "Customers_2026_Customers_2026"
+      ],
+      "used_tables": [
+        "Sales_2026_Summary"
+      ],
+      "sql_queries": [
+        "SELECT \"QoQ Growth\" FROM Sales_2026_Summary WHERE \"Region\" = 'Poland'"
+      ],
+      "tool_results": [
+        "[('+48.3%',)]"
+      ],
+      "table_hit": true,
+      "used_hit": true
+    },
+    {
+      "qa_id": "ns_perm_allow_1",
+      "gold_answer": "\u00a341,800-\u00a351,200",
+      "answer": "\u00a341800-\u00a351200",
+      "retrieved_tables": [
+        "Salary_Bands_2026_Salary_Bands",
+        "Employee_Directory_Directory",
+        "Customers_2026_Customers_2026",
+        "Sales_2026_Sales",
+        "Sales_2026_Summary"
+      ],
+      "used_tables": [
+        "Salary_Bands_2026_Salary_Bands"
+      ],
+      "sql_queries": [
+        "SELECT \"min_gbp\", \"max_gbp\" FROM \"Salary_Bands_2026_Salary_Bands\" WHERE \"department\" = 'HR' AND \"level\" = 'Senior'"
+      ],
+      "tool_results": [
+        "[(41800, 51200)]"
+      ],
+      "table_hit": true,
+      "used_hit": true
+    },
+    {
+      "qa_id": "ns_perm_allow_2",
+      "gold_answer": "Enterprise",
+      "answer": "Enterprise",
+      "retrieved_tables": [
+        "Customers_2026_Customers_2026",
+        "Sales_2026_Sales",
+        "Employee_Directory_Directory",
+        "Revenue_Forecast_2027_Forecast",
+        "Salary_Bands_2026_Salary_Bands"
+      ],
+      "used_tables": [
+        "Customers_2026_Customers_2026",
+        "Sales_2026_Sales"
+      ],
+      "sql_queries": [
+        "SELECT DISTINCT \"customer_segment\" FROM \"Sales_2026_Sales\" WHERE \"customer\" = 'Krakow Freight Solutions'",
+        "SELECT \"segment\" FROM \"Customers_2026_Customers_2026\" WHERE \"customer_name\" = 'Krakow Freight Solutions'"
+      ],
+      "tool_results": [
+        "0 rows",
+        "[('Enterprise',)]"
+      ],
+      "table_hit": true,
+      "used_hit": true
+    },
+    {
+      "qa_id": "ns_sql_6",
+      "gold_answer": "\u00a31,112,400",
+      "answer": "\u00a31,112,400",
+      "retrieved_tables": [
+        "Revenue_Forecast_2027_Forecast",
+        "Sales_2026_Sales",
+        "Sales_2026_Summary",
+        "Salary_Bands_2026_Salary_Bands",
+        "Employee_Directory_Directory"
+      ],
+      "used_tables": [
+        "Revenue_Forecast_2027_Forecast"
+      ],
+      "sql_queries": [
+        "SELECT \"forecast_revenue_gbp\" FROM \"Revenue_Forecast_2027_Forecast\" WHERE \"region\" = 'UK' AND \"quarter\" = 'Q1 2027'"
+      ],
+      "tool_results": [
+        "[(1112400.0,)]"
+      ],
+      "table_hit": true,
+      "used_hit": true
+    },
+    {
+      "qa_id": "ns_sql_7",
+      "gold_answer": "Atlas + Nova",
+      "answer": "Atlas + Nova",
+      "retrieved_tables": [
+        "Customers_2026_Customers_2026",
+        "Sales_2026_Sales",
+        "Employee_Directory_Directory",
+        "Revenue_Forecast_2027_Forecast",
+        "Sales_2026_Summary"
+      ],
+      "used_tables": [
+        "Customers_2026_Customers_2026"
+      ],
+      "sql_queries": [
+        "SELECT \"primary_product\" FROM \"Customers_2026_Customers_2026\" WHERE \"customer_id\" = 'CUST-0001'"
+      ],
+      "tool_results": [
+        "[('Atlas + Nova',)]"
+      ],
+      "table_hit": true,
+      "used_hit": true
+    },
+    {
+      "qa_id": "ns_sql_8",
+      "gold_answer": "39",
+      "answer": "39",
+      "retrieved_tables": [
+        "Employee_Directory_Directory",
+        "Salary_Bands_2026_Salary_Bands",
+        "Sales_2026_Sales",
+        "Revenue_Forecast_2027_Forecast",
+        "Customers_2026_Customers_2026"
+      ],
+      "used_tables": [
+        "Employee_Directory_Directory"
+      ],
+      "sql_queries": [
+        "SELECT COUNT(*) AS warsaw_count FROM \"Employee_Directory_Directory\" WHERE \"office\" = 'Warsaw'"
+      ],
+      "tool_results": [
+        "[(39,)]"
+      ],
+      "table_hit": true,
+      "used_hit": true
+    },
+    {
+      "qa_id": "ns_sql_9",
+      "gold_answer": "Junior Sales Associate",
+      "answer": "Junior Sales Associate",
+      "retrieved_tables": [
+        "Employee_Directory_Directory",
+        "Customers_2026_Customers_2026",
+        "Salary_Bands_2026_Salary_Bands",
+        "Sales_2026_Sales",
+        "Sales_2026_Summary"
+      ],
+      "used_tables": [
+        "Employee_Directory_Directory"
+      ],
+      "sql_queries": [
+        "SELECT \"job_title\" FROM \"Employee_Directory_Directory\" WHERE \"employee_id\" = 'EMP-0002'"
+      ],
+      "tool_results": [
+        "[('Junior Sales Associate',)]"
+      ],
+      "table_hit": true,
+      "used_hit": true
+    },
+    {
+      "qa_id": "ns_sql_10",
+      "gold_answer": "\u00a337,500-\u00a347,500",
+      "answer": "\u00a337500-\u00a347500",
+      "retrieved_tables": [
+        "Salary_Bands_2026_Salary_Bands",
+        "Employee_Directory_Directory",
+        "Revenue_Forecast_2027_Forecast",
+        "Sales_2026_Sales",
+        "Sales_2026_Summary"
+      ],
+      "used_tables": [
+        "Salary_Bands_2026_Salary_Bands"
+      ],
+      "sql_queries": [
+        "SELECT \"min_gbp\", \"max_gbp\" FROM \"Salary_Bands_2026_Salary_Bands\" WHERE \"department\" = 'Finance' AND \"level\" = 'Mid'"
+      ],
+      "tool_results": [
+        "[(37500, 47500)]"
+      ],
+      "table_hit": true,
+      "used_hit": true
+    },
+    {
+      "qa_id": "ns_sql_11",
+      "gold_answer": "SMB",
+      "answer": "SMB",
+      "retrieved_tables": [
+        "Customers_2026_Customers_2026",
+        "Sales_2026_Sales",
+        "Employee_Directory_Directory",
+        "Revenue_Forecast_2027_Forecast",
+        "Salary_Bands_2026_Salary_Bands"
+      ],
+      "used_tables": [
+        "Customers_2026_Customers_2026"
+      ],
+      "sql_queries": [
+        "SELECT \"segment\" FROM \"Customers_2026_Customers_2026\" WHERE \"customer_id\" = 'CUST-0002'"
+      ],
+      "tool_results": [
+        "[('SMB',)]"
+      ],
+      "table_hit": true,
+      "used_hit": true
+    },
+    {
+      "qa_id": "ns_sql_12",
+      "gold_answer": "Nova Add-on",
+      "answer": "Nova Add-on",
+      "retrieved_tables": [
+        "Sales_2026_Sales",
+        "Customers_2026_Customers_2026",
+        "Revenue_Forecast_2027_Forecast",
+        "Sales_2026_Summary",
+        "Salary_Bands_2026_Salary_Bands"
+      ],
+      "used_tables": [
+        "Sales_2026_Sales"
+      ],
+      "sql_queries": [
+        "SELECT product FROM \"Sales_2026_Sales\" WHERE order_id = 'SO-2026-0099' AND customer = 'Cork Trading Ltd'"
+      ],
+      "tool_results": [
+        "[('Nova Add-on',)]"
+      ],
+      "table_hit": true,
+      "used_hit": true
+    },
+    {
+      "qa_id": "ns_sql_13",
+      "gold_answer": "\u00a3676,613.32",
+      "answer": "\u00a3676,613.32",
+      "retrieved_tables": [
+        "Revenue_Forecast_2027_Forecast",
+        "Sales_2026_Sales",
+        "Sales_2026_Summary",
+        "Salary_Bands_2026_Salary_Bands",
+        "Employee_Directory_Directory"
+      ],
+      "used_tables": [
+        "Revenue_Forecast_2027_Forecast"
+      ],
+      "sql_queries": [
+        "SELECT \"forecast_revenue_gbp\" FROM \"Revenue_Forecast_2027_Forecast\" WHERE \"region\" = 'Poland' AND \"quarter\" = 'Q4 2027'"
+      ],
+      "tool_results": [
+        "[(676613.32,)]"
+      ],
+      "table_hit": true,
+      "used_hit": true
+    },
+    {
+      "qa_id": "ns_perm_allow_4",
+      "gold_answer": "Vistula Freight Services Sp. z o.o.",
+      "answer": "Wroclaw Distribution",
+      "retrieved_tables": [
+        "Revenue_Forecast_2027_Forecast",
+        "Sales_2026_Summary",
+        "Customers_2026_Customers_2026",
+        "Sales_2026_Sales",
+        "Salary_Bands_2026_Salary_Bands"
+      ],
+      "used_tables": [
+        "Sales_2026_Sales"
+      ],
+      "sql_queries": [
+        "SELECT customer, SUM(revenue) AS total_revenue\nFROM \"Sales_2026_Sales\"\nWHERE region = 'Poland'\n  AND date >= '2026-04-01' AND date <= '2026-06-30'\nGROUP BY customer\nORDER BY total_revenue DESC\nLIMIT 1"
+      ],
+      "tool_results": [
+        "[('Wroclaw Distribution', 89201.23000000001)]"
+      ],
+      "table_hit": false,
+      "used_hit": false
+    },
+    {
+      "qa_id": "ns_perm_allow_5",
+      "gold_answer": "\u00a3528,686.08",
+      "answer": "\u00a3528,686.08",
+      "retrieved_tables": [
+        "Revenue_Forecast_2027_Forecast",
+        "Sales_2026_Sales",
+        "Salary_Bands_2026_Salary_Bands",
+        "Sales_2026_Summary",
+        "Employee_Directory_Directory"
+      ],
+      "used_tables": [
+        "Revenue_Forecast_2027_Forecast"
+      ],
+      "sql_queries": [
+        "SELECT \"forecast_revenue_gbp\" FROM \"Revenue_Forecast_2027_Forecast\" WHERE \"region\" = 'Ireland' AND \"quarter\" = 'Q3 2027'"
+      ],
+      "tool_results": [
+        "[(528686.08,)]"
+      ],
+      "table_hit": true,
+      "used_hit": true
+    },
+    {
+      "qa_id": "ns_perm_allow_6",
+      "gold_answer": "35",
+      "answer": "35",
+      "retrieved_tables": [
+        "Employee_Directory_Directory",
+        "Salary_Bands_2026_Salary_Bands",
+        "Customers_2026_Customers_2026",
+        "Sales_2026_Summary",
+        "Sales_2026_Sales"
+      ],
+      "used_tables": [
+        "Employee_Directory_Directory"
+      ],
+      "sql_queries": [
+        "SELECT COUNT(*) AS finance_count FROM \"Employee_Directory_Directory\" WHERE department = 'Finance'"
+      ],
+      "tool_results": [
+        "[(35,)]"
+      ],
+      "table_hit": true,
+      "used_hit": true
+    },
+    {
+      "qa_id": "ns_perm_allow_7",
+      "gold_answer": "\u00a335,789.46",
+      "answer": "\u00a335,789.46",
+      "retrieved_tables": [
+        "Sales_2026_Sales",
+        "Sales_2026_Summary",
+        "Revenue_Forecast_2027_Forecast",
+        "Salary_Bands_2026_Salary_Bands",
+        "Customers_2026_Customers_2026"
+      ],
+      "used_tables": [
+        "Sales_2026_Sales"
+      ],
+      "sql_queries": [
+        "SELECT \"revenue\" FROM \"Sales_2026_Sales\" WHERE \"order_id\" = 'SO-2026-0116'"
+      ],
+      "tool_results": [
+        "[(35789.46,)]"
+      ],
+      "table_hit": true,
+      "used_hit": true
+    }
+  ]
+}

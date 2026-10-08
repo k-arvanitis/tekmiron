@@ -1,0 +1,122 @@
+{
+  "question_type": "single_doc_factoid",
+  "notes": "first vanilla run with reranker for single doc factoid questions with per quesiton gold position and token overlap fix and footnotes added into chunks text and travel pdf fixed, pptx supported",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "rerank_model": "BAAI/bge-reranker-base",
+  "question_count": 24,
+  "metrics": {
+    "5": {
+      "hit_at_k": 0.9583333333333334,
+      "full_hit_at_k": 0.9583333333333334,
+      "mrr": 0.8854166666666666
+    },
+    "10": {
+      "hit_at_k": 1.0,
+      "full_hit_at_k": 1.0,
+      "mrr": 0.892361111111111
+    },
+    "20": {
+      "hit_at_k": 1.0,
+      "full_hit_at_k": 1.0,
+      "mrr": 0.892361111111111
+    }
+  },
+  "per_question": [
+    {
+      "qa_id": "ns_fact_1",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_2",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_3",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_4",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_5",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_6",
+      "gold_rank": 4
+    },
+    {
+      "qa_id": "ns_perm_allow_3",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_7",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_8",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_9",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_10",
+      "gold_rank": 6
+    },
+    {
+      "qa_id": "ns_fact_11",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_12",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_13",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_14",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_15",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_16",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_date_1",
+      "gold_rank": 2
+    },
+    {
+      "qa_id": "ns_date_3",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_date_6",
+      "gold_rank": 2
+    },
+    {
+      "qa_id": "ns_fact_17",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_18",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_19",
+      "gold_rank": 1
+    },
+    {
+      "qa_id": "ns_fact_20",
+      "gold_rank": 1
+    }
+  ]
+}
