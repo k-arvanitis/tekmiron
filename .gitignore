@@ -9,9 +9,9 @@ wheels/
 # Virtual environments
 .venv
 
-/notebooks
-/data
+# /notebooks
+#/data
 .env 
 
-/docs
+#/docs
 /.vscode

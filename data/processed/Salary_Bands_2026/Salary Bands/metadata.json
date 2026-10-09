@@ -1,0 +1,16 @@
+{
+  "metadata_rows": [
+    0,
+    1
+  ],
+  "header_rows": [
+    3
+  ],
+  "units_row": null,
+  "data_start_row": 4,
+  "notes": [
+    "Northstar Industries - Salary Bands 2026",
+    "Classification: Restricted (Information Security Policy). Access: HR Manager and Manager roles only."
+  ],
+  "table_description": "This table contains 2026 salary bands (minimum and maximum GBP) by department and seniority level for Northstar Industries."
+}

@@ -1,0 +1,23 @@
+department,level,min_gbp,max_gbp
+Sales,Junior,28000,34000
+Sales,Mid,35000,42500
+Sales,Senior,43400,52700
+Sales,Lead,53200,64600
+IT,Junior,32000,40000
+IT,Mid,40000,50000
+IT,Senior,49600,62000
+IT,Lead,60800,76000
+Finance,Junior,30000,38000
+Finance,Mid,37500,47500
+Finance,Senior,46500,58900
+Finance,Lead,57000,72200
+HR,Junior,27000,33000
+HR,Mid,33800,41200
+HR,Senior,41800,51200
+HR,Lead,51300,62700
+Management,Junior,45000,55000
+Management,Mid,56200,68800
+Management,Senior,69800,85200
+Management,Lead,85500,104500
+,,,
+"Notes: figures are annual GBP base salary ranges, exclusive of bonus.",,,

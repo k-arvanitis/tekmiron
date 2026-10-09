@@ -1,0 +1,5 @@
+{
+  "document_id": "Atlas_Nova_Integration_Diagram",
+  "chunk_type": "document_summary",
+  "content": " The \"Atlas-Nova Integration Diagram\" technical note from Northstar Industries describes how Nova v2.1, a mobile companion app for iOS and Android, integrates with the Atlas v4.2 platform without operating as a standalone product. Key architectural principles include shared authentication and role models, a one-way read-only sync of selected Atlas entities (inventory status, delivery progress, shipment exceptions, and driver check-ins), and keeping all write actions within Atlas while maintaining it as the sole system of record. The accompanying block diagram shows the Atlas API Layer serving both the web app (with auth and role checks) and providing read-only mobile access that feeds a filtered mobile read model. Operational guidance covers availability tied to Atlas dependencies, security inheriting Atlas policies including MFA and tenant boundaries, and support ticket handling under the customer's Atlas account. Intended for internal architecture and support teams, the document carries reference NS-TECH-2026-002 and is marked for internal use only."
+}

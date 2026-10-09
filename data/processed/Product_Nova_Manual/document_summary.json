@@ -1,0 +1,5 @@
+{
+  "document_id": "Product_Nova_Manual",
+  "chunk_type": "document_summary",
+  "content": "\"Product Manual - Nova v2.1\" describes Northstar Industries' mobile companion app for Atlas, available on iOS and Android. It covers Nova's key features—including a read-only inventory and delivery dashboard, shipment exception notifications, driver check-in visibility, and role-based display—along with device, connectivity, and subscription requirements. The manual emphasizes that Nova is strictly read-only, with all data changes requiring the main Atlas platform, and outlines the administrator-driven setup process. Intended for Atlas customers and field teams, it serves as a quick reference for understanding and getting started with the app."
+}

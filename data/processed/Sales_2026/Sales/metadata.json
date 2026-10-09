@@ -1,0 +1,16 @@
+{
+  "metadata_rows": [
+    0,
+    1
+  ],
+  "header_rows": [
+    3
+  ],
+  "units_row": null,
+  "data_start_row": 4,
+  "notes": [
+    "Northstar Industries - Sales 2026",
+    "All figures in GBP unless noted. Source: Atlas billing export."
+  ],
+  "table_description": "Sales order records for Northstar Industries in 2026, including dates, order IDs, customers, geography, product details, units, pricing, discounts, revenue, cost, gross margin, customer segment, and sales rep."
+}

@@ -1,0 +1,243 @@
+employee_id,name,department,office,job_title,start_date
+EMP-0001,Niamh Adams,Sales,Manchester,Junior Sales Associate,2022-03-15
+EMP-0002,Casey Wright,Sales,Warsaw,Junior Sales Associate,2022-11-04
+EMP-0003,Morgan Kowalski,Sales,Manchester,Junior Sales Associate,2023-08-14
+EMP-0004,Charlie Zielinski,Sales,Dublin,Junior Sales Associate,2025-12-04
+EMP-0005,Kasia Wright,Sales,Dublin,Junior Sales Associate,2024-11-06
+EMP-0006,Sean Smith,Sales,Warsaw,Junior Sales Associate,2022-04-11
+EMP-0007,Taylor Adams,Sales,Dublin,Junior Sales Associate,2022-03-12
+EMP-0008,Priya Adams,Sales,Manchester,Junior Sales Associate,2025-03-21
+EMP-0009,Alex Clarke,Sales,Manchester,Junior Sales Associate,2025-09-03
+EMP-0010,Ewa Adams,Sales,Manchester,Junior Sales Associate,2024-03-13
+EMP-0011,Priya Carter,Sales,Dublin,Junior Sales Associate,2023-10-24
+EMP-0012,Taylor Byrne,Sales,Manchester,Junior Sales Associate,2024-10-03
+EMP-0013,Jamie Walsh,Sales,Manchester,Junior Sales Associate,2024-09-28
+EMP-0014,Noah Byrne,Sales,Manchester,Junior Sales Associate,2021-04-15
+EMP-0015,Taylor Zielinski,Sales,Manchester,Junior Sales Associate,2026-08-03
+EMP-0016,Priya Zielinski,Sales,Manchester,Junior Sales Associate,2026-05-28
+EMP-0017,Robin Kelly,Sales,Manchester,Junior Sales Associate,2026-04-25
+EMP-0018,Piotr Byrne,Sales,Dublin,Junior Sales Associate,2024-01-09
+EMP-0019,Marek Wright,Sales,Dublin,Junior Sales Associate,2022-02-09
+EMP-0020,Liam Smith,Sales,Manchester,Junior Sales Associate,2024-01-08
+EMP-0021,Piotr Bennett,Sales,Dublin,Junior Sales Associate,2025-07-14
+EMP-0022,Sam Jones,Sales,Manchester,Junior Sales Associate,2023-07-10
+EMP-0023,Alex Carter,Sales,Manchester,Junior Sales Associate,2024-10-04
+EMP-0024,Jordan Clarke,Sales,Manchester,Mid Sales Associate,2021-09-25
+EMP-0025,Marek Byrne,Sales,Manchester,Mid Sales Associate,2024-03-03
+EMP-0026,Charlie Smith,Sales,Warsaw,Mid Sales Associate,2022-01-06
+EMP-0027,Jamie Jones,Sales,Manchester,Mid Sales Associate,2026-09-13
+EMP-0028,Robin Carter,Sales,Dublin,Mid Sales Associate,2023-06-10
+EMP-0029,Liam Kelly,Sales,Manchester,Mid Sales Associate,2022-02-06
+EMP-0030,Jordan Murphy,Sales,Dublin,Mid Sales Associate,2025-06-04
+EMP-0031,Piotr Kowalski,Sales,Manchester,Mid Sales Associate,2023-11-09
+EMP-0032,Aoife Kowalski,Sales,Manchester,Mid Sales Associate,2021-09-15
+EMP-0033,Charlie Nowak,Sales,Manchester,Mid Sales Associate,2022-06-16
+EMP-0034,Sean Nowak,Sales,Manchester,Mid Sales Associate,2021-06-24
+EMP-0035,Aoife Kelly,Sales,Manchester,Mid Sales Associate,2022-10-26
+EMP-0036,Jordan Kowalski,Sales,Dublin,Mid Sales Associate,2021-12-16
+EMP-0037,Sam Walsh,Sales,Manchester,Mid Sales Associate,2021-02-22
+EMP-0038,Priya Kelly,Sales,Dublin,Mid Sales Associate,2022-10-08
+EMP-0039,Sean Wright,Sales,Dublin,Mid Sales Associate,2025-05-12
+EMP-0040,Marek Kelly,Sales,Warsaw,Mid Sales Associate,2026-06-19
+EMP-0041,Kasia Adams,Sales,Manchester,Mid Sales Associate,2022-08-06
+EMP-0042,Aoife Clarke,Sales,Manchester,Mid Sales Associate,2021-08-22
+EMP-0043,Sean Kowalski,Sales,Manchester,Mid Sales Associate,2022-10-15
+EMP-0044,Kasia Bennett,Sales,Warsaw,Mid Sales Associate,2026-06-20
+EMP-0045,Niamh Smith,Sales,Dublin,Mid Sales Associate,2026-12-26
+EMP-0046,Ewa Kowalski,Sales,Manchester,Mid Sales Associate,2024-04-02
+EMP-0047,Sean Carter,Sales,Dublin,Senior Sales Associate,2026-08-13
+EMP-0048,Ewa Smith,Sales,Dublin,Senior Sales Associate,2023-04-16
+EMP-0049,Robin Kowalski,Sales,Manchester,Senior Sales Associate,2021-07-10
+EMP-0050,Sean Zielinski,Sales,Dublin,Senior Sales Associate,2024-01-02
+EMP-0051,Taylor Murphy,Sales,Warsaw,Senior Sales Associate,2024-04-08
+EMP-0052,Piotr Carter,Sales,Dublin,Senior Sales Associate,2023-04-22
+EMP-0053,Jordan Smith,Sales,Dublin,Senior Sales Associate,2025-12-04
+EMP-0054,Taylor Kelly,Sales,Manchester,Senior Sales Associate,2023-08-06
+EMP-0055,Casey Smith,Sales,Manchester,Senior Sales Associate,2021-03-01
+EMP-0056,Alex Nowak,Sales,Manchester,Senior Sales Associate,2022-01-12
+EMP-0057,Liam Clarke,Sales,Dublin,Senior Sales Associate,2021-02-07
+EMP-0058,Morgan Clarke,Sales,Manchester,Senior Sales Associate,2025-07-11
+EMP-0059,Piotr Zielinski,Sales,Manchester,Senior Sales Associate,2025-04-26
+EMP-0060,Liam Murphy,Sales,Dublin,Senior Sales Associate,2023-11-24
+EMP-0061,Casey Murphy,Sales,Manchester,Senior Sales Associate,2026-05-14
+EMP-0062,Noah Wright,Sales,Manchester,Senior Sales Associate,2023-02-06
+EMP-0063,Kasia Walsh,Sales,Warsaw,Senior Sales Associate,2026-09-17
+EMP-0064,Liam Byrne,Sales,Warsaw,Senior Sales Associate,2023-02-14
+EMP-0065,Riley Jones,Sales,Warsaw,Senior Sales Associate,2025-02-26
+EMP-0066,Morgan Bennett,Sales,Manchester,Senior Sales Associate,2021-05-04
+EMP-0067,Alex Wright,Sales,Dublin,Senior Sales Associate,2026-04-28
+EMP-0068,Marek Walsh,Sales,Warsaw,Senior Sales Associate,2026-05-16
+EMP-0069,Aoife Byrne,Sales,Manchester,Senior Sales Associate,2024-04-04
+EMP-0070,Priya Wright,Sales,Dublin,Lead Sales Associate,2025-08-04
+EMP-0071,Priya Jones,Sales,Manchester,Lead Sales Associate,2022-08-12
+EMP-0072,Casey Clarke,Sales,Manchester,Lead Sales Associate,2024-05-17
+EMP-0073,Sean Byrne,Sales,Manchester,Lead Sales Associate,2026-01-27
+EMP-0074,Robin Bennett,Sales,Manchester,Lead Sales Associate,2025-12-07
+EMP-0075,Niamh Kowalski,Sales,Manchester,Lead Sales Associate,2024-05-24
+EMP-0076,Marek Jones,Sales,Warsaw,Lead Sales Associate,2024-03-06
+EMP-0077,Liam Adams,Sales,Warsaw,Lead Sales Associate,2024-12-20
+EMP-0078,Jordan Carter,Sales,Warsaw,Lead Sales Associate,2024-06-23
+EMP-0079,Taylor Wright,Sales,Manchester,Lead Sales Associate,2024-07-08
+EMP-0080,Marek Nowak,Sales,Dublin,Lead Sales Associate,2025-04-01
+EMP-0081,Sam Murphy,Sales,Dublin,Lead Sales Associate,2023-09-05
+EMP-0082,Niamh Kelly,Sales,Dublin,Lead Sales Associate,2021-08-21
+EMP-0083,Sean Jones,Sales,Warsaw,Lead Sales Associate,2024-11-13
+EMP-0084,Ewa Murphy,Sales,Manchester,Lead Sales Associate,2024-04-20
+EMP-0085,Morgan Smith,Sales,Manchester,Lead Sales Associate,2025-09-22
+EMP-0086,Casey Walsh,Sales,Dublin,Lead Sales Associate,2022-10-26
+EMP-0087,Niamh Murphy,Sales,Manchester,Lead Sales Associate,2026-01-21
+EMP-0088,Jordan Jones,Sales,Manchester,Lead Sales Associate,2024-09-04
+EMP-0089,Ewa Carter,Sales,Dublin,Lead Sales Associate,2023-10-24
+EMP-0090,Jamie Kowalski,Sales,Manchester,Lead Sales Associate,2023-02-23
+EMP-0091,Aoife Carter,IT,Manchester,Junior IT Associate,2023-09-20
+EMP-0092,Piotr Kelly,IT,Warsaw,Junior IT Associate,2024-04-05
+EMP-0093,Priya Bennett,IT,Dublin,Junior IT Associate,2021-10-16
+EMP-0094,Marek Clarke,IT,Manchester,Junior IT Associate,2025-09-05
+EMP-0095,Niamh Walsh,IT,Manchester,Junior IT Associate,2024-11-10
+EMP-0096,Liam Walsh,IT,Manchester,Junior IT Associate,2021-02-07
+EMP-0097,Casey Kowalski,IT,Manchester,Junior IT Associate,2023-04-13
+EMP-0098,Charlie Jones,IT,Manchester,Junior IT Associate,2026-10-23
+EMP-0099,Aoife Murphy,IT,Dublin,Junior IT Associate,2026-05-26
+EMP-0100,Robin Smith,IT,Warsaw,Junior IT Associate,2024-10-20
+EMP-0101,Noah Nowak,IT,Dublin,Junior IT Associate,2026-12-04
+EMP-0102,Noah Murphy,IT,Dublin,Junior IT Associate,2025-09-18
+EMP-0103,Niamh Bennett,IT,Dublin,Junior IT Associate,2021-06-14
+EMP-0104,Riley Wright,IT,Manchester,Junior IT Associate,2021-08-15
+EMP-0105,Morgan Carter,IT,Manchester,Junior IT Associate,2021-12-26
+EMP-0106,Liam Carter,IT,Manchester,Junior IT Associate,2021-05-03
+EMP-0107,Jamie Zielinski,IT,Manchester,Mid IT Associate,2021-10-11
+EMP-0108,Noah Bennett,IT,Warsaw,Mid IT Associate,2022-08-24
+EMP-0109,Charlie Bennett,IT,Dublin,Mid IT Associate,2026-08-04
+EMP-0110,Piotr Walsh,IT,Manchester,Mid IT Associate,2025-07-21
+EMP-0111,Jordan Wright,IT,Manchester,Mid IT Associate,2023-04-01
+EMP-0112,Piotr Clarke,IT,Dublin,Mid IT Associate,2026-09-28
+EMP-0113,Sam Nowak,IT,Dublin,Mid IT Associate,2023-01-05
+EMP-0114,Jamie Nowak,IT,Warsaw,Mid IT Associate,2021-10-27
+EMP-0115,Morgan Kelly,IT,Manchester,Mid IT Associate,2022-11-14
+EMP-0116,Liam Wright,IT,Manchester,Mid IT Associate,2026-03-11
+EMP-0117,Piotr Adams,IT,Dublin,Mid IT Associate,2022-11-16
+EMP-0118,Jordan Byrne,IT,Manchester,Mid IT Associate,2021-12-24
+EMP-0119,Niamh Jones,IT,Manchester,Mid IT Associate,2026-09-17
+EMP-0120,Liam Zielinski,IT,Dublin,Mid IT Associate,2022-10-06
+EMP-0121,Liam Kowalski,IT,Manchester,Mid IT Associate,2021-07-05
+EMP-0122,Sam Wright,IT,Manchester,Mid IT Associate,2026-05-02
+EMP-0123,Robin Zielinski,IT,Manchester,Senior IT Associate,2026-02-15
+EMP-0124,Jamie Clarke,IT,Warsaw,Senior IT Associate,2024-11-06
+EMP-0125,Aoife Nowak,IT,Manchester,Senior IT Associate,2023-02-11
+EMP-0126,Sam Byrne,IT,Manchester,Senior IT Associate,2023-07-02
+EMP-0127,Charlie Byrne,IT,Warsaw,Senior IT Associate,2025-11-09
+EMP-0128,Kasia Kowalski,IT,Manchester,Senior IT Associate,2026-08-19
+EMP-0129,Noah Adams,IT,Manchester,Senior IT Associate,2026-02-25
+EMP-0130,Sam Adams,IT,Manchester,Senior IT Associate,2026-12-11
+EMP-0131,Noah Kelly,IT,Manchester,Senior IT Associate,2024-06-06
+EMP-0132,Kasia Carter,IT,Manchester,Senior IT Associate,2023-08-22
+EMP-0133,Alex Adams,IT,Dublin,Senior IT Associate,2024-02-03
+EMP-0134,Liam Nowak,IT,Dublin,Senior IT Associate,2023-10-06
+EMP-0135,Riley Kelly,IT,Manchester,Senior IT Associate,2022-08-05
+EMP-0136,Aoife Bennett,IT,Manchester,Senior IT Associate,2022-01-08
+EMP-0137,Sam Bennett,IT,Manchester,Senior IT Associate,2025-09-01
+EMP-0138,Taylor Smith,IT,Dublin,Senior IT Associate,2025-10-09
+EMP-0139,Priya Clarke,IT,Dublin,Lead IT Associate,2021-12-08
+EMP-0140,Ewa Kelly,IT,Dublin,Lead IT Associate,2024-06-07
+EMP-0141,Taylor Bennett,IT,Warsaw,Lead IT Associate,2026-05-07
+EMP-0142,Casey Byrne,IT,Dublin,Lead IT Associate,2022-10-24
+EMP-0143,Charlie Walsh,IT,Manchester,Lead IT Associate,2024-04-18
+EMP-0144,Priya Murphy,IT,Manchester,Lead IT Associate,2026-09-03
+EMP-0145,Alex Jones,IT,Manchester,Lead IT Associate,2024-12-04
+EMP-0146,Riley Adams,IT,Dublin,Lead IT Associate,2021-02-22
+EMP-0147,Sean Kelly,IT,Manchester,Lead IT Associate,2021-09-25
+EMP-0148,Ewa Jones,IT,Warsaw,Lead IT Associate,2024-03-03
+EMP-0149,Noah Zielinski,IT,Warsaw,Lead IT Associate,2026-04-16
+EMP-0150,Noah Kowalski,IT,Manchester,Lead IT Associate,2024-03-10
+EMP-0151,Noah Jones,Finance,Manchester,Junior Finance Associate,2022-04-07
+EMP-0152,Ewa Byrne,Finance,Manchester,Junior Finance Associate,2024-12-10
+EMP-0153,Niamh Wright,Finance,Manchester,Junior Finance Associate,2026-08-09
+EMP-0154,Sean Murphy,Finance,Manchester,Junior Finance Associate,2024-08-18
+EMP-0155,Robin Clarke,Finance,Manchester,Junior Finance Associate,2026-08-08
+EMP-0156,Sam Kelly,Finance,Manchester,Junior Finance Associate,2021-10-16
+EMP-0157,Charlie Kelly,Finance,Dublin,Junior Finance Associate,2021-10-26
+EMP-0158,Sam Smith,Finance,Manchester,Junior Finance Associate,2023-07-01
+EMP-0159,Jamie Murphy,Finance,Warsaw,Junior Finance Associate,2026-05-03
+EMP-0160,Ewa Walsh,Finance,Dublin,Mid Finance Associate,2026-07-16
+EMP-0161,Jordan Bennett,Finance,Manchester,Mid Finance Associate,2024-02-23
+EMP-0162,Jamie Byrne,Finance,Manchester,Mid Finance Associate,2022-04-28
+EMP-0163,Niamh Nowak,Finance,Warsaw,Mid Finance Associate,2024-07-04
+EMP-0164,Sean Walsh,Finance,Warsaw,Mid Finance Associate,2024-04-09
+EMP-0165,Marek Kowalski,Finance,Warsaw,Mid Finance Associate,2021-07-20
+EMP-0166,Morgan Wright,Finance,Manchester,Mid Finance Associate,2022-08-23
+EMP-0167,Marek Adams,Finance,Warsaw,Mid Finance Associate,2023-07-08
+EMP-0168,Casey Kelly,Finance,Dublin,Mid Finance Associate,2021-03-16
+EMP-0169,Kasia Byrne,Finance,Manchester,Senior Finance Associate,2021-12-03
+EMP-0170,Jamie Kelly,Finance,Manchester,Senior Finance Associate,2024-05-23
+EMP-0171,Niamh Clarke,Finance,Manchester,Senior Finance Associate,2022-02-17
+EMP-0172,Aoife Smith,Finance,Manchester,Senior Finance Associate,2026-09-13
+EMP-0173,Jamie Smith,Finance,Manchester,Senior Finance Associate,2024-08-13
+EMP-0174,Robin Murphy,Finance,Manchester,Senior Finance Associate,2022-12-17
+EMP-0175,Priya Smith,Finance,Manchester,Senior Finance Associate,2026-12-06
+EMP-0176,Taylor Jones,Finance,Manchester,Senior Finance Associate,2025-02-22
+EMP-0177,Jordan Nowak,Finance,Manchester,Senior Finance Associate,2024-02-13
+EMP-0178,Jordan Adams,Finance,Dublin,Lead Finance Associate,2023-11-27
+EMP-0179,Liam Jones,Finance,Manchester,Lead Finance Associate,2021-02-21
+EMP-0180,Marek Carter,Finance,Manchester,Lead Finance Associate,2024-06-04
+EMP-0181,Casey Jones,Finance,Manchester,Lead Finance Associate,2026-09-27
+EMP-0182,Casey Nowak,Finance,Manchester,Lead Finance Associate,2023-02-01
+EMP-0183,Marek Murphy,Finance,Manchester,Lead Finance Associate,2022-08-16
+EMP-0184,Piotr Murphy,Finance,Manchester,Lead Finance Associate,2024-04-05
+EMP-0185,Charlie Kowalski,Finance,Warsaw,Lead Finance Associate,2022-12-15
+EMP-0186,Kasia Smith,HR,Manchester,Junior HR Associate,2024-06-28
+EMP-0187,Riley Byrne,HR,Dublin,Junior HR Associate,2021-06-19
+EMP-0188,Noah Carter,HR,Dublin,Junior HR Associate,2024-04-17
+EMP-0189,Marek Smith,HR,Warsaw,Junior HR Associate,2021-12-26
+EMP-0190,Alex Walsh,HR,Manchester,Junior HR Associate,2023-01-25
+EMP-0191,Morgan Byrne,HR,Manchester,Junior HR Associate,2024-02-17
+EMP-0192,Casey Bennett,HR,Manchester,Mid HR Associate,2021-01-01
+EMP-0193,Riley Carter,HR,Dublin,Mid HR Associate,2026-03-14
+EMP-0194,Riley Zielinski,HR,Manchester,Mid HR Associate,2024-08-24
+EMP-0195,Jordan Zielinski,HR,Manchester,Mid HR Associate,2021-08-25
+EMP-0196,Priya Byrne,HR,Manchester,Mid HR Associate,2025-12-06
+EMP-0197,Ewa Zielinski,HR,Manchester,Mid HR Associate,2022-03-09
+EMP-0198,Charlie Adams,HR,Manchester,Senior HR Associate,2022-07-16
+EMP-0199,Piotr Jones,HR,Manchester,Senior HR Associate,2025-09-28
+EMP-0200,Sam Zielinski,HR,Manchester,Senior HR Associate,2025-08-19
+EMP-0201,Riley Walsh,HR,Manchester,Senior HR Associate,2025-07-22
+EMP-0202,Ewa Bennett,HR,Manchester,Senior HR Associate,2021-03-25
+EMP-0203,Jordan Kelly,HR,Warsaw,Senior HR Associate,2022-08-14
+EMP-0204,Jordan Walsh,HR,Warsaw,Lead HR Associate,2025-07-16
+EMP-0205,Riley Nowak,HR,Manchester,Lead HR Associate,2026-06-13
+EMP-0206,Piotr Wright,Management,Dublin,Junior Manager,2026-12-12
+EMP-0207,Ewa Wright,Management,Warsaw,Junior Manager,2021-06-08
+EMP-0208,Sam Carter,Management,Manchester,Junior Manager,2026-08-23
+EMP-0209,Riley Bennett,Management,Dublin,Junior Manager,2026-03-08
+EMP-0210,Priya Nowak,Management,Manchester,Junior Manager,2021-02-15
+EMP-0211,Alex Kowalski,Management,Dublin,Junior Manager,2022-11-05
+EMP-0212,Aoife Walsh,Management,Manchester,Junior Manager,2023-04-25
+EMP-0213,Charlie Wright,Management,Warsaw,Junior Manager,2026-11-26
+EMP-0214,Taylor Clarke,Management,Manchester,Junior Manager,2021-12-16
+EMP-0215,Niamh Carter,Management,Dublin,Mid Manager,2023-06-25
+EMP-0216,Casey Carter,Management,Manchester,Mid Manager,2021-11-02
+EMP-0217,Robin Jones,Management,Warsaw,Mid Manager,2021-09-26
+EMP-0218,Aoife Zielinski,Management,Manchester,Mid Manager,2026-06-08
+EMP-0219,Robin Nowak,Management,Manchester,Mid Manager,2024-06-24
+EMP-0220,Riley Kowalski,Management,Manchester,Mid Manager,2021-07-24
+EMP-0221,Jamie Bennett,Management,Warsaw,Mid Manager,2022-10-03
+EMP-0222,Priya Walsh,Management,Manchester,Mid Manager,2022-06-23
+EMP-0223,Kasia Jones,Management,Manchester,Mid Manager,2021-07-24
+EMP-0224,Marek Zielinski,Management,Warsaw,Senior Manager,2021-06-24
+EMP-0225,Charlie Murphy,Management,Manchester,Senior Manager,2021-02-23
+EMP-0226,Liam Bennett,Management,Manchester,Senior Manager,2024-03-21
+EMP-0227,Aoife Adams,Management,Warsaw,Senior Manager,2025-02-25
+EMP-0228,Ewa Clarke,Management,Dublin,Senior Manager,2023-08-15
+EMP-0229,Morgan Murphy,Management,Manchester,Senior Manager,2025-02-16
+EMP-0230,Taylor Carter,Management,Manchester,Senior Manager,2022-01-14
+EMP-0231,Kasia Clarke,Management,Manchester,Senior Manager,2023-12-12
+EMP-0232,Robin Wright,Management,Manchester,Senior Manager,2024-12-03
+EMP-0233,Kasia Jones,Management,Manchester,Lead Manager,2024-08-05
+EMP-0234,Taylor Nowak,Management,Warsaw,Lead Manager,2021-07-24
+EMP-0235,Taylor Kowalski,Management,Dublin,Lead Manager,2026-03-23
+EMP-0236,Charlie Carter,Management,Dublin,Lead Manager,2025-04-26
+EMP-0237,Sean Bennett,Management,Manchester,Lead Manager,2026-04-16
+EMP-0238,Alex Bennett,Management,Dublin,Lead Manager,2023-04-07
+EMP-0239,Morgan Zielinski,Management,Dublin,Lead Manager,2023-02-03
+EMP-0240,Aoife Wright,Management,Manchester,Lead Manager,2025-10-01
+,,,,,
+"Notes: 240 employees total across Manchester, Dublin, Warsaw.",,,,,

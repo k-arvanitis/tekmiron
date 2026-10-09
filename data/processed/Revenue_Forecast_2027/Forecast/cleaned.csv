@@ -1,0 +1,19 @@
+region,quarter,forecast_revenue_gbp
+UK,Q1 2027,1112400
+UK,Q2 2027,1145772
+UK,Q3 2027,1180145.16
+UK,Q4 2027,1215549.51
+Ireland,Q1 2027,488800
+Ireland,Q2 2027,508352
+Ireland,Q3 2027,528686.08
+Ireland,Q4 2027,549833.52
+Poland,Q1 2027,481600
+Poland,Q2 2027,539392
+Poland,Q3 2027,604119.04
+Poland,Q4 2027,676613.32
+Other EU,Q1 2027,70000
+Other EU,Q2 2027,70000
+Other EU,Q3 2027,70000
+Other EU,Q4 2027,70000
+,,
+"Notes: Poland's growth rate is assumed to moderate from Q2 2026's spike, per the Q2 2026 Business Review outlook.",,

@@ -1,0 +1,175 @@
+date,order_id,customer,country,region,product,product_category,units,unit_price,discount,revenue,cost,gross_margin,customer_segment,sales_rep
+2026-01-07,SO-2026-0099,Cork Trading Ltd,Ireland,Ireland,Nova Add-on,Add-on,7,200,0.175,1154.92,596.44,558.48,SMB,Conor Byrne
+2026-01-10,SO-2026-0135,Krakow Warehousing,Poland,Poland,Nova Add-on,Add-on,9,200,-0.064,1915.53,901.63,1013.9,Mid-Market,Piotr Nowak
+2026-01-12,SO-2026-0017,Midlands Logistics,United Kingdom,UK,Atlas Growth,Platform,4,1500,-0.045,6267.01,2573.99,3693.02,Mid-Market,Daniel Wright
+2026-01-12,SO-2026-0027,Midlands Transport,United Kingdom,UK,Atlas Starter,Platform,19,800,-0.071,16275.08,6568.41,9706.67,SMB,Olivia Bennett
+2026-01-13,SO-2026-0005,Leeds Transport,United Kingdom,UK,Atlas Growth,Platform,5,1500,-0.007,7551.55,4052.05,3499.5,SMB,James Carter
+2026-01-14,SO-2026-0015,Northern Warehousing,United Kingdom,UK,Atlas Growth,Platform,8,1500,-0.063,12752.96,6221.79,6531.17,SMB,Olivia Bennett
+2026-01-14,SO-2026-0030,Northern Trading Ltd,United Kingdom,UK,Atlas Enterprise,Platform,30,3000,-0.041,93697.31,37764.79,55932.52,SMB,Sophie Clarke
+2026-01-14,SO-2026-0128,Gdansk Logistics,Poland,Poland,Atlas Starter,Platform,22,800,0.014,17355.47,6189.6,11165.87,SMB,Anna Kowalska
+2026-01-15,SO-2026-0034,Bristol Warehousing,United Kingdom,UK,Nova Add-on,Add-on,12,200,-0.054,2528.7,987.33,1541.37,Enterprise,Daniel Wright
+2026-01-17,SO-2026-0028,Northern Trading Ltd,United Kingdom,UK,Atlas Enterprise,Platform,19,3000,-0.065,60706.55,27324.31,33382.24,SMB,Daniel Wright
+2026-01-18,SO-2026-0103,Dublin Retail Group,Ireland,Ireland,Atlas Enterprise,Platform,27,3000,0.151,68769.54,24934.72,43834.82,SMB,Conor Byrne
+2026-01-20,SO-2026-0008,Leeds Warehousing,United Kingdom,UK,Atlas Starter,Platform,12,800,-0.108,10640.24,3776.51,6863.73,SMB,Olivia Bennett
+2026-01-20,SO-2026-0160,Bavarian Distribution,Netherlands,Other EU,Atlas Starter,Platform,28,800,0.436,12643.05,4971.88,7671.17,Mid-Market,Lukas Weber
+2026-01-21,SO-2026-0161,Iberia Warehousing,Germany,Other EU,Atlas Enterprise,Platform,20,3000,0.424,34557.16,16671.02,17886.14,SMB,Lukas Weber
+2026-01-22,SO-2026-0033,Northern Warehousing,United Kingdom,UK,Atlas Starter,Platform,18,800,-0.054,15172.19,5597.01,9575.18,SMB,Sophie Clarke
+2026-01-25,SO-2026-0129,Krakow Trading Ltd,Poland,Poland,Atlas Growth,Platform,14,1500,0.017,20640.85,9319.66,11321.19,SMB,Piotr Nowak
+2026-01-25,SO-2026-0162,Benelux Logistics,Germany,Other EU,Atlas Starter,Platform,5,800,0.425,2299.2,1255.74,1043.46,Mid-Market,Elena Rossi
+2026-01-26,SO-2026-0011,Leeds Retail Group,United Kingdom,UK,Nova Add-on,Add-on,8,200,-0.044,1671.2,601.54,1069.66,SMB,Sophie Clarke
+2026-01-28,SO-2026-0096,Cork Distribution,Ireland,Ireland,Atlas Growth,Platform,14,1500,0.212,16547.89,6086.66,10461.23,Mid-Market,Conor Byrne
+2026-02-02,SO-2026-0014,Thames Valley Warehousing,United Kingdom,UK,Atlas Growth,Platform,10,1500,-0.114,16710.89,7098.34,9612.55,SMB,Daniel Wright
+2026-02-02,SO-2026-0020,Thames Valley Freight,United Kingdom,UK,Nova Add-on,Add-on,11,200,-0.054,2317.97,1040.66,1277.31,SMB,Daniel Wright
+2026-02-02,SO-2026-0133,Gdansk Logistics,Poland,Poland,Atlas Growth,Platform,30,1500,-0.026,46155.56,16629.01,29526.55,SMB,Anna Kowalska
+2026-02-04,SO-2026-0039,Thames Valley Distribution,United Kingdom,UK,Atlas Enterprise,Platform,3,3000,-0.01,9092.64,4724.06,4368.58,Mid-Market,Daniel Wright
+2026-02-04,SO-2026-0040,Thames Valley Distribution,United Kingdom,UK,Atlas Enterprise,Platform,23,3000,-0.098,75768.61,29463.02,46305.59,Mid-Market,Sophie Clarke
+2026-02-06,SO-2026-0002,Manchester Trading Ltd,United Kingdom,UK,Atlas Starter,Platform,10,800,-0.055,8438.12,3026.22,5411.9,SMB,Daniel Wright
+2026-02-06,SO-2026-0007,Leeds Supply Co,United Kingdom,UK,Atlas Starter,Platform,13,800,-0.109,11538.78,4740.95,6797.83,SMB,Olivia Bennett
+2026-02-10,SO-2026-0019,Thames Valley Supply Co,United Kingdom,UK,Atlas Enterprise,Platform,23,3000,-0.136,78365.03,33121.92,45243.11,Mid-Market,Daniel Wright
+2026-02-10,SO-2026-0029,Leeds Logistics,United Kingdom,UK,Atlas Enterprise,Platform,27,3000,-0.022,82757.41,36511.91,46245.5,SMB,James Carter
+2026-02-10,SO-2026-0101,Cork Distribution,Ireland,Ireland,Atlas Enterprise,Platform,8,3000,0.192,19386.22,10567.79,8818.43,Mid-Market,Conor Byrne
+2026-02-11,SO-2026-0003,Leeds Retail Group,United Kingdom,UK,Atlas Enterprise,Platform,29,3000,-0.091,94939.08,38925.8,56013.28,SMB,James Carter
+2026-02-11,SO-2026-0158,Benelux Logistics,Germany,Other EU,Atlas Enterprise,Platform,7,3000,0.481,10896.4,4490.43,6405.97,Mid-Market,Elena Rossi
+2026-02-13,SO-2026-0159,Rhone Logistics,Netherlands,Other EU,Nova Add-on,Add-on,15,200,0.454,1637.92,735.5,902.42,SMB,Elena Rossi
+2026-02-16,SO-2026-0097,Shannon Trading Ltd,Ireland,Ireland,Atlas Enterprise,Platform,23,3000,0.148,58818.63,31678.88,27139.75,SMB,Aoife Murphy
+2026-02-17,SO-2026-0087,Dublin Transport,Ireland,Ireland,Atlas Enterprise,Platform,28,3000,0.227,64892.29,25519.92,39372.37,SMB,Aoife Murphy
+2026-02-17,SO-2026-0091,Cork Trading Ltd,Ireland,Ireland,Atlas Growth,Platform,10,1500,0.148,12786.66,4481.07,8305.59,SMB,Aoife Murphy
+2026-02-18,SO-2026-0013,Northern Transport,United Kingdom,UK,Atlas Starter,Platform,25,800,-0.065,21300.55,10430.92,10869.63,SMB,James Carter
+2026-02-20,SO-2026-0086,Shannon Logistics,Ireland,Ireland,Atlas Enterprise,Platform,3,3000,0.203,7169.29,3570.27,3599.02,Mid-Market,Conor Byrne
+2026-02-22,SO-2026-0012,Leeds Warehousing,United Kingdom,UK,Nova Add-on,Add-on,14,200,-0.074,3007.62,1428.53,1579.09,SMB,Sophie Clarke
+2026-02-22,SO-2026-0092,Cork Trading Ltd,Ireland,Ireland,Atlas Enterprise,Platform,26,3000,0.216,61128.47,24036.89,37091.58,SMB,Conor Byrne
+2026-02-22,SO-2026-0136,Gdansk Logistics,Poland,Poland,Atlas Enterprise,Platform,21,3000,0.04,60507.58,30499.32,30008.26,SMB,Anna Kowalska
+2026-02-23,SO-2026-0036,Midlands Logistics,United Kingdom,UK,Atlas Enterprise,Platform,4,3000,-0.095,13136.1,6751.57,6384.53,Mid-Market,Olivia Bennett
+2026-02-23,SO-2026-0095,Shannon Logistics,Ireland,Ireland,Atlas Starter,Platform,17,800,0.231,10459.62,5093.11,5366.51,Mid-Market,Conor Byrne
+2026-02-24,SO-2026-0098,Dublin Trading Ltd,Ireland,Ireland,Atlas Enterprise,Platform,26,3000,0.144,66758.73,33310.69,33448.04,SMB,Conor Byrne
+2026-02-25,SO-2026-0021,Thames Valley Warehousing,United Kingdom,UK,Atlas Enterprise,Platform,19,3000,-0.058,60316.58,22166.43,38150.15,SMB,Sophie Clarke
+2026-02-25,SO-2026-0032,Leeds Trading Ltd,United Kingdom,UK,Nova Add-on,Add-on,8,200,-0.055,1687.62,594.18,1093.44,Mid-Market,Daniel Wright
+2026-02-25,SO-2026-0102,Dublin Logistics,Ireland,Ireland,Nova Add-on,Add-on,7,200,0.142,1201.84,585.63,616.21,SMB,Aoife Murphy
+2026-02-26,SO-2026-0131,Wroclaw Distribution,Poland,Poland,Atlas Enterprise,Platform,17,3000,-0.045,53291.46,18742.69,34548.77,SMB,Piotr Nowak
+2026-02-28,SO-2026-0100,Cork Distribution,Ireland,Ireland,Nova Add-on,Add-on,4,200,0.226,619.4,273.83,345.57,Mid-Market,Conor Byrne
+2026-02-28,SO-2026-0125,Wroclaw Freight,Poland,Poland,Atlas Enterprise,Platform,5,3000,0.024,14647.21,7988.78,6658.43,SMB,Anna Kowalska
+2026-03-01,SO-2026-0022,Northern Warehousing,United Kingdom,UK,Nova Add-on,Add-on,5,200,-0.086,1085.55,567.59,517.96,SMB,Sophie Clarke
+2026-03-01,SO-2026-0035,Midlands Transport,United Kingdom,UK,Atlas Enterprise,Platform,18,3000,-0.032,55725.78,22581.31,33144.47,SMB,Daniel Wright
+2026-03-02,SO-2026-0023,Northern Trading Ltd,United Kingdom,UK,Atlas Starter,Platform,23,800,-0.022,18799.21,6975.57,11823.64,SMB,Olivia Bennett
+2026-03-02,SO-2026-0094,Dublin Retail Group,Ireland,Ireland,Atlas Enterprise,Platform,8,3000,0.199,19221.23,10447.32,8773.91,SMB,Aoife Murphy
+2026-03-02,SO-2026-0130,Baltic Line Logistics,Poland,Poland,Atlas Starter,Platform,14,800,-0.03,11535.52,6003.52,5532,Enterprise,Anna Kowalska
+2026-03-02,SO-2026-0165,Iberia Warehousing,Germany,Other EU,Atlas Enterprise,Platform,8,3000,0.442,13380.1,7129.26,6250.84,SMB,Lukas Weber
+2026-03-03,SO-2026-0038,Bristol Trading Ltd,United Kingdom,UK,Atlas Starter,Platform,3,800,-0.049,2517.75,1297.37,1220.38,Enterprise,Sophie Clarke
+2026-03-03,SO-2026-0093,Shannon Retail Group,Ireland,Ireland,Nova Add-on,Add-on,1,200,0.219,156.22,65.01,91.21,Enterprise,Conor Byrne
+2026-03-04,SO-2026-0024,Thames Valley Warehousing,United Kingdom,UK,Nova Add-on,Add-on,5,200,-0.046,1045.64,503.16,542.48,SMB,Olivia Bennett
+2026-03-04,SO-2026-0124,Krakow Warehousing,Poland,Poland,Atlas Growth,Platform,5,1500,0.04,7203.28,2767.76,4435.52,Mid-Market,Anna Kowalska
+2026-03-04,SO-2026-0163,Iberia Warehousing,Germany,Other EU,Atlas Starter,Platform,3,800,0.466,1282.66,553.71,728.95,SMB,Lukas Weber
+2026-03-05,SO-2026-0164,Iberia Distribution,Spain,Other EU,Atlas Growth,Platform,4,1500,0.449,3303.51,1590.5,1713.01,SMB,Elena Rossi
+2026-03-08,SO-2026-0001,Bristol Trading Ltd,United Kingdom,UK,Atlas Enterprise,Platform,21,3000,-0.072,67527.75,27564.94,39962.81,Enterprise,Olivia Bennett
+2026-03-11,SO-2026-0127,Gdansk Freight,Poland,Poland,Atlas Growth,Platform,12,1500,0.02,17634.41,7134.85,10499.56,Mid-Market,Anna Kowalska
+2026-03-12,SO-2026-0089,Shannon Trading Ltd,Ireland,Ireland,Atlas Starter,Platform,30,800,0.163,20087.43,8767.42,11320.01,SMB,Conor Byrne
+2026-03-13,SO-2026-0018,Leeds Transport,United Kingdom,UK,Nova Add-on,Add-on,4,200,-0.096,876.65,324.19,552.46,SMB,Olivia Bennett
+2026-03-13,SO-2026-0090,Dublin Retail Group,Ireland,Ireland,Nova Add-on,Add-on,4,200,0.142,686.08,372.65,313.43,SMB,Conor Byrne
+2026-03-14,SO-2026-0037,Leeds Transport,United Kingdom,UK,Atlas Starter,Platform,15,800,-0.038,12451.92,4975.38,7476.54,SMB,Olivia Bennett
+2026-03-15,SO-2026-0026,Thames Valley Supply Co,United Kingdom,UK,Nova Add-on,Add-on,5,200,-0.133,1133.44,549.56,583.88,Mid-Market,James Carter
+2026-03-16,SO-2026-0004,Thames Valley Retail Group,United Kingdom,UK,Atlas Starter,Platform,29,800,-0.005,23306.54,11821.54,11485,SMB,Daniel Wright
+2026-03-17,SO-2026-0025,Manchester Trading Ltd,United Kingdom,UK,Nova Add-on,Add-on,10,200,-0.124,2248.64,1102.15,1146.49,SMB,Daniel Wright
+2026-03-19,SO-2026-0031,Leeds Warehousing,United Kingdom,UK,Atlas Growth,Platform,28,1500,-0.015,42623.9,18295.46,24328.44,SMB,James Carter
+2026-03-21,SO-2026-0006,Northern Transport,United Kingdom,UK,Atlas Enterprise,Platform,23,3000,-0.016,70103.65,36653.58,33450.07,SMB,Sophie Clarke
+2026-03-21,SO-2026-0010,Thames Valley Transport,United Kingdom,UK,Atlas Starter,Platform,8,800,-0.121,7173.77,3085.97,4087.8,SMB,Daniel Wright
+2026-03-21,SO-2026-0134,Baltic Line Logistics,Poland,Poland,Atlas Growth,Platform,5,1500,-0.044,7828.96,3154.7,4674.26,Enterprise,Piotr Nowak
+2026-03-22,SO-2026-0009,Northern Transport,United Kingdom,UK,Atlas Growth,Platform,8,1500,-0.009,12109.84,5866,6243.84,SMB,Daniel Wright
+2026-03-23,SO-2026-0132,Baltic Line Logistics,Poland,Poland,Atlas Starter,Platform,23,800,0.029,17868.85,7132.56,10736.29,Enterprise,Piotr Nowak
+2026-03-24,SO-2026-0016,Thames Valley Warehousing,United Kingdom,UK,Atlas Enterprise,Platform,8,3000,-0.026,24630.18,11462.98,13167.2,SMB,Daniel Wright
+2026-03-24,SO-2026-0126,Krakow Warehousing,Poland,Poland,Nova Add-on,Add-on,8,200,-0.029,1646.22,681.67,964.55,Mid-Market,Anna Kowalska
+2026-03-24,SO-2026-0137,Krakow Freight Solutions,Poland,Poland,Atlas Starter,Platform,15,800,0.019,11769.1,4649.44,7119.66,Enterprise,Marta Wisniewska
+2026-03-26,SO-2026-0088,Dublin Supply Co,Ireland,Ireland,Nova Add-on,Add-on,1,200,0.222,155.54,68.48,87.06,Enterprise,Conor Byrne
+2026-04-01,SO-2026-0045,Manchester Trading Ltd,United Kingdom,UK,Atlas Enterprise,Platform,17,3000,-0.451,73987.21,39841.88,34145.33,SMB,Daniel Wright
+2026-04-01,SO-2026-0085,Leeds Warehousing,United Kingdom,UK,Atlas Growth,Platform,18,1500,-0.389,37502.91,17511.22,19991.69,SMB,James Carter
+2026-04-02,SO-2026-0172,Rhine Logistics,Netherlands,Other EU,Nova Add-on,Add-on,12,200,0.475,1259.24,597.02,662.22,Mid-Market,Elena Rossi
+2026-04-03,SO-2026-0062,Thames Valley Supply Co,United Kingdom,UK,Atlas Starter,Platform,10,800,-0.37,10963.81,3929.1,7034.71,Mid-Market,Daniel Wright
+2026-04-04,SO-2026-0144,Wroclaw Distribution,Poland,Poland,Nova Add-on,Add-on,10,200,0.055,1890.3,952.31,937.99,SMB,Piotr Nowak
+2026-04-06,SO-2026-0056,Manchester Trading Ltd,United Kingdom,UK,Nova Add-on,Add-on,14,200,-0.463,4096.61,2213.14,1883.47,SMB,Olivia Bennett
+2026-04-07,SO-2026-0148,Baltic Line Logistics,Poland,Poland,Atlas Starter,Platform,18,800,-0.014,14599.22,6668.23,7930.99,Enterprise,Piotr Nowak
+2026-04-08,SO-2026-0112,Shannon Trading Ltd,Ireland,Ireland,Atlas Growth,Platform,26,1500,-0.147,44738.65,23596.14,21142.51,SMB,Conor Byrne
+2026-04-08,SO-2026-0121,Shannon Retail Group,Ireland,Ireland,Nova Add-on,Add-on,3,200,-0.161,696.33,298.51,397.82,Enterprise,Conor Byrne
+2026-04-11,SO-2026-0060,Thames Valley Distribution,United Kingdom,UK,Atlas Enterprise,Platform,24,3000,-0.502,108119.48,50577.78,57541.7,Mid-Market,James Carter
+2026-04-12,SO-2026-0053,Bristol Trading Ltd,United Kingdom,UK,Atlas Starter,Platform,21,800,-0.437,24138.91,11021.03,13117.88,Enterprise,Olivia Bennett
+2026-04-12,SO-2026-0078,Bristol Warehousing,United Kingdom,UK,Atlas Starter,Platform,19,800,-0.485,22567.18,7913.23,14653.95,Enterprise,Daniel Wright
+2026-04-13,SO-2026-0043,Bristol Transport,United Kingdom,UK,Nova Add-on,Add-on,4,200,-0.44,1151.94,440.3,711.64,Mid-Market,Daniel Wright
+2026-04-13,SO-2026-0153,Krakow Freight Solutions,Poland,Poland,Atlas Growth,Platform,27,1500,-0.003,40603.61,16021.17,24582.44,Enterprise,Marta Wisniewska
+2026-04-14,SO-2026-0105,Dublin Trading Ltd,Ireland,Ireland,Nova Add-on,Add-on,8,200,-0.104,1767.16,689.97,1077.19,SMB,Conor Byrne
+2026-04-16,SO-2026-0110,Dublin Transport,Ireland,Ireland,Atlas Growth,Platform,6,1500,-0.212,10905.8,4398.18,6507.62,SMB,Aoife Murphy
+2026-04-18,SO-2026-0041,Bristol Warehousing,United Kingdom,UK,Nova Add-on,Add-on,13,200,-0.451,3771.9,1998.54,1773.36,Enterprise,James Carter
+2026-04-19,SO-2026-0154,Wroclaw Freight,Poland,Poland,Atlas Enterprise,Platform,12,3000,0.071,33435.01,13412.4,20022.61,SMB,Marta Wisniewska
+2026-04-20,SO-2026-0146,Gdansk Logistics,Poland,Poland,Atlas Growth,Platform,23,1500,0.016,33951.67,16610.32,17341.35,SMB,Piotr Nowak
+2026-04-21,SO-2026-0066,Northern Logistics,United Kingdom,UK,Nova Add-on,Add-on,9,200,-0.46,2627.98,985.21,1642.77,SMB,Olivia Bennett
+2026-04-21,SO-2026-0152,Wroclaw Retail Group,Poland,Poland,Atlas Enterprise,Platform,10,3000,0.033,29000.38,11035.53,17964.85,SMB,Piotr Nowak
+2026-04-22,SO-2026-0044,Leeds Transport,United Kingdom,UK,Nova Add-on,Add-on,9,200,-0.495,2691.88,947.77,1744.11,SMB,Daniel Wright
+2026-04-22,SO-2026-0070,Bristol Warehousing,United Kingdom,UK,Atlas Enterprise,Platform,19,3000,-0.455,82955.5,31648.36,51307.14,Enterprise,Daniel Wright
+2026-04-23,SO-2026-0064,Northern Trading Ltd,United Kingdom,UK,Atlas Growth,Platform,8,1500,-0.52,18242.15,8145.59,10096.56,SMB,Olivia Bennett
+2026-04-24,SO-2026-0058,Thames Valley Warehousing,United Kingdom,UK,Nova Add-on,Add-on,11,200,-0.372,3018.44,1105.38,1913.06,SMB,Sophie Clarke
+2026-04-25,SO-2026-0050,Midlands Transport,United Kingdom,UK,Atlas Starter,Platform,20,800,-0.418,22693.12,11675.93,11017.19,SMB,Daniel Wright
+2026-04-26,SO-2026-0107,Dublin Freight,Ireland,Ireland,Atlas Starter,Platform,9,800,-0.176,8470.1,4524.44,3945.66,SMB,Conor Byrne
+2026-05-01,SO-2026-0051,Thames Valley Warehousing,United Kingdom,UK,Atlas Growth,Platform,29,1500,-0.516,65926.4,29146.17,36780.23,SMB,Daniel Wright
+2026-05-01,SO-2026-0114,Dublin Freight,Ireland,Ireland,Atlas Enterprise,Platform,22,3000,-0.185,78205.78,37726.7,40479.08,SMB,Conor Byrne
+2026-05-02,SO-2026-0048,Northern Warehousing,United Kingdom,UK,Nova Add-on,Add-on,8,200,-0.454,2326.11,1242.8,1083.31,SMB,Olivia Bennett
+2026-05-03,SO-2026-0140,Gdansk Distribution,Poland,Poland,Atlas Starter,Platform,10,800,0.027,7782.64,3149.08,4633.56,SMB,Marta Wisniewska
+2026-05-04,SO-2026-0065,Manchester Trading Ltd,United Kingdom,UK,Nova Add-on,Add-on,13,200,-0.474,3832.09,2009.04,1823.05,SMB,Sophie Clarke
+2026-05-04,SO-2026-0106,Dublin Trading Ltd,Ireland,Ireland,Atlas Enterprise,Platform,4,3000,-0.135,13619.45,7327.44,6292.01,SMB,Aoife Murphy
+2026-05-04,SO-2026-0109,Dublin Trading Ltd,Ireland,Ireland,Atlas Starter,Platform,19,800,-0.172,17807.2,6846.51,10960.69,SMB,Aoife Murphy
+2026-05-05,SO-2026-0052,Leeds Trading Ltd,United Kingdom,UK,Nova Add-on,Add-on,2,200,-0.465,585.85,234.22,351.63,Mid-Market,Daniel Wright
+2026-05-05,SO-2026-0147,Wroclaw Distribution,Poland,Poland,Atlas Growth,Platform,21,1500,-0.009,31774.33,11320.99,20453.34,SMB,Anna Kowalska
+2026-05-07,SO-2026-0113,Dublin Retail Group,Ireland,Ireland,Nova Add-on,Add-on,11,200,-0.09,2397.67,939.08,1458.59,SMB,Conor Byrne
+2026-05-08,SO-2026-0059,Thames Valley Freight,United Kingdom,UK,Atlas Starter,Platform,19,800,-0.511,22965.98,12540.31,10425.67,SMB,Sophie Clarke
+2026-05-09,SO-2026-0071,Leeds Retail Group,United Kingdom,UK,Atlas Enterprise,Platform,12,3000,-0.511,54393.1,23505.34,30887.76,SMB,Sophie Clarke
+2026-05-10,SO-2026-0080,Northern Warehousing,United Kingdom,UK,Atlas Starter,Platform,20,800,-0.465,23433.91,8381.19,15052.72,SMB,James Carter
+2026-05-10,SO-2026-0084,Thames Valley Warehousing,United Kingdom,UK,Atlas Enterprise,Platform,18,3000,-0.424,76922.62,34329.91,42592.71,SMB,Olivia Bennett
+2026-05-11,SO-2026-0047,Northern Transport,United Kingdom,UK,Atlas Enterprise,Platform,11,3000,-0.533,50573.36,24233.71,26339.65,SMB,Sophie Clarke
+2026-05-11,SO-2026-0156,Gdansk Logistics,Poland,Poland,Atlas Enterprise,Platform,7,3000,0.025,20472.49,9493.83,10978.66,SMB,Marta Wisniewska
+2026-05-12,SO-2026-0042,Thames Valley Warehousing,United Kingdom,UK,Nova Add-on,Add-on,11,200,-0.466,3225.56,1261.28,1964.28,SMB,Olivia Bennett
+2026-05-12,SO-2026-0061,Thames Valley Retail Group,United Kingdom,UK,Atlas Enterprise,Platform,4,3000,-0.364,16371.64,7001.67,9369.97,SMB,Sophie Clarke
+2026-05-12,SO-2026-0067,Northern Logistics,United Kingdom,UK,Atlas Starter,Platform,20,800,-0.462,23384.53,10269.26,13115.27,SMB,James Carter
+2026-05-12,SO-2026-0082,Midlands Transport,United Kingdom,UK,Atlas Enterprise,Platform,4,3000,-0.48,17760.63,9075.77,8684.86,SMB,James Carter
+2026-05-12,SO-2026-0149,Krakow Freight Solutions,Poland,Poland,Atlas Enterprise,Platform,15,3000,0.057,42439.58,17348.16,25091.42,Enterprise,Piotr Nowak
+2026-05-14,SO-2026-0054,Leeds Retail Group,United Kingdom,UK,Nova Add-on,Add-on,2,200,-0.414,565.48,278.08,287.4,SMB,Daniel Wright
+2026-05-15,SO-2026-0167,Iberia Warehousing,Germany,Other EU,Nova Add-on,Add-on,7,200,0.432,795.29,354.29,441,SMB,Elena Rossi
+2026-05-17,SO-2026-0046,Thames Valley Supply Co,United Kingdom,UK,Nova Add-on,Add-on,1,200,-0.469,293.85,115.14,178.71,Mid-Market,Daniel Wright
+2026-05-17,SO-2026-0057,Midlands Logistics,United Kingdom,UK,Nova Add-on,Add-on,4,200,-0.514,1211.2,492.72,718.48,Mid-Market,Sophie Clarke
+2026-05-17,SO-2026-0143,Baltic Line Logistics,Poland,Poland,Atlas Starter,Platform,9,800,0.017,7078.18,2484.8,4593.38,Enterprise,Piotr Nowak
+2026-05-17,SO-2026-0171,Iberia Distribution,Spain,Other EU,Atlas Enterprise,Platform,14,3000,0.471,22206.67,11380,10826.67,SMB,Elena Rossi
+2026-05-18,SO-2026-0104,Dublin Transport,Ireland,Ireland,Nova Add-on,Add-on,14,200,-0.215,3403.16,1193.25,2209.91,SMB,Aoife Murphy
+2026-05-20,SO-2026-0122,Dublin Logistics,Ireland,Ireland,Atlas Enterprise,Platform,23,3000,-0.152,79489.46,30358.14,49131.32,SMB,Conor Byrne
+2026-05-21,SO-2026-0155,Gdansk Freight,Poland,Poland,Atlas Starter,Platform,20,800,0.012,15811.31,7056.36,8754.95,Mid-Market,Piotr Nowak
+2026-05-23,SO-2026-0111,Dublin Transport,Ireland,Ireland,Atlas Enterprise,Platform,14,3000,-0.086,45620.04,21215.5,24404.54,SMB,Aoife Murphy
+2026-05-26,SO-2026-0068,Manchester Trading Ltd,United Kingdom,UK,Nova Add-on,Add-on,8,200,-0.54,2464.39,1201.71,1262.68,SMB,Sophie Clarke
+2026-05-27,SO-2026-0138,Wroclaw Distribution,Poland,Poland,Atlas Enterprise,Platform,12,3000,0.029,34948.07,18156.48,16791.59,SMB,Piotr Nowak
+2026-05-27,SO-2026-0170,Bavarian Distribution,Netherlands,Other EU,Atlas Enterprise,Platform,20,3000,0.472,31654.39,11872.84,19781.55,Mid-Market,Elena Rossi
+2026-06-01,SO-2026-0075,Midlands Transport,United Kingdom,UK,Atlas Enterprise,Platform,28,3000,-0.363,114471.83,54874.51,59597.32,SMB,Sophie Clarke
+2026-06-03,SO-2026-0079,Manchester Trading Ltd,United Kingdom,UK,Atlas Starter,Platform,22,800,-0.404,24717.96,11277.45,13440.51,SMB,Sophie Clarke
+2026-06-03,SO-2026-0115,Dublin Transport,Ireland,Ireland,Atlas Enterprise,Platform,16,3000,-0.196,57403.57,30396.2,27007.37,SMB,Aoife Murphy
+2026-06-03,SO-2026-0151,Wroclaw Distribution,Poland,Poland,Atlas Starter,Platform,8,800,0.049,6088.34,2178.67,3909.67,SMB,Anna Kowalska
+2026-06-05,SO-2026-0069,Thames Valley Supply Co,United Kingdom,UK,Nova Add-on,Add-on,11,200,-0.486,3269.7,1417.01,1852.69,Mid-Market,Daniel Wright
+2026-06-06,SO-2026-0139,Krakow Trading Ltd,Poland,Poland,Atlas Starter,Platform,15,800,0.002,11981.49,5521.77,6459.72,SMB,Marta Wisniewska
+2026-06-06,SO-2026-0166,Bavarian Warehousing,France,Other EU,Nova Add-on,Add-on,6,200,0.463,644.89,232.94,411.95,Mid-Market,Lukas Weber
+2026-06-08,SO-2026-0076,Thames Valley Warehousing,United Kingdom,UK,Nova Add-on,Add-on,14,200,-0.491,4174.4,1942.26,2232.14,SMB,James Carter
+2026-06-08,SO-2026-0108,Shannon Retail Group,Ireland,Ireland,Nova Add-on,Add-on,3,200,-0.119,671.46,241.31,430.15,Enterprise,Aoife Murphy
+2026-06-08,SO-2026-0168,Bavarian Warehousing,France,Other EU,Nova Add-on,Add-on,10,200,0.456,1087.54,467.06,620.48,Mid-Market,Elena Rossi
+2026-06-09,SO-2026-0169,Benelux Retail Group,Germany,Other EU,Atlas Growth,Platform,15,1500,0.451,12351.98,5658.82,6693.16,SMB,Elena Rossi
+2026-06-13,SO-2026-0077,Midlands Transport,United Kingdom,UK,Atlas Starter,Platform,23,800,-0.519,27942.9,11981.66,15961.24,SMB,Sophie Clarke
+2026-06-14,SO-2026-0049,Northern Trading Ltd,United Kingdom,UK,Atlas Growth,Platform,4,1500,-0.499,8991.44,3995.46,4995.98,SMB,Sophie Clarke
+2026-06-14,SO-2026-0145,Wroclaw Retail Group,Poland,Poland,Atlas Starter,Platform,3,800,0.055,2268.36,963.21,1305.15,SMB,Anna Kowalska
+2026-06-15,SO-2026-0150,Krakow Warehousing,Poland,Poland,Atlas Starter,Platform,10,800,0.019,7848.25,4108.43,3739.82,Mid-Market,Marta Wisniewska
+2026-06-17,SO-2026-0157,Warsaw Distribution,Poland,Poland,Atlas Growth,Platform,24,1500,0.013,35538.54,18117.61,17420.93,Enterprise,Anna Kowalska
+2026-06-18,SO-2026-0055,Midlands Logistics,United Kingdom,UK,Nova Add-on,Add-on,5,200,-0.411,1410.6,741.3,669.3,Mid-Market,Sophie Clarke
+2026-06-18,SO-2026-0074,Leeds Transport,United Kingdom,UK,Atlas Growth,Platform,9,1500,-0.463,19751.53,7581.27,12170.26,SMB,Sophie Clarke
+2026-06-18,SO-2026-0081,Northern Warehousing,United Kingdom,UK,Nova Add-on,Add-on,15,200,-0.469,4407.75,2349.84,2057.91,SMB,James Carter
+2026-06-18,SO-2026-0117,Dublin Transport,Ireland,Ireland,Atlas Growth,Platform,25,1500,-0.129,42332.21,21644.49,20687.72,SMB,Conor Byrne
+2026-06-18,SO-2026-0141,Wroclaw Freight,Poland,Poland,Atlas Growth,Platform,27,1500,0.062,37988.04,20157.85,17830.19,SMB,Anna Kowalska
+2026-06-19,SO-2026-0063,Bristol Trading Ltd,United Kingdom,UK,Atlas Growth,Platform,30,1500,-0.471,66185.68,28405.52,37780.16,Enterprise,James Carter
+2026-06-19,SO-2026-0083,Thames Valley Transport,United Kingdom,UK,Atlas Starter,Platform,9,800,-0.44,10367.47,5427,4940.47,SMB,Olivia Bennett
+2026-06-19,SO-2026-0118,Dublin Retail Group,Ireland,Ireland,Atlas Starter,Platform,13,800,-0.107,11511.92,4830.27,6681.65,SMB,Conor Byrne
+2026-06-20,SO-2026-0120,Dublin Trading Ltd,Ireland,Ireland,Nova Add-on,Add-on,6,200,-0.098,1318.06,602.05,716.01,SMB,Aoife Murphy
+2026-06-20,SO-2026-0123,Dublin Distribution,Ireland,Ireland,Atlas Starter,Platform,14,800,-0.075,12042.44,4890.82,7151.62,Mid-Market,Aoife Murphy
+2026-06-21,SO-2026-0119,Shannon Logistics,Ireland,Ireland,Nova Add-on,Add-on,8,200,-0.131,1810.08,937.49,872.59,Mid-Market,Conor Byrne
+2026-06-22,SO-2026-0073,Thames Valley Distribution,United Kingdom,UK,Nova Add-on,Add-on,13,200,-0.495,3888.26,2041.91,1846.35,Mid-Market,Daniel Wright
+2026-06-24,SO-2026-0142,Wroclaw Distribution,Poland,Poland,Atlas Enterprise,Platform,5,3000,0.033,14500.19,7794.75,6705.44,SMB,Anna Kowalska
+2026-06-25,SO-2026-0116,Dublin Trading Ltd,Ireland,Ireland,Atlas Growth,Platform,21,1500,-0.136,35789.46,15278.3,20511.16,SMB,Conor Byrne
+2026-06-28,SO-2026-0072,Thames Valley Freight,United Kingdom,UK,Atlas Starter,Platform,5,800,-0.414,5654.76,2006.02,3648.74,SMB,Olivia Bennett
+,,,,,,,,,,,,,,
+Notes: revenue is net of discount. Gross margin excludes shared overhead.,,,,,,,,,,,,,,

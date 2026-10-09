@@ -1,0 +1,5 @@
+{
+  "document_id": "Information_Security_Policy",
+  "chunk_type": "document_summary",
+  "content": "Northstar Industries Ltd's Information Security Policy establishes corporate security requirements for all employees, contractors, and approved third parties who access Northstar systems, customer environments, or internal records. The policy mandates 12-character passwords rotated every 90 days, multi-factor authentication for systems handling customer, production, finance, or employee data, and reporting of security incidents to IT Security within four hours of discovery. It also introduces a four-tier data classification scheme—Public, Internal, Confidential, and Restricted—with handling requirements escalating to encryption and approved transfer routes for Restricted data such as customer and salary information. The document serves as a practical compliance guide for staff and contractors, defining clear rules for access, authentication, incident response, and data sharing."
+}

@@ -1,0 +1,10 @@
+{
+  "metadata_rows": [],
+  "header_rows": [
+    0
+  ],
+  "units_row": null,
+  "data_start_row": 1,
+  "notes": [],
+  "table_description": "This table contains customer records including customer IDs, names, country, region, market segment, signup dates, and primary product subscriptions."
+}

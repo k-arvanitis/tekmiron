@@ -1,0 +1,5 @@
+{
+  "document_id": "Information_Security_Policy_2025",
+  "chunk_type": "document_summary",
+  "content": "\"Northstar Industries Information Security Policy (2025)\" establishes minimum security requirements for all employees, contractors, and systems, covering data classification, password and access control, incident reporting, acceptable use, and third-party vendor access. Key requirements include a three-tier data classification scheme (Public, Internal, Confidential), 8-character passwords changed every 180 days, multi-factor authentication for remote production access, and security incident reporting to IT Security within 24 hours. The policy is intended for all Northstar personnel to follow in protecting company information."
+}

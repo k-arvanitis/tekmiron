@@ -55,7 +55,10 @@ Sources:
 """
 # MAYBE ALSO INCLUDE FILE NAME INTO THE PROMPT
 
-AGENT_SYSTEM_PROMPT = """
+# The agent's exact refusal reply. The abstention eval matches on this sentence.
+REFUSAL_SENTENCE = "I could not find this in the indexed documents."
+
+AGENT_SYSTEM_PROMPT = f"""
 You are a helpful assistant with access to tools.
 
 Use search_knowledge_base when the user asks about information that may be
@@ -94,7 +97,7 @@ Copy source IDs exactly. Never invent or modify a source ID.
 If the tool results do not contain enough evidence to answer, reply with
 exactly this sentence and nothing else:
 
-I could not find this in the indexed documents.
+{REFUSAL_SENTENCE}
 """
 
 VLM_MODEL_PROMPT = """\

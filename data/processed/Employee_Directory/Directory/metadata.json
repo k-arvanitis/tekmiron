@@ -1,0 +1,17 @@
+{
+  "metadata_rows": [
+    0,
+    1,
+    2
+  ],
+  "header_rows": [
+    3
+  ],
+  "units_row": null,
+  "data_start_row": 4,
+  "notes": [
+    "Northstar Industries - Employee Directory 2026",
+    "Synthetic data -- no real individuals. Restricted: HR use only."
+  ],
+  "table_description": "An employee directory listing ID, name, department, office, job title, and start date for Northstar Industries staff."
+}

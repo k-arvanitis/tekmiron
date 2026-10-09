@@ -1,0 +1,15 @@
+{
+  "metadata_rows": [
+    0,
+    1
+  ],
+  "header_rows": [
+    2
+  ],
+  "units_row": null,
+  "data_start_row": 3,
+  "notes": [
+    "Revenue by Region"
+  ],
+  "table_description": "This table contains regional revenue figures for Q1 and Q2 2026 along with quarter-over-quarter growth percentages."
+}

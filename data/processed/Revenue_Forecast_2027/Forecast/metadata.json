@@ -1,0 +1,16 @@
+{
+  "metadata_rows": [
+    0,
+    1
+  ],
+  "header_rows": [
+    3
+  ],
+  "units_row": null,
+  "data_start_row": 4,
+  "notes": [
+    "Northstar Industries - Revenue Forecast 2027",
+    "Extrapolated from the 2026 Q1-Q2 trend. Not a committed target."
+  ],
+  "table_description": "Quarterly 2027 revenue forecast in GBP by region (UK, Ireland, Poland, Other EU) for Northstar Industries, extrapolated from the 2026 Q1-Q2 trend."
+}
