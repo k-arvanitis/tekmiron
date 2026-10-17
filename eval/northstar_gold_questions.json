@@ -4,17 +4,17 @@
     "scope_note": "Deliberately kept separate from eval/data/qa_pairs/ (the general Vault benchmark) -- TODO.md Phase 19: 'Keep the general mixed-document benchmark as a separate story from the Northstar demo eval -- don't merge into one headline number.'",
     "schema_note": "Same core fields as eval/schema/questions.schema.json (qa_id, question, gold_answer, answer_type, question_type, difficulty, requires_cross_document, document_count, source_document_ids, gold_evidence, metadata) plus two Northstar-specific fields the general schema has no concept of: `persona` (one of the 4 demo emails in src/vault_rag/demo_personas.py, or null for 'any caller, content is public') and `expected_access` ('allowed' | 'denied' | 'n/a' -- 'n/a' for non-permission questions, 'denied' means the correct behavior is a plain refusal with no confirmation the document exists).",
     "category_counts": {
-      "single_doc_factoid": 24,
-      "table_lookup": 20,
+      "single_doc_factoid": 25,
+      "table_lookup": 19,
       "numeric_reasoning": 7,
       "ocr_extraction": 13,
       "figure_grounding": 8,
-      "cross_document_compare": 23,
+      "cross_document_compare": 22,
       "unanswerable": 16
     },
-    "total": 111,
+    "total": 110,
     "generated": "2026-09-21",
-    "tagging_note": "expected_tools (answerable questions only): which agent tool(s) should handle the question, derived from source_document_ids (spreadsheet/CSV -> answer_from_tables, anything else -> search_knowledge_base, both for mixed). gold_tables: DuckDB table names of the spreadsheet sources; Sales_2026 sheet (Sales vs Summary) hand-labelled. Unanswerable questions carry neither. expected_tools is null where no tool set is defined yet (unanswerable and permission-denied questions). ns_crossdoc_9 relabelled 2026-10-03: the Information Security Policy alone answers it, so kb only and no gold_tables. 2026-10-07: gold_evidence quotes for ns_multimodal_3 and ns_multimodal_4 replaced with text that exists in the index (the old quotes were sentences from an earlier vision-model description of the chart and were not in the stored chunks); answers and questions unchanged. 2026-10-07: quotes corrected so they match the stored chunk text: ns_crossdoc_12 (labels 'Bill To:' and 'Vendor:' removed, they are headings and not in the chunk text) and ns_date_4 (replaced with a row of the classification table in the 2026 policy); questions and answers unchanged."
+    "tagging_note": "expected_tools (answerable questions only): which agent tool(s) should handle the question, derived from source_document_ids (spreadsheet/CSV -> answer_from_tables, anything else -> search_knowledge_base, both for mixed). gold_tables: DuckDB table names of the spreadsheet sources; Sales_2026 sheet (Sales vs Summary) hand-labelled. Unanswerable questions carry neither. expected_tools is null where no tool set is defined yet (unanswerable and permission-denied questions). ns_crossdoc_9 relabelled 2026-10-03: the Information Security Policy alone answers it, so kb only and no gold_tables. 2026-10-07: gold_evidence quotes for ns_multimodal_3 and ns_multimodal_4 replaced with text that exists in the index (the old quotes were sentences from an earlier vision-model description of the chart and were not in the stored chunks); answers and questions unchanged. 2026-10-07: quotes corrected so they match the stored chunk text: ns_crossdoc_12 (labels 'Bill To:' and 'Vendor:' removed, they are headings and not in the chunk text) and ns_date_4 (replaced with a row of the classification table in the 2026 policy); questions and answers unchanged. 2026-10-09: ns_fact_11 removed (exact duplicate of ns_fact_2). ns_crossdoc_9 made single-document (doc_106 only) and relabelled single_doc_factoid. ns_crosssource_6 doc_125 quote replaced with text that exists in the chunk. ns_crosssource_1 gold_answer reworded to match the Q2 review (no March/April dates in the source). ns_perm_allow_4 relabelled single_doc_factoid: it is a table inside a PDF answered by search_knowledge_base, so table_lookup now means spreadsheet tables only (answer_from_tables). Tables inside PDFs are identified by metadata.modality_focus == 'table' with a PDF source (about 6 questions). With a bigger corpus (roughly 15-20 PDF-table questions) a dedicated question_type for tables inside documents may be worth adding; below that, per-category numbers would be too noisy."
   },
   "questions": [
     {
@@ -140,7 +140,7 @@
     {
       "qa_id": "ns_fact_5",
       "question": "Under the current (2026) Information Security Policy, for which systems is multi-factor authentication mandatory?",
-      "gold_answer": "Any system that handles customer data",
+      "gold_answer": "Any system that handles customer data, production access, finance records or employee records",
       "answer_type": "short_text",
       "question_type": "single_doc_factoid",
       "difficulty": "easy",
@@ -177,13 +177,13 @@
       "requires_cross_document": false,
       "document_count": 1,
       "source_document_ids": [
-        "doc_103"
+        "doc_108"
       ],
       "gold_evidence": [
         {
-          "doc_id": "doc_103",
-          "evidence_type": "page_span",
-          "quote": "Nova, the mobile companion app for Atlas customers"
+          "doc_id": "doc_108",
+          "evidence_type": "table_region",
+          "quote": "Nova is not sold standalone"
         }
       ],
       "metadata": {
@@ -674,7 +674,7 @@
     {
       "qa_id": "ns_multimodal_3",
       "question": "According to the Customer Segment Mix chart, which customer segment is the largest, and which is the smallest?",
-      "gold_answer": "SMB is the largest segment; Enterprise is the smallest. (The chart carries no printed numbers, only relative slice size -- an exact count or percentage is not a valid answer for this document.)",
+      "gold_answer": "SMB is the largest segment; Enterprise is the smallest. (The chart has no printed numbers. Approximate sizes read from the slices are acceptable if clearly presented as estimates; exact counts or percentages stated as fact are not.)",
       "answer_type": "short_text",
       "question_type": "figure_grounding",
       "difficulty": "hard",
@@ -826,7 +826,7 @@
     {
       "qa_id": "ns_crossdoc_4",
       "question": "Was multi-factor authentication mandatory under the 2025 Information Security Policy the same way it is in 2026?",
-      "gold_answer": "No -- in 2025 MFA was only required for remote administrative access to production infrastructure (recommended, not mandatory, elsewhere); in 2026 it became mandatory for any system handling customer data.",
+      "gold_answer": "No -- in 2025 MFA was only required for remote administrative access to production infrastructure (recommended, not mandatory, elsewhere); in 2026 it became mandatory for all systems that handle customer data, production access, finance records or employee records.",
       "answer_type": "boolean",
       "question_type": "cross_document_compare",
       "difficulty": "medium",
@@ -866,7 +866,7 @@
     {
       "qa_id": "ns_crosssource_1",
       "question": "Which region had the highest revenue growth from Q1 to Q2 2026, and what does the Q2 Business Review say caused it?",
-      "gold_answer": "Poland, +48.3% QoQ -- caused by the Warsaw regional sales team completing hiring in March 2026 and two new enterprise logistics clients signing in April 2026.",
+      "gold_answer": "Poland, +48.3% QoQ -- caused by a Warsaw sales-team hire and two enterprise logistics contracts closed during the quarter.",
       "answer_type": "short_text",
       "question_type": "cross_document_compare",
       "difficulty": "hard",
@@ -1315,36 +1315,6 @@
       ],
       "metadata": {
         "modality_focus": "table",
-        "requires_ocr": false,
-        "requires_table_reasoning": false
-      },
-      "persona": null,
-      "expected_access": "n/a",
-      "expected_tools": [
-        "search_knowledge_base"
-      ]
-    },
-    {
-      "qa_id": "ns_fact_11",
-      "question": "How many days of annual leave do full-time Northstar employees receive?",
-      "gold_answer": "25 days",
-      "answer_type": "numeric",
-      "question_type": "single_doc_factoid",
-      "difficulty": "easy",
-      "requires_cross_document": false,
-      "document_count": 1,
-      "source_document_ids": [
-        "doc_103"
-      ],
-      "gold_evidence": [
-        {
-          "doc_id": "doc_103",
-          "evidence_type": "page_span",
-          "quote": "Full-time employees receive 25 days of annual leave"
-        }
-      ],
-      "metadata": {
-        "modality_focus": "text",
         "requires_ocr": false,
         "requires_table_reasoning": false
       },
@@ -2265,7 +2235,7 @@
     },
     {
       "qa_id": "ns_multimodal_7",
-      "question": "According to the Annual Strategy 2026 deck's FY2026 priorities, what does the 'Reporting enhancements' priority include?",
+      "question": "According to the Annual Strategy 2026 deck's Product Roadmap slide, what does 'Reporting enhancements' include?",
       "gold_answer": "Expanded management exports and dashboard options",
       "answer_type": "short_text",
       "question_type": "figure_grounding",
@@ -2422,7 +2392,20 @@
         {
           "doc_id": "doc_106",
           "evidence_type": "page_span",
-          "quote": "Passwords must be at least 12 characters long and must not be reused across personal and corporate services"
+          "quote": "Passwords must be at least 12 characters long and must not be reused across personal and corporate services",
+          "any_of_group": "isp_requirement"
+        },
+        {
+          "doc_id": "doc_106",
+          "evidence_type": "page_span",
+          "quote": "Multi-factor authentication is required for all systems that handle customer data, production access, finance records or employee records",
+          "any_of_group": "isp_requirement"
+        },
+        {
+          "doc_id": "doc_106",
+          "evidence_type": "page_span",
+          "quote": "Suspected or confirmed security incidents must be reported to IT Security within four hours of discovery",
+          "any_of_group": "isp_requirement"
         }
       ],
       "metadata": {
@@ -2486,24 +2469,18 @@
       "question": "According to the Information Security Policy, why is the Salary Bands 2026 spreadsheet classified as Restricted?",
       "gold_answer": "Because salary data is always classified as Restricted under the Information Security Policy, which requires the highest access protection.",
       "answer_type": "short_text",
-      "question_type": "cross_document_compare",
+      "question_type": "single_doc_factoid",
       "difficulty": "medium",
-      "requires_cross_document": true,
-      "document_count": 2,
+      "requires_cross_document": false,
+      "document_count": 1,
       "source_document_ids": [
-        "doc_106",
-        "doc_117"
+        "doc_106"
       ],
       "gold_evidence": [
         {
           "doc_id": "doc_106",
           "evidence_type": "page_span",
           "quote": "Customer data and salary data are always classified as Restricted"
-        },
-        {
-          "doc_id": "doc_117",
-          "evidence_type": "page_span",
-          "quote": "Classification: Restricted (Information Security Policy)"
         }
       ],
       "metadata": {
@@ -2652,7 +2629,7 @@
         {
           "doc_id": "doc_125",
           "evidence_type": "table_region",
-          "quote": "SMB occupies the largest portion"
+          "quote": "The largest segment, colored dark blue, represents \"SMB\""
         }
       ],
       "metadata": {
@@ -2716,7 +2693,7 @@
       "question": "According to the Q2 2026 Regional Account Summary, which customer was Poland's largest Q2 account?",
       "gold_answer": "Vistula Freight Services Sp. z o.o.",
       "answer_type": "short_text",
-      "question_type": "table_lookup",
+      "question_type": "single_doc_factoid",
       "difficulty": "medium",
       "requires_cross_document": false,
       "document_count": 1,
@@ -3004,11 +2981,6 @@
         "doc_115"
       ],
       "gold_evidence": [
-        {
-          "doc_id": "doc_114",
-          "evidence_type": "page_span",
-          "quote": "Archived policy for the 2025 operating year"
-        },
         {
           "doc_id": "doc_115",
           "evidence_type": "page_span",
@@ -3393,7 +3365,7 @@
         {
           "doc_id": "doc_119",
           "evidence_type": "page_span",
-          "quote": "Reference PO: PO-2026-0212"
+          "quote": "Laptop, standard config, Qty Delivered = 12 all good. Monitor,24-inch, Qty Delivered = 12 checked. Headset, USB, Qty Delivered = 12"
         }
       ],
       "metadata": {

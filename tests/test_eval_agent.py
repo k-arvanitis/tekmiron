@@ -1,0 +1,353 @@
+import importlib.util
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+from ai_learning_project.prompts import REFUSAL_SENTENCE
+
+
+@pytest.fixture
+def ev(monkeypatch):
+    """eval/evaluation.py with the retriever stubbed (it loads models on import)."""
+    monkeypatch.setitem(
+        sys.modules,
+        "ai_learning_project.retrieval.retriever",
+        SimpleNamespace(retrieve=lambda query, limit=10: []),
+    )
+    path = Path(__file__).parents[1] / "eval" / "evaluation.py"
+    spec = importlib.util.spec_from_file_location("eval_evaluation", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+@pytest.fixture(autouse=True)
+def fake_judge(ev, monkeypatch):
+    """Stand-in for the LLM judge: the old code match."""
+    monkeypatch.setattr(
+        ev, "_judge", lambda q, gold, answer: ev.Verdict(reasoning="r", correct=ev._answer_correct(answer, gold))
+    )
+    monkeypatch.setattr(ev, "_faithfulness", lambda q, answer, contexts: (1.0, []))
+
+
+def _reply(tools, text):
+    ai = SimpleNamespace(type="ai", tool_calls=[{"name": t} for t in tools], content=text)
+    return {"messages": [ai]}
+
+
+@pytest.fixture
+def fake_agent(monkeypatch):
+    """Fake agent: replies keyed by question text; an Exception value is raised."""
+    replies = {}
+    calls = []
+
+    def invoke(payload, config):
+        question = payload["messages"][0]["content"]
+        calls.append(question)
+        reply = replies[question]
+        if isinstance(reply, Exception):
+            raise reply
+        return reply
+
+    monkeypatch.setitem(
+        sys.modules,
+        "ai_learning_project.agent",
+        SimpleNamespace(agent=SimpleNamespace(invoke=invoke)),
+    )
+    fake_agent.replies = replies
+    fake_agent.calls = calls
+    return fake_agent
+
+
+def _q(qa_id, tools):
+    return {"qa_id": qa_id, "question": qa_id, "expected_tools": tools}
+
+
+def test_one_invoke_per_question_records_routing_and_status(ev, fake_agent):
+    fake_agent.replies.update(
+        {
+            "ok": _reply(["search_knowledge_base"], "The answer is 42."),
+            "wrong": _reply(["answer_from_tables"], REFUSAL_SENTENCE),
+            "unans": _reply([], REFUSAL_SENTENCE),
+        }
+    )
+    qs = [_q("ok", ["search_knowledge_base"]), _q("wrong", ["search_knowledge_base"]), _q("unans", [])]
+
+    out = ev.evaluate_agent(qs, "n")
+
+    assert fake_agent.calls == ["ok", "wrong", "unans"]
+    by_id = {r["qa_id"]: r for r in out["per_question"]}
+    assert by_id["ok"]["exact_match"] and by_id["ok"]["status"] == "answered"
+    assert not by_id["wrong"]["exact_match"] and by_id["wrong"]["status"] == "abstained"
+    assert by_id["unans"]["status"] == "abstained"
+    assert out["metrics"]["answerable"] == {"answered": 1, "abstained": 1}
+    assert out["metrics"]["unanswerable"] == {"abstained": 1}
+
+
+def test_routing_ignores_unanswerable_rows(ev, fake_agent):
+    fake_agent.replies.update(
+        {
+            "ok": _reply(["search_knowledge_base"], "x"),
+            "unans": _reply([], REFUSAL_SENTENCE),
+        }
+    )
+    out = ev.evaluate_agent([_q("ok", ["search_knowledge_base"]), _q("unans", [])], "n")
+
+    assert out["metrics"]["overall"] == {"exact_match": 1.0, "all_expected_called": 1.0}
+    assert list(out["metrics"]["by_expected_tools"]) == ["search_knowledge_base"]
+
+
+def test_agent_failure_is_recorded_not_raised(ev, fake_agent):
+    fake_agent.replies.update(
+        {"boom": RuntimeError("down"), "ok": _reply(["search_knowledge_base"], "x")}
+    )
+    qs = [_q("boom", ["search_knowledge_base"]), _q("ok", ["search_knowledge_base"])]
+
+    out = ev.evaluate_agent(qs, "n")
+
+    assert out["metrics"]["answerable"] == {"error": 1, "answered": 1}
+    assert out["metrics"]["overall"]["exact_match"] == 0.5
+
+
+def _e2e_reply(tools, text, *artifacts, sufficiency=None):
+    ai = SimpleNamespace(type="ai", tool_calls=[{"name": t} for t in tools], content="")
+    tool_msgs = [
+        SimpleNamespace(
+            type="tool",
+            name="search_knowledge_base" if a["source_type"] == "knowledge_base" else "answer_from_tables",
+            status="success",
+            additional_kwargs={"sufficiency": sufficiency} if sufficiency else {},
+            artifact=a,
+        )
+        for a in artifacts
+    ]
+    final = SimpleNamespace(type="ai", tool_calls=[], content=text)
+    return {"messages": [ai, *tool_msgs, final]}
+
+
+def _kb(content):
+    return {
+        "source_type": "knowledge_base",
+        "sources": [{"source": "a.pdf", "content": content}],
+    }
+
+
+def _table(sql, result):
+    return {"source_type": "table", "sql_queries": [sql], "tool_results": [result]}
+
+
+def _doc_q(qa_id="d1"):
+    return {
+        **_q(qa_id, ["search_knowledge_base"]),
+        "question_type": "single_doc_factoid",
+        "metadata": {"modality_focus": "text"},
+        "gold_answer": "Warsaw",
+        "gold_evidence": [{"doc_id": "doc_1", "quote": "Office is in Warsaw"}],
+    }
+
+
+def _table_q():
+    return {
+        **_q("t1", ["answer_from_tables"]),
+        "question_type": "table_lookup",
+        "metadata": {"modality_focus": "table"},
+        "gold_answer": "£1,200",
+        "gold_tables": ["sales_summary"],
+    }
+
+
+@pytest.mark.parametrize(
+    "reply, failure",
+    [
+        (_e2e_reply(["search_knowledge_base"], "Warsaw", _kb("The Office is in Warsaw")), None),
+        (_e2e_reply(["search_knowledge_base"], "Paris", _kb("The Office is in Warsaw")), "wrong_answer"),
+        (_e2e_reply(["search_knowledge_base"], "Paris", _kb("Nothing relevant")), "evidence_missed"),
+        (_e2e_reply(["search_knowledge_base"], "Warsaw", _kb("Nothing relevant")), "correct_without_evidence"),
+        (_e2e_reply([], "Paris"), "wrong_route"),
+        (RuntimeError("down"), "error"),
+    ],
+)
+def test_e2e_document_failure_tags(ev, fake_agent, monkeypatch, reply, failure):
+    monkeypatch.setitem(ev.mapping, "a.pdf", "doc_1")
+    fake_agent.replies["d1"] = reply
+
+    out = ev.evaluate_e2e([_doc_q()], "n")
+
+    assert out["per_question"][0]["failure"] == failure
+
+
+def test_e2e_table_evidence_needs_gold_table_and_number(ev, fake_agent):
+    good = _e2e_reply(
+        ["answer_from_tables"], "It is £1,200", _table("SELECT * FROM sales_summary", "[(1200,)]")
+    )
+    wrong_table = _e2e_reply(
+        ["answer_from_tables"], "It is £1,200", _table("SELECT * FROM other", "[(1200,)]")
+    )
+    for reply, failure in [(good, None), (wrong_table, "correct_without_evidence")]:
+        fake_agent.replies["t1"] = reply
+        assert ev.evaluate_e2e([_table_q()], "n")["per_question"][0]["failure"] == failure
+
+
+def test_e2e_unanswerable_must_abstain(ev, fake_agent):
+    q = {**_q("u1", []), "question_type": "unanswerable", "metadata": {"modality_focus": "unsupported"}}
+    fake_agent.replies["u1"] = _e2e_reply([], REFUSAL_SENTENCE)
+    assert ev.evaluate_e2e([q], "n")["per_question"][0]["failure"] is None
+
+    fake_agent.replies["u1"] = _e2e_reply([], "Sure, it is 5.")
+    out = ev.evaluate_e2e([q], "n")
+    assert out["metrics"]["failures"] == {"should_have_abstained": 1}
+    assert out["metrics"]["by_question_type"]["unanswerable"]["correct"] == 0.0
+
+
+def test_source_type(ev):
+    pdf_table = {"expected_tools": ["search_knowledge_base"], "metadata": {"modality_focus": "table"}}
+    assert ev._source_type(_table_q()) == "spreadsheet"
+    assert ev._source_type(pdf_table) == "pdf_table"
+    assert ev._source_type(_doc_q()) == "other"
+
+
+def test_e2e_metrics_split_by_source_type(ev, fake_agent):
+    fake_agent.replies["t1"] = _e2e_reply(
+        ["answer_from_tables"], "It is £1,200", _table("SELECT * FROM sales_summary", "[(1200,)]")
+    )
+    fake_agent.replies["u1"] = _e2e_reply([], "Sure, it is 5.")
+    u = {**_q("u1", []), "question_type": "unanswerable", "metadata": {"modality_focus": "unsupported"}}
+
+    out = ev.evaluate_e2e([_table_q(), u], "n")
+
+    by_source = out["metrics"]["by_source_type"]
+    assert (by_source["spreadsheet"]["correct"], by_source["other"]["correct"]) == (1.0, 0.0)
+
+
+def test_e2e_retrieval_metrics(ev, fake_agent, monkeypatch):
+    monkeypatch.setitem(ev.mapping, "a.pdf", "doc_1")
+    q = _doc_q()
+    q["gold_evidence"].append({"doc_id": "doc_1", "quote": "Founded in 1999"})
+    fake_agent.replies["d1"] = _e2e_reply(
+        ["search_knowledge_base"], "Paris", _kb("The Office is in Warsaw"), _kb("Nothing")
+    )
+
+    out = ev.evaluate_e2e([q], "n")
+
+    row = out["per_question"][0]
+    assert (row["evidence_recall"], row["chunks_retrieved"], row["search_calls"]) == (0.5, 2, 2)
+    assert row["raw_query_recall"] == 0.0  # stubbed retriever returns nothing
+    assert out["metrics"]["evidence_recall"] == 0.5
+
+
+def test_e2e_recall_skips_spreadsheet_gold(ev, fake_agent, monkeypatch):
+    monkeypatch.setitem(ev.mapping, "a.pdf", "doc_1")
+    monkeypatch.setattr(ev, "SHEET_DOCS", {"doc_9"})
+    q = _doc_q()
+    q["gold_evidence"].append({"doc_id": "doc_9", "quote": "Poland 290000 430000"})
+    fake_agent.replies["d1"] = _e2e_reply(
+        ["search_knowledge_base"], "Warsaw", _kb("The Office is in Warsaw")
+    )
+
+    row = ev.evaluate_e2e([q], "n")["per_question"][0]
+    assert (row["evidence_recall"], row["evidence_found"]) == (1.0, True)
+
+
+def test_e2e_table_found_vs_values(ev, fake_agent):
+    fake_agent.replies["t1"] = _e2e_reply(
+        ["answer_from_tables"], "x", _table("SELECT * FROM sales_summary", "SQL error: bad")
+    )
+    row = ev.evaluate_e2e([_table_q()], "n")["per_question"][0]
+    assert (row["table_found"], row["result_has_values"]) == (True, False)
+
+
+def test_e2e_correct_comes_from_judge(ev, fake_agent, monkeypatch):
+    monkeypatch.setitem(ev.mapping, "a.pdf", "doc_1")
+    calls = []
+
+    def judge(q, gold, answer):
+        calls.append(q)
+        return ev.Verdict(reasoning="because", correct=True)
+
+    monkeypatch.setattr(ev, "_judge", judge)
+    u = {**_q("u1", []), "question_type": "unanswerable", "metadata": {"modality_focus": "unsupported"}}
+    fake_agent.replies["d1"] = _e2e_reply(["search_knowledge_base"], "Paris", _kb("The Office is in Warsaw"))
+    fake_agent.replies["u1"] = _e2e_reply([], REFUSAL_SENTENCE)
+
+    rows = ev.evaluate_e2e([_doc_q(), u], "n")["per_question"]
+
+    assert (rows[0]["correct"], rows[0]["judge_reasoning"]) == (True, "because")
+    assert len(calls) == 1  # unanswerable rows skip the judge
+    assert (rows[1]["correct"], rows[1]["judge_reasoning"]) == (True, None)
+
+
+def test_e2e_contexts_and_faithfulness(ev, fake_agent, monkeypatch):
+    monkeypatch.setitem(ev.mapping, "a.pdf", "doc_1")
+    seen = []
+
+    def faith(q, answer, contexts):
+        seen.append(contexts)
+        return 0.5, [{"claim": "c", "verdict": "borderline", "reason": "r"}]
+
+    monkeypatch.setattr(ev, "_faithfulness", faith)
+    fake_agent.replies["d1"] = _e2e_reply(["search_knowledge_base"], "Warsaw", _kb("The Office is in Warsaw"))
+    fake_agent.replies["t1"] = _e2e_reply(
+        ["answer_from_tables"], "It is £1,200", _table("SELECT * FROM sales_summary", "[(1200,)]")
+    )
+
+    out = ev.evaluate_e2e([_doc_q(), _table_q()], "n")
+
+    doc, table = out["per_question"]
+    assert doc["contexts"] == ["File: a.pdf\nThe Office is in Warsaw"]
+    assert table["contexts"] == ["SQL: SELECT * FROM sales_summary\nResult: [(1200,)]"]
+    assert (doc["faithfulness"], doc["unsupported_claims"][0]["verdict"]) == (0.5, "borderline")
+    assert len(seen) == 2
+    assert out["metrics"]["faithfulness"] == 0.5
+
+
+def test_e2e_faithfulness_skips_refusals_and_survives_errors(ev, fake_agent, monkeypatch):
+    monkeypatch.setitem(ev.mapping, "a.pdf", "doc_1")
+    fake_agent.replies["d1"] = _e2e_reply(["search_knowledge_base"], REFUSAL_SENTENCE, _kb("x"))
+    row = ev.evaluate_e2e([_doc_q()], "n")["per_question"][0]
+    assert "faithfulness" not in row  # abstained: nothing to check
+
+    def boom(q, answer, contexts):
+        raise RuntimeError("judge down")
+
+    monkeypatch.setattr(ev, "_faithfulness", boom)
+    fake_agent.replies["d1"] = _e2e_reply(["search_knowledge_base"], "Warsaw", _kb("The Office is in Warsaw"))
+    row = ev.evaluate_e2e([_doc_q()], "n")["per_question"][0]
+    assert (row["status"], row["correct"], "faithfulness" in row) == ("answered", True, False)
+
+
+def test_e2e_records_sufficiency_and_disagreements(ev, fake_agent, monkeypatch):
+    monkeypatch.setitem(ev.mapping, "a.pdf", "doc_1")
+    unans = {**_q("u1", []), "question_type": "unanswerable", "metadata": {"modality_focus": "unsupported"}}
+    good, bad = {"sufficient": True, "p": 0.9}, {"sufficient": False, "p": 0.1}
+    fake_agent.replies.update({
+        "d1": _e2e_reply(["search_knowledge_base"], "Warsaw", _kb("The Office is in Warsaw"), sufficiency=good),
+        "d2": _e2e_reply(["search_knowledge_base"], "Warsaw", _kb("The Office is in Warsaw"), sufficiency=bad),
+        "d3": _e2e_reply(["search_knowledge_base"], "Warsaw", _kb("The Office is in Warsaw")),
+        "u1": _e2e_reply(["search_knowledge_base"], REFUSAL_SENTENCE, _kb("Nothing"), sufficiency=bad),
+    })
+
+    out = ev.evaluate_e2e([_doc_q("d1"), _doc_q("d2"), _doc_q("d3"), unans], "n")
+
+    assert [r["sufficiency"] for r in out["per_question"]] == [good, bad, None, bad]
+    assert all(r["latency_s"] >= 0 for r in out["per_question"])
+    assert out["metrics"]["avg_latency_s"] >= 0
+    assert out["metrics"]["sufficiency_vs_correct"] == {
+        "sufficient=True correct=True": 1,
+        "sufficient=False correct=True": 2,
+        "no_check correct=True": 1,
+    }
+    assert out["metrics"]["sufficiency_disagreements"] == ["d2"]
+
+
+def test_last_sufficiency(ev):
+    def tool(name="search_knowledge_base", tag=None, status="success"):
+        kw = {"sufficiency": tag} if tag else {}
+        return SimpleNamespace(type="tool", name=name, status=status, additional_kwargs=kw)
+
+    first, last = {"sufficient": False, "p": 0.1}, {"sufficient": True, "p": 0.9}
+    assert ev._last_sufficiency([tool(tag=first), tool(tag=last)]) == last
+    assert ev._last_sufficiency([tool()]) is None
+    assert ev._last_sufficiency([tool(name="answer_from_tables", tag=last)]) is None
+    assert ev._last_sufficiency([tool(tag=first), tool(tag=last, status="error")]) == first

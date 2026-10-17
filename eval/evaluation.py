@@ -1,28 +1,33 @@
 """Retrieval evaluation metrics for single-doc factoid questions."""
 
+from ai_learning_project.retrieval.retriever import retrieve
+from ai_learning_project.prompts import JUDGE_PROMPT, REFUSAL_SENTENCE
+from ai_learning_project.config import (
+    AGENT_MODEL,
+    EMBEDDING_MODEL_NAME,
+    EXCEL_TOOL_MODEL,
+    FAITHFULNESS_ENABLED,
+    JUDGE_MODEL,
+    RERANK_LIMIT,
+    RERANK_MODEL_NAME,
+)
+import uuid
 import argparse
 import json
 import logging
+import os
 import re
+import time
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
 from statistics import mean
 
 import dotenv
+from pydantic import BaseModel
 
 dotenv.load_dotenv()
 
-import uuid
-
-from ai_learning_project.config import (
-    AGENT_MODEL,
-    EMBEDDING_MODEL_NAME,
-    EXCEL_TOOL_MODEL,
-    RERANK_MODEL_NAME,
-)
-from ai_learning_project.prompts import REFUSAL_SENTENCE
-from ai_learning_project.retrieval.retriever import retrieve
 
 logger = logging.getLogger(__name__)
 
@@ -52,23 +57,35 @@ def _first_gold_rank(texts: list[str], golden_quote: str) -> int:
     1-based rank at which the quote is first fully present
     (in one chunk, or across two neighbours).
     """
+    single = pair = None
     for i, t in enumerate(texts, start=1):
         if _token_overlap(golden_quote, t):
-            return i
+            single = i
+            break
     for i in range(len(texts) - 1):
         if _token_overlap(golden_quote, texts[i] + " " + texts[i + 1]):
-            return (
-                i + 2
-            )  # rank where the second half (and full quote) becomes available
-    return None
+            # rank where the second half (and full quote) becomes available
+            pair = i + 2
+            break
+
+    found = [r for r in (single, pair) if r]
+
+    return min(found) if found else None
 
 
-def _gold_ranks(texts: list[str], golden_quotes: list[str]) -> list[int]:
-    """
-    ONE question (with one OR MORE gold quotes) -> a LIST of ranks.
-    Rank of each gold quote in the retrieved chunks, in quote order (None if missing).
-    """
-    return [_first_gold_rank(texts, q) for q in golden_quotes]
+def _gold_ranks(gold: list[dict], retrieved: list[dict]) -> list[int | None]:
+    """Rank of each gold requirement, counting only chunks from the gold item's own document.
+    Quotes sharing an any_of_group are one requirement; its rank is the best member's."""
+    ranks = {}
+    for i, g in enumerate(gold):
+        r = _first_gold_rank(
+            [c["content"] if c["doc_id"] == g["doc_id"] else "" for c in retrieved],
+            g["quote"],
+        )
+        key = g.get("any_of_group", i)
+        ranks[key] = min((x for x in (ranks.get(key), r)
+                         if x is not None), default=None)
+    return list(ranks.values())
 
 
 def recall_at_k(all_ranks: list[int | None], k: int) -> float:
@@ -106,16 +123,34 @@ def _k_needed(ranks) -> int | None:
     return max(ranks) if None not in ranks else None
 
 
+mapping_path = Path(__file__).parent / "doc_id_mapping.json"
+
+with mapping_path.open("r", encoding="utf-8") as f:
+    mapping = json.load(f)
+
+# spreadsheet gold is checked through the SQL tool (table_found), not KB search
+SHEET_DOCS = {d for name, d in mapping.items(
+) if name.endswith((".xlsx", ".csv"))}
+
+
 def _retrieve_all(
-    questions: list[str], max_k: int
-) -> list[tuple[list[str], list[str]]]:
-    """Retrieve once per question at max_k. Each entry holds the full ranked
-    texts; slice to a smaller k with _sliced(entries, k)."""
+    questions: list[dict], max_k: int
+) -> list[dict]:
+    """Retrieve once per question at max_k. Each entry holds the question's
+    gold evidence and the ranked chunks as {doc_id, content}."""
+
     entries = []
     for question in questions:
-        quotes = [_norm(e["quote"]) for e in question["gold_evidence"]]
         points = retrieve(question["question"], limit=max_k)
-        entries.append((quotes, [_norm(p.payload["content"]) for p in points]))
+
+        entries.append({
+            "qa_id": question["qa_id"],
+            "gold": [{**g, "quote": _norm(g['quote'])} for g in question['gold_evidence']],
+            "retrieved": [{
+                "doc_id": mapping[p.payload["meta"]["origin"]["filename"]],
+                "content": _norm(p.payload["content"])
+            } for p in points]
+        })
     return entries
 
 
@@ -132,7 +167,7 @@ def evaluate_kb_questions(
         raise ValueError(f"questions without gold_evidence: {missing}")
 
     entries = _retrieve_all(questions, max_k=max(k_values))
-    all_ranks = [_gold_ranks(texts, quotes) for quotes, texts in entries]
+    all_ranks = [_gold_ranks(e["gold"], e["retrieved"]) for e in entries]
 
     per_question = [
         {
@@ -170,13 +205,36 @@ def _covers_gold_tables(tables, gold_tables):
     return all(g in tables for g in gold_tables)
 
 
+def _numbers(s: str) -> set[float]:
+    """
+    All numbers in `s` as floats, ignoring thousands commas and currency/percent
+    symbols, e.g. "£1,051,231.00 in 2026" -> {1051231.0, 2026.0}.
+    """
+    return {round(float(n.replace(",", "")), 2) for n in re.findall(r"\d[\d,]*\.?\d*", s)}
+
+
+def _answer_correct(answer: str, gold: str) -> bool:
+    """
+    True if the agent's answer contains the gold answer's content.
+    Gold with numbers: every gold number must appear in the answer (extras are fine).
+    Gold without numbers: the normalized gold text must appear in the normalized answer.
+    """
+    nums = _numbers(gold)
+    if nums:
+        return nums <= _numbers(answer)
+    return _norm(gold) in _norm(answer)
+
+
 def evaluate_table_questions(questions: list[dict], notes: str) -> dict:
     """
     Table-tool eval (answer_from_tables, no KB search or agent routing).
-    Runs the tool on each question and checks whether the gold tables were
-    retrieved (table_hit) and actually queried in the SQL (used_hit).
-    Returns run-file data: hit rates plus a per-question record.
+    Runs the tool on each question and records the rank of each gold table
+    in the retrieved list (recall@1/@3, complete@5), whether the gold tables
+    were queried in the SQL (used_hit), whether the last query errored
+    (sql_error), and whether the answer matches gold_answer (correct).
+    Returns run-file data: metrics plus a per-question record.
     """
+
     from ai_learning_project.tools.excel import answer_from_tables, con
 
     missing = [q["qa_id"] for q in questions if not q.get("gold_tables")]
@@ -199,7 +257,8 @@ def evaluate_table_questions(questions: list[dict], notes: str) -> dict:
         except Exception as e:
             logger.exception("Table tool failed on %s", q["qa_id"])
             per_question.append(
-                {**record, "error": repr(e), "table_hit": False, "used_hit": False}
+                {**record, "error": repr(e), "gold_ranks": [None] * len(
+                    gold_tables), "used_hit": False, "sql_error": True, "correct": False}
             )
             continue
 
@@ -209,28 +268,40 @@ def evaluate_table_questions(questions: list[dict], notes: str) -> dict:
         sql = " ".join(artifact["sql_queries"])
         used = [t for t in all_tables if t in sql]
 
+        ranks = [retrieved.index(
+            g) + 1 if g in retrieved else None for g in gold_tables]
+
         per_question.append(
             {
                 **record,
                 "answer": answer,
                 "retrieved_tables": retrieved,
+                "gold_ranks": ranks,
                 "used_tables": used,
                 "sql_queries": artifact["sql_queries"],
                 "tool_results": artifact["tool_results"],
-                "table_hit": _covers_gold_tables(retrieved, gold_tables),
                 "used_hit": _covers_gold_tables(used, gold_tables),
+                "correct": _answer_correct(str(answer), q["gold_answer"]),
+                "sql_error": bool(artifact["tool_results"])
+                and artifact["tool_results"][-1].startswith(("SQL error", "Only a single")),
+
             }
         )
 
     n = len(per_question)
+    all_ranks = [r["gold_ranks"] for r in per_question]
     return {
         "question_type": "table_lookup",
         "notes": notes,
         "tool_model": EXCEL_TOOL_MODEL,
         "question_count": n,
         "metrics": {
-            m: sum(bool(r.get(m)) for r in per_question) / n
-            for m in ("table_hit", "used_hit")
+            "recall_at_1": recall_at_k(all_ranks, 1),
+            "recall_at_3": recall_at_k(all_ranks, 3),
+            "complete_at_5": complete_at_k(all_ranks, 5),
+            **{m: sum(bool(r.get(m)) for r in per_question) / n
+                for m in ("used_hit", "sql_error", "correct")}
+
         },
         "per_question": per_question,
     }
@@ -243,19 +314,35 @@ def _rate(rows: list[dict], metric: str) -> float:
     return sum(r[metric] for r in rows) / len(rows)
 
 
-def evaluate_agent_routing(questions: list[dict], notes: str) -> dict:
+_REFUSAL = REFUSAL_SENTENCE.lower().rstrip(
+    "."
+)  # same sentence the agent prompt demands
+
+
+def _answer_status(text: str) -> str:
     """
-    Agent routing eval: does the agent call the right tool(s) for each question?
-    Runs the full agent per question, compares the tools it called with expected_tools,
-    and returns run-file data: overall and per-tool-group rates, plus a per-question record.
+    'empty' if the reply has no text, 'abstained' if it is exactly the refusal
+    sentence, else 'answered'. `content` may be a string or a list of blocks.
+    """
+    if not text.strip():
+        return "empty"
+    return "abstained" if text.lower().strip().rstrip(".") == _REFUSAL else "answered"
+
+
+def evaluate_agent(questions: list[dict], notes: str) -> dict:
+    """
+    Agent eval, one agent run per question: routing (tools called vs expected_tools,
+    scored on answerable questions only) and abstention (status of the final answer).
+    Returns run-file data: routing rates, status counts per question kind, per-question record.
     """
 
     from ai_learning_project.agent import agent
 
     per_question = []
     for q in questions:
-        expected = set(q["expected_tools"])
-        record = {"qa_id": q["qa_id"], "expected_tools": q["expected_tools"]}
+        expected_tools = set(q["expected_tools"])
+        record = {"qa_id": q["qa_id"], "expected_tools": q["expected_tools"],
+                  "answerable": bool(q["expected_tools"])}
         try:
             result = agent.invoke(
                 {"messages": [{"role": "user", "content": q["question"]}]},
@@ -269,9 +356,12 @@ def evaluate_agent_routing(questions: list[dict], notes: str) -> dict:
                     "error": repr(e),
                     "exact_match": False,
                     "all_expected_called": False,
+                    "status": "error",
                 }
             )
             continue
+
+        text = result["messages"][-1].content
 
         tools_called = [
             tc["name"]
@@ -285,84 +375,367 @@ def evaluate_agent_routing(questions: list[dict], notes: str) -> dict:
             {
                 **record,
                 "tools_called": tools_called,
-                "exact_match": expected == called,
-                "all_expected_called": expected <= called,
+                "exact_match": expected_tools == called,
+                "all_expected_called": expected_tools <= called,
+                "final_answer": text,
+                "status": _answer_status(text),
             }
         )
 
     metric_names = ("exact_match", "all_expected_called")
 
+    routed = [r for r in per_question if r["answerable"]]
     groups = {}
-    for r in per_question:
+    for r in routed:
         label = " + ".join(sorted(r["expected_tools"]))
         groups.setdefault(label, []).append(r)
 
     return {
-        "question_type": "agent_routing",
+        "question_type": "agent_evaluation",
         "notes": notes,
         "agent_model": AGENT_MODEL,
         "question_count": len(per_question),
         "metrics": {
-            "overall": {m: _rate(per_question, m) for m in metric_names},
+            "overall": {m: _rate(routed, m) for m in metric_names},
             "by_expected_tools": {
-                g: {"count": len(rows), **{m: _rate(rows, m) for m in metric_names}}
+                g: {"count": len(rows), **{m: _rate(rows, m)
+                                           for m in metric_names}}
                 for g, rows in groups.items()
             },
+            "answerable": dict(Counter(r["status"] for r in per_question if r["answerable"])),
+            "unanswerable": dict(Counter(r["status"] for r in per_question if not r["answerable"])),
         },
         "per_question": per_question,
     }
 
 
-_REFUSAL = REFUSAL_SENTENCE.lower().rstrip(
-    "."
-)  # same sentence the agent prompt demands
+def _share_found(ranks: list[int | None]) -> float:
+    """Fraction of one question's gold quotes that were found, e.g. [3, None] -> 0.5."""
+    return sum(r is not None for r in ranks) / len(ranks)
 
 
-def _answer_status(text: str) -> str:
+def _evidence(q: dict, artifacts: list[dict]) -> dict:
     """
-    'abstained' if the agent's reply contains the refusal sentence, else 'answered'.
+    Retrieval facts for one question, plus evidence_found = every part that applies passed.
+    Documents: evidence_recall = share of non-spreadsheet gold quotes in the chunks the
+    agent retrieved (right doc), gold_ranks, chunks_retrieved, search_calls, and raw_query_recall = the
+    same share when the raw question is searched instead of the agent's own query.
+    Tables: table_found = every gold table is in the SQL; result_has_values = the last
+    result exists and is not an error. Whether the value is right is the judge's call.
     """
-    return "abstained" if _REFUSAL in text.lower() else "answered"
+    ev = {"evidence_found": True}
+    if "search_knowledge_base" in q["expected_tools"]:
+        searches = [a for a in artifacts if a["source_type"]
+                    == "knowledge_base"]
+        retrieved = [
+            {"doc_id": mapping[s["source"]], "content": _norm(s["content"])}
+            for a in searches
+            for s in a["sources"]
+        ]
+        raw = _retrieve_all([q], max_k=RERANK_LIMIT)[0]
+        kb_gold = [g for g in raw["gold"] if g["doc_id"] not in SHEET_DOCS]
+        ranks = _gold_ranks(kb_gold, retrieved)
+        ev.update(
+            gold_ranks=ranks,
+            evidence_recall=_share_found(ranks),
+            raw_query_recall=_share_found(
+                _gold_ranks(kb_gold, raw["retrieved"])),
+            chunks_retrieved=len(retrieved),
+            search_calls=len(searches),
+        )
+        ev["evidence_found"] &= None not in ranks
+    if "answer_from_tables" in q["expected_tools"]:
+        tables = [a for a in artifacts if a["source_type"] == "table"]
+        sql = " ".join(s for a in tables for s in a["sql_queries"])
+        results = [r for a in tables for r in a["tool_results"]]
+        table_found = all(t in sql for t in q["gold_tables"])
+        has_values = bool(
+            results) and not results[-1].startswith(("SQL error", "Only a single"))
+        ev.update(table_found=table_found, result_has_values=has_values)
+        ev["evidence_found"] &= table_found and has_values
+    return ev
 
 
-def evaluate_abstention(questions: list[dict], notes: str) -> dict:
+def _avg(rows: list[dict], key: str) -> float | None:
+    """Mean of `key` over the rows that have it, None if no row does."""
+    vals = [r[key] for r in rows if r.get(key) is not None]
+    return mean(vals) if vals else None
+
+
+def _e2e_summary(rows: list[dict]) -> dict:
     """
-    Abstention eval: does the agent refuse unanswerable questions and answer answerable ones?
-    Runs the full agent per question, labels each reply abstained/answered/error,
-    and returns run-file data: status counts per question kind plus a per-question record.
+    Correct rate plus retrieval numbers for a group of e2e rows.
     """
+    return {
+        "count": len(rows),
+        "correct": _rate(rows, "correct"),
+        "evidence_recall": _avg(rows, "evidence_recall"),
+        "raw_query_recall": _avg(rows, "raw_query_recall"),
+        "avg_chunks": _avg(rows, "chunks_retrieved"),
+        "avg_searches": _avg(rows, "search_calls"),
+        "faithfulness": _avg(rows, "faithfulness"),
+        "avg_latency_s": _avg(rows, "latency_s"),
+    }
+
+
+def _source_type(q: dict) -> str:
+    """
+    'spreadsheet' if the question needs the table tool (the xlsx/csv questions),
+    'pdf_table' if it is a table question answered from a PDF, else 'other'.
+    """
+    if "answer_from_tables" in q["expected_tools"]:
+        return "spreadsheet"
+    if q["metadata"]["modality_focus"] == "table":
+        return "pdf_table"
+    return "other"
+
+
+def _failure(r: dict) -> str | None:
+    """Why a question failed end to end, or None if it passed."""
+    if r["status"] == "error":
+        return "error"
+    if not r["answerable"]:
+        return None if r["correct"] else "should_have_abstained"
+    if r["correct"]:
+        return None if r["evidence_found"] else "correct_without_evidence"
+    if not r["all_expected_called"]:
+        return "wrong_route"
+    return "wrong_answer" if r["evidence_found"] else "evidence_missed"
+
+
+def _last_sufficiency(messages: list) -> dict | None:
+    """Verdict on the evidence after the last search step; None if no search or the check failed open."""
+    tags = [
+        m.additional_kwargs.get("sufficiency")
+        for m in messages
+        if m.type == "tool" and m.name == "search_knowledge_base" and m.status != "error"
+    ]
+    tags = [t for t in tags if t]
+    return tags[-1] if tags else None
+
+
+class Verdict(BaseModel):
+    reasoning: str  # first, so the model explains before it decides
+    correct: bool
+
+
+def _judge(question: str, gold: str, answer: str) -> Verdict:
+    from langchain_openrouter import ChatOpenRouter
+
+    llm = ChatOpenRouter(
+        model=JUDGE_MODEL, temperature=0).with_structured_output(Verdict)
+    return llm.invoke(JUDGE_PROMPT.format(question=question, gold=gold, answer=answer))
+
+
+def _contexts(artifacts: list[dict]) -> list[str]:
+    """
+    Everything the agent's tools returned, as text: KB chunks with their file name (the
+    agent sees it in the source tag, so the judge must too), plus each SQL query with its result.
+    """
+    out = []
+    for a in artifacts:
+        if a["source_type"] == "knowledge_base":
+            out += [f'File: {s["source"]}\n{s["content"]}' for s in a["sources"]]
+        elif a["source_type"] == "table":
+            out += [
+                f"SQL: {sql}\nResult: {res}"
+                for sql, res in zip(a["sql_queries"], a["tool_results"])
+            ]
+    return out
+
+
+def _faithfulness(question: str, answer: str, contexts: list[str]) -> tuple[float, list[dict]]:
+    """
+    DeepEval faithfulness: share of the answer's claims supported by `contexts`.
+    Unsupported (borderline) claims count as failures, not passes.
+    Returns the score and the claims that did not pass, each with the verdict's reason.
+    """
+    os.environ.setdefault("DEEPEVAL_TELEMETRY_OPT_OUT", "YES")
+    from deepeval.metrics import FaithfulnessMetric
+    from deepeval.models import OpenRouterModel
+    from deepeval.test_case import LLMTestCase
+
+    metric = FaithfulnessMetric(
+        model=OpenRouterModel(
+            model=JUDGE_MODEL, api_key=os.environ["OPENROUTER_API_KEY"], temperature=0
+        ),
+        penalize_ambiguous_claims=True,
+        async_mode=False,
+        include_reason=False,
+    )
+    metric.measure(
+        LLMTestCase(input=question, actual_output=answer,
+                    retrieval_context=contexts)
+    )
+    unsupported = [
+        {"claim": c, "verdict": "no" if v.verdict ==
+            "no" else "borderline", "reason": v.reason}
+        for c, v in zip(metric.claims, metric.verdicts)
+        if v.verdict != "yes"
+    ]
+    return metric.score, unsupported
+
+
+def evaluate_e2e(questions: list[dict], notes: str) -> dict:
+    """
+    End-to-end eval, one agent run per question: did the agent call the expected tools,
+    find the gold evidence, and give the right answer (LLM judge against gold_answer;
+    unanswerable questions must abstain)? Each failure gets one cause tag.
+    Returns run-file data: correct rate per question_type, failure counts, per-question record.
+    """
+
     from ai_learning_project.agent import agent
 
     per_question = []
     for q in questions:
-        record = {"qa_id": q["qa_id"], "answerable": bool(q["expected_tools"])}
+        expected_tools = set(q["expected_tools"])
+        record = {
+            "qa_id": q["qa_id"],
+            "question_type": q["question_type"],
+            "source_type": _source_type(q),
+            "answerable": bool(expected_tools),
+        }
         try:
+            start = time.perf_counter()
             result = agent.invoke(
                 {"messages": [{"role": "user", "content": q["question"]}]},
                 config={"configurable": {"thread_id": str(uuid.uuid4())}},
             )
+            latency = time.perf_counter() - start
+            messages = result["messages"]
+            text = messages[-1].content
+            tools_called = [
+                tc["name"] for m in messages if m.type == "ai" for tc in m.tool_calls
+            ]
+            artifacts = [
+                m.artifact
+                for m in messages
+                if m.type == "tool" and isinstance(m.artifact, dict)
+            ]
+            status = _answer_status(text)
+            verdict = (
+                _judge(q["question"], q["gold_answer"], str(text))
+                if expected_tools
+                else None
+            )
+            row = {
+                **record,
+                "tools_called": tools_called,
+                "all_expected_called": expected_tools <= set(tools_called),
+                **_evidence(q, artifacts),
+                "final_answer": text,
+                "status": status,
+                "correct": verdict.correct if verdict else status == "abstained",
+                "judge_reasoning": verdict.reasoning if verdict else None,
+                "contexts": _contexts(artifacts),
+                "sufficiency": _last_sufficiency(messages),
+                "latency_s": round(latency, 1),
+            }
+            if FAITHFULNESS_ENABLED and expected_tools and status == "answered" and row["contexts"]:
+                try:
+                    row["faithfulness"], row["unsupported_claims"] = _faithfulness(
+                        q["question"], str(text), row["contexts"]
+                    )
+                except Exception:
+                    logger.exception("Faithfulness failed on %s", q["qa_id"])
         except Exception as e:
             logger.exception("Agent failed on %s", q["qa_id"])
-            per_question.append({**record, "error": repr(e), "status": "error"})
-            continue
+            row = {
+                **record,
+                "error": repr(e),
+                "all_expected_called": False,
+                "evidence_found": False,
+                "status": "error",
+                "correct": False,
+            }
+        row["failure"] = _failure(row)
+        per_question.append(row)
 
-        text = result["messages"][-1].content
-        per_question.append(
-            {**record, "final_answer": text, "status": _answer_status(text)}
-        )
+    def summary_by(key):
+        groups = {}
+        for r in per_question:
+            groups.setdefault(r[key], []).append(r)
+        return {g: _e2e_summary(rows) for g, rows in groups.items()}
+
+    by_source_type = summary_by("source_type")
+    # table questions have no chunk retrieval to score; keep correctness and faithfulness
+    for k in ("evidence_recall", "raw_query_recall", "avg_chunks", "avg_searches"):
+        by_source_type.get("spreadsheet", {}).pop(k, None)
 
     return {
-        "question_type": "abstention",
+        "question_type": "e2e",
         "notes": notes,
         "agent_model": AGENT_MODEL,
         "question_count": len(per_question),
         "metrics": {
-            "answerable": dict(
-                Counter(r["status"] for r in per_question if r["answerable"])
-            ),
-            "unanswerable": dict(
-                Counter(r["status"] for r in per_question if not r["answerable"])
-            ),
+            **_e2e_summary(per_question),
+            "by_question_type": summary_by("question_type"),
+            "by_source_type": by_source_type,
+            "failures": dict(Counter(r["failure"] for r in per_question if r["failure"])),
+            "sufficiency_vs_correct": dict(Counter(
+                f"{'no_check' if not r.get('sufficiency') else 'sufficient=' + str(r['sufficiency']['sufficient'])} "
+                f"correct={r['correct']}"
+                for r in per_question
+            )),
+            "sufficiency_disagreements": [
+                r["qa_id"] for r in per_question
+                if r.get("sufficiency")
+                and r["sufficiency"]["sufficient"] != (r["correct"] if r["answerable"] else not r["correct"])
+            ],
+
+        },
+        "per_question": per_question,
+    }
+
+
+def evaluate_judge(questions: list[dict], run_path: Path, ids: list[str], notes: str) -> dict:
+    """
+    Re-judge the answerable rows of an e2e run file (no agent calls) and compare the
+    judge with the code match stored in the run. `ids` limits it to those qa_ids.
+    Unanswerable rows are skipped: abstention is already deterministic.
+    """
+    gold = {q["qa_id"]: q for q in questions}
+    with run_path.open(encoding="utf-8") as f:
+        rows = json.load(f)["per_question"]
+
+    per_question = []
+    for r in rows:
+        if not r["answerable"] or (ids and r["qa_id"] not in ids):
+            continue
+        q = gold[r["qa_id"]]
+        try:
+            v = _judge(q["question"], q["gold_answer"], str(r["final_answer"]))
+        except Exception as e:
+            logger.exception("Judge failed on %s", r["qa_id"])
+            per_question.append({"qa_id": r["qa_id"], "error": repr(e)})
+            continue
+        per_question.append(
+            {
+                "qa_id": r["qa_id"],
+                "code_correct": r["correct"],
+                "judge_correct": v.correct,
+                "judge_reasoning": v.reasoning,
+                "gold_answer": q["gold_answer"],
+                "final_answer": r["final_answer"],
+            }
+        )
+
+    judged = [r for r in per_question if "error" not in r]
+    return {
+        "question_type": "judge",
+        "notes": notes,
+        "judge_model": JUDGE_MODEL,
+        "source_run": run_path.name,
+        "question_count": len(per_question),
+        "metrics": {
+            "judge_correct": _rate(judged, "judge_correct"),
+            "code_correct": _rate(judged, "code_correct"),
+            "agreement": mean(r["judge_correct"] == r["code_correct"] for r in judged)
+            if judged
+            else None,
+            "disagreements": [
+                r["qa_id"] for r in judged if r["judge_correct"] != r["code_correct"]
+            ],
         },
         "per_question": per_question,
     }
@@ -384,9 +757,16 @@ def main():
     )
     parser.add_argument(
         "--eval",
-        choices=["kb", "kb-multi", "excel", "agent", "abstain"],
+        choices=["kb", "kb-multi", "excel", "agent", "e2e", "judge"],
         default="kb",
         help="Which evaluation to run.",
+    )
+
+    parser.add_argument(
+        "--run", type=Path, help="e2e run file to re-judge (--eval judge)."
+    )
+    parser.add_argument(
+        "--ids", nargs="*", default=[], help="qa_ids to run (default: all)."
     )
 
     args = parser.parse_args()
@@ -395,29 +775,41 @@ def main():
     with eval_path.open("r", encoding="utf-8") as f:
         eval_data = json.load(f)
 
-    questions = eval_data["questions"]
+    questions = [
+        # null for unanswerable
+        {**q, "expected_tools": q["expected_tools"] or []}
+        for q in eval_data["questions"]
+    ]
 
     if args.eval == "excel":
         table_questions = [
             q
             for q in questions
-            if q["question_type"] == "table_lookup"
-            and q.get("expected_tools") == ["answer_from_tables"]
+            if q.get("expected_tools") == ["answer_from_tables"]
         ]
         eval_results = evaluate_table_questions(table_questions, args.notes)
 
     elif args.eval == "agent":
-        routing_questions = [q for q in questions if q.get("expected_tools")]
-        eval_results = evaluate_agent_routing(routing_questions, args.notes)
-
-    elif args.eval == "abstain":
+        answerable = [q for q in questions if q.get("expected_tools")]
         unanswerable = [
             q
             for q in questions
             if q["question_type"] == "unanswerable" and q["expected_access"] == "n/a"
         ]
-        answerable = [q for q in questions if q.get("expected_tools")][::5]
-        eval_results = evaluate_abstention(unanswerable + answerable, args.notes)
+        eval_results = evaluate_agent(answerable + unanswerable, args.notes)
+
+    elif args.eval == "e2e":
+        # persona (denied) questions need access control the agent does not have yet
+        e2e_questions = [
+            q
+            for q in questions
+            if q["expected_access"] != "denied" and (not args.ids or q["qa_id"] in args.ids)
+        ]
+        eval_results = evaluate_e2e(e2e_questions, args.notes)
+
+    elif args.eval == "judge":
+        eval_results = evaluate_judge(
+            questions, args.run, args.ids, args.notes)
 
     elif args.eval == "kb":
         single_doc_questions = [
@@ -449,7 +841,7 @@ def main():
     runs_dir = Path(__file__).parent / "runs"
     runs_dir.mkdir(parents=True, exist_ok=True)
     timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-    save_path = runs_dir / f"{timestamp}.json"
+    save_path = runs_dir / f"{timestamp}_{args.eval}.json"
 
     with save_path.open("w", encoding="utf-8") as f:
         json.dump(eval_results, f, indent=2, ensure_ascii=False)
