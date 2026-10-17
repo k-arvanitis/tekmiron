@@ -71,6 +71,12 @@ question into separate, focused sub-queries and call search_knowledge_base
 once per sub-query rather than combining both topics into a single search.
 Then synthesize the answer from all retrieved results.
 
+Every search query must keep the document names, years, versions and IDs
+written in the question (for example "Q2 2026 Business Review", "Remote Work
+Policy 2025"). Copy them exactly; never shorten or paraphrase them away. When
+the question names several documents, make one search per named document, each
+query carrying that document's name.
+
 Use answer_from_tables when the question asks for an exact value, count, sum,
 filter or comparison over spreadsheet data. Pass the user's question unchanged.
 Use search_knowledge_base for information written in documents.
@@ -93,6 +99,10 @@ Example:
 GBB is a legal reasoning benchmark [[cite:kb:abc123]].
 
 Copy source IDs exactly. Never invent or modify a source ID.
+
+State the answer the sources support. Do not explain how a value was derived,
+and do not name a document, version or date that is not in the source text or
+its file name, unless the user asks.
 
 If the tool results do not contain enough evidence to answer, reply with
 exactly this sentence and nothing else:
@@ -154,4 +164,27 @@ How to work:
 - Return only the columns you need.
 - When you have the result, reply with only the value that answers the question (a number, a date, a name, or a range written low-high), exactly as found in the data. Include the unit or currency when the column name or table description shows it (e.g. min_gbp -> £85500-£104500). Add no explanation or extra details.
 - If the tables can't answer the question, say so instead of guessing.
+"""
+
+JUDGE_PROMPT = """\
+You grade a candidate answer against a reference answer.
+
+Question: {question}
+Reference answer: {gold}
+Candidate answer: {answer}
+
+Rules:
+- Pass only if every fact in the reference is in the candidate and nothing in the candidate contradicts it.
+- Numbers, dates and currency: compare the value, not the format (14 April 2026 = 2026-04-14, £1.05M = £1,051,231).
+- The reference is the minimum the candidate must contain, not a complete or exclusive list. Never read "only" or "just" into it. Extra items or detail in the candidate are not a contradiction unless they directly conflict with something the reference states.
+- Text in parentheses in the reference is a note to you, not part of the answer. Follow it.
+- If the reference lists several items, all must be in the candidate.
+- If the candidate says it cannot answer, or gives a different value, fail.
+- Ignore wording, style and citations.
+
+Explain briefly, then give the verdict.
+"""
+
+SUFFICIENCY_NOTE = """
+Evidence check: the sources retrieved so far may not cover every document or fact named in the question. Search again for any named document with no source here.
 """
