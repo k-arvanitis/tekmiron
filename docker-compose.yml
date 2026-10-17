@@ -3,7 +3,7 @@ services:
     image: qdrant/qdrant:latest
     container_name: ai-learning-qdrant
     ports:
-      - "6335:6333"
+      - "6336:6333"
     volumes:
       - ai_learning_qdrant_data:/qdrant/storage
 
