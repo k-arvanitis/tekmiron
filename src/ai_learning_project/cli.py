@@ -3,10 +3,8 @@
 import os
 
 from ai_learning_project.agent import agent
-from ai_learning_project.citations import (
-    finalize_citations,
-    format_source_reference,
-)
+from ai_learning_project.citations import finalize_answer, format_source_reference
+from ai_learning_project.errors import AnswerGenerationError, AnswerValidationError
 from ai_learning_project.sources import collect_sources
 
 
@@ -29,9 +27,13 @@ def main():
             print("Goodbye!")
             break
 
-        result = agent.invoke(
-            {"messages": [{"role": "user", "content": user_message}]}, config=config
-        )
+        try:
+            result = agent.invoke(
+                {"messages": [{"role": "user", "content": user_message}]}, config=config
+            )
+        except AnswerGenerationError as error:
+            print(f"\nAgent: Could not produce a valid answer ({error}). Try again.")
+            continue
 
         # Set AGENT_DEBUG=1 to print each turn's full message trace
         # (reasoning, tool calls with args, tool responses) before the answer.
@@ -39,11 +41,18 @@ def main():
             for message in result["messages"]:
                 message.pretty_print()
 
-        draft_answer = result["messages"][-1].content
-
-        sources = collect_sources(result["messages"])
-
-        final_response = finalize_citations(answer=draft_answer, sources=sources)
+        try:
+            response = result.get("structured_response")
+            if response is None:
+                raise AnswerGenerationError("Agent did not return a structured response.")
+            final_response = finalize_answer(
+                response=response,
+                sources=collect_sources(result["messages"]),
+                ref_to_id=result.get("ref_to_id", {}),
+            )
+        except (AnswerGenerationError, AnswerValidationError) as error:
+            print(f"\nAgent: Could not produce a valid answer ({error}). Try again.")
+            continue
 
         print(f"\nAgent: {final_response['answer']}")
 
