@@ -12,6 +12,7 @@ from ai_learning_project.ingestion.enrichment import (
 from ai_learning_project.ingestion.excel import ingest_excel
 from ai_learning_project.ingestion.indexer import (
     index_document_summary,
+    index_excel_summary,
     index_processed_document,
 )
 from ai_learning_project.ingestion.ocr import ingest_pdf
@@ -21,6 +22,44 @@ from ai_learning_project.retrieval.vector_store import get_qdrant_client
 logger = logging.getLogger(__name__)
 
 
+SPREADSHEET_EXTENSIONS = {".xlsx", ".xls", ".csv"}
+DOCUMENT_EXTENSIONS = {".docx", ".doc", ".pdf", ".ppt", ".pptx"}
+SUPPORTED_EXTENSIONS = SPREADSHEET_EXTENSIONS | DOCUMENT_EXTENSIONS
+
+
+def process_file(
+    path: str | Path,
+    model,
+    client,
+    output_dir: str | Path = PROCESSED_DIR,
+    override: bool = False,
+) -> Path:
+    """Process and index one file; propagate failures to the caller."""
+    path = Path(path)
+    if not path.is_file():
+        raise FileNotFoundError(f"File not found: {path}")
+    extension = path.suffix.lower()
+    if extension not in SUPPORTED_EXTENSIONS:
+        raise ValueError(f"Unsupported file type: {extension}")
+
+    output_dir = Path(output_dir)
+    document_dir = output_dir / path.stem
+    if document_dir.exists() and not override:
+        raise FileExistsError(f"Document already exists: {path.stem}")
+
+    if extension in SPREADSHEET_EXTENSIONS:
+        document_dir = ingest_excel(excel_path=path, output_dir=output_dir)
+        index_excel_summary(document_dir=document_dir, client=client, model=model)
+    else:
+        document_dir = ingest_pdf(path, output_dir=output_dir)
+        generate_document_summary(document_dir)
+        enrich_document_chunks(document_dir)
+        index_document_summary(document_dir=document_dir, client=client, model=model)
+        index_processed_document(document_dir=document_dir, client=client, model=model)
+
+    return document_dir
+
+
 def process_folder(
     model,
     client,
@@ -28,77 +67,18 @@ def process_folder(
     output_dir: str | Path = PROCESSED_DIR,
     override: bool = False,
 ):
-    """
-    Run the full ingestion pipeline (OCR, summary, enrichment) over every
-    PDF in a folder, skipping documents already fully enriched.
-    """
-    input_dir = Path(input_dir)
-    output_dir = Path(output_dir)
-
+    """Process supported files, logging failures and continuing with the folder."""
     processed_document_count = 0
-
-    # Loop through every item inside the input category
-    for input_path in input_dir.iterdir():
-        # Skip everything that is not a file or a pdf
-        # if not input_path.is_file() or input_path.suffix.lower() != ".pdf":
-        #     continue
-
-        if not input_path.is_file():
+    for path in Path(input_dir).iterdir():
+        if not path.is_file() or path.suffix.lower() not in SUPPORTED_EXTENSIONS:
             continue
-
-        if input_path.suffix.lower() in (".xlsx", ".xls", ".csv"):
-            document_dir = output_dir / input_path.stem
-            if document_dir.exists() and not override:
-                logger.info("Skipping already processed: %s", input_path.name)
-                continue
-
-            try:
-                document_dir = ingest_excel(
-                    excel_path=input_path, output_dir=output_dir
-                )
-            except Exception:
-                logger.exception("Failed to process %s", input_path.name)
-                continue
-
-            processed_document_count += 1
-
-        if input_path.suffix.lower() in (".docx", ".doc", ".pdf", ".ppt", ".pptx"):
-            # Expected enriched chunks artifact
-
-            expected_enriched_chunks_path = (
-                output_dir / input_path.stem / "enriched_chunks.jsonl"
-            )
-
-            # Skip already processed docs
-            if expected_enriched_chunks_path.exists() and not override:
-                logger.info("Skipping already processed: %s", input_path.name)
-                continue
-
-            # process each valid pdf
-            try:
-                document_dir = ingest_pdf(input_path, output_dir=output_dir)
-                logger.info("Parsed and chunked: %s", document_dir)
-
-                summary_path = generate_document_summary(document_dir)
-                logger.info("Summarized: %s", summary_path)
-
-                enrich_document_chunks(document_dir)
-                logger.info("Enriched: %s", document_dir)
-            except Exception:
-                logger.exception("Failed to process %s", input_path.name)
-                continue
-
-            index_document_summary(
-                document_dir=document_dir,
-                client=client,
-                model=model,
-            )
-
-            index_processed_document(
-                document_dir=document_dir,
-                client=client,
-                model=model,
-            )
+        try:
+            process_file(path, model, client, output_dir, override)
+        except FileExistsError:
+            logger.info("Skipping already processed: %s", path.name)
+        except Exception:
+            logger.exception("Failed to process %s", path.name)
+        else:
             processed_document_count += 1
 
     logger.info("Successfully processed %d files", processed_document_count)

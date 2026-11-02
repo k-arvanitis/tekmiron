@@ -5,6 +5,7 @@ from pathlib import Path
 import dotenv
 import pandas as pd
 from openai import APIError, OpenAI
+from pydantic import ValidationError
 
 from ai_learning_project.config import (
     EXCEL_CLEANUP_MODEL,
@@ -13,19 +14,10 @@ from ai_learning_project.config import (
     OPENROUTER_TIMEOUT,
     PROCESSED_DIR,
 )
+from ai_learning_project.ingestion.schemas import ExcelSheetMetadata
 from ai_learning_project.prompts import EXCEL_CLEANUP_PROMPT
 
 logger = logging.getLogger(__name__)
-from pydantic import BaseModel, ValidationError
-
-
-class ExcelSheetMetadata(BaseModel):
-    metadata_rows: list[int]
-    header_rows: list[int]
-    units_row: int | None
-    data_start_row: int
-    notes: list[str]
-    table_description: str
 
 
 def serialize_rows(raw: pd.DataFrame, limit: int = 20) -> str:
@@ -125,12 +117,13 @@ def ingest_excel(excel_path: str | Path, output_dir: Path = PROCESSED_DIR) -> Pa
             ]
             columns.append(" ".join(parts).strip())
 
-        cleaned = raw.iloc[metadata.data_start_row :].reset_index(drop=True)
+        cleaned = raw.iloc[metadata.data_start_row:].reset_index(drop=True)
         cleaned.columns = columns
         cleaned.to_csv(sheet_dir / "cleaned.csv", index=False)
 
         (sheet_dir / "metadata.json").write_text(metadata.model_dump_json(indent=2))
 
-        logger.info("Cleaned sheet %s of file %s saved", sheet_dir, excel_path.stem)
+        logger.info("Cleaned sheet %s of file %s saved",
+                    sheet_dir, excel_path.stem)
 
     return document_dir

@@ -26,6 +26,7 @@ Exports:
     - ``main``: CLI entry point for ``enrich_folder_chunks``.
 """
 
+import logging
 import argparse
 import json
 import os
@@ -51,7 +52,6 @@ from ai_learning_project.prompts import (
 )
 
 dotenv.load_dotenv()
-import logging
 
 logger = logging.getLogger(__name__)
 
@@ -254,15 +254,20 @@ def enrich_document_chunks(document_dir: str | Path):
         ]
 
         figure_prefix = build_figure_prefix(figures)
-        figure_ids = list(dict.fromkeys(figure["figure_id"] for figure in figures))
+        figure_ids = list(dict.fromkeys(
+            figure["figure_id"] for figure in figures))
 
         retrieval_content = (
             f"{figure_prefix}\n\n{chunk_content}" if figure_prefix else chunk_content
         )
 
-        chunk_context = generate_chunk_enrichment(doc_context, retrieval_content)
+        chunk_context = generate_chunk_enrichment(
+            doc_context, retrieval_content)
 
-        vector_text = f"CONTEXT: {chunk_context}\n\nCONTENT: \n{retrieval_content}"
+        title = Path(chunk["meta"]["origin"]["filename"]
+                     ).stem.replace("_", " ")
+
+        vector_text = f"DOCUMENT: {title}\n\nCONTEXT: {chunk_context}\n\nCONTENT: \n{retrieval_content}"
 
         return {
             "content": retrieval_content,
@@ -291,7 +296,8 @@ def enrich_document_chunks(document_dir: str | Path):
             output_file.write("\n")
             enriched_chunk_count += 1
 
-    logger.info("Enriched %d chunks of doc %s", enriched_chunk_count, document_dir)
+    logger.info("Enriched %d chunks of doc %s",
+                enriched_chunk_count, document_dir)
 
 
 def enrich_folder_chunks(
@@ -323,7 +329,8 @@ def enrich_folder_chunks(
 
         # Skip folder without chunks
         if not chunks_path.is_file():
-            logger.warning("Skipping %s: raw_chunks.json is missing", document_dir)
+            logger.warning(
+                "Skipping %s: raw_chunks.json is missing", document_dir)
             continue
 
         # Skip folders without doc summary
