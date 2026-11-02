@@ -1,5 +1,0 @@
-{
-  "document_id": "attention",
-  "chunk_type": "document_summary",
-  "content": "\"Attention Is All You Need\" introduces the Transformer, a novel neural network architecture for sequence transduction that relies entirely on attention mechanisms, eliminating the recurrent and convolutional layers used in prior encoder-decoder models. The authors demonstrate that the Transformer achieves state-of-the-art machine translation results—including 28.4 BLEU on WMT 2014 English-to-German and 41.8 BLEU on English-to-French—while being significantly more parallelizable and cheaper to train than competing models. The paper also shows the architecture generalizes well beyond translation, achieving strong results on English constituency parsing with both large and limited training data. Key technical contributions include scaled dot-product attention, multi-head attention, and sinusoidal positional encodings. The work is aimed at machine learning and natural language processing researchers, and its architecture has since become foundational to modern deep learning."
-}

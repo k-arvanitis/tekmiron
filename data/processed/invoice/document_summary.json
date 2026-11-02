@@ -1,5 +1,0 @@
-{
-  "document_id": "invoice",
-  "chunk_type": "document_summary",
-  "content": "Customer Invoice is a fuel transaction billing statement for Site ID 0001, Llano Airport, covering the period from August 24 to August 26, 2012. It itemizes 25 individual fuel transactions recorded on August 24 and 25, listing each entry's date, time, transaction number, grade, product type, unit cost, quantity, and total, all priced at a uniform unit cost of $4.6500. The invoice includes product and subgroup summaries, culminating in a total of 711.62 units dispensed at a total cost of $3,309.04. Intended for the customer or account holder responsible for the airport's fuel purchases, the report serves as an itemized record for billing verification and expense tracking."
-}
