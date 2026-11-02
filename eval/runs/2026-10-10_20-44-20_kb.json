@@ -1,0 +1,392 @@
+{
+  "question_type": "kb_single_doc",
+  "notes": "kb after fix 1 (doc_id matching) and fix 2 (min of single/pair rank), reindexed on 6336; single-doc qs",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "rerank_model": "BAAI/bge-reranker-base",
+  "question_count": 46,
+  "mrr": 0.8288949275362318,
+  "metrics": {
+    "5": {
+      "recall_at_k": 0.9347826086956522,
+      "complete_at_k": 0.9347826086956522
+    },
+    "10": {
+      "recall_at_k": 0.9565217391304348,
+      "complete_at_k": 0.9565217391304348
+    },
+    "20": {
+      "recall_at_k": 0.9782608695652174,
+      "complete_at_k": 0.9782608695652174
+    }
+  },
+  "per_question": [
+    {
+      "qa_id": "ns_fact_1",
+      "question_type": "single_doc_factoid",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_fact_2",
+      "question_type": "single_doc_factoid",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_fact_3",
+      "question_type": "single_doc_factoid",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_fact_4",
+      "question_type": "single_doc_factoid",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_fact_5",
+      "question_type": "single_doc_factoid",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_fact_6",
+      "question_type": "single_doc_factoid",
+      "gold_ranks": [
+        null
+      ],
+      "k_needed": null
+    },
+    {
+      "qa_id": "ns_ocr_1",
+      "question_type": "ocr_extraction",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_ocr_2",
+      "question_type": "ocr_extraction",
+      "gold_ranks": [
+        6
+      ],
+      "k_needed": 6
+    },
+    {
+      "qa_id": "ns_ocr_3",
+      "question_type": "ocr_extraction",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_ocr_4",
+      "question_type": "ocr_extraction",
+      "gold_ranks": [
+        16
+      ],
+      "k_needed": 16
+    },
+    {
+      "qa_id": "ns_ocr_5",
+      "question_type": "ocr_extraction",
+      "gold_ranks": [
+        2
+      ],
+      "k_needed": 2
+    },
+    {
+      "qa_id": "ns_multimodal_1",
+      "question_type": "figure_grounding",
+      "gold_ranks": [
+        2
+      ],
+      "k_needed": 2
+    },
+    {
+      "qa_id": "ns_multimodal_2",
+      "question_type": "figure_grounding",
+      "gold_ranks": [
+        2
+      ],
+      "k_needed": 2
+    },
+    {
+      "qa_id": "ns_multimodal_3",
+      "question_type": "figure_grounding",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_perm_allow_3",
+      "question_type": "single_doc_factoid",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_fact_7",
+      "question_type": "single_doc_factoid",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_fact_8",
+      "question_type": "single_doc_factoid",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_fact_9",
+      "question_type": "single_doc_factoid",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_fact_10",
+      "question_type": "single_doc_factoid",
+      "gold_ranks": [
+        5
+      ],
+      "k_needed": 5
+    },
+    {
+      "qa_id": "ns_fact_12",
+      "question_type": "single_doc_factoid",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_fact_13",
+      "question_type": "single_doc_factoid",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_fact_14",
+      "question_type": "single_doc_factoid",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_fact_15",
+      "question_type": "single_doc_factoid",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_fact_16",
+      "question_type": "single_doc_factoid",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_ocr_6",
+      "question_type": "ocr_extraction",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_ocr_7",
+      "question_type": "ocr_extraction",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_ocr_8",
+      "question_type": "ocr_extraction",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_ocr_9",
+      "question_type": "ocr_extraction",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_ocr_10",
+      "question_type": "ocr_extraction",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_ocr_11",
+      "question_type": "ocr_extraction",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_ocr_12",
+      "question_type": "ocr_extraction",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_ocr_13",
+      "question_type": "ocr_extraction",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_multimodal_4",
+      "question_type": "figure_grounding",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_multimodal_5",
+      "question_type": "figure_grounding",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_multimodal_6",
+      "question_type": "figure_grounding",
+      "gold_ranks": [
+        2
+      ],
+      "k_needed": 2
+    },
+    {
+      "qa_id": "ns_multimodal_7",
+      "question_type": "figure_grounding",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_multimodal_8",
+      "question_type": "figure_grounding",
+      "gold_ranks": [
+        2
+      ],
+      "k_needed": 2
+    },
+    {
+      "qa_id": "ns_crossdoc_9",
+      "question_type": "single_doc_factoid",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_perm_allow_4",
+      "question_type": "single_doc_factoid",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_date_1",
+      "question_type": "single_doc_factoid",
+      "gold_ranks": [
+        2
+      ],
+      "k_needed": 2
+    },
+    {
+      "qa_id": "ns_date_3",
+      "question_type": "single_doc_factoid",
+      "gold_ranks": [
+        5
+      ],
+      "k_needed": 5
+    },
+    {
+      "qa_id": "ns_date_6",
+      "question_type": "single_doc_factoid",
+      "gold_ranks": [
+        2
+      ],
+      "k_needed": 2
+    },
+    {
+      "qa_id": "ns_fact_17",
+      "question_type": "single_doc_factoid",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_fact_18",
+      "question_type": "single_doc_factoid",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_fact_19",
+      "question_type": "single_doc_factoid",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    },
+    {
+      "qa_id": "ns_fact_20",
+      "question_type": "single_doc_factoid",
+      "gold_ranks": [
+        1
+      ],
+      "k_needed": 1
+    }
+  ]
+}

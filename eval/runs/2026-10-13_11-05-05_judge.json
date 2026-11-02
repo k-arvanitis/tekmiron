@@ -1,0 +1,25 @@
+{
+  "question_type": "judge",
+  "notes": "rejudge original ns_multimodal_3 answer with clarified gold",
+  "judge_model": "qwen/qwen3-235b-a22b-2507",
+  "source_run": "e2e_backup.json",
+  "question_count": 1,
+  "metrics": {
+    "judge_correct": 1.0,
+    "code_correct": 0.0,
+    "agreement": 0,
+    "disagreements": [
+      "ns_multimodal_3"
+    ]
+  },
+  "per_question": [
+    {
+      "qa_id": "ns_multimodal_3",
+      "code_correct": false,
+      "judge_correct": true,
+      "judge_reasoning": "The reference answer states that SMB is the largest segment and Enterprise is the smallest, with no requirement for exact numbers. The candidate correctly identifies SMB as the largest and Enterprise as the smallest. It provides estimated percentages (55–60% and 10–15%), which are acceptable as approximate sizes since the chart has no printed numbers and estimates are allowed if clearly presented as such. The additional detail about Mid-Market and revenue contribution does not contradict the reference. All required facts from the reference are present and no contradictions exist.",
+      "gold_answer": "SMB is the largest segment; Enterprise is the smallest. (The chart has no printed numbers. Approximate sizes read from the slices are acceptable if clearly presented as estimates; exact counts or percentages stated as fact are not.)",
+      "final_answer": "According to the Customer Segment Mix (Q2 2026) pie chart:\n\n- **Largest segment: SMB** — occupying roughly 55–60% of the customer base [[cite:kb:ec3703d1-0bae-58f1-b890-85c2f2b3c4fc]]\n- **Smallest segment: Enterprise** — occupying roughly 10–15% of the customer base [[cite:kb:ec3703d1-0bae-58f1-b890-85c2f2b3c4fc]]\n\n(Mid-Market falls in between at approximately 25–30%.) The document notes that the customer base skews toward smaller accounts, while Enterprise accounts contribute disproportionately more revenue per customer than their share of the customer base would suggest [[cite:kb:ec3703d1-0bae-58f1-b890-85c2f2b3c4fc]]."
+    }
+  ]
+}

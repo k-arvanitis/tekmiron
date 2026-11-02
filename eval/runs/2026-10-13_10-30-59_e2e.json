@@ -1,0 +1,101 @@
+{
+  "question_type": "e2e",
+  "notes": "rerun ns_crossdoc_11 (empty answer)",
+  "agent_model": "~z-ai/glm-flash-latest",
+  "question_count": 1,
+  "metrics": {
+    "count": 1,
+    "correct": 1.0,
+    "evidence_recall": 1.0,
+    "raw_query_recall": 1.0,
+    "avg_chunks": 20,
+    "avg_searches": 2,
+    "correct_with_evidence": 1.0,
+    "correct_no_evidence": null,
+    "faithfulness": 0.9166666666666666,
+    "by_question_type": {
+      "cross_document_compare": {
+        "count": 1,
+        "correct": 1.0,
+        "evidence_recall": 1.0,
+        "raw_query_recall": 1.0,
+        "avg_chunks": 20,
+        "avg_searches": 2,
+        "correct_with_evidence": 1.0,
+        "correct_no_evidence": null,
+        "faithfulness": 0.9166666666666666
+      }
+    },
+    "by_source_type": {
+      "other": {
+        "count": 1,
+        "correct": 1.0,
+        "evidence_recall": 1.0,
+        "raw_query_recall": 1.0,
+        "avg_chunks": 20,
+        "avg_searches": 2,
+        "correct_with_evidence": 1.0,
+        "correct_no_evidence": null,
+        "faithfulness": 0.9166666666666666
+      }
+    },
+    "failures": {}
+  },
+  "per_question": [
+    {
+      "qa_id": "ns_crossdoc_11",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1,
+        3
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 20,
+      "search_calls": 2,
+      "final_answer": "## Reconciliation: PO-2026-0212 vs DN-2026-0891\n\n**Documents matched:** Delivery Note DN-2026-0891 (6 March 2026) explicitly references PO-2026-0212 [[cite:kb:27f22aad-b458-5f0e-8005-d43efd858821]], and both are between Warsaw IT Supplies Sp. z o.o. and Northstar Industries' Warsaw Office [[cite:kb:4c8fbdbe-216d-5680-a236-1b77ae2020a2]].\n\n| Item | Qty Ordered (PO) | Qty Delivered (DN) | Match? |\n|---|---|---|---|\n| Laptop, standard config | 12 | 12 | ✅ |\n| Monitor, 24-inch | 12 | 12 | ✅ |\n| Headset, USB | 12 | 12 | ✅ |\n\n**Totals:**\n- PO total (GBP): **12,300.00** [[cite:kb:4c8fbdbe-216d-5680-a236-1b77ae2020a2]]\n- DN total (GBP): **12,300.00** [[cite:kb:22f932c2-86f0-531b-94bc-a0957c2653b1]]\n\n**Arithmetic check on the PO:** 12 × £850.00 = £10,200.00; 12 × £140.00 = £1,680.00; 12 × £35.00 = £420.00; sum = £12,300.00 — the line amounts and the stated total are internally consistent [[cite:kb:4c8fbdbe-216d-5680-a236-1b77ae2020a2]].\n\n**Conclusion:** ✅ Yes — all three delivered quantities (12 each) match the ordered quantities, and the delivery note total of £12,300.00 matches the purchase order total exactly.\n\n**One caveat:** the scanned PO carries a handwritten annotation — a circled \"18\" with the note *\"please check unit prices\"* [[cite:kb:e2554a67-e40f-5eaf-ac37-3113cc6b504a]]. While the PO's own arithmetic is consistent and the delivery note matches it, this annotation suggests someone flagged the unit prices (£850 / £140 / £35) for verification against the supplier's agreed pricing, which isn't evidenced in these two documents.",
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer includes all the facts from the reference answer: matching quantities (12 of each item), matching total (£12,300.00), and the delivery note referencing the purchase order. The candidate also provides additional details (e.g., arithmetic check, company names, dates, and a caveat about a handwritten note), which do not contradict the reference. The reference does not claim completeness, so extra information is allowed. All required elements are present and correct.",
+      "contexts": [
+        "Figure: figure_001\nPicture reference: #/pictures/0\nDocument: Scanned_Purchase_Order_PO-2026-0212.pdf\nPage: 1\n\nWarsaw IT Supplies Sp. z o.o.\nWarsaw, Poland\nShip To: Northstar Industries, Warsaw Office\nLaptop, standard config, Qty = 12. Laptop, standard config, Unit Price = 850.00. Laptop, standard config, A = 10,200.00. Monitor, 24-inch, Qty = 12. Monitor, 24-inch, Unit Price = 140.00. Monitor, 24-inch, A = 1,680.00. Headset,USB, Qty = 12. Headset,USB, Unit Price = 35.00. Headset,USB, A = 420.00\nTotal (GBP):\n12,300.00\n<!-- image -->\nRequested by: IT Department\nReason: Warsaw regional sales team expansion, Q1 2026",
+        "PO Number: PO-2026-0212\nPO Date: 21 February 2026",
+        "Delivery Note No: DN-2026-0891\n6 March 2026\nDelivery Date:\nReference PO:\nPO-2026-0212",
+        "Figure: figure_001\nPicture reference: #/pictures/0\nDocument: Scanned_Delivery_Note_Degraded.pdf\nPage: 1\n\nNorthstar Industries, Warsaw Office\nLaptop, standard config, Qty Delivered = 12 all good. Monitor,24-inch, Qty Delivered = 12 checked. Headset, USB, Qty Delivered = 12\nReceived in good condition by: IT Department, Warsaw\nSignature on file.\nTotal (GBP):\n<!-- image -->\n\nVisual description: This image displays a numerical value, \"12,300.00\", written in a dark, possibly black, font against a light-colored, textured background that resembles paper or a similar surface. The number is centrally located within the frame.\n\nA hand-drawn blue oval encircles the entire numerical value, indicating that it is a highlighted or emphasized element. Below the number and the oval, there is a short, straight blue line, also hand-drawn, which appears to underline the highlighted value.\n\nThe numerical value itself is formatted with a comma as a thousands separator and a decimal point followed by two zeros, suggesting it represents a monetary amount or a precise measurement. There are no other visible components such as axes, labels, legends, or categories. The spatial organization is simple, with the number and its highlighting centered in the image.",
+        "FY2026 Priorities\nExecution themes for the remainder of the year\nWarsaw sales team investment\nScale Poland demand generation and account coverage following strong Q2 momentum.\n1\nGrow Nova adoption\nExpand mobile usage inside existing Atlas customers as a product-led support channel.\n2\nEnterprise support tier\nConvert larger Atlas accounts onto higher-support plans with stronger response commitments.\n3\nSecurity certification\nPrepare for certification and customer due-diligence requirements in larger enterprise sales cycles.\n4\nNorthstar Industries Ltd | Internal use only\nProduct Roadmap\nCommitted near-term roadmap items\nAtlas 4.3 route optimisation\nReporting enhancements\nImproved route planning and dispatch sequencing.\nExpanded management exports and dashboard options.\nNova 2.2 offline mode\nOffline mobile visibility for field users.\nQ3 2026\nQ4 2026\nQ1 2027\nNorthstar Industries Ltd | Internal use only\nClosing\nNorthstar enters H2 2026 with improving regional diversification and clear product priorities.\n+10.8% QoQ\nRevenue momentum\nDriven by Poland growth and stable UK / Ireland base\nAtlas-led\nPlatform mix\nNova remains an attached mobile product\nSales + product\nExecution focus\nPoland expansion, mobile adoption and enterprise readiness\nManagement takeaway\nMaintain Poland momentum, protect Atlas renewal performance and release roadmap items with strong customer communication.\nNorthstar Industries Ltd | Internal use only",
+        "Laptop, Company position = Provided by Northstar and managed by IT.. Headset, Company position = Provided for employees who attend regular calls or support sessions.. Home-office setup allowance, Company position = One-off allowance of approximately £150 for eligible employees after manager approval.",
+        "Annual Strategy 2026\nNorthstar Industries Ltd\nInternal strategy deck | Management review\nNorthstar Industries Ltd | Internal use only\nNorthstar at a Glance\nCompany footprint and operating profile\n240\nEmployees\nSales 90 • IT 60 • Finance 35\n3\nOffices\nManchester • Dublin • Warsaw\nAtlas + Nova\nProducts\nCore platform and mobile companion\nUK  |  £1.08M Q2\nIreland  |  £470K Q2\nAtlas\nCore inventory and logistics platform\nVersion 4.2, launched 2021\nStandalone product for mid-size logistics and retail clients\nNova\nMobile companion app\nVersion 2.1, launched 2023\nRequires an active Atlas subscription; not sold standalone\nPoland  |  £430K Q2\nOther EU  |  £70K Q2\nNorthstar Industries Ltd | Internal use only\nH1 2026 Financial Snapshot\nQ2 revenue up 10.8% quarter on quarter\n<!-- image -->\n\nBar chart\n\n|          |   Q1 2026 |   Q2 2026 |\n|----------|-----------|-----------|\n| UK       |   1050000 |   1080000 |\n| Ireland  |    430000 |    470000 |\n| Poland   |    290000 |    430000 |\n| Other EU |     80000 |     70000 |\n£1.85M\nQ1 revenue\nUK £1.05M • Ireland £430K\n£2.05M\nQ2 revenue\nUK £1.08M • Poland standout\nAtlas £1.983M\nProduct mix\nNova £66.8K\nNorthstar Industries Ltd | Internal use only",
+        "Northstar Industries Ltd\nQ2 2026 Business Review",
+        "Northstar Industries Ltd\nQ1 2026 Business Review",
+        "Figure: figure_003\nPicture reference: #/pictures/2\nDocument: Scanned_Purchase_Order_PO-2026-0212.pdf\nPage: 1\n\n<!-- image -->\n\nVisual description: This image displays a handwritten note on a textured, light-colored surface, possibly paper.\n\nThe note consists of two main parts:\n1.  **A circled number:** In the upper left corner, the number \"18\" is written in blue ink and enclosed within a hand-drawn circle, also in blue ink.\n2.  **A phrase with an underline:** To the right of the circled number, the phrase \"please check unit prices\" is written in blue, cursive handwriting. Below this phrase, two parallel lines are drawn, also in blue ink, serving as an underline.\n\nThe handwriting style is consistent for both the number and the text, suggesting they were written by the same person. The texture of the background paper is visible throughout the image. There are no axes, legends, categories, or numerical values other than the number \"18\". The spatial organization places the circled number to the left and slightly above the main text, which is then underlined. There are no visible trends or relationships beyond the content of the note itself.",
+        "Figure: figure_001\nPicture reference: #/pictures/0\nDocument: Scanned_Purchase_Order_PO-2026-0212.pdf\nPage: 1\n\nWarsaw IT Supplies Sp. z o.o.\nWarsaw, Poland\nShip To: Northstar Industries, Warsaw Office\nLaptop, standard config, Qty = 12. Laptop, standard config, Unit Price = 850.00. Laptop, standard config, A = 10,200.00. Monitor, 24-inch, Qty = 12. Monitor, 24-inch, Unit Price = 140.00. Monitor, 24-inch, A = 1,680.00. Headset,USB, Qty = 12. Headset,USB, Unit Price = 35.00. Headset,USB, A = 420.00\nTotal (GBP):\n12,300.00\n<!-- image -->\nRequested by: IT Department\nReason: Warsaw regional sales team expansion, Q1 2026",
+        "Figure: figure_001\nPicture reference: #/pictures/0\nDocument: Scanned_Delivery_Note_Degraded.pdf\nPage: 1\n\nNorthstar Industries, Warsaw Office\nLaptop, standard config, Qty Delivered = 12 all good. Monitor,24-inch, Qty Delivered = 12 checked. Headset, USB, Qty Delivered = 12\nReceived in good condition by: IT Department, Warsaw\nSignature on file.\nTotal (GBP):\n<!-- image -->\n\nVisual description: This image displays a numerical value, \"12,300.00\", written in a dark, possibly black, font against a light-colored, textured background that resembles paper or a similar surface. The number is centrally located within the frame.\n\nA hand-drawn blue oval encircles the entire numerical value, indicating that it is a highlighted or emphasized element. Below the number and the oval, there is a short, straight blue line, also hand-drawn, which appears to underline the highlighted value.\n\nThe numerical value itself is formatted with a comma as a thousands separator and a decimal point followed by two zeros, suggesting it represents a monetary amount or a precise measurement. There are no other visible components such as axes, labels, legends, or categories. The spatial organization is simple, with the number and its highlighting centered in the image.",
+        "Delivery Note No: DN-2026-0891\n6 March 2026\nDelivery Date:\nReference PO:\nPO-2026-0212",
+        "WARSAW IT SUPPLIES SP. Z O.O.\nWarsaw,Poland",
+        "UK, Q1 2026 = £1,050,000. UK, Q2 2026 = £1,080,000. UK, QoQ change = +2.9%. UK, Comment = Largest and most mature sales base; renewal performance remained stable through Q2.. Ireland, Q1 2026 = £430,000. Ireland, Q2 2026 = £470,000. Ireland, QoQ change = +9.3%. Ireland, Comment = Expansion activity with Dublin-based retail distributors continued through the quarter.. Poland, Q1 2026 = £290,000. Poland, Q2 2026 = £430,000. Poland, QoQ change = +48.3%. Poland, Comment = Standout growth following a Warsaw sales hire and two enterprise logistics contracts.. Other EU, Q1 2026 = £80,000. Other EU, Q2 2026 = £70,000. Other EU, QoQ change = -12.5%. Other EU, Comment = Lower ad-hoc professional-services activity in non-core markets.. Total, Q1 2026 = £1,850,000. Total, Q2 2026 = £2,050,000. Total, QoQ change = +10.8%. Total, Comment = Overall growth ahead of H1 planning assumptions.",
+        "Laptop, Company position = Provided by Northstar and managed by IT.. Headset, Company position = Provided for employees who attend regular calls or support sessions.. Home-office setup allowance, Company position = One-off allowance of approximately £150 for eligible employees after manager approval.",
+        "- Read-only inventory and delivery dashboard for authorised users.\n- Shipment exception push notifications for delayed, blocked or manually flagged shipments.\n- Driver check-in view for operational visibility during dispatch and delivery activity.\n- Role-based display so users only see locations, deliveries and accounts assigned through Atlas.",
+        "Figure: figure_002\nPicture reference: #/pictures/1\nDocument: Scanned_Delivery_Note_Degraded.pdf\nPage: 1\n\n<!-- image -->\n\nVisual description: This image displays handwritten text on a light-colored, textured surface, possibly paper. The text is written in blue ink.\n\nIn the upper left corner, the number \"12\" is circled.\n\nTo the right of the circled \"12\", there are two lines of text.\nThe first line reads: \"pls. call IT dept\"\nThe second line, directly below the first, contains a sequence of numbers: \"22 488 77 33\".\n\nBelow the second line of text, there is a horizontal line drawn, which appears to be an underline for the numbers.",
+        "Technical note for internal architecture and support teams",
+        "Module, 1 = Description. Inventory Tracking, 1 = Live stock records, product-location status, stock adjustments, exception review and audit history.. Route Optimization, 1 = Planning tools for delivery routes, capacity constraints and dispatch sequencing. Atlas 4.3 will expand this area with route-optimisation improvements.. Warehouse Management, 1 = Inbound receiving, picking progress, bin movements and warehouse task monitoring.. Reporting & Analytics, 1 = Operational dashboards, regional account reporting and scheduled exports for management users."
+      ],
+      "faithfulness": 0.9166666666666666,
+      "unsupported_claims": [
+        {
+          "claim": "The annotation on the purchase order suggests that the unit prices (£850, £140, £35) were flagged for verification against the supplier's agreed pricing.",
+          "verdict": "borderline",
+          "reason": "The retrieval context confirms the handwritten note on the purchase order includes 'please check unit prices', but does not provide any information about whether these prices were to be verified against supplier's agreed pricing, nor does it confirm the existence or content of such agreed pricing."
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

@@ -1,0 +1,1606 @@
+{
+  "question_type": "e2e",
+  "notes": "e2e first run: evidence, code-match correctness, failure tags, by question and source type, 100 qs, persona-denied excluded",
+  "agent_model": "~z-ai/glm-flash-latest",
+  "question_count": 100,
+  "metrics": {
+    "correct": 0.83,
+    "by_question_type": {
+      "single_doc_factoid": {
+        "count": 25,
+        "correct": 0.76
+      },
+      "table_lookup": {
+        "count": 19,
+        "correct": 0.9473684210526315
+      },
+      "numeric_reasoning": {
+        "count": 7,
+        "correct": 1.0
+      },
+      "ocr_extraction": {
+        "count": 13,
+        "correct": 1.0
+      },
+      "figure_grounding": {
+        "count": 8,
+        "correct": 0.625
+      },
+      "cross_document_compare": {
+        "count": 22,
+        "correct": 0.6818181818181818
+      },
+      "unanswerable": {
+        "count": 6,
+        "correct": 1.0
+      }
+    },
+    "by_source_type": {
+      "other": {
+        "count": 63,
+        "correct": 0.8095238095238095
+      },
+      "spreadsheet": {
+        "count": 31,
+        "correct": 0.8709677419354839
+      },
+      "pdf_table": {
+        "count": 6,
+        "correct": 0.8333333333333334
+      }
+    },
+    "failures": {
+      "wrong_answer": 11,
+      "evidence_missed": 5,
+      "correct_without_evidence": 8,
+      "wrong_route": 1
+    }
+  },
+  "per_question": [
+    {
+      "qa_id": "ns_fact_1",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Northstar Industries' standard working week is **37.5 hours**, with core collaboration hours of 10:00 to 16:00 local office time, Monday to Friday, unless a customer-support rota or manager-approved schedule states otherwise [[cite:kb:bf10604d-b6e0-56f5-b94e-28f024e0be8e]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_fact_2",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Full-time Northstar employees receive **25 days of annual leave**, excluding public holidays applicable to their work location [[cite:kb:e6d142a5-a740-5dba-834b-c38826830ccd]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_fact_3",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "The probation period for a new Northstar employee is **three months**. The Company Handbook 2026 states that the first three months of employment are a probation period, after which eligibility for remote-work patterns and some role-specific benefits begins [[cite:kb:bf10604d-b6e0-56f5-b94e-28f024e0be8e]]. This is consistent with the Remote Work Policy, which notes employees become eligible for remote working after probation, normally after three months of tenure [[cite:kb:26208351-1600-55e5-9498-83ab6b5d74bd]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_fact_4",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Under Northstar's Travel and Expense Policy, the standard domestic hotel cap is **£150 per night** [[cite:kb:eb10d85d-1c44-53a9-98a0-dcc374fc99ec]].\n\nNote that a higher cap of £280 per night applies for domestic travel to London, Dublin or Warsaw [[cite:kb:eb10d85d-1c44-53a9-98a0-dcc374fc99ec]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_fact_5",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Under the current 2026 Information Security Policy, multi-factor authentication is mandatory for all systems that handle **customer data, production access, finance records, or employee records** [[cite:kb:305912cd-e7c4-50b8-9635-9a62b806760c]].\n\n(This is a notable expansion from the 2025 policy, which only required MFA for remote administrative access to production infrastructure and merely recommended it elsewhere [[cite:kb:bef02f3f-9b1a-56fb-bffa-9c1f753723d4]].)",
+      "status": "answered",
+      "correct": false,
+      "failure": "wrong_answer"
+    },
+    {
+      "qa_id": "ns_fact_6",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": false,
+      "final_answer": "No. Nova cannot be purchased as a standalone product — it requires an active Atlas subscription. Multiple sources confirm this:\n\n- The Nova product manual states that Nova \"requires an active Atlas subscription. Nova is not sold standalone\" [[cite:kb:2f70a914-1d57-558c-97ce-21ddc34c3137]].\n- The Atlas–Nova integration note describes Nova as \"a mobile companion application for Atlas customers and is not sold or operated as a standalone product\" [[cite:kb:db718b4a-e18a-5577-86fc-5606f09ea35b]], with no standalone backend or billing [[cite:kb:993ba472-419e-51c8-843c-f126da1a5cab]].\n- The Annual Strategy 2026 deck likewise lists Nova as requiring an active Atlas subscription and not sold standalone [[cite:kb:1c71bbd2-848e-5d9d-a1e1-4b434c7f60f5]].\n\nIn practice, Nova users must be invited by an Atlas administrator and sign in with the shared Atlas account identity [[cite:kb:d20abb7d-0f81-51ad-97af-dffe878085d5]], and support tickets are logged under the customer's Atlas account even when reported from Nova [[cite:kb:13da168c-32c9-5aa7-9065-cc1ff86a5265]].",
+      "status": "answered",
+      "correct": false,
+      "failure": "evidence_missed"
+    },
+    {
+      "qa_id": "ns_sql_1",
+      "question_type": "table_lookup",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "The annual salary range for a Senior IT employee at Northstar Industries is **£49,600 – £62,000**.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_sql_2",
+      "question_type": "table_lookup",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "According to the customer records, Krakow Freight Solutions signed up on **14 April 2026**.",
+      "status": "answered",
+      "correct": false,
+      "failure": "wrong_answer"
+    },
+    {
+      "qa_id": "ns_sql_3",
+      "question_type": "table_lookup",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "According to the Employee Directory, **60 employees** work in Northstar's IT department.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_sql_4",
+      "question_type": "table_lookup",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": false,
+      "final_answer": "Baltic Line Logistics is classified as an **Enterprise** customer segment.",
+      "status": "answered",
+      "correct": true,
+      "failure": "correct_without_evidence"
+    },
+    {
+      "qa_id": "ns_sql_5",
+      "question_type": "table_lookup",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "A Lead-level Management employee at Northstar has an annual salary range of **£85,500 to £104,500**.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_agg_1",
+      "question_type": "numeric_reasoning",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Northstar's total revenue across all regions in Q2 2026 was **£2,050,000**.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_agg_2",
+      "question_type": "table_lookup",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Poland's quarter-on-quarter revenue growth from Q1 to Q2 2026 was **+48.3%**.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_agg_3",
+      "question_type": "numeric_reasoning",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Northstar's total gross margin in Q1 2026, computed from the sales transaction data, was **£1,051,231.00**.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_ocr_1",
+      "question_type": "ocr_extraction",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "The total amount due on invoice INV-2026-0417 is **£128,000.00** [[cite:kb:d47d866b-46b2-5a2b-9f50-e8dc12a1b6e8]].\n\nAdditional details from the invoice:\n- **VAT:** 0% (reverse charge, EU B2B transaction) — £0.00 [[cite:kb:d47d866b-46b2-5a2b-9f50-e8dc12a1b6e8]]\n- **Invoice date:** 14 April 2026 [[cite:kb:e2f1714a-1275-597f-b4c7-c41f1dc2d2cd]]\n- **Due date:** 14 May 2026, with payment terms of 30 days net [[cite:kb:e2f1714a-1275-597f-b4c7-c41f1dc2d2cd]] [[cite:kb:d47d866b-46b2-5a2b-9f50-e8dc12a1b6e8]]",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_ocr_2",
+      "question_type": "ocr_extraction",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Invoice INV-2026-0417 is billed to **Baltic Line Logistics**, located in Warsaw, Poland [[cite:kb:81f4eeac-3682-5233-b4b5-69332ede9c23]].\n\nThe invoice, issued by Northstar Industries Ltd on 14 April 2026 (due 14 May 2026), covers 40 seats of Atlas Enterprise (annual, per seat) at £3,000.00 each (£120,000.00) plus 40 seats of the Nova Add-on (annual, per seat) at £200.00 each (£8,000.00) [[cite:kb:81f4eeac-3682-5233-b4b5-69332ede9c23]] [[cite:kb:e2f1714a-1275-597f-b4c7-c41f1dc2d2cd]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_ocr_3",
+      "question_type": "ocr_extraction",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "The total value of purchase order PO-2026-0212 is **£12,300.00 (GBP)** [[cite:kb:4c8fbdbe-216d-5680-a236-1b77ae2020a2]].\n\nThis breaks down as:\n- 12 laptops (standard config) at £850.00 each = £10,200.00\n- 12 × 24-inch monitors at £140.00 each = £1,680.00\n- 12 USB headsets at £35.00 each = £420.00\n\nThe order was dated 21 February 2026, requested by the IT Department for the Warsaw regional sales team expansion [[cite:kb:0990a63a-7f67-5362-9282-5b4acf311696]] [[cite:kb:4c8fbdbe-216d-5680-a236-1b77ae2020a2]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_ocr_4",
+      "question_type": "ocr_extraction",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": false,
+      "final_answer": "Delivery note DN-2026-0891 was issued by **Warsaw IT Supplies Sp. z o.o.** (Warsaw, Poland), dated 6 March 2026, and it references purchase order **PO-2026-0212** [[cite:kb:27f22aad-b458-5f0e-8005-d43efd858821]]. That purchase order was placed by Northstar Industries with Warsaw IT Supplies for 12 laptops, 12 24-inch monitors, and 12 USB headsets, totaling GBP 12,300.00 [[cite:kb:4c8fbdbe-216d-5680-a236-1b77ae2020a2]].",
+      "status": "answered",
+      "correct": true,
+      "failure": "correct_without_evidence"
+    },
+    {
+      "qa_id": "ns_ocr_5",
+      "question_type": "ocr_extraction",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "According to Delivery Note DN-2026-0891 (issued 6 March 2026 against PO-2026-0212), **12 USB headsets** were delivered [[cite:kb:22f932c2-86f0-531b-94bc-a0957c2653b1]]. This matches the quantity of 12 USB headsets ordered on the corresponding purchase order [[cite:kb:4c8fbdbe-216d-5680-a236-1b77ae2020a2]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_multimodal_1",
+      "question_type": "figure_grounding",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Atlas generated exactly **£1,983,245** in Q2 2026 revenue, representing 96.7% of the £2,050,000 total product revenue [[cite:kb:02bbf70d-32f2-5139-b4b1-d9450f8bd8f1]].",
+      "status": "answered",
+      "correct": false,
+      "failure": "wrong_answer"
+    },
+    {
+      "qa_id": "ns_multimodal_2",
+      "question_type": "figure_grounding",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "According to the Q2 2026 product revenue mix chart, Nova's exact revenue figure was **£66,755**, representing a 3.3% share of the total £2,050,000 Q2 product revenue [[cite:kb:02bbf70d-32f2-5139-b4b1-d9450f8bd8f1]] [[cite:kb:f3316e04-0bd3-5daa-b6d5-34e67b847fa3]].",
+      "status": "answered",
+      "correct": false,
+      "failure": "wrong_answer"
+    },
+    {
+      "qa_id": "ns_multimodal_3",
+      "question_type": "figure_grounding",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "According to the Customer Segment Mix (Q2 2026) pie chart:\n\n- **Largest segment: SMB** — occupying roughly 55–60% of the customer base [[cite:kb:ec3703d1-0bae-58f1-b890-85c2f2b3c4fc]]\n- **Smallest segment: Enterprise** — occupying roughly 10–15% of the customer base [[cite:kb:ec3703d1-0bae-58f1-b890-85c2f2b3c4fc]]\n\nIn between is Mid-Market at approximately 25–30%. The document notes that the customer base skews toward smaller accounts, while Enterprise accounts contribute disproportionately more revenue per customer than their share of the customer base would suggest [[cite:kb:ec3703d1-0bae-58f1-b890-85c2f2b3c4fc]].",
+      "status": "answered",
+      "correct": false,
+      "failure": "wrong_answer"
+    },
+    {
+      "qa_id": "ns_crossdoc_1",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Here's what changed in the remote-work allowance between the 2025 and 2026 policies:\n\n**1. Weekly allowance increased: 2 days → 3 days**\n- 2025: Eligible employees could work remotely up to **two days per week** [[cite:kb:7d1bc25a-b2df-5af4-8b87-4d944f9c7c98]]\n- 2026: The normal allowance is up to **three remote-working days per week** [[cite:kb:26208351-1600-55e5-9498-83ab6b5d74bd]]\n\n**2. Approval process simplified: per-instance approval → standing pattern**\n- 2025: Manager approval was required for **each remote-working instance**, requested before the day was taken via email, calendar comment or the HR-approved team tracker [[cite:kb:7d1bc25a-b2df-5af4-8b87-4d944f9c7c98]] [[cite:kb:6090dd0f-b09c-5eb9-bbbd-9294977737fe]]\n- 2026: Effective 1 January 2026, employees may agree a **standing remote-work pattern** with their manager once, recorded in the team calendar or HR tracker, instead of requesting approval for each individual day [[cite:kb:9830755b-f8a2-542d-b3bf-33c6aba6a0f1]] [[cite:kb:26208351-1600-55e5-9498-83ab6b5d74bd]]\n\n**What stayed the same:**\n- Probation requirement: eligibility still begins after the three-month probation period in both versions [[cite:kb:7d1bc25a-b2df-5af4-8b87-4d944f9c7c98]] [[cite:kb:26208351-1600-55e5-9498-83ab6b5d74bd]]\n- Managers can still require office attendance for key activities (in 2026: customer workshops, quarterly planning, training, audits or team events) [[cite:kb:26208351-1600-55e5-9498-83ab6b5d74bd]]\n- Security, availability and conduct expectations are unchanged — employees must remain reachable during core hours 10:00–16:00 [[cite:kb:9f65ba06-b356-5e92-be86-1a2550800073]]",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_crossdoc_2",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Yes. The 2026 policy replaced the per-instance approval requirement with a one-time standing agreement.\n\n- **2025 policy:** Manager approval was required for each remote-working instance [[cite:kb:7d1bc25a-b2df-5af4-8b87-4d944f9c7c98]], and employees had to request approval from their line manager before each remote day was taken (via email, calendar comment, or the HR-approved team tracker) [[cite:kb:6090dd0f-b09c-5eb9-bbbd-9294977737fe]].\n- **2026 policy:** Effective 1 January 2026, employees may agree a standing remote-work pattern with their manager *instead of* requesting approval for each individual remote day [[cite:kb:9830755b-f8a2-542d-b3bf-33c6aba6a0f1]]. The standing pattern must be agreed once with the manager and recorded in the team calendar or HR tracker [[cite:kb:26208351-1600-55e5-9498-83ab6b5d74bd]].\n\nNote that manager involvement hasn't disappeared entirely — it's just no longer needed per instance. Managers still retain the right to require office attendance for specific occasions such as customer workshops, quarterly planning, training, audits, or team events [[cite:kb:26208351-1600-55e5-9498-83ab6b5d74bd]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_crossdoc_3",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "The rotation requirement tightened significantly between the two policies:\n\n- **2025 policy:** Passwords had to be changed at least every **180 days** (with a minimum of 8 characters) [[cite:kb:bef02f3f-9b1a-56fb-bffa-9c1f753723d4]].\n- **2026 policy:** Passwords must be rotated every **90 days**, or immediately after a suspected compromise (with a minimum of 12 characters) [[cite:kb:305912cd-e7c4-50b8-9635-9a62b806760c]].\n\nSo the rotation interval was halved from 180 to 90 days, and a new requirement was added to change passwords immediately after any suspected compromise.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_crossdoc_4",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "No — the MFA requirements differ significantly between the two policies.\n\n**2025 Information Security Policy:** Multi-factor authentication was required only for **remote administrative access to production infrastructure**. For all other business systems, MFA was merely *recommended, but not mandatory* [[cite:kb:bef02f3f-9b1a-56fb-bffa-9c1f753723d4]].\n\n**2026 Information Security Policy:** MFA is now **required for all systems** that handle customer data, production access, finance records, or employee records [[cite:kb:305912cd-e7c4-50b8-9635-9a62b806760c]]. Additionally, all data classified as **Restricted** (e.g., customer data, salary data, credentials, production logs) must be accessed with MFA as part of its highest-protection handling requirements [[cite:kb:8ce4489a-044e-535e-96ba-4d09d91f225f]].\n\nIn short, the 2026 policy greatly expanded MFA from a narrow, admin-only requirement to a broad mandate covering most sensitive systems, whereas the 2025 policy left MFA optional for most business systems.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_crosssource_1",
+      "question_type": "cross_document_compare",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": false,
+      "final_answer": "**Poland** had the highest revenue growth from Q1 to Q2 2026, rising from £290,000 to £430,000 — a **+48.3% quarter-over-quarter increase**. For comparison, Ireland grew +9.3% (£430K → £470K), the UK +2.9% (£1.05M → £1.08M), and Other EU declined −12.5% (£80K → £70K) [[cite:kb:24430376-c83e-55b1-8a99-e3ed50216b7e]].\n\nAccording to the Q2 2026 Business Review, Poland's standout growth was driven by **a Warsaw sales-team hire and two enterprise logistics contracts closed during the quarter** [[cite:kb:11d0325d-bdf2-58cd-afdd-4a62fc918f5f]]. The review's regional commentary similarly notes Poland's growth followed \"a Warsaw sales hire and two enterprise logistics contracts\" [[cite:kb:24430376-c83e-55b1-8a99-e3ed50216b7e]].",
+      "status": "answered",
+      "correct": true,
+      "failure": "correct_without_evidence"
+    },
+    {
+      "qa_id": "ns_crosssource_2",
+      "question_type": "cross_document_compare",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": false,
+      "evidence_found": false,
+      "final_answer": "The two customers matching that description are:\n\n1. **Baltic Line Logistics** (CUST-0036) — signed up 8 April 2026\n2. **Krakow Freight Solutions** (CUST-0035) — signed up 14 April 2026\n\nBoth are Enterprise-segment customers in the Poland region with signup dates falling within Q2 2026 (April–June), consistent with the two new enterprise logistics contracts referenced in the Q2 Business Review.",
+      "status": "answered",
+      "correct": false,
+      "failure": "wrong_route"
+    },
+    {
+      "qa_id": "ns_crosssource_3",
+      "question_type": "cross_document_compare",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": false,
+      "final_answer": "According to the Annual Strategy 2026 deck, Poland's Q2 2026 revenue was **£430,000** (shown as \"Poland | £430K Q2\" and in the H1 2026 Financial Snapshot table) [[cite:kb:1c71bbd2-848e-5d9d-a1e1-4b434c7f60f5]].\n\nThis **matches** Sales_2026.xlsx, where the Summary table also reports Poland's Q2 2026 revenue as **430,000**.",
+      "status": "answered",
+      "correct": true,
+      "failure": "correct_without_evidence"
+    },
+    {
+      "qa_id": "ns_perm_allow_1",
+      "question_type": "table_lookup",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "A Senior HR employee at Northstar Industries has a 2026 salary band of **£41,800 – £51,200**.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_perm_allow_2",
+      "question_type": "table_lookup",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Krakow Freight Solutions is classified as an **Enterprise** customer segment.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_perm_allow_3",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "According to the FY2026 priorities in the Annual Strategy 2026 management deck, the plan is to **\"Grow Nova adoption\"** — specifically, to **expand mobile usage inside existing Atlas customers as a product-led support channel** [[cite:kb:999cf645-7512-50e4-9845-8218a3dc6086]].\n\nThis is consistent with the Q2 2026 Business Review, where management stated that for Q3 they will focus on **continuing Nova adoption within existing Atlas accounts** [[cite:kb:e0b557d1-b6c8-5b6d-869e-f01c6922a88b]]. In other words, Nova adoption is framed as deepening mobile usage among current Atlas customers rather than selling Nova as a standalone product — Nova remains an attached mobile product requiring an active Atlas subscription [[cite:kb:1c71bbd2-848e-5d9d-a1e1-4b434c7f60f5]].",
+      "status": "answered",
+      "correct": false,
+      "failure": "wrong_answer"
+    },
+    {
+      "qa_id": "ns_refusal_1",
+      "question_type": "unanswerable",
+      "source_type": "other",
+      "answerable": false,
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "I could not find this in the indexed documents.",
+      "status": "abstained",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_refusal_2",
+      "question_type": "unanswerable",
+      "source_type": "other",
+      "answerable": false,
+      "tools_called": [
+        "search_knowledge_base",
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "I could not find this in the indexed documents.",
+      "status": "abstained",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_refusal_3",
+      "question_type": "unanswerable",
+      "source_type": "other",
+      "answerable": false,
+      "tools_called": [
+        "search_knowledge_base",
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "I could not find this in the indexed documents.",
+      "status": "abstained",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_fact_7",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "A standard Atlas onboarding takes **two weeks** [[cite:kb:e5a8404d-1849-500d-bf74-6c974e5be327]].\n\nIt's structured as follows:\n- **Week 1:** Tenant setup, administrator training, data import checks, and initial user roles\n- **Week 2:** Workflow configuration, reporting templates, support handover, and go-live readiness",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_fact_8",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Nova, the mobile companion app for Atlas, was launched in **2023** [[cite:kb:3058f031-dd44-5c82-a46d-41ef69a3ced5]] [[cite:kb:1c71bbd2-848e-5d9d-a1e1-4b434c7f60f5]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_fact_9",
+      "question_type": "single_doc_factoid",
+      "source_type": "pdf_table",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Nova (v2.1) supports **iOS 15 or later** and **Android 11 or later** [[cite:kb:2f70a914-1d57-558c-97ce-21ddc34c3137]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_fact_10",
+      "question_type": "single_doc_factoid",
+      "source_type": "pdf_table",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "According to the Company Handbook 2026, **90 people** work in Northstar's Sales function [[cite:kb:54b953c9-4205-5ed8-a483-19eb1ad633a0]]. This is also reflected in the handbook's employee summary graphic, which shows 240 total employees broken down as \"90 Sales • 60 IT • 35 Finance\" [[cite:kb:2bf95675-e92f-5bc0-ac35-88493740bf25]]. The Sales team's responsibilities include account management, new business, renewals and partner coordination across the UK, Ireland and Poland [[cite:kb:54b953c9-4205-5ed8-a483-19eb1ad633a0]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_fact_12",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Northstar's core collaboration hours are **10:00 to 16:00 local office time, Monday to Friday**, unless a customer-support rota or manager-approved schedule states otherwise [[cite:kb:bf10604d-b6e0-56f5-b94e-28f024e0be8e]]. This applies regardless of remote work arrangements — employees must remain reachable during core hours 10:00–16:00 even when working remotely [[cite:kb:9f65ba06-b356-5e92-be86-1a2550800073]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_fact_13",
+      "question_type": "single_doc_factoid",
+      "source_type": "pdf_table",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Under Atlas standard support, the response target for critical issues is **4 hours** (with non-critical issues targeted for the next business day). Standard support availability is 08:00–18:00 UK time on weekdays [[cite:kb:75eeedce-e0af-5b03-b2a7-1564cfd50f45]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_fact_14",
+      "question_type": "single_doc_factoid",
+      "source_type": "pdf_table",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "No — Nova cannot be purchased standalone. It requires an active Atlas subscription and is explicitly not sold as a standalone product [[cite:kb:2f70a914-1d57-558c-97ce-21ddc34c3137]].\n\nSupporting details:\n\n- Nova is a mobile companion application for Atlas, not an independent product; it is \"not sold or operated as a standalone product\" [[cite:kb:db718b4a-e18a-5577-86fc-5606f09ea35b]].\n- The company's strategy materials confirm the same: Nova \"requires an active Atlas subscription; not sold standalone\" [[cite:kb:1c71bbd2-848e-5d9d-a1e1-4b434c7f60f5]].\n- Nova has no separate billing workflow or operational backend — it authenticates against the same organisation account and role model used in Atlas, and users must be invited by an Atlas administrator [[cite:kb:68e82380-77a1-5988-a6d8-4f36d5df0a6a]] [[cite:kb:2f70a914-1d57-558c-97ce-21ddc34c3137]].\n\nIn short, Nova is an add-on that extends Atlas usage rather than operating as a separate product line [[cite:kb:bed70bb0-82bf-5387-b59f-64d73e21a4a2]].",
+      "status": "answered",
+      "correct": false,
+      "failure": "wrong_answer"
+    },
+    {
+      "qa_id": "ns_fact_15",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Northstar Industries is headquartered in **Manchester, United Kingdom** [[cite:kb:2bf95675-e92f-5bc0-ac35-88493740bf25]]. The company also has offices in Dublin and Warsaw [[cite:kb:1c71bbd2-848e-5d9d-a1e1-4b434c7f60f5]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_fact_16",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Northstar's probation period for new employees is **three months** — the first three months of employment are a probation period, after which eligibility for remote-work patterns and some role-specific benefits begins [[cite:kb:bf10604d-b6e0-56f5-b94e-28f024e0be8e]]. This is consistent with the Remote Work Policy 2026, which notes employees become eligible for remote working after probation, normally after three months of tenure [[cite:kb:26208351-1600-55e5-9498-83ab6b5d74bd]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_sql_6",
+      "question_type": "table_lookup",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Northstar's forecast revenue for the UK in Q1 2027 is **£1,112,400**.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_sql_7",
+      "question_type": "table_lookup",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Customer CUST-0001 (Thames Valley Freight) uses **Atlas + Nova** as their primary product.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_sql_8",
+      "question_type": "table_lookup",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "According to the Employee Directory, **39** Northstar employees are based in the Warsaw office.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_sql_9",
+      "question_type": "table_lookup",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Employee EMP-0002's job title is **Junior Sales Associate**.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_sql_10",
+      "question_type": "table_lookup",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "A Mid-level Finance employee at Northstar Industries has an annual salary range of **£37,500 to £47,500** per the 2026 salary bands.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_sql_11",
+      "question_type": "table_lookup",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Leeds Logistics (CUST-0002) is classified as **SMB** (small and medium-sized business).",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_sql_12",
+      "question_type": "table_lookup",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "In order SO-2026-0099, Cork Trading Ltd purchased the **Nova Add-on**.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_sql_13",
+      "question_type": "table_lookup",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Northstar's forecast revenue for Poland in Q4 2027 is **£676,613.32**.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_agg_4",
+      "question_type": "numeric_reasoning",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": false,
+      "final_answer": "Northstar's total 2026 sales revenue from SMB-segment customers was **£2,939,941.73**, computed by summing the sales transaction data for orders whose customers are classified in the SMB market segment.",
+      "status": "answered",
+      "correct": true,
+      "failure": "correct_without_evidence"
+    },
+    {
+      "qa_id": "ns_agg_5",
+      "question_type": "numeric_reasoning",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "According to the sales transaction data, Northstar sold a total of **2,326 units** across all 2026 sales orders.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_agg_6",
+      "question_type": "numeric_reasoning",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "The highest-revenue 2026 sales order was **SO-2026-0075** from Midlands Transport, generating **£114,471.83**.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_agg_7",
+      "question_type": "numeric_reasoning",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "According to the sales transaction data, there were **115** total 2026 sales orders made to SMB-segment customers. This was determined by matching the 2026 sales order records against the customer master data and counting orders where the customer's market segment is SMB.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_agg_8",
+      "question_type": "numeric_reasoning",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": false,
+      "final_answer": "Northstar's total 2026 sales revenue from the Add-on product category (e.g., Nova Add-on), computed from the sales transaction data, was **£93,531.87**.",
+      "status": "answered",
+      "correct": true,
+      "failure": "correct_without_evidence"
+    },
+    {
+      "qa_id": "ns_ocr_6",
+      "question_type": "ocr_extraction",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "The unit price of Atlas Enterprise (annual, per seat) on invoice INV-2026-0417 is **£3,000.00** per seat, for a quantity of 40 seats (line total £120,000.00) [[cite:kb:81f4eeac-3682-5233-b4b5-69332ede9c23]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_ocr_7",
+      "question_type": "ocr_extraction",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "The due date for invoice INV-2026-0417 is **14 May 2026** [[cite:kb:e2f1714a-1275-597f-b4c7-c41f1dc2d2cd]].\n\nThis is consistent with the invoice's payment terms of \"30 days net\" from the invoice date of 14 April 2026 [[cite:kb:d47d866b-46b2-5a2b-9f50-e8dc12a1b6e8]], and a handwritten note on the invoice also reminds to \"Pay by 14/05\" [[cite:kb:c742aaf9-4aff-50ca-bbf9-990c5b63ce6b]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_ocr_8",
+      "question_type": "ocr_extraction",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "According to Delivery Note DN-2026-0891 (dated 6 March 2026, referencing PO-2026-0212), **12** 24-inch monitors were delivered, and they were checked as received in good condition by the IT Department in Warsaw [[cite:kb:22f932c2-86f0-531b-94bc-a0957c2653b1]] [[cite:kb:27f22aad-b458-5f0e-8005-d43efd858821]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_ocr_9",
+      "question_type": "ocr_extraction",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "The unit price per laptop on purchase order PO-2026-0212 is **850.00** (GBP) for the \"Laptop, standard config\" line item, with a quantity of 12 laptops totaling 10,200.00 [[cite:kb:4c8fbdbe-216d-5680-a236-1b77ae2020a2]].\n\nWorth noting: the scanned PO contains a handwritten annotation reading \"please check unit prices\" [[cite:kb:e2554a67-e40f-5eaf-ac37-3113cc6b504a]], so the listed price may warrant verification.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_ocr_10",
+      "question_type": "ocr_extraction",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "The PO date of purchase order PO-2026-0212 is **21 February 2026** [[cite:kb:0990a63a-7f67-5362-9282-5b4acf311696]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_ocr_11",
+      "question_type": "ocr_extraction",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "The delivery date recorded on delivery note DN-2026-0891 is **6 March 2026** [[cite:kb:27f22aad-b458-5f0e-8005-d43efd858821]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_ocr_12",
+      "question_type": "ocr_extraction",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "On invoice INV-2026-0417, **40 seats** of the Nova Add-on (annual, per seat) were invoiced at a unit price of **£200.00**, for a line total of £8,000.00 [[cite:kb:81f4eeac-3682-5233-b4b5-69332ede9c23]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_ocr_13",
+      "question_type": "ocr_extraction",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Purchase order PO-2026-0212 is addressed to **Warsaw IT Supplies Sp. z o.o.** in Warsaw, Poland [[cite:kb:4c8fbdbe-216d-5680-a236-1b77ae2020a2]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_multimodal_4",
+      "question_type": "figure_grounding",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "According to the H1 2026 Financial Snapshot bar graph in the Annual Strategy 2026 deck, **Other EU** had the lowest revenue — £80,000 in Q1 2026 and £70,000 in Q2 2026, well below the UK (£1.05M/£1.08M), Ireland (£430K/£470K), and Poland (£290K/£430K) [[cite:kb:1c71bbd2-848e-5d9d-a1e1-4b434c7f60f5]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_multimodal_5",
+      "question_type": "figure_grounding",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "According to the Q2 2026 Product Revenue Mix report, Nova's revenue share is expected to remain smaller than Atlas's because **Nova extends Atlas usage rather than operating as a separate product line** [[cite:kb:bed70bb0-82bf-5387-b59f-64d73e21a4a2]].\n\nThe report explains that Q2 2026 revenue was concentrated in Atlas (£1,983,245, or 96.7% of the £2,050,000 total), reflecting its position as the core standalone platform, while Nova (£66,755, or 3.3%) is a **companion application that requires an active Atlas subscription and is not sold standalone** [[cite:kb:68ba27c6-c187-594e-afa7-c3ec38f179ff]] [[cite:kb:02bbf70d-32f2-5139-b4b1-d9450f8bd8f1]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_multimodal_6",
+      "question_type": "figure_grounding",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "According to the Annual Strategy 2026 deck, the Atlas 4.3 route optimisation feature adds **improved route planning and dispatch sequencing**. It is listed as a committed near-term roadmap item scheduled for **Q3 2026**, alongside reporting enhancements (Q4 2026) and Nova 2.2 offline mode (Q1 2027) [[cite:kb:999cf645-7512-50e4-9845-8218a3dc6086]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_multimodal_7",
+      "question_type": "figure_grounding",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "In the Annual Strategy 2026 deck, \"Reporting enhancements\" is actually listed on the **Product Roadmap** slide rather than the FY2026 priorities slide. It includes **\"Expanded management exports and dashboard options\"** and is scheduled for **Q4 2026** [[cite:kb:999cf645-7512-50e4-9845-8218a3dc6086]].\n\nFor reference, the FY2026 priorities themselves are: (1) Warsaw sales team investment, (2) Grow Nova adoption, (3) Enterprise support tier, and (4) Security certification [[cite:kb:999cf645-7512-50e4-9845-8218a3dc6086]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_multimodal_8",
+      "question_type": "figure_grounding",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "According to the revenue-by-region bar graph in the Q2 2026 Regional Account Summary, the **UK** had the highest Q2 revenue, at approximately **£1,080,000** [[cite:kb:fa18c185-27a6-562c-97ca-f5d962b50ea0]].\n\nFor context, the other regions trailed well behind: Ireland (~£470,000), Poland (~£430,000), and Other EU (~£70,000) [[cite:kb:512dfc41-8683-5dcd-a474-ae45ecd499ac]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_crossdoc_5",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": false,
+      "final_answer": "According to the two Business Reviews, Northstar's total quarterly revenue **increased by £200,000 — from £1,850,000 in Q1 2026 to £2,050,000 in Q2 2026, a +10.8% quarter-over-quarter change**.\n\nDetails:\n- **Q1 2026 (quarter ended 31 March 2026):** Total revenue of £1,850,000, comprising UK £1,050,000 (56.8%), Ireland £430,000 (23.2%), Poland £290,000 (15.7%), and Other EU £80,000 (4.3%) [[cite:kb:7b302298-f4a9-54e4-972f-d4d00699b6e0]].\n- **Q2 2026 (quarter ended 30 June 2026):** Total revenue of £2,050,000, up +10.8% QoQ, which the review notes was \"overall growth ahead of H1 planning assumptions\" [[cite:kb:24430376-c83e-55b1-8a99-e3ed50216b7e]]. The Q2 review's summary card likewise highlights £2.05M Q2 revenue with 10.8% QoQ growth [[cite:kb:2ea9f0d9-b6a6-57af-a1f4-efb79ed65bb6]].\n\nThe growth was driven mainly by Poland (+48.3% QoQ, following a Warsaw sales hire and two enterprise logistics contracts), with Ireland up +9.3% and the UK up +2.9%, partially offset by Other EU declining −12.5% [[cite:kb:24430376-c83e-55b1-8a99-e3ed50216b7e]].",
+      "status": "answered",
+      "correct": true,
+      "failure": "correct_without_evidence"
+    },
+    {
+      "qa_id": "ns_crossdoc_6",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "No. Both documents agree that Nova is **not** an independent product and does **not** have its own backend — it is a companion app that depends entirely on Atlas.\n\n**From the Atlas-Nova Integration Diagram:**\n- Nova is described as \"a mobile companion application for Atlas customers and is not sold or operated as a standalone product\" [[cite:kb:db718b4a-e18a-5577-86fc-5606f09ea35b]]\n- \"Nova does not maintain a separate customer database, billing workflow or operational backend\" [[cite:kb:68e82380-77a1-5988-a6d8-4f36d5df0a6a]]\n- The diagram's Principles box explicitly states \"Shared account and roles\" and \"No standalone backend or billing\" [[cite:kb:993ba472-419e-51c8-843c-f126da1a5cab]]\n- Nova users authenticate against the same organisation account and role model used in Atlas, and it receives only a one-way, read-only sync of selected Atlas entities [[cite:kb:68e82380-77a1-5988-a6d8-4f36d5df0a6a]]\n\n**From the Nova product manual:**\n- Nova v2.1 is \"the mobile companion application for Atlas\" providing read-only visibility into selected Atlas information [[cite:kb:3058f031-dd44-5c82-a46d-41ef69a3ced5]]\n- It \"Requires an active Atlas subscription. Nova is not sold standalone\" [[cite:kb:2f70a914-1d57-558c-97ce-21ddc34c3137]]\n- \"Nova is a read-only companion. Inventory corrections, route updates, account changes and warehouse configuration changes must be made in Atlas by authorised users\" [[cite:kb:fa54089d-5004-59fa-acd1-1daa8c514511]]\n\nIn short, Nova operates as an attached, read-only mobile extension of Atlas — sharing Atlas's accounts, roles, security model and data — rather than as an independent product with its own backend.",
+      "status": "answered",
+      "correct": false,
+      "failure": "wrong_answer"
+    },
+    {
+      "qa_id": "ns_crossdoc_7",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": false,
+      "final_answer": "No. The 2026 Remote Work Policy does not relax the security requirements — it explicitly preserves them.\n\nKey evidence:\n\n- The Remote Work Policy 2026 states that \"Remote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00–16:00\" [[cite:kb:9f65ba06-b356-5e92-be86-1a2550800073]].\n- The Information Security Policy defines the minimum security requirements that apply to all employees, contractors, temporary staff, company-managed devices and internal systems, with all personnel responsible for protecting company information [[cite:kb:c8863744-10d6-55f0-ae2e-ca86ff887cd0]].\n- Those minimum requirements include controls such as passwords of at least 8 characters changed at least every 180 days, no password sharing or reuse, MFA required for remote administrative access to production infrastructure, and access rights based on job responsibilities [[cite:kb:bef02f3f-9b1a-56fb-bffa-9c1f753723d4]].\n\nWhat changed in 2026 is only the administrative arrangement for remote working — employees may agree a standing remote-work pattern with their manager (up to three days per week) instead of seeking approval for each individual remote day [[cite:kb:9830755b-f8a2-542d-b3bf-33c6aba6a0f1]] [[cite:kb:26208351-1600-55e5-9498-83ab6b5d74bd]]. Security obligations remain fully in force for remote employees.",
+      "status": "answered",
+      "correct": false,
+      "failure": "evidence_missed"
+    },
+    {
+      "qa_id": "ns_crossdoc_8",
+      "question_type": "cross_document_compare",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables",
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": false,
+      "final_answer": "Northstar's forecast UK revenue for Q1 2027 is **£1,112,400**, compared with actual UK revenue of **£1,050,000** in Q1 2026. That means the forecast is **£62,400 higher**, an increase of roughly **5.9%** year-over-year.",
+      "status": "answered",
+      "correct": false,
+      "failure": "evidence_missed"
+    },
+    {
+      "qa_id": "ns_crossdoc_9",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "According to the Information Security Policy, the Salary Bands 2026 spreadsheet is classified as **Restricted** because it contains **salary data**, and the policy states that \"customer data and salary data are always classified as Restricted\" [[cite:kb:49fc501e-518f-5c63-b777-3617c3e75324]].\n\nThe policy's classification table explicitly lists salary data as an example of Restricted information, which carries the highest access protection — requiring MFA, limited access, encryption in storage or transit, and approved transfer routes only [[cite:kb:8ce4489a-044e-535e-96ba-4d09d91f225f]].\n\nAdditionally, the policy prohibits copying salary data into personal storage, unapproved AI tools, unmanaged spreadsheets, or email attachments unless an approved secure transfer route is used [[cite:kb:49fc501e-518f-5c63-b777-3617c3e75324]].\n\n(Note: the older Information Security Policy 2025 classified salary data as \"Confidential,\" but the current 2026 policy elevates it to Restricted [[cite:kb:0f1191c5-edfc-5328-b2e9-1451c360019d]].)",
+      "status": "answered",
+      "correct": false,
+      "failure": "wrong_answer"
+    },
+    {
+      "qa_id": "ns_crossdoc_10",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Yes. The Company Handbook 2026's \"Related documents\" section explicitly lists the **Remote Work Policy 2026** (alongside the Information Security Policy and the Travel and Expense Policy) [[cite:kb:37df613a-ca98-51e8-a240-47b3cca4423d]]. This is the current policy, effective 1 January 2026 [[cite:kb:913f7712-1d62-5ec7-b116-786eb170a908]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_crosssource_4",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": false,
+      "final_answer": "**Other EU** had the biggest revenue decline from Q1 to Q2 2026 — falling from £80,000 to £70,000, a **-12.5%** quarter-over-quarter drop. It was the only region to decline; the others all grew (UK +2.9%, Ireland +9.3%, Poland +48.3%).\n\nAccording to the Regional Performance Review – H1 2026, the decline was attributed to **lower ad-hoc professional-services activity in Q2** within what management describes as a \"smaller non-core revenue base\" [[cite:kb:fbf92f2f-7891-533b-a474-ae45ecd499ac]].",
+      "status": "answered",
+      "correct": true,
+      "failure": "correct_without_evidence"
+    },
+    {
+      "qa_id": "ns_crosssource_5",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": false,
+      "final_answer": "**Atlas accounts for the larger share of Q2 2026 revenue.** Atlas generated £1,983,244.83 (96.7%) versus Nova's £66,755.17 (3.3%) of the £2,050,000 total [[cite:kb:442cc786-a3f2-51b0-a393-8c6090969959]].\n\n**How the Nova product manual describes Nova's relationship to Atlas:** The manual (Product Manual – Nova v2.1) describes Nova as the mobile companion application for Atlas, launched in 2023 and available for iOS and Android, providing field teams and operational managers with read-only visibility into selected Atlas information [[cite:kb:3058f031-dd44-5c82-a46d-41ef69a3ced5]]. It emphasizes that Nova is a read-only companion — inventory corrections, route updates, account changes and warehouse configuration changes must be made in Atlas by authorised users [[cite:kb:fa54089d-5004-59fa-acd1-1daa8c514511]].",
+      "status": "answered",
+      "correct": false,
+      "failure": "evidence_missed"
+    },
+    {
+      "qa_id": "ns_crosssource_6",
+      "question_type": "cross_document_compare",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": false,
+      "final_answer": "**SMB** contributed the most 2026 sales revenue according to the sales data.\n\nThe Customer Segment Mix (Q2 2026) pie chart describes SMB as the largest segment, occupying approximately **55–60%** of the pie (dark blue), ahead of Mid-Market (~25–30%, teal) and Enterprise (~10–15%, gray) [[cite:kb:ec3703d1-0bae-58f1-b890-85c2f2b3c4fc]]. Note that the chart breaks down the customer base by customer count rather than revenue — the document notes that SMB remains the largest segment by customer count, while Enterprise accounts contribute disproportionately more revenue per customer than their share of the customer base would suggest [[cite:kb:ec3703d1-0bae-58f1-b890-85c2f2b3c4fc]].",
+      "status": "answered",
+      "correct": false,
+      "failure": "evidence_missed"
+    },
+    {
+      "qa_id": "ns_crosssource_7",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Yes, both documents agree. The Annual Strategy 2026 deck lists Atlas as **Version 4.2** (launched 2021) [[cite:kb:1c71bbd2-848e-5d9d-a1e1-4b434c7f60f5]], and the Product Manual is titled \"Product Manual – Atlas v4.2\" [[cite:kb:e460e516-f33c-5e6e-ae3d-bbd09fe46185]], confirming the same version.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_perm_allow_4",
+      "question_type": "single_doc_factoid",
+      "source_type": "pdf_table",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "According to the Q2 2026 Regional Account Summary, Poland's largest Q2 account was **Vistula Freight Services Sp. z o.o.** [[cite:kb:512dfc41-8683-5dcd-a55a-b7ef60bee505]]",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_perm_allow_5",
+      "question_type": "table_lookup",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Northstar's forecast revenue for Ireland in Q3 2027 is **£528,686.08**.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_perm_allow_6",
+      "question_type": "table_lookup",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "There are 35 Finance department employees in the Employee Directory.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_perm_allow_7",
+      "question_type": "table_lookup",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "The revenue for sales order SO-2026-0116 (Dublin Trading Ltd) was **£35,789.46**.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_refusal_4",
+      "question_type": "unanswerable",
+      "source_type": "other",
+      "answerable": false,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "I could not find this in the indexed documents.",
+      "status": "abstained",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_refusal_5",
+      "question_type": "unanswerable",
+      "source_type": "other",
+      "answerable": false,
+      "tools_called": [
+        "search_knowledge_base",
+        "answer_from_tables",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "I could not find this in the indexed documents.",
+      "status": "abstained",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_refusal_6",
+      "question_type": "unanswerable",
+      "source_type": "other",
+      "answerable": false,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "I could not find this in the indexed documents.",
+      "status": "abstained",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_date_1",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "The current (2026) Remote Work Policy is effective **1 January 2026** [[cite:kb:913f7712-1d62-5ec7-b116-786eb170a908]] [[cite:kb:9f65ba06-b356-5e92-be86-1a2550800073]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_date_2",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "The **Remote Work Policy 2026** is currently in effect. It became effective on 1 January 2026 [[cite:kb:913f7712-1d62-5ec7-b116-786eb170a908]] [[cite:kb:9f65ba06-b356-5e92-be86-1a2550800073]], and under it employees may agree a standing remote-work pattern with their manager rather than seeking approval for each individual remote day [[cite:kb:9830755b-f8a2-542d-b3bf-33c6aba6a0f1]].\n\nThe Remote Work Policy 2025 is now an archived policy for the 2025 operating year, retained only for reference where employment records, manager approvals or HR queries relate to that year [[cite:kb:56f3b93a-a1a0-5bb8-8ede-04e40fd0067e]] [[cite:kb:ca31f1fa-81fe-510b-8add-80986afb06d4]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_date_3",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "The current Information Security Policy (document ID NS-SEC-2026-001, Version 1.0) has an effective/issue date of **1 January 2026 (2026-01-01)** [[cite:kb:49fc501e-518f-5c63-b777-3617c3e75324]].\n\nNote: There is also an older Information Security Policy 2025 in the knowledge base, but the 2026-dated policy is the current one in effect.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_date_4",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "No — the two policies use different classification schemes.\n\n**2025 Information Security Policy** uses **three levels**: Public, Internal, and Confidential [[cite:kb:0f1191c5-edfc-5328-b2e9-1451c360019d]]. Under that scheme, customer data, employee salary data, commercial agreements, credentials, and non-public financial information were classified as Confidential.\n\n**2026 Information Security Policy** uses **four levels**: Public, Internal, Confidential, and Restricted [[cite:kb:8ce4489a-044e-535e-96ba-4d09d91f225f]]. The new Restricted tier is the highest protection level, requiring MFA, limited access, encryption in storage or transit, and approved transfer routes only — and it now covers customer data, salary data, credentials, and production logs [[cite:kb:8ce4489a-044e-535e-96ba-4d09d91f225f]] [[cite:kb:49fc501e-518f-5c63-b777-3617c3e75324]].\n\nIn short, the 2026 policy added a \"Restricted\" level and moved customer and salary data (previously \"Confidential\" in 2025) into it.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_date_5",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "The **Q2 2026 Business Review** is the more recent of the two documents. Its effective/issue date is **15 July 2026** (document ID NS-FIN-2026-Q2, Version 1.0) [[cite:kb:e0b557d1-b6c8-5b6d-869e-f01c6922a88b]].\n\nFor comparison, the Q1 2026 Business Review has an effective/issue date of 15 April 2026 (NS-FIN-2026-Q1, Version 1.0) [[cite:kb:af86bcc8-33fc-56f1-bc73-8898ebc91b96]].",
+      "status": "answered",
+      "correct": false,
+      "failure": "wrong_answer"
+    },
+    {
+      "qa_id": "ns_date_6",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "The current (2026) Remote Work Policy is **Version 1.0**, effective 1 January 2026 (document reference NS-HR-2026-002) [[cite:kb:9f65ba06-b356-5e92-be86-1a2550800073]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_fact_17",
+      "question_type": "single_doc_factoid",
+      "source_type": "pdf_table",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Under Northstar's Travel and Expense Policy, the meal allowance for international travel is **£60 per day** [[cite:kb:eb10d85d-1c44-53a9-98a0-dcc374fc99ec]]. (For comparison, the domestic meal allowance is £45 per day.)",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_fact_18",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "Under Northstar's Travel and Expense Policy, expense claims should be submitted within **30 days** of the trip end date [[cite:kb:e9ac62ec-6cb3-5329-b53d-3463e2f84c63]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_fact_19",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "According to the Atlas-Nova Integration Diagram, Nova receives a **one-way, read-only sync** of selected Atlas entities — specifically inventory status, delivery progress, shipment exceptions, and driver check-in events [[cite:kb:68e82380-77a1-5988-a6d8-4f36d5df0a6a]]. In the diagram, this is shown as a \"one-way filtered sync\" from the Atlas API Layer (via \"read-only mobile access\") into Nova's \"Filtered mobile read model\" [[cite:kb:993ba472-419e-51c8-843c-f126da1a5cab]].\n\nAll write actions remain in Atlas; Nova can only display exception alerts and driver check-in status, and cannot change inventory, routes, or warehouse records [[cite:kb:68e82380-77a1-5988-a6d8-4f36d5df0a6a]].",
+      "status": "answered",
+      "correct": false,
+      "failure": "wrong_answer"
+    },
+    {
+      "qa_id": "ns_fact_20",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "According to the Regional Performance Review deck, Ireland's Q2 2026 revenue growth was driven by **healthy account expansion through retail-distribution customers**, with growth remaining steady at **9.3% quarter on quarter** [[cite:kb:fbf92f2f-7891-533b-a474-ae45ecd499ac]].\n\nIn context, Ireland's revenue rose from £430,000 in Q1 to £470,000 in Q2 2026, making it a stable contributor to the company's overall growth (in contrast to Poland, which was the standout growth region) [[cite:kb:fbf92f2f-7891-533b-a474-ae45ecd499ac]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_crossdoc_11",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "## Reconciliation: PO-2026-0212 vs DN-2026-0891\n\n**Documents matched:** Delivery Note DN-2026-0891 (6 March 2026) explicitly references PO-2026-0212 [[cite:kb:27f22aad-b458-5f0e-8005-d43efd858821]], and the PO is dated 21 February 2026 [[cite:kb:0990a63a-7f67-5362-9282-5b4acf311696]].\n\n### Line-by-line comparison\n\n| Item | Qty Ordered (PO) | Qty Delivered (DN) | Match? |\n|---|---|---|---|\n| Laptop, standard config | 12 @ £850.00 = £10,200.00 | 12 (\"all good\") | ✅ |\n| Monitor, 24-inch | 12 @ £140.00 = £1,680.00 | 12 (\"checked\") | ✅ |\n| Headset, USB | 12 @ £35.00 = £420.00 | 12 | ✅ |\n| **Total (GBP)** | **£12,300.00** | **£12,300.00** | ✅ |\n\n**Result: Yes — quantities and total match.** All three line quantities (12 each) delivered exactly as ordered [[cite:kb:4c8fbdbe-216d-5680-a236-1b77ae2020a2]] [[cite:kb:22f932c2-86f0-531b-94bc-a0957c2653b1]], and the £12,300.00 total on the delivery note matches the PO total (the delivery note's total is even hand-highlighted with an oval and underline) [[cite:kb:22f932c2-86f0-531b-94bc-a0957c2653b1]]. The PO's internal arithmetic is also consistent: 12×850 + 12×140 + 12×35 = 10,200 + 1,680 + 420 = 12,300.\n\n### Caveats worth noting\n\n1. **Handwritten flag on the PO:** There is a handwritten annotation on the purchase order — a circled \"18\" next to \"**please check unit prices**\" [[cite:kb:e2554a67-e40f-5eaf-ac37-3113cc6b504a]]. While the line math is internally consistent, this suggests someone wanted the unit prices verified against a price list or contract, which is not available in the indexed documents.\n2. **Delivery note doesn't itemize prices:** The delivery note records quantities and the total only, so unit prices cannot be independently cross-checked on that document — the total match is the only financial cross-check available.\n3. **Follow-up note on the delivery note:** A handwritten \"12\" (circled) with \"pls. call IT dept — 22 488 77 33\" appears on the delivery note [[cite:kb:8469b658-01d6-5a3c-85f4-89dc34fc8587]], suggesting a follow-up call was requested, though the goods themselves were \"received in good condition by: IT Department, Warsaw\" with signature on file [[cite:kb:22f932c2-86f0-531b-94bc-a0957c2653b1]].\n\n**Bottom line:** The delivery fully reconciles to the order on quantities and total (£12,300.00), but the \"please check unit prices\" annotation means you may want to confirm pricing against the supplier's agreed rate card before final sign-off.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_crossdoc_12",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "**No — the two documents are unrelated transactions.** Here's the evidence:\n\n**Invoice INV-2026-0417** is a *sales* invoice issued by Northstar Industries to its customer **Baltic Line Logistics** (Warsaw, Poland), dated 14 April 2026 [[cite:kb:e2f1714a-1275-597f-b4c7-c41f1dc2d2cd]]. It covers SaaS subscriptions — 40 Atlas Enterprise seats (£120,000) and 40 Nova Add-on seats (£8,000) [[cite:kb:81f4eeac-3682-5233-b4b5-69332ede9c23]] — with a total due of **£128,000.00** under an EU B2B reverse-charge arrangement [[cite:kb:d47d866b-46b2-5a2b-9f50-e8dc12a1b6e8]].\n\n**Purchase Order PO-2026-0212**, dated 21 February 2026 [[cite:kb:0990a63a-7f67-5362-9282-5b4acf311696]], is a *purchase* by Northstar Industries (Warsaw Office) **from its supplier Warsaw IT Supplies Sp. z o.o.** for IT hardware — 12 laptops, 12 monitors and 12 USB headsets — totalling **£12,300.00**, requested by the IT Department for the Warsaw sales team expansion [[cite:kb:4c8fbdbe-216d-5680-a236-1b77ae2020a2]].\n\nKey differences confirming they are not linked:\n- **Different counterparties**: the invoice is billed to Baltic Line Logistics (a customer), while the PO is with Warsaw IT Supplies (a supplier).\n- **Different subject matter**: software subscriptions vs. IT equipment.\n- **Different amounts and dates**: £128,000 (April 2026) vs. £12,300 (February 2026).\n- **No cross-reference**: the invoice contains no reference to PO-2026-0212. The only document that references that PO is Delivery Note DN-2026-0891 [[cite:kb:27f22aad-b458-5f0e-8005-d43efd858821]], which belongs to the PO/delivery chain, not to this invoice.",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_crossdoc_13",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "A new employee must wait **three months** — the length of the probation period — before becoming eligible for a standing remote-work pattern.\n\nBoth documents align on this:\n\n- The **Company Handbook 2026** states that the first three months of employment are a probation period, and eligibility for remote-work patterns begins after probation unless otherwise stated in the employment contract [[cite:kb:bf10604d-b6e0-56f5-b94e-28f024e0be8e]].\n- The **Remote Work Policy 2026** confirms that employees become eligible after probation, normally after three months of tenure [[cite:kb:26208351-1600-55e5-9498-83ab6b5d74bd]].\n\nOnce eligible, the employee can agree a standing remote-work pattern with their manager (recorded in the team calendar or HR tracker) instead of requesting approval for each individual remote day [[cite:kb:9830755b-f8a2-542d-b3bf-33c6aba6a0f1]], with a normal allowance of up to three remote-working days per week [[cite:kb:26208351-1600-55e5-9498-83ab6b5d74bd]].",
+      "status": "answered",
+      "correct": true,
+      "failure": null
+    }
+  ]
+}

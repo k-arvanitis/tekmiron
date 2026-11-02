@@ -1,0 +1,1257 @@
+/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/torch/cuda/__init__.py:228: UserWarning: CUDA initialization: The NVIDIA driver on your system is too old (found version 12060). Please update your GPU driver by downloading and installing a new version from the URL: http://www.nvidia.com/Download/index.aspx Alternatively, go to: https://pytorch.org to install a PyTorch version that has been compiled with your version of the CUDA driver. (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:119.)
+  return torch._C._cuda_getDeviceCount() > 0
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9675.39it/s]
+/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/qdrant_client/qdrant_remote.py:282: UserWarning: Qdrant client version 1.19.0 is incompatible with server version 1.17.0. Major versions should match and minor version difference must not exceed 1. Set check_compatibility=False to skip version check.
+  show_warning(
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 9096.41it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 75.48it/s]
+2026-10-16 11:56:20,551 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 150.73it/s]
+2026-10-16 11:56:20,565 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 11:56:21,648 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 122.06it/s]
+2026-10-16 11:56:22,684 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.18s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.57s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.81s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 146.63it/s]
+2026-10-16 11:56:26,333 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.00s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.46s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.70s/it]
+2026-10-16 11:56:30,422 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 11:56:42,614 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 121.65it/s]
+2026-10-16 11:56:45,017 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.27s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.56s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.81s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 124.17it/s]
+2026-10-16 11:56:48,669 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 132.71it/s]
+2026-10-16 11:56:48,684 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 11:56:49,284 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 140.85it/s]
+2026-10-16 11:56:50,542 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.10s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.44s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.69s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 144.54it/s]
+2026-10-16 11:56:53,949 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.21s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.57s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.82s/it]
+2026-10-16 11:56:58,301 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 11:56:59,952 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 109.59it/s]
+2026-10-16 11:57:01,492 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.17s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.56s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.81s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 141.29it/s]
+2026-10-16 11:57:05,125 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 156.08it/s]
+2026-10-16 11:57:05,138 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 11:57:05,705 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 141.27it/s]
+2026-10-16 11:57:07,446 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:02<00:02,  3.00s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.47s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.70s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 158.19it/s]
+2026-10-16 11:57:10,869 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:02<00:02,  2.98s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.47s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.70s/it]
+2026-10-16 11:57:14,966 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 11:57:17,103 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 110.64it/s]
+2026-10-16 11:57:20,180 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.18s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.64s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.87s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 79.59it/s]
+2026-10-16 11:57:23,948 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 127.01it/s]
+2026-10-16 11:57:23,964 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 11:57:24,771 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 130.99it/s]
+2026-10-16 11:57:28,010 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.28s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.63s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.88s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 150.94it/s]
+2026-10-16 11:57:31,790 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.13s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.60s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.83s/it]
+2026-10-16 11:57:36,510 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 11:57:40,166 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 99.37it/s]
+2026-10-16 11:57:42,669 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.00s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.51s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.73s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 179.96it/s]
+2026-10-16 11:57:46,156 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 160.56it/s]
+2026-10-16 11:57:46,170 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 11:57:46,824 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 135.50it/s]
+2026-10-16 11:57:47,929 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 11:57:49,246 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 11:57:54,182 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 11:57:56,129 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 11:57:58,016 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 148.41it/s]
+2026-10-16 11:57:58,412 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.23s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.54s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.79s/it]
+2026-10-16 11:58:02,721 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 137.04it/s]
+2026-10-16 11:58:23,671 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 156.84it/s]
+2026-10-16 11:58:23,686 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 11:58:24,476 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 146.60it/s]
+2026-10-16 11:58:25,966 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.04s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.46s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.70s/it]
+2026-10-16 11:58:30,122 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 134.85it/s]
+2026-10-16 11:58:31,823 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 181.20it/s]
+2026-10-16 11:58:31,836 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 11:58:32,417 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 151.64it/s]
+2026-10-16 11:58:34,572 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.39s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.66s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.92s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 147.37it/s]
+2026-10-16 11:58:38,440 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 11:58:39,048 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 11:58:40,719 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 105.41it/s]
+2026-10-16 11:58:46,077 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 130.59it/s]
+2026-10-16 11:58:46,091 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 11:58:46,686 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 123.28it/s]
+2026-10-16 11:58:48,735 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.26s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.58s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.84s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 135.72it/s]
+2026-10-16 11:58:52,429 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.31s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.61s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.87s/it]
+2026-10-16 11:58:57,324 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 11:58:58,660 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 115.11it/s]
+2026-10-16 11:59:00,719 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.44s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.69s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.95s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 86.40it/s]
+2026-10-16 11:59:04,646 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 129.12it/s]
+2026-10-16 11:59:04,661 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 11:59:05,239 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 139.92it/s]
+2026-10-16 11:59:06,168 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.16s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.51s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.76s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 147.94it/s]
+2026-10-16 11:59:09,705 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.20s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.60s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.84s/it]
+2026-10-16 11:59:14,138 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 11:59:18,610 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 100.09it/s]
+2026-10-16 11:59:20,870 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.18s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.68s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.91s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 120.73it/s]
+2026-10-16 11:59:24,705 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 137.39it/s]
+2026-10-16 11:59:24,719 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 11:59:25,373 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 141.87it/s]
+2026-10-16 11:59:26,657 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.18s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.49s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.75s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 155.08it/s]
+2026-10-16 11:59:30,171 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.06s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.46s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.70s/it]
+2026-10-16 11:59:34,506 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 102.56it/s]
+2026-10-16 11:59:34,703 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.25s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.65s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.89s/it]
+2026-10-16 11:59:39,257 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 11:59:43,071 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 107.51it/s]
+2026-10-16 11:59:46,075 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.34s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.67s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.92s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 72.02it/s]
+2026-10-16 11:59:49,943 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 145.20it/s]
+2026-10-16 11:59:49,957 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 11:59:50,622 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 109.70it/s]
+2026-10-16 11:59:53,978 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 11:59:54,934 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 11:59:57,852 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 11:59:59,796 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:00:01,978 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 116.41it/s]
+2026-10-16 12:00:09,405 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 123.16it/s]
+2026-10-16 12:00:09,421 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:00:10,105 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 148.69it/s]
+2026-10-16 12:00:11,670 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.13s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.54s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.77s/it]
+2026-10-16 12:00:15,885 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:00:19,946 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 111.76it/s]
+2026-10-16 12:00:23,299 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.18s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.55s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.80s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 156.45it/s]
+2026-10-16 12:00:26,910 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 165.31it/s]
+2026-10-16 12:00:26,922 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:00:27,522 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 107.38it/s]
+2026-10-16 12:00:28,514 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.26s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.59s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.84s/it]
+2026-10-16 12:00:32,847 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:00:34,970 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 130.53it/s]
+2026-10-16 12:00:37,309 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.18s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.56s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.81s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 179.49it/s]
+2026-10-16 12:00:40,941 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 193.77it/s]
+2026-10-16 12:00:40,952 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:00:41,611 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 151.18it/s]
+2026-10-16 12:00:43,374 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.16s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.44s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.70s/it]
+2026-10-16 12:00:47,498 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 140.66it/s]
+2026-10-16 12:00:50,436 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.17s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.48s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.74s/it]
+2026-10-16 12:00:54,791 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 139.25it/s]
+2026-10-16 12:00:55,739 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.09s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.51s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.74s/it]
+2026-10-16 12:01:00,296 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 131.79it/s]
+2026-10-16 12:01:15,522 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.23s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.57s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.82s/it]
+2026-10-16 12:01:20,259 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 127.17it/s]
+2026-10-16 12:01:22,242 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 163.04it/s]
+2026-10-16 12:01:22,256 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:01:22,932 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 145.44it/s]
+2026-10-16 12:01:25,825 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.05s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.51s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.74s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 147.62it/s]
+2026-10-16 12:01:29,326 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:01:30,886 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:01:32,326 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:02:08,605 WARNING ai_learning_project.agent: Empty model reply, retrying
+2026-10-16 12:02:09,415 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 138.51it/s]
+2026-10-16 12:02:26,951 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 161.33it/s]
+2026-10-16 12:02:26,964 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:02:27,546 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 147.87it/s]
+2026-10-16 12:02:33,000 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.17s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.51s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.76s/it]
+2026-10-16 12:02:37,221 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 140.16it/s]
+2026-10-16 12:02:42,640 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.04s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.39s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.64s/it]
+2026-10-16 12:02:46,947 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:03:27,598 WARNING ai_learning_project.agent: Empty model reply, retrying
+2026-10-16 12:03:28,391 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:04:07,519 WARNING ai_learning_project.agent: Empty model reply, retrying
+2026-10-16 12:04:08,300 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 127.92it/s]
+2026-10-16 12:04:09,436 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 156.59it/s]
+2026-10-16 12:04:09,448 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:04:10,249 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 133.05it/s]
+2026-10-16 12:04:10,939 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.25s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.58s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.83s/it]
+2026-10-16 12:04:15,312 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:04:16,534 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 114.37it/s]
+2026-10-16 12:04:19,050 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:02<00:02,  3.00s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.50s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.73s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 122.64it/s]
+2026-10-16 12:04:22,526 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 136.35it/s]
+2026-10-16 12:04:22,541 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:04:23,163 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 145.92it/s]
+2026-10-16 12:04:24,400 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.29s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.61s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.86s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 147.60it/s]
+2026-10-16 12:04:28,150 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.37s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.64s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.90s/it]
+2026-10-16 12:04:32,712 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:04:33,620 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 108.26it/s]
+2026-10-16 12:04:35,611 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.26s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.61s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.86s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 168.20it/s]
+2026-10-16 12:04:39,352 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 160.90it/s]
+2026-10-16 12:04:39,366 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:04:40,019 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 142.82it/s]
+2026-10-16 12:04:41,263 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.19s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.48s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.74s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 174.06it/s]
+2026-10-16 12:04:44,766 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:02<00:02,  2.99s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.48s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.70s/it]
+2026-10-16 12:04:48,970 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:05:16,838 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 136.90it/s]
+2026-10-16 12:05:18,769 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:02<00:02,  2.94s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.46s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.68s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 140.30it/s]
+2026-10-16 12:05:22,155 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 150.96it/s]
+2026-10-16 12:05:22,168 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:05:22,743 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 138.20it/s]
+2026-10-16 12:05:23,705 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.24s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.65s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.89s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 148.71it/s]
+2026-10-16 12:05:27,498 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.31s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.57s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.83s/it]
+2026-10-16 12:05:31,937 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:05:37,950 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 116.71it/s]
+2026-10-16 12:05:41,664 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.38s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.63s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.89s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 133.23it/s]
+2026-10-16 12:05:45,474 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 126.77it/s]
+2026-10-16 12:05:45,490 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:05:46,084 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 143.56it/s]
+2026-10-16 12:05:47,492 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.11s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.57s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.80s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 148.32it/s]
+2026-10-16 12:05:51,112 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.05s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.51s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.74s/it]
+2026-10-16 12:05:55,395 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:05:56,436 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 119.08it/s]
+2026-10-16 12:05:58,552 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.30s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.69s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.93s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 123.15it/s]
+2026-10-16 12:06:02,442 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 157.10it/s]
+2026-10-16 12:06:02,455 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:06:03,151 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 140.71it/s]
+2026-10-16 12:06:03,992 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:02<00:02,  2.96s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.39s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.63s/it]
+2026-10-16 12:06:08,054 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:06:09,893 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 125.14it/s]
+2026-10-16 12:06:11,999 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.17s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.63s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.86s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 121.76it/s]
+2026-10-16 12:06:15,738 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 127.95it/s]
+2026-10-16 12:06:15,753 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:06:16,436 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 145.25it/s]
+2026-10-16 12:06:17,778 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.25s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.60s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.85s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 126.57it/s]
+2026-10-16 12:06:21,502 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.10s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.57s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.80s/it]
+2026-10-16 12:06:25,901 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:06:29,434 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 102.12it/s]
+2026-10-16 12:06:32,081 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.16s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.58s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.82s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 122.00it/s]
+2026-10-16 12:06:35,737 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 129.83it/s]
+2026-10-16 12:06:35,752 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:06:36,463 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 135.93it/s]
+2026-10-16 12:06:38,063 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.27s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.59s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.84s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 76.73it/s]
+2026-10-16 12:06:41,771 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.13s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.58s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.81s/it]
+2026-10-16 12:06:46,416 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:06:57,511 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 120.97it/s]
+2026-10-16 12:07:01,263 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.09s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.56s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.79s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 127.65it/s]
+2026-10-16 12:07:04,866 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 136.96it/s]
+2026-10-16 12:07:04,880 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:07:05,812 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 138.45it/s]
+2026-10-16 12:07:08,645 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.23s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.60s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.85s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 145.12it/s]
+2026-10-16 12:07:12,357 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.31s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.54s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.80s/it]
+2026-10-16 12:07:16,718 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:07:18,581 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 107.68it/s]
+2026-10-16 12:07:23,450 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.50s/it]Batches: 100%|██████████| 2/2 [00:04<00:00,  1.76s/it]Batches: 100%|██████████| 2/2 [00:04<00:00,  2.02s/it]
+2026-10-16 12:07:27,495 INFO __main__: Saved eval run to /home/karvanitis/ai-learning-project/eval/runs/2026-10-16_12-07-27_e2e.json
+/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/torch/cuda/__init__.py:228: UserWarning: CUDA initialization: The NVIDIA driver on your system is too old (found version 12060). Please update your GPU driver by downloading and installing a new version from the URL: http://www.nvidia.com/Download/index.aspx Alternatively, go to: https://pytorch.org to install a PyTorch version that has been compiled with your version of the CUDA driver. (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:119.)
+  return torch._C._cuda_getDeviceCount() > 0
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9707.46it/s]
+/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/qdrant_client/qdrant_remote.py:282: UserWarning: Qdrant client version 1.19.0 is incompatible with server version 1.17.0. Major versions should match and minor version difference must not exceed 1. Set check_compatibility=False to skip version check.
+  show_warning(
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 9595.98it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 47.59it/s]
+2026-10-16 12:07:41,459 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 132.74it/s]
+2026-10-16 12:07:41,474 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:07:42,367 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 120.73it/s]
+2026-10-16 12:07:43,304 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.38s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.68s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.93s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 146.83it/s]
+2026-10-16 12:07:47,194 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.12s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.55s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.78s/it]
+2026-10-16 12:07:52,207 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:07:52,674 INFO ai_learning_project.agent: Sufficiency p=0.79 sufficient=True searches=2
+2026-10-16 12:07:53,379 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:07:55,378 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 126.69it/s]
+2026-10-16 12:07:58,011 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.32s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.64s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.90s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 134.30it/s]
+2026-10-16 12:08:01,823 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 146.17it/s]
+2026-10-16 12:08:01,836 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:08:02,406 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 134.20it/s]
+2026-10-16 12:08:03,414 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.02s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.48s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.72s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 149.90it/s]
+2026-10-16 12:08:06,867 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.06s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.47s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.71s/it]
+2026-10-16 12:08:10,617 INFO ai_learning_project.agent: Sufficiency p=0.94 sufficient=True searches=2
+2026-10-16 12:08:11,581 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:08:13,030 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 116.31it/s]
+2026-10-16 12:08:15,381 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.18s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.61s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.84s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 134.37it/s]
+2026-10-16 12:08:19,088 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 160.88it/s]
+2026-10-16 12:08:19,102 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:08:19,757 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 143.29it/s]
+2026-10-16 12:08:22,601 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.14s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.47s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.72s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 154.86it/s]
+2026-10-16 12:08:26,067 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.14s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.54s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.78s/it]
+2026-10-16 12:08:29,998 INFO ai_learning_project.agent: Sufficiency p=0.91 sufficient=True searches=2
+2026-10-16 12:08:30,697 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:08:38,531 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 124.51it/s]
+2026-10-16 12:08:41,869 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.09s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.57s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.80s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 143.37it/s]
+2026-10-16 12:08:45,486 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 152.06it/s]
+2026-10-16 12:08:45,499 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:08:46,077 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 127.14it/s]
+2026-10-16 12:08:49,322 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.09s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.56s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.79s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 143.32it/s]
+2026-10-16 12:08:52,930 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.27s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.65s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.89s/it]
+2026-10-16 12:08:58,041 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:08:58,477 INFO ai_learning_project.agent: Sufficiency p=0.66 sufficient=True searches=2
+2026-10-16 12:08:59,190 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:09:02,350 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 107.71it/s]
+2026-10-16 12:09:05,782 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.16s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.61s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.84s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 155.99it/s]
+2026-10-16 12:09:09,481 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 169.14it/s]
+2026-10-16 12:09:09,495 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:09:10,084 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 138.89it/s]
+2026-10-16 12:09:11,469 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:09:12,812 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:09:15,240 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:09:16,469 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:09:18,128 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 153.65it/s]
+2026-10-16 12:09:18,654 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.09s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.49s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.73s/it]
+2026-10-16 12:09:22,536 INFO ai_learning_project.agent: Sufficiency p=0.05 sufficient=False searches=1
+2026-10-16 12:09:23,295 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 131.75it/s]
+2026-10-16 12:09:24,744 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 158.06it/s]
+2026-10-16 12:09:24,758 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:09:25,366 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 130.61it/s]
+2026-10-16 12:09:26,860 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.24s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.54s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.80s/it]
+2026-10-16 12:09:30,872 INFO ai_learning_project.agent: Sufficiency p=0.06 sufficient=False searches=1
+2026-10-16 12:09:31,749 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:10:09,441 WARNING ai_learning_project.agent: Empty model reply, retrying
+2026-10-16 12:10:10,117 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:10:47,832 WARNING ai_learning_project.agent: Empty model reply, retrying
+2026-10-16 12:10:48,673 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 136.72it/s]
+2026-10-16 12:11:30,405 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 162.00it/s]
+2026-10-16 12:11:30,418 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:11:31,677 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 135.51it/s]
+2026-10-16 12:11:34,204 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.02s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.40s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.64s/it]
+2026-10-16 12:11:37,975 INFO ai_learning_project.agent: Sufficiency p=0.05 sufficient=False searches=1
+2026-10-16 12:11:38,745 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 130.72it/s]
+2026-10-16 12:12:10,901 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 111.96it/s]
+2026-10-16 12:12:10,920 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]2026-10-16 12:12:11,522 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:  50%|█████     | 1/2 [00:03<00:03,  3.18s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.53s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.78s/it]
+2026-10-16 12:12:14,903 INFO ai_learning_project.agent: Sufficiency p=0.06 sufficient=False searches=1
+2026-10-16 12:12:16,618 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:12:49,570 WARNING ai_learning_project.agent: Empty model reply, retrying
+2026-10-16 12:12:50,529 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:13:23,750 WARNING ai_learning_project.agent: Empty model reply, retrying
+2026-10-16 12:13:24,897 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 103.88it/s]
+2026-10-16 12:13:58,837 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 120.68it/s]
+2026-10-16 12:13:58,853 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:13:59,695 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 134.55it/s]
+2026-10-16 12:14:01,756 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.14s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.54s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.78s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 142.26it/s]
+2026-10-16 12:14:05,332 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.15s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.50s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.75s/it]
+2026-10-16 12:14:09,242 INFO ai_learning_project.agent: Sufficiency p=0.96 sufficient=True searches=2
+2026-10-16 12:14:10,170 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:14:15,058 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 97.05it/s]
+2026-10-16 12:14:19,080 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.33s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.74s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.97s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 133.52it/s]
+2026-10-16 12:14:23,049 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 143.30it/s]
+2026-10-16 12:14:23,063 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:14:23,647 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 147.32it/s]
+2026-10-16 12:14:24,647 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.16s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.51s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.76s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 180.90it/s]
+2026-10-16 12:14:28,189 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:02<00:02,  2.97s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.44s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.67s/it]
+2026-10-16 12:14:31,897 INFO ai_learning_project.agent: Sufficiency p=0.85 sufficient=True searches=2
+2026-10-16 12:14:32,691 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:14:38,869 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 85.23it/s]
+2026-10-16 12:14:42,807 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.42s/it]Batches: 100%|██████████| 2/2 [00:04<00:00,  1.78s/it]Batches: 100%|██████████| 2/2 [00:04<00:00,  2.02s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 115.68it/s]
+2026-10-16 12:14:46,875 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 129.28it/s]
+2026-10-16 12:14:46,890 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:14:47,479 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 142.19it/s]
+2026-10-16 12:14:48,529 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.25s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.52s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.78s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 152.00it/s]
+2026-10-16 12:14:52,110 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:02<00:02,  2.98s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.46s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.69s/it]
+2026-10-16 12:14:56,556 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:14:57,083 INFO ai_learning_project.agent: Sufficiency p=0.70 sufficient=True searches=2
+2026-10-16 12:14:57,863 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 129.91it/s]
+2026-10-16 12:14:58,051 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.18s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.56s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.80s/it]
+2026-10-16 12:15:01,985 INFO ai_learning_project.agent: Sufficiency p=0.82 sufficient=True searches=1
+2026-10-16 12:15:03,055 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:15:04,852 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 109.59it/s]
+2026-10-16 12:15:08,814 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.18s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.61s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.85s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 130.68it/s]
+2026-10-16 12:15:12,531 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 123.77it/s]
+2026-10-16 12:15:12,546 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:15:13,118 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 105.91it/s]
+2026-10-16 12:15:17,282 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:15:18,281 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:15:20,533 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:15:21,319 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:15:26,185 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 106.27it/s]
+2026-10-16 12:15:29,845 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 131.84it/s]
+2026-10-16 12:15:29,860 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:15:30,637 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 147.59it/s]
+2026-10-16 12:15:33,076 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:02<00:02,  2.95s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.38s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.61s/it]
+2026-10-16 12:15:36,671 INFO ai_learning_project.agent: Sufficiency p=0.90 sufficient=True searches=1
+2026-10-16 12:15:37,361 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:15:41,986 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 111.98it/s]
+2026-10-16 12:15:46,133 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.30s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.61s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.87s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 134.07it/s]
+2026-10-16 12:15:49,886 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 146.11it/s]
+2026-10-16 12:15:49,900 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:15:50,655 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 141.86it/s]
+2026-10-16 12:15:52,058 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.20s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.52s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.77s/it]
+2026-10-16 12:15:55,981 INFO ai_learning_project.agent: Sufficiency p=0.95 sufficient=True searches=1
+2026-10-16 12:15:56,654 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:15:59,383 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 101.82it/s]
+2026-10-16 12:16:01,533 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.12s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.53s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.77s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 179.14it/s]
+2026-10-16 12:16:05,086 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 154.18it/s]
+2026-10-16 12:16:05,100 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:16:05,710 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 139.61it/s]
+2026-10-16 12:16:08,447 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.11s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.48s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.72s/it]
+2026-10-16 12:16:12,252 INFO ai_learning_project.agent: Sufficiency p=0.05 sufficient=False searches=1
+2026-10-16 12:16:13,226 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 145.13it/s]
+2026-10-16 12:16:18,178 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.12s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.52s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.76s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 146.18it/s]
+2026-10-16 12:16:21,712 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.01s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.46s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.69s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 154.42it/s]
+2026-10-16 12:16:25,119 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.21s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.59s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.83s/it]
+2026-10-16 12:16:29,139 INFO ai_learning_project.agent: Sufficiency p=0.06 sufficient=False searches=3
+2026-10-16 12:16:30,470 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:17:10,014 WARNING ai_learning_project.agent: Empty model reply, retrying
+2026-10-16 12:17:11,033 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:17:51,524 WARNING ai_learning_project.agent: Empty model reply, retrying
+2026-10-16 12:17:52,328 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:18:09,152 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 98.71it/s]
+2026-10-16 12:18:10,349 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 173.22it/s]
+2026-10-16 12:18:10,362 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:18:10,953 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 140.66it/s]
+2026-10-16 12:18:12,552 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.21s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.54s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.79s/it]
+2026-10-16 12:18:16,556 INFO ai_learning_project.agent: Sufficiency p=0.04 sufficient=False searches=1
+2026-10-16 12:18:17,314 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 130.91it/s]
+2026-10-16 12:18:20,678 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:18:21,702 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:18:22,993 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 135.36it/s]
+2026-10-16 12:18:23,866 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 184.26it/s]
+2026-10-16 12:18:23,879 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:18:24,544 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 147.18it/s]
+2026-10-16 12:18:30,028 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.01s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.46s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.69s/it]
+2026-10-16 12:18:33,796 INFO ai_learning_project.agent: Sufficiency p=0.04 sufficient=False searches=1
+2026-10-16 12:18:34,497 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:19:13,541 WARNING ai_learning_project.agent: Empty model reply, retrying
+2026-10-16 12:19:14,203 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:19:53,281 WARNING ai_learning_project.agent: Empty model reply, retrying
+2026-10-16 12:19:54,060 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 114.81it/s]
+2026-10-16 12:20:36,331 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 136.84it/s]
+2026-10-16 12:20:36,346 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:20:37,042 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 145.37it/s]
+2026-10-16 12:20:37,824 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.20s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.52s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.77s/it]
+2026-10-16 12:20:41,690 INFO ai_learning_project.agent: Sufficiency p=0.94 sufficient=True searches=1
+2026-10-16 12:20:42,373 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:20:44,767 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 126.23it/s]
+2026-10-16 12:20:47,923 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:02<00:02,  2.98s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.41s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.65s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 143.17it/s]
+2026-10-16 12:20:51,240 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 129.10it/s]
+2026-10-16 12:20:51,255 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:20:51,853 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 140.25it/s]
+2026-10-16 12:20:52,823 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.09s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.53s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.76s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 148.22it/s]
+2026-10-16 12:20:56,371 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.34s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.64s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.90s/it]
+2026-10-16 12:21:00,606 INFO ai_learning_project.agent: Sufficiency p=0.89 sufficient=True searches=2
+2026-10-16 12:21:01,494 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:21:06,604 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 114.30it/s]
+2026-10-16 12:21:09,303 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.45s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.68s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.95s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 169.99it/s]
+2026-10-16 12:21:13,215 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 177.18it/s]
+2026-10-16 12:21:13,227 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:21:14,375 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 142.08it/s]
+2026-10-16 12:21:16,050 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.08s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.45s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.69s/it]
+2026-10-16 12:21:20,629 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:21:21,033 INFO ai_learning_project.agent: Sufficiency p=0.68 sufficient=True searches=1
+2026-10-16 12:21:21,735 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:21:49,510 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 121.11it/s]
+2026-10-16 12:21:52,170 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:02<00:02,  2.91s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.47s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.68s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 139.37it/s]
+2026-10-16 12:21:55,554 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 151.81it/s]
+2026-10-16 12:21:55,567 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:21:56,189 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 135.34it/s]
+2026-10-16 12:22:02,463 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.24s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.57s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.82s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 149.43it/s]
+2026-10-16 12:22:06,128 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.27s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.63s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.88s/it]
+2026-10-16 12:22:11,089 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:22:11,672 INFO ai_learning_project.agent: Sufficiency p=0.76 sufficient=True searches=2
+2026-10-16 12:22:12,484 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:22:14,237 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 106.22it/s]
+2026-10-16 12:22:18,170 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.31s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.70s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.94s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 136.74it/s]
+2026-10-16 12:22:22,079 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 122.01it/s]
+2026-10-16 12:22:22,094 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:22:22,800 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 146.46it/s]
+2026-10-16 12:22:24,283 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.18s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.59s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.83s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 152.53it/s]
+2026-10-16 12:22:27,962 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.23s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.61s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.86s/it]
+2026-10-16 12:22:32,017 INFO ai_learning_project.agent: Sufficiency p=0.88 sufficient=True searches=2
+2026-10-16 12:22:32,904 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:22:36,242 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 107.80it/s]
+2026-10-16 12:22:39,062 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.38s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.70s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.95s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 147.25it/s]
+2026-10-16 12:22:42,990 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 134.20it/s]
+2026-10-16 12:22:43,006 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:22:43,722 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 129.02it/s]
+2026-10-16 12:22:44,336 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.10s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.56s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.79s/it]
+2026-10-16 12:22:48,312 INFO ai_learning_project.agent: Sufficiency p=0.93 sufficient=True searches=1
+2026-10-16 12:22:48,947 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:22:51,090 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 119.26it/s]
+2026-10-16 12:22:53,954 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.25s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.56s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.81s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 131.50it/s]
+2026-10-16 12:22:57,598 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 132.72it/s]
+2026-10-16 12:22:57,612 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:22:58,248 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 143.15it/s]
+2026-10-16 12:22:59,614 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.24s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.58s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.83s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 145.41it/s]
+2026-10-16 12:23:03,304 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:02<00:02,  2.87s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.45s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.66s/it]
+2026-10-16 12:23:07,004 INFO ai_learning_project.agent: Sufficiency p=0.87 sufficient=True searches=2
+2026-10-16 12:23:07,833 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:23:11,113 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 79.64it/s]
+2026-10-16 12:23:16,316 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.24s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.60s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.84s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 133.58it/s]
+2026-10-16 12:23:20,024 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 158.44it/s]
+2026-10-16 12:23:20,038 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:23:20,746 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 120.55it/s]
+2026-10-16 12:23:22,015 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.18s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.50s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.75s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 147.01it/s]
+2026-10-16 12:23:25,538 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.08s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.45s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.70s/it]
+2026-10-16 12:23:30,536 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:23:31,416 INFO ai_learning_project.agent: Sufficiency p=0.50 sufficient=False searches=2
+2026-10-16 12:23:32,295 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:23:37,219 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 125.90it/s]
+2026-10-16 12:23:40,661 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.36s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.64s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.90s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 142.53it/s]
+2026-10-16 12:23:44,476 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 152.91it/s]
+2026-10-16 12:23:44,489 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:23:45,186 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 127.93it/s]
+2026-10-16 12:23:46,616 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.34s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.65s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.91s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 137.64it/s]
+2026-10-16 12:23:50,450 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.36s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.57s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.83s/it]
+2026-10-16 12:23:54,524 INFO ai_learning_project.agent: Sufficiency p=0.93 sufficient=True searches=2
+2026-10-16 12:23:55,343 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:23:57,483 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 105.08it/s]
+2026-10-16 12:24:01,703 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.37s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.69s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.95s/it]
+2026-10-16 12:24:05,604 INFO __main__: Saved eval run to /home/karvanitis/ai-learning-project/eval/runs/2026-10-16_12-24-05_e2e.json
+/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/torch/cuda/__init__.py:228: UserWarning: CUDA initialization: The NVIDIA driver on your system is too old (found version 12060). Please update your GPU driver by downloading and installing a new version from the URL: http://www.nvidia.com/Download/index.aspx Alternatively, go to: https://pytorch.org to install a PyTorch version that has been compiled with your version of the CUDA driver. (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:119.)
+  return torch._C._cuda_getDeviceCount() > 0
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11091.91it/s]
+/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/qdrant_client/qdrant_remote.py:282: UserWarning: Qdrant client version 1.19.0 is incompatible with server version 1.17.0. Major versions should match and minor version difference must not exceed 1. Set check_compatibility=False to skip version check.
+  show_warning(
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 9226.73it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 80.25it/s]
+2026-10-16 12:24:19,436 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 150.23it/s]
+2026-10-16 12:24:19,450 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:24:20,206 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 116.58it/s]
+2026-10-16 12:24:21,302 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.37s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.58s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.85s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 150.54it/s]
+2026-10-16 12:24:25,021 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.22s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.56s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.81s/it]
+2026-10-16 12:24:29,670 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:24:37,029 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 125.41it/s]
+2026-10-16 12:24:40,280 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.32s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.64s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.89s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 136.19it/s]
+2026-10-16 12:24:44,092 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 131.74it/s]
+2026-10-16 12:24:44,107 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:24:44,705 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 144.16it/s]
+2026-10-16 12:24:46,117 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.31s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.60s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.86s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 154.23it/s]
+2026-10-16 12:24:49,855 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.37s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.60s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.87s/it]
+2026-10-16 12:24:54,342 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:24:57,523 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 112.20it/s]
+2026-10-16 12:25:03,150 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.48s/it]Batches: 100%|██████████| 2/2 [00:04<00:00,  1.74s/it]Batches: 100%|██████████| 2/2 [00:04<00:00,  2.00s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 126.80it/s]
+2026-10-16 12:25:07,174 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 157.22it/s]
+2026-10-16 12:25:07,187 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:25:07,780 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 145.00it/s]
+2026-10-16 12:25:10,621 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.05s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.42s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.67s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 158.71it/s]
+2026-10-16 12:25:13,980 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.01s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.42s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.66s/it]
+2026-10-16 12:25:18,121 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:25:19,686 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 108.34it/s]
+2026-10-16 12:25:22,546 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.20s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.66s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.89s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 142.75it/s]
+2026-10-16 12:25:26,348 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 150.01it/s]
+2026-10-16 12:25:26,361 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:25:27,078 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 98.03it/s]
+2026-10-16 12:25:30,329 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.07s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.56s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.78s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 143.81it/s]
+2026-10-16 12:25:33,917 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.17s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.61s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.85s/it]
+2026-10-16 12:25:38,336 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:25:41,501 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 114.31it/s]
+2026-10-16 12:25:43,242 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.21s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.63s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.87s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 182.71it/s]
+2026-10-16 12:25:46,991 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 193.60it/s]
+2026-10-16 12:25:47,003 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:25:47,703 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 136.93it/s]
+2026-10-16 12:25:49,085 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:25:50,484 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:25:52,911 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:25:53,702 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:25:55,143 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 146.01it/s]
+2026-10-16 12:25:55,919 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.15s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.50s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.75s/it]
+2026-10-16 12:26:00,133 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 155.43it/s]
+2026-10-16 12:26:20,995 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.29s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.56s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.82s/it]
+2026-10-16 12:26:25,624 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 157.69it/s]
+2026-10-16 12:26:27,635 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 195.49it/s]
+2026-10-16 12:26:27,647 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:26:28,239 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 91.62it/s]
+2026-10-16 12:26:29,765 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.07s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.46s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.70s/it]
+2026-10-16 12:26:33,927 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:27:11,788 WARNING ai_learning_project.agent: Empty model reply, retrying
+2026-10-16 12:27:12,591 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:27:54,503 WARNING ai_learning_project.agent: Empty model reply, retrying
+2026-10-16 12:27:55,266 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 148.40it/s]
+2026-10-16 12:28:01,150 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 195.15it/s]
+2026-10-16 12:28:01,162 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:28:01,869 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 100.25it/s]
+2026-10-16 12:28:04,434 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 93.75it/s]
+2026-10-16 12:28:04,455 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]2026-10-16 12:28:05,005 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:  50%|█████     | 1/2 [00:03<00:03,  3.20s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.56s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.80s/it]
+2026-10-16 12:28:09,191 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 104.19it/s]
+2026-10-16 12:28:12,995 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 123.22it/s]
+2026-10-16 12:28:13,010 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:28:13,616 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 126.61it/s]
+2026-10-16 12:28:15,669 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.16s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.53s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.77s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 146.59it/s]
+2026-10-16 12:28:19,232 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.16s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.56s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.80s/it]
+2026-10-16 12:28:23,735 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:28:35,839 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 109.47it/s]
+2026-10-16 12:28:41,580 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.37s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.65s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.90s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 139.67it/s]
+2026-10-16 12:28:45,410 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 160.40it/s]
+2026-10-16 12:28:45,423 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:28:46,248 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 135.96it/s]
+2026-10-16 12:28:47,270 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.26s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.57s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.82s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 154.45it/s]
+2026-10-16 12:28:50,936 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:02<00:02,  2.89s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.47s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.69s/it]
+2026-10-16 12:28:55,180 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:29:02,681 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 108.23it/s]
+2026-10-16 12:29:04,821 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.25s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.64s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.88s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 147.68it/s]
+2026-10-16 12:29:08,598 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 161.74it/s]
+2026-10-16 12:29:08,611 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:29:09,195 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 143.06it/s]
+2026-10-16 12:29:10,190 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.23s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.52s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.78s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 151.74it/s]
+2026-10-16 12:29:13,771 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.13s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.54s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.78s/it]
+2026-10-16 12:29:18,034 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:29:28,675 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 106.40it/s]
+2026-10-16 12:29:32,261 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.32s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.67s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.92s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 115.95it/s]
+2026-10-16 12:29:36,127 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 125.40it/s]
+2026-10-16 12:29:36,143 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:29:36,730 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 105.59it/s]
+2026-10-16 12:29:40,048 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:29:40,617 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:29:42,782 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:29:44,105 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:29:47,428 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 89.74it/s]
+2026-10-16 12:29:50,333 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 148.25it/s]
+2026-10-16 12:29:50,347 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:29:50,934 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 147.18it/s]
+2026-10-16 12:29:52,496 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.16s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.55s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.79s/it]
+2026-10-16 12:29:56,751 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:30:02,454 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 133.08it/s]
+2026-10-16 12:30:07,626 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.31s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.68s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.93s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 128.36it/s]
+2026-10-16 12:30:11,505 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 150.44it/s]
+2026-10-16 12:30:11,518 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:30:12,251 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 138.82it/s]
+2026-10-16 12:30:13,684 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.09s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.51s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.75s/it]
+2026-10-16 12:30:17,872 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:30:19,001 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 110.72it/s]
+2026-10-16 12:30:21,788 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.19s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.48s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.74s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 186.91it/s]
+2026-10-16 12:30:25,285 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 204.48it/s]
+2026-10-16 12:30:25,296 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:30:25,876 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 146.57it/s]
+2026-10-16 12:30:28,566 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.07s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.46s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.70s/it]
+2026-10-16 12:30:32,662 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 128.88it/s]
+2026-10-16 12:30:33,813 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.20s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.56s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.81s/it]
+2026-10-16 12:30:38,227 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 139.20it/s]
+2026-10-16 12:31:12,926 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:31:14,860 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:31:20,426 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 146.98it/s]
+2026-10-16 12:31:23,280 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 173.01it/s]
+2026-10-16 12:31:23,293 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:31:23,887 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 128.93it/s]
+2026-10-16 12:31:25,479 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.17s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.55s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.79s/it]
+2026-10-16 12:31:29,933 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 128.70it/s]
+2026-10-16 12:31:35,602 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:31:36,496 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:31:38,849 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 142.43it/s]
+2026-10-16 12:31:39,923 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 155.37it/s]
+2026-10-16 12:31:39,937 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:31:40,514 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 136.46it/s]
+2026-10-16 12:31:42,907 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.05s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.47s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.71s/it]
+2026-10-16 12:31:47,007 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 98.62it/s]
+2026-10-16 12:32:19,959 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:32:20,951 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:32:22,717 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:32:23,985 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 110.94it/s]
+2026-10-16 12:32:25,966 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 134.90it/s]
+2026-10-16 12:32:25,982 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:32:26,598 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 141.37it/s]
+2026-10-16 12:32:28,467 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.22s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.59s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.83s/it]
+2026-10-16 12:32:32,801 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:32:35,866 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 105.28it/s]
+2026-10-16 12:32:38,465 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:02<00:02,  2.95s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.46s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.68s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 146.54it/s]
+2026-10-16 12:32:41,847 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 152.27it/s]
+2026-10-16 12:32:41,860 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:32:42,495 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 138.61it/s]
+2026-10-16 12:32:43,576 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.17s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.52s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.77s/it]
+2026-10-16 12:32:47,819 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:32:53,100 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 119.71it/s]
+2026-10-16 12:32:54,671 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.33s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.57s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.83s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 181.55it/s]
+2026-10-16 12:32:58,358 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 203.65it/s]
+2026-10-16 12:32:58,369 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:32:59,123 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 150.78it/s]
+2026-10-16 12:33:00,785 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.14s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.54s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.78s/it]
+2026-10-16 12:33:05,009 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:33:09,946 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 144.83it/s]
+2026-10-16 12:33:11,554 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:02<00:02,  2.87s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.44s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.65s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 137.99it/s]
+2026-10-16 12:33:14,876 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 150.01it/s]
+2026-10-16 12:33:14,889 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:33:15,511 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 138.39it/s]
+2026-10-16 12:33:19,313 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.47s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.72s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.98s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 152.12it/s]
+2026-10-16 12:33:23,304 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.17s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.59s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.83s/it]
+2026-10-16 12:33:27,731 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:33:29,512 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 115.01it/s]
+2026-10-16 12:33:32,403 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.39s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.74s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.98s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 136.47it/s]
+2026-10-16 12:33:36,393 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 141.25it/s]
+2026-10-16 12:33:36,407 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:33:36,995 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 146.30it/s]
+2026-10-16 12:33:38,286 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.15s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.56s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.80s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 157.43it/s]
+2026-10-16 12:33:41,906 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.23s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.62s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.86s/it]
+2026-10-16 12:33:46,461 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:33:50,012 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 116.41it/s]
+2026-10-16 12:33:52,484 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.18s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.64s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.87s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 132.93it/s]
+2026-10-16 12:33:56,249 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 161.26it/s]
+2026-10-16 12:33:56,262 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:33:56,851 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 134.74it/s]
+2026-10-16 12:33:57,822 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:02<00:02,  2.82s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.42s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.63s/it]
+2026-10-16 12:34:01,933 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:34:03,700 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 123.32it/s]
+2026-10-16 12:34:05,755 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.17s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.63s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.86s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 120.96it/s]
+2026-10-16 12:34:09,498 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 130.12it/s]
+2026-10-16 12:34:09,512 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:34:10,220 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 135.78it/s]
+2026-10-16 12:34:11,593 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.30s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.66s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.90s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 131.65it/s]
+2026-10-16 12:34:15,423 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.12s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.50s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.75s/it]
+2026-10-16 12:34:19,831 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:34:23,203 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 127.76it/s]
+2026-10-16 12:34:29,901 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.25s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.63s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.87s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 121.36it/s]
+2026-10-16 12:34:33,668 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 139.35it/s]
+2026-10-16 12:34:33,682 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:34:34,371 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 125.14it/s]
+2026-10-16 12:34:37,271 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.06s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.56s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.79s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 132.49it/s]
+2026-10-16 12:34:40,866 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.06s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.44s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.68s/it]
+2026-10-16 12:34:45,061 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:34:53,608 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 112.38it/s]
+2026-10-16 12:34:56,565 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.24s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.61s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.86s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 125.36it/s]
+2026-10-16 12:35:00,301 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 131.70it/s]
+2026-10-16 12:35:00,315 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:35:01,120 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 125.47it/s]
+2026-10-16 12:35:02,195 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.27s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.61s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.86s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 125.42it/s]
+2026-10-16 12:35:05,944 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.29s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.58s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.83s/it]
+2026-10-16 12:35:10,547 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:35:11,872 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 111.59it/s]
+2026-10-16 12:35:14,834 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.52s/it]Batches: 100%|██████████| 2/2 [00:04<00:00,  1.77s/it]Batches: 100%|██████████| 2/2 [00:04<00:00,  2.04s/it]
+2026-10-16 12:35:18,912 INFO __main__: Saved eval run to /home/karvanitis/ai-learning-project/eval/runs/2026-10-16_12-35-18_e2e.json
+/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/torch/cuda/__init__.py:228: UserWarning: CUDA initialization: The NVIDIA driver on your system is too old (found version 12060). Please update your GPU driver by downloading and installing a new version from the URL: http://www.nvidia.com/Download/index.aspx Alternatively, go to: https://pytorch.org to install a PyTorch version that has been compiled with your version of the CUDA driver. (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:119.)
+  return torch._C._cuda_getDeviceCount() > 0
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10140.89it/s]
+/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/qdrant_client/qdrant_remote.py:282: UserWarning: Qdrant client version 1.19.0 is incompatible with server version 1.17.0. Major versions should match and minor version difference must not exceed 1. Set check_compatibility=False to skip version check.
+  show_warning(
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 9224.30it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 77.85it/s]
+2026-10-16 12:35:32,946 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 140.42it/s]
+2026-10-16 12:35:32,961 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:35:33,681 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 121.09it/s]
+2026-10-16 12:35:34,694 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.23s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.51s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.77s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 149.79it/s]
+2026-10-16 12:35:38,254 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.31s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.62s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.87s/it]
+2026-10-16 12:35:43,264 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:35:43,714 INFO ai_learning_project.agent: Sufficiency p=0.75 sufficient=True searches=2
+2026-10-16 12:35:44,404 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:35:49,671 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 118.54it/s]
+2026-10-16 12:35:53,958 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.31s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.60s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.86s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 127.51it/s]
+2026-10-16 12:35:57,696 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 137.32it/s]
+2026-10-16 12:35:57,711 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:35:58,305 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 126.22it/s]
+2026-10-16 12:35:59,741 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.36s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.60s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.86s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 155.32it/s]
+2026-10-16 12:36:03,480 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.27s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.59s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.84s/it]
+2026-10-16 12:36:07,546 INFO ai_learning_project.agent: Sufficiency p=0.95 sufficient=True searches=2
+2026-10-16 12:36:08,241 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:36:10,981 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 117.06it/s]
+2026-10-16 12:36:14,047 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.52s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.68s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.96s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 158.06it/s]
+2026-10-16 12:36:17,977 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 172.34it/s]
+2026-10-16 12:36:17,989 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:36:18,689 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 138.52it/s]
+2026-10-16 12:36:21,530 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.09s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.43s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.68s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 185.83it/s]
+2026-10-16 12:36:24,917 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.14s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.54s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.78s/it]
+2026-10-16 12:36:28,873 INFO ai_learning_project.agent: Sufficiency p=0.91 sufficient=True searches=2
+2026-10-16 12:36:29,582 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-10-16 12:36:31,643 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 139.83it/s]
+2026-10-16 12:36:34,292 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.14s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.65s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.87s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 115.52it/s]
+2026-10-16 12:36:38,054 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 130.26it/s]
+2026-10-16 12:36:38,069 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-10-16 12:36:38,960 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 130.72it/s]
+2026-10-16 12:36:42,224 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.19s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.55s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.80s/it]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 141.06it/s]
+2026-10-16 12:36:45,842 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:03<00:03,  3.13s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.60s/it]Batches: 100%|██████████| 2/2 [00:03<00:00,  1.83s/it]

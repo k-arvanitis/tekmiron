@@ -1,0 +1,776 @@
+{
+  "_meta": {
+    "purpose": "Held-out test set written 2026-10-17, after the system was tuned on northstar_gold_questions.json. Report it as a separate score; do not tune against it.",
+    "provenance": "Questions and gold answers written from the source documents (data/processed/*/markdown.md and the raw spreadsheets via pandas), before any agent run on them. The author had seen the main gold set and the system's behaviour, so the set is not fully blind; the user reviews it before the first run.",
+    "coverage": "Single-document facts on topics the main set does not ask, two user-style paraphrases, OCR, figures, spreadsheets, three cross-document questions (one needs 4 chunks), three near-miss unanswerable questions.",
+    "total": 25
+  },
+  "questions": [
+    {
+      "qa_id": "ho_fact_1",
+      "question": "Under the Travel and Expense Policy, when is pre-approval required for a business trip?",
+      "gold_answer": "For trips over £500 in expected cost or trips involving three or more hours of travel time.",
+      "answer_type": "short_text",
+      "question_type": "single_doc_factoid",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_123"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_123",
+          "evidence_type": "page_span",
+          "quote": "Pre-approval is required for trips over £500 in expected cost or trips involving three or more hours of travel time"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ho_fact_2",
+      "question": "Within how many hours must a suspected security incident be reported under the current Information Security Policy?",
+      "gold_answer": "Within four hours of discovery, to IT Security.",
+      "answer_type": "short_text",
+      "question_type": "single_doc_factoid",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_106"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_106",
+          "evidence_type": "page_span",
+          "quote": "Suspected or confirmed security incidents must be reported to IT Security within four hours of discovery"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ho_fact_3",
+      "question": "Which web browsers is Atlas supported on?",
+      "gold_answer": "Current versions of Chrome, Edge and Safari.",
+      "answer_type": "short_text",
+      "question_type": "single_doc_factoid",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_107"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_107",
+          "evidence_type": "page_span",
+          "quote": "Supported on current versions of Chrome, Edge and Safari"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ho_fact_4",
+      "question": "Who invites a new Nova mobile user, and from where?",
+      "gold_answer": "The Atlas administrator, from the Atlas admin console.",
+      "answer_type": "short_text",
+      "question_type": "single_doc_factoid",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_108"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_108",
+          "evidence_type": "page_span",
+          "quote": "The Atlas administrator invites the mobile user from the Atlas admin console"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ho_fact_5",
+      "question": "What does Nova show users if the Atlas APIs are unavailable?",
+      "gold_answer": "The latest cached mobile view, with a prompt to retry when service connectivity returns.",
+      "answer_type": "short_text",
+      "question_type": "single_doc_factoid",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_102"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_102",
+          "evidence_type": "table_region",
+          "quote": "If Atlas APIs are unavailable, Nova displays the latest cached mobile view and prompts the user to retry when service connectivity returns"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ho_fact_6",
+      "question": "What home-office setup allowance does the 2026 Remote Work Policy offer?",
+      "gold_answer": "A one-off allowance of approximately £150 for eligible employees, after manager approval.",
+      "answer_type": "short_text",
+      "question_type": "single_doc_factoid",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_115"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_115",
+          "evidence_type": "table_region",
+          "quote": "One-off allowance of approximately £150 for eligible employees after manager approval"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ho_para_1",
+      "question": "I'm flying to Dublin to meet a client. What's the most Northstar will reimburse per night for my hotel?",
+      "gold_answer": "£280 per night (the London, Dublin or Warsaw hotel cap).",
+      "answer_type": "numeric",
+      "question_type": "single_doc_factoid",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_123"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_123",
+          "evidence_type": "table_region",
+          "quote": "London, Dublin or Warsaw hotel cap £280 per night £280 per night"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ho_para_2",
+      "question": "Am I allowed to paste customer records into an AI chatbot the company hasn't approved?",
+      "gold_answer": "No. Customer data is Restricted and must not be copied into unapproved AI tools unless an approved secure transfer route is used.",
+      "answer_type": "short_text",
+      "question_type": "single_doc_factoid",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_106"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_106",
+          "evidence_type": "page_span",
+          "quote": "They must not be copied into personal storage, unapproved AI tools, unmanaged spreadsheets or email attachments unless an approved secure transfer route is used"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "text",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ho_ocr_1",
+      "question": "What VAT treatment is applied on invoice INV-2026-0417?",
+      "gold_answer": "0% VAT, reverse charge (EU B2B); VAT amount 0.00.",
+      "answer_type": "short_text",
+      "question_type": "ocr_extraction",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_121"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_121",
+          "evidence_type": "ocr_page",
+          "quote": "VAT (0% - reverse charge, EU B2B)"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "ocr",
+        "requires_ocr": true,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ho_ocr_2",
+      "question": "Who requested purchase order PO-2026-0212, and for what reason?",
+      "gold_answer": "The IT Department, for the Warsaw regional sales team expansion in Q1 2026.",
+      "answer_type": "short_text",
+      "question_type": "ocr_extraction",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_122"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_122",
+          "evidence_type": "ocr_page",
+          "quote": "Requested by: IT Department Reason: Warsaw regional sales team expansion, Q1 2026"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "ocr",
+        "requires_ocr": true,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ho_ocr_3",
+      "question": "Who received the goods on delivery note DN-2026-0891, and in what condition?",
+      "gold_answer": "The IT Department, Warsaw; received in good condition.",
+      "answer_type": "short_text",
+      "question_type": "ocr_extraction",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_119"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_119",
+          "evidence_type": "ocr_page",
+          "quote": "Received in good condition by: IT Department, Warsaw"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "ocr",
+        "requires_ocr": true,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ho_fig_1",
+      "question": "According to the Q2 2026 Product Revenue Mix report, what share of Q2 product revenue did Nova account for?",
+      "gold_answer": "3.3%",
+      "answer_type": "numeric",
+      "question_type": "figure_grounding",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_109"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_109",
+          "evidence_type": "page_span",
+          "quote": "Atlas accounted for 96.7% of Q2 product revenue; Nova accounted for 3.3%"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table_or_figure",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ho_fig_2",
+      "question": "In the Regional Performance Review deck, what share of the Q2 2026 revenue mix came from the UK?",
+      "gold_answer": "52.7%",
+      "answer_type": "numeric",
+      "question_type": "figure_grounding",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_113"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_113",
+          "evidence_type": "page_span",
+          "quote": "UK 52.7% Revenue mix Ireland 22.9% Poland 21.0%"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table_or_figure",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ho_sql_1",
+      "question": "How many employees work in the Dublin office, according to the Employee Directory?",
+      "gold_answer": "60",
+      "answer_type": "numeric",
+      "question_type": "table_lookup",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_105"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_105",
+          "evidence_type": "table_region",
+          "quote": "office Dublin"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Employee_Directory_Directory"
+      ]
+    },
+    {
+      "qa_id": "ho_sql_2",
+      "question": "What is the annual salary range for a Junior Sales employee at Northstar?",
+      "gold_answer": "£28,000 to £34,000",
+      "answer_type": "numeric",
+      "question_type": "table_lookup",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_117"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_117",
+          "evidence_type": "sheet_row",
+          "quote": "Sales Junior 28000 34000"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Salary_Bands_2026_Salary_Bands"
+      ]
+    },
+    {
+      "qa_id": "ho_sql_3",
+      "question": "What is Northstar's forecast revenue for Poland in Q2 2027?",
+      "gold_answer": "£539,392",
+      "answer_type": "numeric",
+      "question_type": "table_lookup",
+      "difficulty": "easy",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_116"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_116",
+          "evidence_type": "sheet_row",
+          "quote": "Poland Q2 2027 539392"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Revenue_Forecast_2027_Forecast"
+      ]
+    },
+    {
+      "qa_id": "ho_sql_4",
+      "question": "How many Enterprise-segment customers are in Poland, according to the customer records?",
+      "gold_answer": "3",
+      "answer_type": "numeric",
+      "question_type": "table_lookup",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_104"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_104",
+          "evidence_type": "table_region",
+          "quote": "region Poland segment Enterprise"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Customers_2026_Customers_2026"
+      ]
+    },
+    {
+      "qa_id": "ho_agg_1",
+      "question": "Which sales rep generated the most revenue in the 2026 sales transaction data, and how much?",
+      "gold_answer": "Sophie Clarke, £675,456.92",
+      "answer_type": "short_text",
+      "question_type": "numeric_reasoning",
+      "difficulty": "hard",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_118"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_118",
+          "evidence_type": "table_region",
+          "quote": "sales_rep revenue"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Sales_2026_Sales"
+      ]
+    },
+    {
+      "qa_id": "ho_agg_2",
+      "question": "How many units of the Nova Add-on were sold in total across the 2026 sales orders?",
+      "gold_answer": "403",
+      "answer_type": "numeric",
+      "question_type": "numeric_reasoning",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 1,
+      "source_document_ids": [
+        "doc_118"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_118",
+          "evidence_type": "table_region",
+          "quote": "product Nova Add-on units"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "table",
+        "requires_ocr": false,
+        "requires_table_reasoning": true
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "answer_from_tables"
+      ],
+      "gold_tables": [
+        "Sales_2026_Sales"
+      ]
+    },
+    {
+      "qa_id": "ho_cross_1",
+      "question": "How did the remote-work allowance change from 2025 to 2026, and can an employee still on probation work remotely under either policy?",
+      "gold_answer": "It rose from up to two days per week (2025) to up to three days per week (2026). No: both policies make remote work available only after the three-month probation period.",
+      "answer_type": "short_text",
+      "question_type": "cross_document_compare",
+      "difficulty": "hard",
+      "requires_cross_document": true,
+      "document_count": 2,
+      "source_document_ids": [
+        "doc_114",
+        "doc_115"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_114",
+          "evidence_type": "page_span",
+          "quote": "Eligible employees may work remotely up to two days per week"
+        },
+        {
+          "doc_id": "doc_114",
+          "evidence_type": "page_span",
+          "quote": "Remote working is available only after successful completion of the three-month probation period"
+        },
+        {
+          "doc_id": "doc_115",
+          "evidence_type": "page_span",
+          "quote": "The normal allowance is up to three remote-working days per week"
+        },
+        {
+          "doc_id": "doc_115",
+          "evidence_type": "page_span",
+          "quote": "Employees become eligible after probation, normally after three months of tenure"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "cross_document",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ho_cross_2",
+      "question": "How did the deadline for reporting a suspected security incident change between the 2025 and 2026 Information Security Policies?",
+      "gold_answer": "It was shortened from within 24 hours of discovery (2025) to within four hours of discovery (2026).",
+      "answer_type": "short_text",
+      "question_type": "cross_document_compare",
+      "difficulty": "medium",
+      "requires_cross_document": true,
+      "document_count": 2,
+      "source_document_ids": [
+        "doc_126",
+        "doc_106"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_126",
+          "evidence_type": "page_span",
+          "quote": "Suspected security incidents must be reported to IT Security within 24 hours of discovery"
+        },
+        {
+          "doc_id": "doc_106",
+          "evidence_type": "page_span",
+          "quote": "Suspected or confirmed security incidents must be reported to IT Security within four hours of discovery"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "cross_document",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ho_cross_3",
+      "question": "Do the Atlas and Nova revenue figures in the Q2 2026 Product Revenue Mix add up to the Q2 total revenue reported in the Q2 2026 Business Review?",
+      "gold_answer": "Yes. Atlas £1,983,245 plus Nova £66,755 equals £2,050,000, the Q2 revenue in the Q2 Business Review.",
+      "answer_type": "short_text",
+      "question_type": "cross_document_compare",
+      "difficulty": "hard",
+      "requires_cross_document": true,
+      "document_count": 2,
+      "source_document_ids": [
+        "doc_109",
+        "doc_111"
+      ],
+      "gold_evidence": [
+        {
+          "doc_id": "doc_109",
+          "evidence_type": "table_region",
+          "quote": "Atlas Q2 2026 revenue £1,983,245 96.7% Nova £66,755 3.3% Total £2,050,000"
+        },
+        {
+          "doc_id": "doc_111",
+          "evidence_type": "page_span",
+          "quote": "Q2 revenue reached £2,050,000, up 10.8% quarter on quarter"
+        }
+      ],
+      "metadata": {
+        "modality_focus": "cross_document",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "qa_id": "ho_refusal_1",
+      "question": "What was Northstar's total revenue in Q3 2026?",
+      "gold_answer": "Unsupported",
+      "answer_type": "abstain",
+      "question_type": "unanswerable",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 0,
+      "source_document_ids": [],
+      "gold_evidence": [],
+      "metadata": {
+        "modality_focus": "unsupported",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": null
+    },
+    {
+      "qa_id": "ho_refusal_2",
+      "question": "How many days of paid sick leave do Northstar employees receive?",
+      "gold_answer": "Unsupported",
+      "answer_type": "abstain",
+      "question_type": "unanswerable",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 0,
+      "source_document_ids": [],
+      "gold_evidence": [],
+      "metadata": {
+        "modality_focus": "unsupported",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": null
+    },
+    {
+      "qa_id": "ho_refusal_3",
+      "question": "What uptime percentage does Northstar guarantee for Atlas?",
+      "gold_answer": "Unsupported",
+      "answer_type": "abstain",
+      "question_type": "unanswerable",
+      "difficulty": "medium",
+      "requires_cross_document": false,
+      "document_count": 0,
+      "source_document_ids": [],
+      "gold_evidence": [],
+      "metadata": {
+        "modality_focus": "unsupported",
+        "requires_ocr": false,
+        "requires_table_reasoning": false
+      },
+      "persona": null,
+      "expected_access": "n/a",
+      "expected_tools": null
+    }
+  ]
+}

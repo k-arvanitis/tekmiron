@@ -1,0 +1,25 @@
+{
+  "question_type": "judge",
+  "notes": "rejudge ns_fact_14 (judge failed)",
+  "judge_model": "qwen/qwen3-235b-a22b-2507",
+  "source_run": "2026-10-12_23-26-57_e2e.json",
+  "question_count": 1,
+  "metrics": {
+    "judge_correct": 1.0,
+    "code_correct": 0.0,
+    "agreement": 0,
+    "disagreements": [
+      "ns_fact_14"
+    ]
+  },
+  "per_question": [
+    {
+      "qa_id": "ns_fact_14",
+      "code_correct": false,
+      "judge_correct": true,
+      "judge_reasoning": "The reference answer states that Nova cannot be purchased standalone and requires an active Atlas subscription. The candidate answer correctly states this and includes all key facts: Nova is not sold standalone, requires an active Atlas subscription, and is not a separate product. The supporting details in the candidate reinforce this with additional context that does not contradict the reference. All information in the reference is present in substance, and there are no contradictions.",
+      "gold_answer": "No -- Nova requires an active Atlas subscription and is not sold standalone",
+      "final_answer": "No. Nova cannot be purchased standalone — it requires an active Atlas subscription and is explicitly not sold as a separate product [[cite:kb:2f70a914-1d57-558c-97ce-21ddc34c3137]].\n\nSupporting details:\n\n- The Atlas–Nova integration note confirms Nova is a mobile companion application for Atlas customers and is \"not sold or operated as a standalone product\" [[cite:kb:db718b4a-e18a-5577-86fc-5606f09ea35b]].\n- The 2026 strategy deck lists Nova as requiring \"an active Atlas subscription; not sold standalone,\" in contrast to Atlas, which is the standalone core platform [[cite:kb:1c71bbd2-848e-5d9d-a1e1-4b434c7f60f5]].\n- Nova also has no independent billing or backend of its own — users authenticate through the same organisation account and role model as Atlas, and must be invited by an Atlas administrator [[cite:kb:68e82380-77a1-5988-a6d8-4f36d5df0a6a]] [[cite:kb:d20abb7d-0f81-51ad-97af-dffe878085d5]]."
+    }
+  ]
+}

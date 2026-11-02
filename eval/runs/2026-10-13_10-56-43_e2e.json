@@ -1,0 +1,120 @@
+{
+  "question_type": "e2e",
+  "notes": "rerun ns_multimodal_3/7 after gold fix",
+  "agent_model": "~z-ai/glm-flash-latest",
+  "question_count": 2,
+  "metrics": {
+    "count": 2,
+    "correct": 1.0,
+    "evidence_recall": 1.0,
+    "raw_query_recall": 1.0,
+    "avg_chunks": 10,
+    "avg_searches": 1,
+    "faithfulness": 0.75,
+    "by_question_type": {
+      "figure_grounding": {
+        "count": 2,
+        "correct": 1.0,
+        "evidence_recall": 1.0,
+        "raw_query_recall": 1.0,
+        "avg_chunks": 10,
+        "avg_searches": 1,
+        "faithfulness": 0.75
+      }
+    },
+    "by_source_type": {
+      "other": {
+        "count": 2,
+        "correct": 1.0,
+        "evidence_recall": 1.0,
+        "raw_query_recall": 1.0,
+        "avg_chunks": 10,
+        "avg_searches": 1,
+        "faithfulness": 0.75
+      }
+    },
+    "failures": {}
+  },
+  "per_question": [
+    {
+      "qa_id": "ns_multimodal_3",
+      "question_type": "figure_grounding",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 10,
+      "search_calls": 1,
+      "final_answer": "According to the Customer Segment Mix (Q2 2026) pie chart:\n\n- **Largest segment: SMB** — roughly 55–60% of the customer base [[cite:kb:ec3703d1-0bae-58f1-b890-85c2f2b3c4fc]]\n- **Smallest segment: Enterprise** — roughly 10–15% of the customer base [[cite:kb:ec3703d1-0bae-58f1-b890-85c2f2b3c4fc]]\n\nMid-Market falls in between at approximately 25–30% [[cite:kb:ec3703d1-0bae-58f1-b890-85c2f2b3c4fc]]. The document notes that the base skews toward smaller accounts, while Enterprise accounts contribute disproportionately more revenue per customer than their share of the customer base would suggest [[cite:kb:ec3703d1-0bae-58f1-b890-85c2f2b3c4fc]].",
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The reference answer states that SMB is the largest segment and Enterprise is the smallest. The candidate answer correctly identifies SMB as the largest and Enterprise as the smallest, which matches the reference. The additional details in the candidate answer (such as percentage estimates and commentary on revenue contribution) do not contradict the reference and are consistent with it. Therefore, all required facts are present and there are no contradictions.",
+      "contexts": [
+        "Figure: figure_001\nPicture reference: #/pictures/0\nDocument: Customer_Segment_Mix_Q2_2026.pdf\nPage: 1\nCaption: Figure 1: Customer count by segment, Q2 2026.\n\nFigure 1: Customer count by segment, Q2 2026.\n\n<!-- image -->\n\nVisual description: This is a pie chart displaying the distribution of three categories: SMB, Mid-Market, and Enterprise.\n\nThe pie chart is divided into three segments, each representing one of the categories:\n- The largest segment, colored dark blue, represents \"SMB\". This segment occupies approximately 55-60% of the pie.\n- The second largest segment, colored teal, represents \"Mid-Market\". This segment occupies approximately 25-30% of the pie.\n- The smallest segment, colored gray, represents \"Enterprise\". This segment occupies approximately 10-15% of the pie.\n\nThe labels for each category are placed outside their respective segments:\n- \"SMB\" is labeled to the right of its dark blue segment.\n- \"Mid-Market\" is labeled to the left of its teal segment.\n- \"Enterprise\" is labeled above its gray segment.\n\nThe segments are arranged clockwise starting from the top: Enterprise, Mid-Market, and SMB. The visual representation clearly indicates that SMB is the dominant category, followed by Mid-Market, and then Enterprise.\nSMB remains the largest segment by customer count, followed by Mid-Market, with Enterprise the smallest group. Revenue concentration works in the opposite direction -- Enterprise accounts contribute disproportionately more revenue per customer than their share of the customer base would suggest.",
+        "Figure: figure_001\nPicture reference: #/pictures/0\nDocument: Product_Revenue_Mix_Q2_2026.pdf\nPage: 1\n\n<!-- image -->\n\nVisual description: The image displays a donut chart illustrating the distribution of values between two categories: \"Atlas\" and \"Nova\".\n\nThe chart is predominantly filled by the \"Atlas\" category, represented by a teal-colored segment, which occupies the vast majority of the circle. A much smaller segment, colored in a light orange/yellow, represents the \"Nova\" category.\n\nTo the right of the donut chart, a legend provides specific details for each category:\n- **Atlas:** Represented by a teal square, with a value of £1,983,245, accounting for 96.7% of the total.\n- **Nova:** Represented by a light orange/yellow square, with a value of £66,755, accounting for 3.3% of the total.\n\nThe \"Atlas\" segment is labeled directly on the left side of the donut chart, and the \"Nova\" segment is labeled directly on the right side.\n\nThe visual representation clearly shows that \"Atlas\" has a significantly larger share (96.7%) compared to \"Nova\" (3.3%), both in terms of monetary value and proportional representation in the chart. The total value represented by both categories combined is £1,983,245 + £66,755 = £2,050,000.",
+        "UK, Q1 2026 = £1,050,000. UK, Q2 2026 = £1,080,000. UK, QoQ change = +2.9%. UK, Comment = Largest and most mature sales base; renewal performance remained stable through Q2.. Ireland, Q1 2026 = £430,000. Ireland, Q2 2026 = £470,000. Ireland, QoQ change = +9.3%. Ireland, Comment = Expansion activity with Dublin-based retail distributors continued through the quarter.. Poland, Q1 2026 = £290,000. Poland, Q2 2026 = £430,000. Poland, QoQ change = +48.3%. Poland, Comment = Standout growth following a Warsaw sales hire and two enterprise logistics contracts.. Other EU, Q1 2026 = £80,000. Other EU, Q2 2026 = £70,000. Other EU, QoQ change = -12.5%. Other EU, Comment = Lower ad-hoc professional-services activity in non-core markets.. Total, Q1 2026 = £1,850,000. Total, Q2 2026 = £2,050,000. Total, QoQ change = +10.8%. Total, Comment = Overall growth ahead of H1 planning assumptions.",
+        "Atlas,  = Q2 2026 revenue £1,983,245. Atlas, Share = 96.7%. Nova,  = £66,755. Nova, Share = 3.3%. Total,  = £2,050,000. Total, Share = 100.0%",
+        "Figure: figure_002\nPicture reference: #/pictures/1\nDocument: Q2_2026_Business_Review.pdf\nPage: 1\n\n<!-- image -->\n\nVisual description: This image displays a data card or a summary box with financial information.\n\nThe card has a light gray background with rounded corners.\n\nThe content is organized into three lines of text:\n1.  **£2.05M**: This is the most prominent text, in a larger, bold, dark blue font. It represents a monetary value in British Pounds, indicating 2.05 million.\n2.  **Q2 revenue**: This text is in a smaller, dark gray font, positioned below the monetary value. It specifies that the £2.05M refers to \"Q2 revenue\" (Quarter 2 revenue).\n3.  **10.8% QoQ growth**: This text is in an even smaller, light gray font, located below \"Q2 revenue\". It indicates a \"10.8% QoQ growth\", meaning a 10.8 percent growth quarter-over-quarter.\n\nThe overall presentation is clean and concise, highlighting key financial metrics.",
+        "Regional Performance Review – H1 2026\nInternal regional performance deck\n£2.05M\nQ2 revenue\nUp 10.8% vs Q1\nPoland\nStandout region\n48.3% QoQ growth\nUK\nLargest market\n£1.08M in Q2\nAgenda\n1. Q2 2026 revenue by region\n2. Regional takeaways and management commentary\nNorthstar Industries Ltd | Internal use only\nRevenue by Region — Q2 2026\nQuarter-end view\n<!-- image -->\n\nBar chart\n\n|          |   Q2 2026 |\n|----------|-----------|\n| UK       |   1080000 |\n| Ireland  |    470000 |\n| Poland   |    430000 |\n| Other EU |     70000 |\nUK 52.7%\nRevenue mix\nIreland 22.9% • Poland 21.0%\nPoland +48.3%\nGrowth leader\nAfter Warsaw sales-team hire\nNorthstar Industries Ltd | Internal use only\nRegional Takeaways\nManagement observations\nUK\nLargest and most mature sales base. Q2 remained stable with renewals and controlled expansion into reporting and support-tier upgrades.\nIreland\nHealthy account expansion through retail-distribution customers. Revenue growth remained steady at 9.3% QoQ.\nPoland\nStrongest growth region in H1 2026. Q2 growth was driven by a Warsaw sales-team hire and two enterprise logistics contracts.\nOther EU\nSmaller non-core revenue base with lower ad-hoc professional-services activity in Q2.\nNorthstar Industries Ltd | Internal use only",
+        "The chart below breaks down our Q2 2026 customer base by segment. As with prior quarters, the base skews toward smaller accounts, with a much smaller number of higher-value Enterprise relationships.",
+        "FY2026 Priorities\nExecution themes for the remainder of the year\nWarsaw sales team investment\nScale Poland demand generation and account coverage following strong Q2 momentum.\n1\nGrow Nova adoption\nExpand mobile usage inside existing Atlas customers as a product-led support channel.\n2\nEnterprise support tier\nConvert larger Atlas accounts onto higher-support plans with stronger response commitments.\n3\nSecurity certification\nPrepare for certification and customer due-diligence requirements in larger enterprise sales cycles.\n4\nNorthstar Industries Ltd | Internal use only\nProduct Roadmap\nCommitted near-term roadmap items\nAtlas 4.3 route optimisation\nReporting enhancements\nImproved route planning and dispatch sequencing.\nExpanded management exports and dashboard options.\nNova 2.2 offline mode\nOffline mobile visibility for field users.\nQ3 2026\nQ4 2026\nQ1 2027\nNorthstar Industries Ltd | Internal use only\nClosing\nNorthstar enters H2 2026 with improving regional diversification and clear product priorities.\n+10.8% QoQ\nRevenue momentum\nDriven by Poland growth and stable UK / Ireland base\nAtlas-led\nPlatform mix\nNova remains an attached mobile product\nSales + product\nExecution focus\nPoland expansion, mobile adoption and enterprise readiness\nManagement takeaway\nMaintain Poland momentum, protect Atlas renewal performance and release roadmap items with strong customer communication.\nNorthstar Industries Ltd | Internal use only",
+        "Figure: figure_001\nPicture reference: #/pictures/0\nDocument: Q2_2026_Regional_Account_Summary.pdf\nPage: 1\n\n<!-- image -->\n\nVisual description: This image is a bar chart displaying numerical values for different geographical regions.\n\nThe y-axis is labeled with numerical values ranging from 0 to 1,200,000, with major tick marks at intervals of 300,000. The x-axis represents different regions: \"UK\", \"Ireland\", \"Poland\", and \"Other EU\".\n\nThere are four vertical bars, each corresponding to a region:\n- The bar for \"UK\" is the tallest, reaching approximately 1,080,000.\n- The bar for \"Ireland\" reaches approximately 480,000.\n- The bar for \"Poland\" reaches approximately 420,000.\n- The bar for \"Other EU\" is the shortest, reaching approximately 80,000.\n\nAll bars are colored in a teal shade. A legend in the top right corner indicates that the teal color represents \"Q2 2026\".\n\nIn summary, the chart shows that the UK has the highest value in Q2 2026, followed by Ireland, then Poland, and finally \"Other EU\" with the lowest value. The values are roughly 1,080,000 for UK, 480,000 for Ireland, 420,000 for Poland, and 80,000 for Other EU.",
+        "Figure: figure_001\nPicture reference: #/pictures/0\nDocument: Q2_2026_Business_Review.pdf\nPage: 1\n\nRevenue by region: Q1 vs Q2 2026\n<!-- image -->\n\nVisual description: This is a bar chart displaying values for different regions across two quarters in 2026.\n\nThe y-axis is labeled from 0 to 1,200,000 in increments of 300,000. The x-axis shows four categories: UK, Ireland, Poland, and Other EU.\n\nThere is a legend in the top right corner indicating that light grey bars represent Q1 2026 and teal bars represent Q2 2026.\n\nThe data presented in the bar chart is as follows:\n- **UK:**\n    - Q1 2026 (light grey bar) is approximately 1,050,000.\n    - Q2 2026 (teal bar) is approximately 1,080,000.\n- **Ireland:**\n    - Q1 2026 (light grey bar) is approximately 450,000.\n    - Q2 2026 (teal bar) is approximately 490,000.\n- **Poland:**\n    - Q1 2026 (light grey bar) is approximately 300,000.\n    - Q2 2026 (teal bar) is approximately 450,000.\n- **Other EU:**\n    - Q1 2026 (light grey bar) is approximately 90,000.\n    - Q2 2026 (teal bar) is approximately 60,000."
+      ],
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "failure": null
+    },
+    {
+      "qa_id": "ns_multimodal_7",
+      "question_type": "figure_grounding",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 10,
+      "search_calls": 1,
+      "final_answer": "According to the Product Roadmap slide in the Annual Strategy 2026 deck, **'Reporting enhancements'** includes **expanded management exports and dashboard options** [[cite:kb:999cf645-7512-50e4-9845-8218a3dc6086]].\n\nIt appears on the roadmap alongside the other committed near-term items — Atlas 4.3 route optimisation (improved route planning and dispatch sequencing) and Nova 2.2 offline mode (offline mobile visibility for field users) — spanning Q3 2026 through Q1 2027 [[cite:kb:999cf645-7512-50e4-9845-8218a3dc6086]].",
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The reference answer states that 'Reporting enhancements' includes 'Expanded management exports and dashboard options'. The candidate answer includes this exact information, stating that 'Reporting enhancements' includes 'expanded management exports and dashboard options'. The additional context in the candidate about other roadmap items does not contradict the reference. All facts in the reference are present in the candidate, and there is no contradiction.",
+      "contexts": [
+        "FY2026 Priorities\nExecution themes for the remainder of the year\nWarsaw sales team investment\nScale Poland demand generation and account coverage following strong Q2 momentum.\n1\nGrow Nova adoption\nExpand mobile usage inside existing Atlas customers as a product-led support channel.\n2\nEnterprise support tier\nConvert larger Atlas accounts onto higher-support plans with stronger response commitments.\n3\nSecurity certification\nPrepare for certification and customer due-diligence requirements in larger enterprise sales cycles.\n4\nNorthstar Industries Ltd | Internal use only\nProduct Roadmap\nCommitted near-term roadmap items\nAtlas 4.3 route optimisation\nReporting enhancements\nImproved route planning and dispatch sequencing.\nExpanded management exports and dashboard options.\nNova 2.2 offline mode\nOffline mobile visibility for field users.\nQ3 2026\nQ4 2026\nQ1 2027\nNorthstar Industries Ltd | Internal use only\nClosing\nNorthstar enters H2 2026 with improving regional diversification and clear product priorities.\n+10.8% QoQ\nRevenue momentum\nDriven by Poland growth and stable UK / Ireland base\nAtlas-led\nPlatform mix\nNova remains an attached mobile product\nSales + product\nExecution focus\nPoland expansion, mobile adoption and enterprise readiness\nManagement takeaway\nMaintain Poland momentum, protect Atlas renewal performance and release roadmap items with strong customer communication.\nNorthstar Industries Ltd | Internal use only",
+        "Annual Strategy 2026\nNorthstar Industries Ltd\nInternal strategy deck | Management review\nNorthstar Industries Ltd | Internal use only\nNorthstar at a Glance\nCompany footprint and operating profile\n240\nEmployees\nSales 90 • IT 60 • Finance 35\n3\nOffices\nManchester • Dublin • Warsaw\nAtlas + Nova\nProducts\nCore platform and mobile companion\nUK  |  £1.08M Q2\nIreland  |  £470K Q2\nAtlas\nCore inventory and logistics platform\nVersion 4.2, launched 2021\nStandalone product for mid-size logistics and retail clients\nNova\nMobile companion app\nVersion 2.1, launched 2023\nRequires an active Atlas subscription; not sold standalone\nPoland  |  £430K Q2\nOther EU  |  £70K Q2\nNorthstar Industries Ltd | Internal use only\nH1 2026 Financial Snapshot\nQ2 revenue up 10.8% quarter on quarter\n<!-- image -->\n\nBar chart\n\n|          |   Q1 2026 |   Q2 2026 |\n|----------|-----------|-----------|\n| UK       |   1050000 |   1080000 |\n| Ireland  |    430000 |    470000 |\n| Poland   |    290000 |    430000 |\n| Other EU |     80000 |     70000 |\n£1.85M\nQ1 revenue\nUK £1.05M • Ireland £430K\n£2.05M\nQ2 revenue\nUK £1.08M • Poland standout\nAtlas £1.983M\nProduct mix\nNova £66.8K\nNorthstar Industries Ltd | Internal use only",
+        "Module, 1 = Description. Inventory Tracking, 1 = Live stock records, product-location status, stock adjustments, exception review and audit history.. Route Optimization, 1 = Planning tools for delivery routes, capacity constraints and dispatch sequencing. Atlas 4.3 will expand this area with route-optimisation improvements.. Warehouse Management, 1 = Inbound receiving, picking progress, bin movements and warehouse task monitoring.. Reporting & Analytics, 1 = Operational dashboards, regional account reporting and scheduled exports for management users.",
+        "Regional Performance Review – H1 2026\nInternal regional performance deck\n£2.05M\nQ2 revenue\nUp 10.8% vs Q1\nPoland\nStandout region\n48.3% QoQ growth\nUK\nLargest market\n£1.08M in Q2\nAgenda\n1. Q2 2026 revenue by region\n2. Regional takeaways and management commentary\nNorthstar Industries Ltd | Internal use only\nRevenue by Region — Q2 2026\nQuarter-end view\n<!-- image -->\n\nBar chart\n\n|          |   Q2 2026 |\n|----------|-----------|\n| UK       |   1080000 |\n| Ireland  |    470000 |\n| Poland   |    430000 |\n| Other EU |     70000 |\nUK 52.7%\nRevenue mix\nIreland 22.9% • Poland 21.0%\nPoland +48.3%\nGrowth leader\nAfter Warsaw sales-team hire\nNorthstar Industries Ltd | Internal use only\nRegional Takeaways\nManagement observations\nUK\nLargest and most mature sales base. Q2 remained stable with renewals and controlled expansion into reporting and support-tier upgrades.\nIreland\nHealthy account expansion through retail-distribution customers. Revenue growth remained steady at 9.3% QoQ.\nPoland\nStrongest growth region in H1 2026. Q2 growth was driven by a Warsaw sales-team hire and two enterprise logistics contracts.\nOther EU\nSmaller non-core revenue base with lower ad-hoc professional-services activity in Q2.\nNorthstar Industries Ltd | Internal use only",
+        "Figure: figure_001\nPicture reference: #/pictures/0\nDocument: Product_Revenue_Mix_Q2_2026.pdf\nPage: 1\n\n<!-- image -->\n\nVisual description: The image displays a donut chart illustrating the distribution of values between two categories: \"Atlas\" and \"Nova\".\n\nThe chart is predominantly filled by the \"Atlas\" category, represented by a teal-colored segment, which occupies the vast majority of the circle. A much smaller segment, colored in a light orange/yellow, represents the \"Nova\" category.\n\nTo the right of the donut chart, a legend provides specific details for each category:\n- **Atlas:** Represented by a teal square, with a value of £1,983,245, accounting for 96.7% of the total.\n- **Nova:** Represented by a light orange/yellow square, with a value of £66,755, accounting for 3.3% of the total.\n\nThe \"Atlas\" segment is labeled directly on the left side of the donut chart, and the \"Nova\" segment is labeled directly on the right side.\n\nThe visual representation clearly shows that \"Atlas\" has a significantly larger share (96.7%) compared to \"Nova\" (3.3%), both in terms of monetary value and proportional representation in the chart. The total value represented by both categories combined is £1,983,245 + £66,755 = £2,050,000.",
+        "Sales, Headcount = 90. Sales, Primary responsibilities = Account management, new business, renewals and partner coordination across UK, Ireland and Poland.. IT, Headcount = 60. IT, Primary responsibilities = Product engineering, platform operations, security, implementation and technical support.. Finance, Headcount = 35. Finance, Primary responsibilities = Billing, payroll, management reporting, procurement and financial controls.. HR, Headcount = 20. HR, Primary responsibilities = Recruitment, onboarding, employee relations, learning and performance processes.. Management, Headcount = 35. Management, Primary responsibilities = Department leadership, product strategy, regional management and corporate governance.",
+        "One-page product revenue report",
+        "Finance and management review for the quarter ended 30 June 2026",
+        "Classification, 1 = Examples. Classification, 2 = Handling requirement. Public, 1 = Approved marketing pages, public job postings.. Public, 2 = May be shared externally after owner approval.. Internal, 1 = Internal process notes, non-sensitive project plans.. Internal, 2 = Share only with Northstar staff and approved contractors.. Confidential, 1 = Commercial roadmaps, pricing analysis, unpublished financial reports.. Confidential, 2 = Share on a need-to-know basis. External sharing requires manager approval.. Restricted, 1 = Customer data, salary data, credentials and production logs.. Restricted, 2 = Highest access protection. MFA required, limited access, encryption in storage or transit, and approved transfer routes only.",
+        "Northstar Industries Ltd\nRemote Work Policy 2026"
+      ],
+      "faithfulness": 0.5,
+      "unsupported_claims": [
+        {
+          "claim": "'Reporting enhancements' appears on the roadmap alongside Atlas 4.3 route optimisation and Nova 2.2 offline mode, spanning Q3 2026 through Q1 2027.",
+          "verdict": "no",
+          "reason": "The retrieval context states that Atlas 4.3, which includes reporting enhancements, is planned for Q3 2026, and Nova 2.2 is planned for Q4 2026. There is no mention of any roadmap item extending into Q1 2027. Therefore, the claim that the roadmap spans 'Q3 2026 through Q1 2027' contradicts the context, which only specifies up to Q4 2026."
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

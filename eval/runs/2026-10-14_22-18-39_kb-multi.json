@@ -1,0 +1,176 @@
+{
+  "question_type": "kb_multi_doc",
+  "notes": "pool 50, DOCUMENT headers, any-of labels",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "rerank_model": "BAAI/bge-reranker-base",
+  "question_count": 17,
+  "mrr": 0.7142857142857143,
+  "metrics": {
+    "5": {
+      "recall_at_k": 0.6176470588235294,
+      "complete_at_k": 0.35294117647058826
+    },
+    "10": {
+      "recall_at_k": 0.8823529411764706,
+      "complete_at_k": 0.7647058823529411
+    },
+    "20": {
+      "recall_at_k": 1.0,
+      "complete_at_k": 1
+    }
+  },
+  "per_question": [
+    {
+      "qa_id": "ns_crossdoc_1",
+      "question_type": "cross_document_compare",
+      "gold_ranks": [
+        7,
+        2
+      ],
+      "k_needed": 7
+    },
+    {
+      "qa_id": "ns_crossdoc_2",
+      "question_type": "cross_document_compare",
+      "gold_ranks": [
+        1,
+        8
+      ],
+      "k_needed": 8
+    },
+    {
+      "qa_id": "ns_crossdoc_3",
+      "question_type": "cross_document_compare",
+      "gold_ranks": [
+        1,
+        2
+      ],
+      "k_needed": 2
+    },
+    {
+      "qa_id": "ns_crossdoc_4",
+      "question_type": "cross_document_compare",
+      "gold_ranks": [
+        1,
+        2
+      ],
+      "k_needed": 2
+    },
+    {
+      "qa_id": "ns_crossdoc_5",
+      "question_type": "cross_document_compare",
+      "gold_ranks": [
+        6,
+        2
+      ],
+      "k_needed": 6
+    },
+    {
+      "qa_id": "ns_crossdoc_6",
+      "question_type": "cross_document_compare",
+      "gold_ranks": [
+        1,
+        8
+      ],
+      "k_needed": 8
+    },
+    {
+      "qa_id": "ns_crossdoc_7",
+      "question_type": "cross_document_compare",
+      "gold_ranks": [
+        2,
+        19
+      ],
+      "k_needed": 19
+    },
+    {
+      "qa_id": "ns_crossdoc_10",
+      "question_type": "cross_document_compare",
+      "gold_ranks": [
+        1,
+        5
+      ],
+      "k_needed": 5
+    },
+    {
+      "qa_id": "ns_crosssource_4",
+      "question_type": "cross_document_compare",
+      "gold_ranks": [
+        2,
+        1
+      ],
+      "k_needed": 2
+    },
+    {
+      "qa_id": "ns_crosssource_5",
+      "question_type": "cross_document_compare",
+      "gold_ranks": [
+        2,
+        13
+      ],
+      "k_needed": 13
+    },
+    {
+      "qa_id": "ns_crosssource_7",
+      "question_type": "cross_document_compare",
+      "gold_ranks": [
+        1,
+        11
+      ],
+      "k_needed": 11
+    },
+    {
+      "qa_id": "ns_date_2",
+      "question_type": "cross_document_compare",
+      "gold_ranks": [
+        6
+      ],
+      "k_needed": 6
+    },
+    {
+      "qa_id": "ns_date_4",
+      "question_type": "cross_document_compare",
+      "gold_ranks": [
+        1,
+        11
+      ],
+      "k_needed": 11
+    },
+    {
+      "qa_id": "ns_date_5",
+      "question_type": "cross_document_compare",
+      "gold_ranks": [
+        3,
+        6
+      ],
+      "k_needed": 6
+    },
+    {
+      "qa_id": "ns_crossdoc_11",
+      "question_type": "cross_document_compare",
+      "gold_ranks": [
+        3,
+        2
+      ],
+      "k_needed": 3
+    },
+    {
+      "qa_id": "ns_crossdoc_12",
+      "question_type": "cross_document_compare",
+      "gold_ranks": [
+        7,
+        9
+      ],
+      "k_needed": 9
+    },
+    {
+      "qa_id": "ns_crossdoc_13",
+      "question_type": "cross_document_compare",
+      "gold_ranks": [
+        2,
+        1
+      ],
+      "k_needed": 2
+    }
+  ]
+}

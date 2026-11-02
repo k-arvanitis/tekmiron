@@ -1,0 +1,51 @@
+{
+  "question_type": "judge",
+  "notes": "judge test after prompt+gold fix",
+  "judge_model": "qwen/qwen3-235b-a22b-2507",
+  "source_run": "2026-10-11_01-37-37_e2e.json",
+  "question_count": 4,
+  "metrics": {
+    "judge_correct": 1.0,
+    "code_correct": 0.25,
+    "agreement": 0.25,
+    "disagreements": [
+      "ns_fact_5",
+      "ns_sql_2",
+      "ns_multimodal_1"
+    ]
+  },
+  "per_question": [
+    {
+      "qa_id": "ns_fact_5",
+      "code_correct": false,
+      "judge_correct": true,
+      "judge_reasoning": "The reference answer states that multi-factor authentication is mandatory for systems handling customer data, production access, finance records, or employee records. The candidate answer includes all of these and adds that MFA is also mandatory for systems holding Restricted-classified information. However, this additional detail does not contradict the reference, as the reference sets a minimum requirement and does not exclude other systems. The candidate fully covers all systems listed in the reference without contradiction.",
+      "gold_answer": "Any system that handles customer data, production access, finance records or employee records",
+      "final_answer": "Under the current Information Security Policy (document NS-SEC-2026-001, Version 1.0, effective 1 January 2026), multi-factor authentication is mandatory for:\n\n- **All systems that handle customer data, production access, finance records, or employee records** [[cite:kb:305912cd-e7c4-50b8-9635-9a62b806760c]]\n- **Systems holding Restricted-classified information** (e.g., customer data, salary data, credentials, production logs), which additionally require limited access, encryption in storage or transit, and approved transfer routes only [[cite:kb:8ce4489a-044e-535e-96ba-4d09d91f225f]]\n\nThis is a notable expansion compared with the 2025 policy, under which MFA was only mandatory for remote administrative access to production infrastructure and merely recommended for other business systems [[cite:kb:bef02f3f-9b1a-56fb-bffa-9c1f753723d4]]."
+    },
+    {
+      "qa_id": "ns_sql_2",
+      "code_correct": false,
+      "judge_correct": true,
+      "judge_reasoning": "The candidate answer correctly states the signup date of Krakow Freight Solutions as 14 April 2026, which matches the reference date of 2026-04-14 in value, despite the different format. There are no contradictions, and all required facts from the reference are present.",
+      "gold_answer": "2026-04-14",
+      "final_answer": "According to the customer records, Krakow Freight Solutions signed up on **14 April 2026**."
+    },
+    {
+      "qa_id": "ns_multimodal_1",
+      "code_correct": false,
+      "judge_correct": true,
+      "judge_reasoning": "The candidate answer states the correct revenue figure of £1,983,245, which matches the reference answer. The reference notes that both the rounded figure (£1,983,245) and the unrounded figure (£1,983,244.83) should be accepted, and the candidate provides the rounded figure as shown in the chart label. There are no contradictions, and all required facts from the reference are present.",
+      "gold_answer": "£1,983,245 (chart label rounds to the nearest pound; the unrounded ledger figure is £1,983,244.83 -- either should be accepted)",
+      "final_answer": "According to the Q2 2026 product revenue mix chart, Atlas generated exactly **£1,983,245**, which represented 96.7% of the total £2,050,000 Q2 product revenue [[cite:kb:02bbf70d-32f2-5139-b4b1-d9450f8bd8f1]] [[cite:kb:f3316e04-0bd3-5daa-b6d5-34e67b847fa3]]."
+    },
+    {
+      "qa_id": "ns_crossdoc_4",
+      "code_correct": true,
+      "judge_correct": true,
+      "judge_reasoning": "The candidate answer correctly states that MFA was not mandatory in the same way in 2025 as in 2026. It accurately reflects that in 2025, MFA was only mandatory for remote administrative access to production infrastructure and recommended elsewhere, while in 2026 it became mandatory for systems handling customer data, production access, finance records, or employee records. The candidate also correctly notes the expansion of MFA requirements in 2026, aligning with the reference. No contradictions are present, and all key facts from the reference are included.",
+      "gold_answer": "No -- in 2025 MFA was only required for remote administrative access to production infrastructure (recommended, not mandatory, elsewhere); in 2026 it became mandatory for all systems that handle customer data, production access, finance records or employee records.",
+      "final_answer": "No — the MFA requirements differ significantly between the two versions.\n\n**2025 Information Security Policy:** Multi-factor authentication was only mandatory for remote administrative access to production infrastructure. For all other business systems, MFA was merely *recommended*, not required [[cite:kb:bef02f3f-9b1a-56fb-bffa-9c1f753723d4]].\n\n**2026 Information Security Policy:** MFA is mandatory for a much broader scope — all systems that handle customer data, production access, finance records, or employee records [[cite:kb:305912cd-e7c4-50b8-9635-9a62b806760c]]. Additionally, all data classified as Restricted (e.g., customer data, salary data, credentials, production logs) requires MFA as part of its highest-protection handling requirements [[cite:kb:8ce4489a-044e-535e-96ba-4d09d91f225f]].\n\nIn short, the 2026 policy expanded MFA from a narrow requirement (remote production admin access only) to a broad mandate covering most sensitive systems and data categories."
+    }
+  ]
+}

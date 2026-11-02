@@ -1,0 +1,66 @@
+{
+  "question_type": "e2e",
+  "notes": "8e: rerun ns_sql_12 after Qdrant ReadTimeout",
+  "agent_model": "qwen/qwen3.6-flash",
+  "question_count": 1,
+  "metrics": {
+    "count": 1,
+    "correct": 1.0,
+    "evidence_recall": null,
+    "raw_query_recall": null,
+    "avg_chunks": null,
+    "avg_searches": null,
+    "faithfulness": null,
+    "avg_latency_s": 19.4,
+    "by_question_type": {
+      "table_lookup": {
+        "count": 1,
+        "correct": 1.0,
+        "evidence_recall": null,
+        "raw_query_recall": null,
+        "avg_chunks": null,
+        "avg_searches": null,
+        "faithfulness": null,
+        "avg_latency_s": 19.4
+      }
+    },
+    "by_source_type": {
+      "spreadsheet": {
+        "count": 1,
+        "correct": 1.0,
+        "faithfulness": null,
+        "avg_latency_s": 19.4
+      }
+    },
+    "failures": {},
+    "sufficiency_vs_correct": {
+      "no_check correct=True": 1
+    },
+    "sufficiency_disagreements": []
+  },
+  "per_question": [
+    {
+      "qa_id": "ns_sql_12",
+      "question_type": "table_lookup",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "table_found": true,
+      "result_has_values": true,
+      "final_answer": "Cork Trading Ltd purchased the **Nova Add-on** in order SO-2026-0099.",
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer correctly states that Cork Trading Ltd purchased the Nova Add-on in order SO-2026-0099, which matches the reference answer exactly in fact. The formatting (bold) and additional context in the candidate do not contradict the reference. All required information is present and accurate.",
+      "contexts": [
+        "SQL: SELECT product FROM \"Sales_2026_Sales\" WHERE order_id = 'SO-2026-0099'\nResult: [('Nova Add-on',)]"
+      ],
+      "sufficiency": null,
+      "latency_s": 19.4,
+      "failure": null
+    }
+  ]
+}

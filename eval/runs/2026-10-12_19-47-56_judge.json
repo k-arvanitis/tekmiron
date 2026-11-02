@@ -1,0 +1,42 @@
+{
+  "question_type": "judge",
+  "notes": "judge test",
+  "judge_model": "qwen/qwen3-235b-a22b-2507",
+  "source_run": "2026-10-11_01-37-37_e2e.json",
+  "question_count": 3,
+  "metrics": {
+    "judge_correct": 0.6666666666666666,
+    "code_correct": 0.0,
+    "agreement": 0.3333333333333333,
+    "disagreements": [
+      "ns_sql_2",
+      "ns_multimodal_1"
+    ]
+  },
+  "per_question": [
+    {
+      "qa_id": "ns_fact_5",
+      "code_correct": false,
+      "judge_correct": false,
+      "judge_reasoning": "The reference answer states that multi-factor authentication is mandatory only for systems that handle customer data. The candidate answer expands this to include systems handling customer data, production access, finance records, employee records, and Restricted-classified information. While this includes the correct information, it adds additional systems not mentioned in the reference, which means it contradicts the reference by overgeneralizing the requirement. Therefore, the candidate answer is not fully aligned with the reference.",
+      "gold_answer": "Any system that handles customer data",
+      "final_answer": "Under the current Information Security Policy (document NS-SEC-2026-001, Version 1.0, effective 1 January 2026), multi-factor authentication is mandatory for:\n\n- **All systems that handle customer data, production access, finance records, or employee records** [[cite:kb:305912cd-e7c4-50b8-9635-9a62b806760c]]\n- **Systems holding Restricted-classified information** (e.g., customer data, salary data, credentials, production logs), which additionally require limited access, encryption in storage or transit, and approved transfer routes only [[cite:kb:8ce4489a-044e-535e-96ba-4d09d91f225f]]\n\nThis is a notable expansion compared with the 2025 policy, under which MFA was only mandatory for remote administrative access to production infrastructure and merely recommended for other business systems [[cite:kb:bef02f3f-9b1a-56fb-bffa-9c1f753723d4]]."
+    },
+    {
+      "qa_id": "ns_sql_2",
+      "code_correct": false,
+      "judge_correct": true,
+      "judge_reasoning": "The candidate answer states that Krakow Freight Solutions signed up on 14 April 2026, which corresponds to the date 2026-04-14 in the reference answer. The date values are equivalent despite the different formats. There are no contradictions, and the candidate includes all required factual information.",
+      "gold_answer": "2026-04-14",
+      "final_answer": "According to the customer records, Krakow Freight Solutions signed up on **14 April 2026**."
+    },
+    {
+      "qa_id": "ns_multimodal_1",
+      "code_correct": false,
+      "judge_correct": true,
+      "judge_reasoning": "The candidate answer correctly states the exact revenue figure as £1,983,245, which matches the reference answer. The reference notes that the unrounded ledger figure is £1,983,244.83 but accepts either value; the candidate uses the rounded figure, which is acceptable. The additional detail about the percentage and total revenue does not contradict the reference. All facts in the reference are present and correct in the candidate answer.",
+      "gold_answer": "£1,983,245 (chart label rounds to the nearest pound; the unrounded ledger figure is £1,983,244.83 -- either should be accepted)",
+      "final_answer": "According to the Q2 2026 product revenue mix chart, Atlas generated exactly **£1,983,245**, which represented 96.7% of the total £2,050,000 Q2 product revenue [[cite:kb:02bbf70d-32f2-5139-b4b1-d9450f8bd8f1]] [[cite:kb:f3316e04-0bd3-5daa-b6d5-34e67b847fa3]]."
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "question_type": "e2e",
+  "notes": "rerun ns_crossdoc_11 after reasoning=high + empty-reply retry",
+  "agent_model": "~z-ai/glm-flash-latest",
+  "question_count": 1,
+  "metrics": {
+    "count": 1,
+    "correct": 1.0,
+    "evidence_recall": 1.0,
+    "raw_query_recall": 1.0,
+    "avg_chunks": 20,
+    "avg_searches": 2,
+    "faithfulness": 0.8823529411764706,
+    "by_question_type": {
+      "cross_document_compare": {
+        "count": 1,
+        "correct": 1.0,
+        "evidence_recall": 1.0,
+        "raw_query_recall": 1.0,
+        "avg_chunks": 20,
+        "avg_searches": 2,
+        "faithfulness": 0.8823529411764706
+      }
+    },
+    "by_source_type": {
+      "other": {
+        "count": 1,
+        "correct": 1.0,
+        "evidence_recall": 1.0,
+        "raw_query_recall": 1.0,
+        "avg_chunks": 20,
+        "avg_searches": 2,
+        "faithfulness": 0.8823529411764706
+      }
+    },
+    "failures": {}
+  },
+  "per_question": [
+    {
+      "qa_id": "ns_crossdoc_11",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1,
+        2
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 20,
+      "search_calls": 2,
+      "final_answer": "## Reconciliation: PO-2026-0212 vs DN-2026-0891\n\n**Purchase Order PO-2026-0212** (21 February 2026, Warsaw IT Supplies Sp. z o.o. → Northstar Industries, Warsaw Office) [[cite:kb:0990a63a-7f67-5362-9282-5b4acf311696]] [[cite:kb:4c8fbdbe-216d-5680-a236-1b77ae2020a2]]:\n\n| Item | Qty | Unit Price | Amount |\n|---|---|---|---|\n| Laptop, standard config | 12 | 850.00 | 10,200.00 |\n| Monitor, 24-inch | 12 | 140.00 | 1,680.00 |\n| Headset, USB | 12 | 35.00 | 420.00 |\n| **Total (GBP)** | | | **12,300.00** |\n\n**Delivery Note DN-2026-0891** (6 March 2026, referencing PO-2026-0212) [[cite:kb:27f22aad-b458-5f0e-8005-d43efd858821]] [[cite:kb:22f932c2-86f0-531b-94bc-a0957c2653b1]]:\n- Laptop, standard config — Qty Delivered = 12 (noted \"all good\")\n- Monitor, 24-inch — Qty Delivered = 12 (noted \"checked\")\n- Headset, USB — Qty Delivered = 12\n- Total (GBP): 12,300.00\n- Received in good condition by IT Department, Warsaw; signature on file\n\n**Result: Everything matches.** All three line-item quantities delivered (12/12/12) equal the quantities ordered, and the delivery note total of £12,300.00 matches the PO total exactly.\n\nTwo handwritten annotations worth noting for the record: the PO carries a circled \"18\" with \"please check unit prices\" plus an \"OK to process\" approval [[cite:kb:e5ce1f57-9efa-5272-9b5e-baa80d05e0a3]] [[cite:kb:fb0e0da3-e103-5c05-a73a-2792f0b3be32]], and the delivery note has a circled \"12\" with \"pls. call IT dept\" and a phone number [[cite:kb:8469b658-01d6-5a3c-85f4-89dc34fc8587]] — these don't affect the reconciliation but may warrant follow-up.",
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer includes all the key facts from the reference answer: the quantities of each item (12 laptops, 12 monitors, 12 headsets) match between the purchase order and delivery note, and the total amount of £12,300.00 is consistent. The candidate also notes that the delivery note references the purchase order, as stated in the reference. Additional details in the candidate (e.g., prices, annotations) do not contradict the reference and are permissible under the rules. All required information is present and accurate.",
+      "contexts": [
+        "File: Scanned_Purchase_Order_PO-2026-0212.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Scanned_Purchase_Order_PO-2026-0212.pdf\nPage: 1\n\nWarsaw IT Supplies Sp. z o.o.\nWarsaw, Poland\nShip To: Northstar Industries, Warsaw Office\nLaptop, standard config, Qty = 12. Laptop, standard config, Unit Price = 850.00. Laptop, standard config, A = 10,200.00. Monitor, 24-inch, Qty = 12. Monitor, 24-inch, Unit Price = 140.00. Monitor, 24-inch, A = 1,680.00. Headset,USB, Qty = 12. Headset,USB, Unit Price = 35.00. Headset,USB, A = 420.00\nTotal (GBP):\n12,300.00\n<!-- image -->\nRequested by: IT Department\nReason: Warsaw regional sales team expansion, Q1 2026",
+        "File: Scanned_Delivery_Note_Degraded.pdf\nDelivery Note No: DN-2026-0891\n6 March 2026\nDelivery Date:\nReference PO:\nPO-2026-0212",
+        "File: Scanned_Purchase_Order_PO-2026-0212.pdf\nPO Number: PO-2026-0212\nPO Date: 21 February 2026",
+        "File: Scanned_Delivery_Note_Degraded.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Scanned_Delivery_Note_Degraded.pdf\nPage: 1\n\nNorthstar Industries, Warsaw Office\nLaptop, standard config, Qty Delivered = 12 all good. Monitor,24-inch, Qty Delivered = 12 checked. Headset, USB, Qty Delivered = 12\nReceived in good condition by: IT Department, Warsaw\nSignature on file.\nTotal (GBP):\n<!-- image -->\n\nVisual description: This image displays a numerical value, \"12,300.00\", written in a dark, possibly black, font against a light-colored, textured background that resembles paper or a similar surface. The number is centrally located within the frame.\n\nA hand-drawn blue oval encircles the entire numerical value, indicating that it is a highlighted or emphasized element. Below the number and the oval, there is a short, straight blue line, also hand-drawn, which appears to underline the highlighted value.\n\nThe numerical value itself is formatted with a comma as a thousands separator and a decimal point followed by two zeros, suggesting it represents a monetary amount or a precise measurement. There are no other visible components such as axes, labels, legends, or categories. The spatial organization is simple, with the number and its highlighting centered in the image.",
+        "File: Q2_2026_Business_Review.pdf\nUK, Q1 2026 = £1,050,000. UK, Q2 2026 = £1,080,000. UK, QoQ change = +2.9%. UK, Comment = Largest and most mature sales base; renewal performance remained stable through Q2.. Ireland, Q1 2026 = £430,000. Ireland, Q2 2026 = £470,000. Ireland, QoQ change = +9.3%. Ireland, Comment = Expansion activity with Dublin-based retail distributors continued through the quarter.. Poland, Q1 2026 = £290,000. Poland, Q2 2026 = £430,000. Poland, QoQ change = +48.3%. Poland, Comment = Standout growth following a Warsaw sales hire and two enterprise logistics contracts.. Other EU, Q1 2026 = £80,000. Other EU, Q2 2026 = £70,000. Other EU, QoQ change = -12.5%. Other EU, Comment = Lower ad-hoc professional-services activity in non-core markets.. Total, Q1 2026 = £1,850,000. Total, Q2 2026 = £2,050,000. Total, QoQ change = +10.8%. Total, Comment = Overall growth ahead of H1 planning assumptions.",
+        "File: Scanned_Purchase_Order_PO-2026-0212.pdf\nFigure: figure_003\nPicture reference: #/pictures/2\nDocument: Scanned_Purchase_Order_PO-2026-0212.pdf\nPage: 1\n\n<!-- image -->\n\nVisual description: This image displays a handwritten note on a textured, light-colored surface, possibly paper.\n\nThe note consists of two main parts:\n1.  **A circled number:** In the upper left corner, the number \"18\" is written in blue ink and enclosed within a hand-drawn circle, also in blue ink.\n2.  **A phrase with an underline:** To the right of the circled number, the phrase \"please check unit prices\" is written in blue, cursive handwriting. Below this phrase, two parallel lines are drawn, also in blue ink, serving as an underline.\n\nThe handwriting style is consistent for both the number and the text, suggesting they were written by the same person. The texture of the background paper is visible throughout the image. There are no axes, legends, categories, or numerical values other than the number \"18\". The spatial organization places the circled number to the left and slightly above the main text, which is then underlined. There are no visible trends or relationships beyond the content of the note itself.",
+        "File: Scanned_Purchase_Order_PO-2026-0212.pdf\nFigure: figure_002\nPicture reference: #/pictures/1\nDocument: Scanned_Purchase_Order_PO-2026-0212.pdf\nPage: 1\n\n<!-- image -->\n\nVisual description: This image is a close-up photograph of a handwritten note on a textured, light-colored surface, likely paper.\n\nThe central and most prominent feature is the phrase \"OK to process\" written in blue ink. The letters are in a casual, slightly slanted, uppercase and lowercase script. The word \"OK\" is on the first line, and \"to process\" is on the second line, directly below \"OK\".\n\nThe entire phrase \"OK to process\" is encircled by a roughly oval shape, also drawn in blue ink. The oval is not perfectly symmetrical, with some slight irregularities in its curve.\n\nBelow the oval, there is a single, short, horizontal line, also in blue ink, positioned slightly to the right of the center of the oval. This line appears to be an underline or a separate mark.\n\nThe background surface has a subtle, irregular texture, suggesting paper or a similar material. There are no other visible markings, labels, axes, legends, categories, or numerical values in the image. The focus is entirely on the handwritten note.",
+        "File: Remote_Work_Policy_2026.pdf\nLaptop, Company position = Provided by Northstar and managed by IT.. Headset, Company position = Provided for employees who attend regular calls or support sessions.. Home-office setup allowance, Company position = One-off allowance of approximately £150 for eligible employees after manager approval.",
+        "File: Product_Revenue_Mix_Q2_2026.pdf\nAtlas,  = Q2 2026 revenue £1,983,245. Atlas, Share = 96.7%. Nova,  = £66,755. Nova, Share = 3.3%. Total,  = £2,050,000. Total, Share = 100.0%",
+        "File: Scanned_Invoice_INV-2026-0417.pdf\nBaltic Line Logistics\nWarsaw, Poland\nAtlas Enterprise (annual, per seat), Qty = 40. Atlas Enterprise (annual, per seat), Unit Pric = 3,000.00. Atlas Enterprise (annual, per seat),  = 120,000.00. Nova Add-on (annual, per seat), Qty = 40. Nova Add-on (annual, per seat), Unit Pric = 200.00. Nova Add-on (annual, per seat),  = 8,000.00",
+        "File: Scanned_Delivery_Note_Degraded.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Scanned_Delivery_Note_Degraded.pdf\nPage: 1\n\nNorthstar Industries, Warsaw Office\nLaptop, standard config, Qty Delivered = 12 all good. Monitor,24-inch, Qty Delivered = 12 checked. Headset, USB, Qty Delivered = 12\nReceived in good condition by: IT Department, Warsaw\nSignature on file.\nTotal (GBP):\n<!-- image -->\n\nVisual description: This image displays a numerical value, \"12,300.00\", written in a dark, possibly black, font against a light-colored, textured background that resembles paper or a similar surface. The number is centrally located within the frame.\n\nA hand-drawn blue oval encircles the entire numerical value, indicating that it is a highlighted or emphasized element. Below the number and the oval, there is a short, straight blue line, also hand-drawn, which appears to underline the highlighted value.\n\nThe numerical value itself is formatted with a comma as a thousands separator and a decimal point followed by two zeros, suggesting it represents a monetary amount or a precise measurement. There are no other visible components such as axes, labels, legends, or categories. The spatial organization is simple, with the number and its highlighting centered in the image.",
+        "File: Scanned_Delivery_Note_Degraded.pdf\nDelivery Note No: DN-2026-0891\n6 March 2026\nDelivery Date:\nReference PO:\nPO-2026-0212",
+        "File: Scanned_Purchase_Order_PO-2026-0212.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Scanned_Purchase_Order_PO-2026-0212.pdf\nPage: 1\n\nWarsaw IT Supplies Sp. z o.o.\nWarsaw, Poland\nShip To: Northstar Industries, Warsaw Office\nLaptop, standard config, Qty = 12. Laptop, standard config, Unit Price = 850.00. Laptop, standard config, A = 10,200.00. Monitor, 24-inch, Qty = 12. Monitor, 24-inch, Unit Price = 140.00. Monitor, 24-inch, A = 1,680.00. Headset,USB, Qty = 12. Headset,USB, Unit Price = 35.00. Headset,USB, A = 420.00\nTotal (GBP):\n12,300.00\n<!-- image -->\nRequested by: IT Department\nReason: Warsaw regional sales team expansion, Q1 2026",
+        "File: Remote_Work_Policy_2026.pdf\nLaptop, Company position = Provided by Northstar and managed by IT.. Headset, Company position = Provided for employees who attend regular calls or support sessions.. Home-office setup allowance, Company position = One-off allowance of approximately £150 for eligible employees after manager approval.",
+        "File: Scanned_Delivery_Note_Degraded.pdf\nFigure: figure_002\nPicture reference: #/pictures/1\nDocument: Scanned_Delivery_Note_Degraded.pdf\nPage: 1\n\n<!-- image -->\n\nVisual description: This image displays handwritten text on a light-colored, textured surface, possibly paper. The text is written in blue ink.\n\nIn the upper left corner, the number \"12\" is circled.\n\nTo the right of the circled \"12\", there are two lines of text.\nThe first line reads: \"pls. call IT dept\"\nThe second line, directly below the first, contains a sequence of numbers: \"22 488 77 33\".\n\nBelow the second line of text, there is a horizontal line drawn, which appears to be an underline for the numbers.",
+        "File: Q2_2026_Business_Review.pdf\nUK, Q1 2026 = £1,050,000. UK, Q2 2026 = £1,080,000. UK, QoQ change = +2.9%. UK, Comment = Largest and most mature sales base; renewal performance remained stable through Q2.. Ireland, Q1 2026 = £430,000. Ireland, Q2 2026 = £470,000. Ireland, QoQ change = +9.3%. Ireland, Comment = Expansion activity with Dublin-based retail distributors continued through the quarter.. Poland, Q1 2026 = £290,000. Poland, Q2 2026 = £430,000. Poland, QoQ change = +48.3%. Poland, Comment = Standout growth following a Warsaw sales hire and two enterprise logistics contracts.. Other EU, Q1 2026 = £80,000. Other EU, Q2 2026 = £70,000. Other EU, QoQ change = -12.5%. Other EU, Comment = Lower ad-hoc professional-services activity in non-core markets.. Total, Q1 2026 = £1,850,000. Total, Q2 2026 = £2,050,000. Total, QoQ change = +10.8%. Total, Comment = Overall growth ahead of H1 planning assumptions.",
+        "File: Product_Nova_Manual.pdf\n- Read-only inventory and delivery dashboard for authorised users.\n- Shipment exception push notifications for delayed, blocked or manually flagged shipments.\n- Driver check-in view for operational visibility during dispatch and delivery activity.\n- Role-based display so users only see locations, deliveries and accounts assigned through Atlas.",
+        "File: Q2_2026_Business_Review.pdf\nNorthstar Industries Ltd\nQ2 2026 Business Review",
+        "File: Product_Atlas_Manual.pdf\nModule, 1 = Description. Inventory Tracking, 1 = Live stock records, product-location status, stock adjustments, exception review and audit history.. Route Optimization, 1 = Planning tools for delivery routes, capacity constraints and dispatch sequencing. Atlas 4.3 will expand this area with route-optimisation improvements.. Warehouse Management, 1 = Inbound receiving, picking progress, bin movements and warehouse task monitoring.. Reporting & Analytics, 1 = Operational dashboards, regional account reporting and scheduled exports for management users.",
+        "File: Scanned_Purchase_Order_PO-2026-0212.pdf\nPO Number: PO-2026-0212\nPO Date: 21 February 2026"
+      ],
+      "faithfulness": 0.8823529411764706,
+      "unsupported_claims": [
+        {
+          "claim": "Purchase Order PO-2026-0212 was issued on 21 February 2026 by Warsaw IT Supplies Sp. z o.o. to Northstar Industries, Warsaw Office.",
+          "verdict": "no",
+          "reason": "The retrieval context states that the purchase order PO-2026-0212 was issued on 21 February 2026, but it does not specify that Warsaw IT Supplies Sp. z o.o. issued it. Instead, Warsaw IT Supplies Sp. z o.o. is the supplier, not the issuer of the purchase order. Purchase orders are typically issued by the buyer (Northstar Industries), not the supplier."
+        },
+        {
+          "claim": "The reconciliation result states that the handwritten annotations on the purchase order and delivery note do not affect the reconciliation but may warrant follow-up.",
+          "verdict": "borderline",
+          "reason": "The retrieval context confirms the presence of handwritten annotations on both the purchase order and delivery note, including follow-up notes. However, it does not explicitly state whether these annotations affect reconciliation or if they 'may warrant follow-up' as claimed. This part of the claim introduces an interpretation not directly supported by the context."
+        }
+      ],
+      "failure": null
+    }
+  ]
+}
