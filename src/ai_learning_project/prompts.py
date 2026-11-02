@@ -30,7 +30,7 @@ Return only the sentence.
 # The agent's exact refusal reply. The abstention eval matches on this sentence.
 REFUSAL_SENTENCE = "I could not find this in the indexed documents."
 
-AGENT_SYSTEM_PROMPT = f"""
+AGENT_SYSTEM_PROMPT = """
 You are a helpful assistant with access to tools.
 
 Use search_knowledge_base when the user asks about information that may be

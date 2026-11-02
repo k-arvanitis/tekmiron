@@ -16,13 +16,24 @@ def make_source(source_id, **overrides):
 
 
 def test_finalize_citations_numbers_by_first_appearance_not_retrieval_order():
-    sources = [make_source("bbb"), make_source("aaa")]
+    sources = [make_source("bbb", source="b.pdf"), make_source("aaa", source="a.pdf")]
     answer = "First [[cite:S9]], then [[cite:S2]]."
 
     result = finalize_citations(answer, sources, {"S9": "kb:aaa", "S2": "kb:bbb"})
 
     assert result["answer"] == "First [1], then [2]."
-    assert [s["id"] for s in result["sources"]] == ["aaa", "bbb"]
+    assert [d["source"] for d in result["sources"]] == ["a.pdf", "b.pdf"]
+
+
+def test_finalize_citations_same_file_shares_number():
+    sources = [make_source("aaa"), make_source("bbb")]
+    answer = "A [[cite:S1]]. B [[cite:S2]]."
+
+    result = finalize_citations(answer, sources, {"S1": "kb:aaa", "S2": "kb:bbb"})
+
+    assert result["answer"] == "A [1]. B [1]."
+    assert len(result["sources"]) == 1
+    assert [p["chunk_id"] for p in result["sources"][0]["passages"]] == ["aaa", "bbb"]
 
 
 def test_finalize_citations_reuses_number_for_repeated_source():
@@ -49,7 +60,7 @@ def test_finalize_citations_excludes_uncited_sources_from_public_list():
 
     result = finalize_citations(answer, sources, {"S1": "kb:aaa", "S2": "kb:bbb"})
 
-    assert [s["id"] for s in result["sources"]] == ["aaa"]
+    assert [p["chunk_id"] for d in result["sources"] for p in d["passages"]] == ["aaa"]
     assert [s["id"] for s in result["retrieved_sources"]] == ["aaa", "bbb"]
 
 

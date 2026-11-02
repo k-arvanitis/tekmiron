@@ -1,14 +1,10 @@
-import json
 import logging
 from typing import Any
 
-from langchain.agents import create_agent
-from langchain.agents.structured_output import StructuredOutputError, ToolStrategy
-
-from ai_learning_project.agent import agent, model
-from ai_learning_project.citations import AnswerValidationError, finalize_answer
-from ai_learning_project.schemas import AgentBlock
-from ai_learning_project.sources import collect_sources, make_source_id
+from ai_learning_project.agent import agent
+from ai_learning_project.citations import finalize_answer
+from ai_learning_project.errors import AnswerGenerationError
+from ai_learning_project.sources import collect_sources
 
 logger = logging.getLogger(__name__)
 
@@ -35,7 +31,7 @@ def run_chat(message: str, thread_id: str) -> dict[str, Any]:
 
     response = result.get("structured_response")
     if response is None:
-        raise ValueError("Agent did not return a structured response.")
+        raise AnswerGenerationError("Agent did not return a structured response.")
 
     retrieved_sources = collect_sources(result["messages"])
 

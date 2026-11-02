@@ -1,7 +1,6 @@
 from fastapi import FastAPI
 
 from ai_learning_project.api.routes.chat import router as chat_router
-
 from ai_learning_project.api.routes.ingestion import router as ingestion_router
 
 app = FastAPI(

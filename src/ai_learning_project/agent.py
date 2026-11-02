@@ -1,15 +1,19 @@
 """Configure and expose the conversational agent and its runtime dependencies."""
 
 import logging
+from typing import NotRequired
 
 import dotenv
-from langchain.agents import create_agent
+from langchain.agents import AgentState, create_agent
 from langchain.agents.middleware import (
+    ModelCallLimitMiddleware,
     ToolCallLimitMiddleware,
     before_agent,
     before_model,
     wrap_model_call,
 )
+from langchain.agents.structured_output import ToolStrategy
+from langchain.messages import AIMessage, ToolMessage
 from langchain_openrouter import ChatOpenRouter
 from langgraph.checkpoint.memory import InMemorySaver
 
@@ -17,31 +21,22 @@ from ai_learning_project.config import (
     AGENT_MODEL,
     AGENT_REASONING_EFFORT,
     EMPTY_REPLY_RETRIES,
+    MODEL_CALL_LIMIT,
     SEARCH_CALL_LIMIT,
     SUFFICIENCY_ENABLED,
 )
+from ai_learning_project.errors import AnswerGenerationError
 from ai_learning_project.prompts import AGENT_SYSTEM_PROMPT, SUFFICIENCY_NOTE
 from ai_learning_project.retrieval.retriever import search_summaries
 from ai_learning_project.retrieval.sufficiency import is_sufficient
-from ai_learning_project.sources import collect_sources
-from ai_learning_project.tools.excel import answer_from_tables
-from ai_learning_project.tools.knowledge_base import search_knowledge_base
-from typing import NotRequired
-from langchain.agents import AgentState
-
-from langchain.messages import ToolMessage
-
+from ai_learning_project.schemas import AgentBlock
 from ai_learning_project.sources import (
+    collect_sources,
     format_sources_for_model,
     make_source_id,
 )
-
-from langchain.messages import AIMessage
-
-from ai_learning_project.schemas import AgentBlock
-from langchain.agents.structured_output import ToolStrategy
-
-from ai_learning_project.errors import AnswerGenerationError
+from ai_learning_project.tools.excel import answer_from_tables
+from ai_learning_project.tools.knowledge_base import search_knowledge_base
 
 dotenv.load_dotenv()
 
@@ -264,6 +259,10 @@ try:
                 tool_name="search_knowledge_base",
                 run_limit=SEARCH_CALL_LIMIT,
                 exit_behavior="continue",
+            ),
+            ModelCallLimitMiddleware(
+                run_limit=MODEL_CALL_LIMIT,
+                exit_behavior="end",
             ),
         ],
         checkpointer=checkpointer,

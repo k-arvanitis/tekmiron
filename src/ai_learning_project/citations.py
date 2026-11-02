@@ -1,12 +1,13 @@
 """Validate, renumber, and format citations included in generated answers."""
 
+import logging
 import re
 
+from ai_learning_project.errors import AnswerValidationError
 from ai_learning_project.prompts import REFUSAL_SENTENCE
-from ai_learning_project.schemas import AgentBlock
 from ai_learning_project.sources import make_source_id
 
-from ai_learning_project.errors import AnswerValidationError
+logger = logging.getLogger(__name__)
 
 # Internal citation markers are deliberately distinct from the numeric citations
 # shown to users. The capture group contains the stable source ID.
@@ -39,9 +40,11 @@ def finalize_answer(response, sources, ref_to_id):
                 not evidence.quote.strip()
                 or evidence.quote not in (source.get("content") or "")
             ):
-                print("SOURCE REF:", evidence.source_ref)
-                print("MODEL QUOTE:", repr(evidence.quote))
-                print("SOURCE TEXT:", repr(source.get("content")))
+                logger.warning(
+                    "Quote mismatch %s: quote=%r source=%r",
+                    evidence.source_ref, evidence.quote, (source.get("content") or "")[:500],
+                )
+
                 raise AnswerValidationError(
                     f"Quote does not match source: {evidence.source_ref}"
                 )
@@ -75,7 +78,7 @@ def finalize_citations(
         source_id = ref_to_id.get(ref)
 
         if source_id not in registry:
-            raise ValueError(f"Unknown or unavailable source: {ref}")
+            raise AnswerValidationError(f"Unknown or unavailable source: {ref}")
 
         source = registry[source_id]
         # Group known filenames; keep unnamed chunks separate.

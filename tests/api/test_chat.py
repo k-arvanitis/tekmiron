@@ -10,6 +10,8 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from ai_learning_project.errors import AnswerGenerationError, AnswerValidationError
+
 
 @pytest.fixture
 def chat_client(monkeypatch):
@@ -27,7 +29,7 @@ def chat_client(monkeypatch):
     spec.loader.exec_module(module)
     app = FastAPI()
     app.include_router(module.router)
-    with TestClient(app) as client:
+    with TestClient(app, raise_server_exceptions=False) as client:
         yield client, service.run_chat
 
 
@@ -85,18 +87,40 @@ def test_chat_returns_abstention_without_sources(chat_client):
     assert response.json() == {"answer": REFUSAL_SENTENCE, "sources": []}
 
 
-def test_chat_validation_failure_returns_safe_502(chat_client):
+@pytest.mark.parametrize(
+    ("error", "detail"),
+    [
+        (
+            AnswerGenerationError("no reply"),
+            "Could not generate an answer. Please try again.",
+        ),
+        (
+            AnswerValidationError("Quote does not match source: S99"),
+            "Could not generate a validated answer. Please try again.",
+        ),
+    ],
+)
+def test_chat_answer_errors_return_safe_502(chat_client, error, detail):
     client, run_chat = chat_client
-    run_chat.side_effect = ValueError("Quote does not match source: S99")
+    run_chat.side_effect = error
 
     response = client.post(
         "/v1/chat", json={"message": "A question", "thread_id": "chat-1"}
     )
 
     assert response.status_code == 502
-    assert response.json() == {
-        "detail": "Could not generate a validated answer. Please try again."
-    }
+    assert response.json() == {"detail": detail}
+
+
+def test_chat_unexpected_value_error_is_a_500(chat_client):
+    client, run_chat = chat_client
+    run_chat.side_effect = ValueError("bug in our code")
+
+    response = client.post(
+        "/v1/chat", json={"message": "A question", "thread_id": "chat-1"}
+    )
+
+    assert response.status_code == 500
 
 
 @pytest.mark.parametrize(

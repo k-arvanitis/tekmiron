@@ -1,10 +1,14 @@
 from types import SimpleNamespace
 
+import pytest
+from langchain.messages import AIMessage
+
 from ai_learning_project.agent import retry_empty_reply
+from ai_learning_project.errors import AnswerGenerationError
 
 
 def _reply(text, tool_calls=()):
-    return SimpleNamespace(result=[SimpleNamespace(text=text, tool_calls=list(tool_calls))])
+    return SimpleNamespace(result=[AIMessage(content=text, tool_calls=list(tool_calls))])
 
 
 def _run(replies):
@@ -19,11 +23,12 @@ def test_retries_until_text():
 
 
 def test_tool_call_counts_as_a_reply():
-    out, calls = _run([_reply("", [{"name": "search_knowledge_base"}]), _reply("never")])
+    tool_call = {"name": "search_knowledge_base", "args": {}, "id": "call-1"}
+    out, calls = _run([_reply("", [tool_call]), _reply("never")])
     assert out.result[-1].tool_calls
     assert next(calls).result[-1].text == "never"  # no second call was made
 
 
 def test_gives_up_after_the_retry_limit():
-    out, _ = _run([_reply("")] * 3)
-    assert out.result[-1].text == ""
+    with pytest.raises(AnswerGenerationError):
+        _run([_reply("")] * 3)

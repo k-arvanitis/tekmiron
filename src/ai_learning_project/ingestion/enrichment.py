@@ -26,9 +26,9 @@ Exports:
     - ``main``: CLI entry point for ``enrich_folder_chunks``.
 """
 
-import logging
 import argparse
 import json
+import logging
 import os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
