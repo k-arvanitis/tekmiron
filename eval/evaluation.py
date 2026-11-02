@@ -1,7 +1,21 @@
 """Retrieval evaluation metrics for single-doc factoid questions."""
 
-from ai_learning_project.retrieval.retriever import retrieve
-from ai_learning_project.prompts import JUDGE_PROMPT, REFUSAL_SENTENCE
+import argparse
+import json
+import logging
+import os
+import re
+import time
+import uuid
+from collections import Counter
+from datetime import datetime
+from pathlib import Path
+from statistics import mean
+
+import dotenv
+from pydantic import BaseModel
+
+from ai_learning_project.citations import finalize_answer
 from ai_learning_project.config import (
     AGENT_MODEL,
     EMBEDDING_MODEL_NAME,
@@ -11,20 +25,10 @@ from ai_learning_project.config import (
     RERANK_LIMIT,
     RERANK_MODEL_NAME,
 )
-import uuid
-import argparse
-import json
-import logging
-import os
-import re
-import time
-from collections import Counter
-from datetime import datetime
-from pathlib import Path
-from statistics import mean
-
-import dotenv
-from pydantic import BaseModel
+from ai_learning_project.errors import AnswerValidationError
+from ai_learning_project.prompts import JUDGE_PROMPT, REFUSAL_SENTENCE
+from ai_learning_project.retrieval.retriever import retrieve
+from ai_learning_project.sources import collect_sources
 
 dotenv.load_dotenv()
 
@@ -329,6 +333,34 @@ def _answer_status(text: str) -> str:
     return "abstained" if text.lower().strip().rstrip(".") == _REFUSAL else "answered"
 
 
+def _answer_text(result: dict) -> str:
+    """
+    The agent's answer as plain text, without citation markers: the refusal sentence
+    if it abstained, the block texts joined otherwise, '' if it returned no structured
+    response. Correctness is judged on this text whether or not its quotes are valid.
+    """
+    response = result.get("structured_response")
+    if response is None:
+        return ""
+    if response.status == "abstained":
+        return REFUSAL_SENTENCE
+    return "\n\n".join(block.text for block in response.blocks)
+
+
+def _citation_error(result: dict) -> str | None:
+    """Why the answer's evidence is rejected (as the API would reject it), None if accepted."""
+    response = result.get("structured_response")
+    if response is None:
+        return None
+    try:
+        finalize_answer(
+            response, collect_sources(result["messages"]), result.get("ref_to_id", {})
+        )
+    except AnswerValidationError as e:
+        return str(e)
+    return None
+
+
 def evaluate_agent(questions: list[dict], notes: str) -> dict:
     """
     Agent eval, one agent run per question: routing (tools called vs expected_tools,
@@ -361,7 +393,7 @@ def evaluate_agent(questions: list[dict], notes: str) -> dict:
             )
             continue
 
-        text = result["messages"][-1].content
+        text = _answer_text(result)
 
         tools_called = [
             tc["name"]
@@ -603,7 +635,7 @@ def evaluate_e2e(questions: list[dict], notes: str) -> dict:
             )
             latency = time.perf_counter() - start
             messages = result["messages"]
-            text = messages[-1].content
+            text = _answer_text(result)
             tools_called = [
                 tc["name"] for m in messages if m.type == "ai" for tc in m.tool_calls
             ]
@@ -624,6 +656,7 @@ def evaluate_e2e(questions: list[dict], notes: str) -> dict:
                 "all_expected_called": expected_tools <= set(tools_called),
                 **_evidence(q, artifacts),
                 "final_answer": text,
+                "citation_error": _citation_error(result),
                 "status": status,
                 "correct": verdict.correct if verdict else status == "abstained",
                 "judge_reasoning": verdict.reasoning if verdict else None,
@@ -672,6 +705,7 @@ def evaluate_e2e(questions: list[dict], notes: str) -> dict:
             "by_question_type": summary_by("question_type"),
             "by_source_type": by_source_type,
             "failures": dict(Counter(r["failure"] for r in per_question if r["failure"])),
+            "citation_errors": sum(bool(r.get("citation_error")) for r in per_question),
             "sufficiency_vs_correct": dict(Counter(
                 f"{'no_check' if not r.get('sufficiency') else 'sufficient=' + str(r['sufficiency']['sufficient'])} "
                 f"correct={r['correct']}"

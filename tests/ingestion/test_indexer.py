@@ -71,7 +71,7 @@ def test_upsert_summary_builds_one_point_with_summary_payload():
         embedding=embedding,
     )
 
-    [(collection_name, points)] = client.calls
+    [(_collection_name, points)] = client.calls
     assert len(points) == 1
     point = points[0]
     assert point.vector["dense"] == [0.5, 0.6]

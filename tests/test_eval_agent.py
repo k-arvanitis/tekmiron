@@ -4,8 +4,10 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+from langchain.messages import ToolMessage
 
 from ai_learning_project.prompts import REFUSAL_SENTENCE
+from ai_learning_project.schemas import AgentBlock, AnswerBlock, Evidence
 
 
 @pytest.fixture
@@ -32,9 +34,16 @@ def fake_judge(ev, monkeypatch):
     monkeypatch.setattr(ev, "_faithfulness", lambda q, answer, contexts: (1.0, []))
 
 
+def _structured(text, quote="q"):
+    if text == REFUSAL_SENTENCE:
+        return AgentBlock(status="abstained", blocks=[])
+    block = AnswerBlock(text=text, evidence=[Evidence(source_ref="S1", quote=quote)])
+    return AgentBlock(status="answered", blocks=[block])
+
+
 def _reply(tools, text):
-    ai = SimpleNamespace(type="ai", tool_calls=[{"name": t} for t in tools], content=text)
-    return {"messages": [ai]}
+    ai = SimpleNamespace(type="ai", tool_calls=[{"name": t} for t in tools], content="")
+    return {"messages": [ai], "structured_response": _structured(text)}
 
 
 @pytest.fixture
@@ -123,8 +132,7 @@ def _e2e_reply(tools, text, *artifacts, sufficiency=None):
         )
         for a in artifacts
     ]
-    final = SimpleNamespace(type="ai", tool_calls=[], content=text)
-    return {"messages": [ai, *tool_msgs, final]}
+    return {"messages": [ai, *tool_msgs], "structured_response": _structured(text)}
 
 
 def _kb(content):
@@ -199,6 +207,37 @@ def test_e2e_unanswerable_must_abstain(ev, fake_agent):
     out = ev.evaluate_e2e([q], "n")
     assert out["metrics"]["failures"] == {"should_have_abstained": 1}
     assert out["metrics"]["by_question_type"]["unanswerable"]["correct"] == 0.0
+
+
+def test_e2e_missing_structured_response_is_an_empty_answer(ev, fake_agent):
+    fake_agent.replies["d1"] = {"messages": [], "structured_response": None}
+
+    row = ev.evaluate_e2e([_doc_q()], "n")["per_question"][0]
+
+    assert (row["status"], row["correct"], row["failure"]) == ("empty", False, "wrong_route")
+
+
+def test_e2e_records_citation_errors(ev, fake_agent, monkeypatch):
+    monkeypatch.setitem(ev.mapping, "a.pdf", "doc_1")
+    tool = ToolMessage(
+        content="x",
+        tool_call_id="1",
+        name="search_knowledge_base",
+        artifact={
+            "source_type": "knowledge_base",
+            "sources": [{"id": "c1", "source": "a.pdf", "content": "The Office is in Warsaw"}],
+        },
+    )
+    ai = SimpleNamespace(type="ai", tool_calls=[{"name": "search_knowledge_base"}], content="")
+    for quote, expected in [("Office is in Warsaw", None), ("Office is in Paris", "Quote does not match source: S1")]:
+        fake_agent.replies["d1"] = {
+            "messages": [ai, tool],
+            "structured_response": _structured("Warsaw", quote),
+            "ref_to_id": {"S1": "kb:c1"},
+        }
+        out = ev.evaluate_e2e([_doc_q()], "n")
+        assert out["per_question"][0]["citation_error"] == expected
+        assert out["metrics"]["citation_errors"] == (expected is not None)
 
 
 def test_source_type(ev):
