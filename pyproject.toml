@@ -10,6 +10,7 @@ dependencies = [
     "docling>=2.126.0",
     "docling-core[chunking]>=2.96.0",
     "duckdb>=1.5.6",
+    "fastapi>=0.151.0",
     "ipykernel>=7.3.0",
     "langchain>=1.4.0",
     "langchain-openrouter>=0.2.8",
@@ -19,8 +20,10 @@ dependencies = [
     "pandas>=3.0.5",
     "pydantic>=2.12.5",
     "python-dotenv>=1.2.3",
+    "python-multipart>=0.0.32",
     "qdrant-client[fastembed]>=1.19.0",
     "sentence-transformers>=6.0.1",
+    "uvicorn[standard]>=0.54.0",
 ]
 
 [build-system]

@@ -26,6 +26,22 @@ from ai_learning_project.retrieval.sufficiency import is_sufficient
 from ai_learning_project.sources import collect_sources
 from ai_learning_project.tools.excel import answer_from_tables
 from ai_learning_project.tools.knowledge_base import search_knowledge_base
+from typing import NotRequired
+from langchain.agents import AgentState
+
+from langchain.messages import ToolMessage
+
+from ai_learning_project.sources import (
+    format_sources_for_model,
+    make_source_id,
+)
+
+from langchain.messages import AIMessage
+
+from ai_learning_project.schemas import AgentBlock
+from langchain.agents.structured_output import ToolStrategy
+
+from ai_learning_project.errors import AnswerGenerationError
 
 dotenv.load_dotenv()
 
@@ -35,6 +51,10 @@ logger = logging.getLogger(__name__)
 
 HINT_LIMIT = 3  # sources listed per type (spreadsheets, documents)
 HINT_CHARS = 150  # characters of each summary shown to the agent
+
+
+class CitationState(AgentState):
+    ref_to_id: NotRequired[dict[str, str]]
 
 
 def _hint_lines(points) -> str:
@@ -81,20 +101,28 @@ def add_source_hints(state, runtime):
 
 @wrap_model_call
 def retry_empty_reply(request, handler):
-    """Call the model again when it returns neither text nor a tool call.
-
-    max_retries on the model only covers API errors. An empty reply is a successful
-    response (e.g. finish_reason "length" after the thinking used the whole budget),
-    so it needs its own retry. Retrying here, not in the graph, keeps the empty
-    message out of the conversation history.
-    """
-    for _ in range(EMPTY_REPLY_RETRIES):
+    for attempt in range(EMPTY_REPLY_RETRIES + 1):
         response = handler(request)
-        reply = response.result[-1]
-        if reply.tool_calls or reply.text.strip():
+        reply = next(
+            (
+                message
+                for message in reversed(response.result)
+                if isinstance(message, AIMessage)
+            ),
+            None,
+        )
+
+        if reply is not None and (
+            reply.tool_calls or reply.text.strip()
+        ):
             return response
-        logger.warning("Empty model reply, retrying")
-    return handler(request)
+
+        if attempt < EMPTY_REPLY_RETRIES:
+            logger.warning("Empty model reply, retrying")
+
+    raise AnswerGenerationError(
+        "Model returned no usable response after retries."
+    )
 
 
 HINT_PREFIX = "Possibly relevant sources"
@@ -136,6 +164,78 @@ def check_sufficiency(state, runtime):
     return {"messages": updated}
 
 
+@before_model
+def update_citation_sources(state: CitationState, runtime):
+    ref_to_id = dict(state.get("ref_to_id", {}))
+    id_to_ref = {
+        original_id: ref
+        for ref, original_id in ref_to_id.items()
+    }
+
+    next_number = max(
+        (int(ref[1:]) for ref in ref_to_id),
+        default=0,
+    ) + 1
+
+    updated_messages = []
+
+    for message in state["messages"]:
+        if not isinstance(message, ToolMessage):
+            continue
+        if message.name != "search_knowledge_base":
+            continue
+        if message.status == "error":
+            continue
+
+        artifact = dict(message.artifact or {})
+
+        if artifact.get("citation_labels_assigned"):
+            continue
+
+        sources = artifact.get("sources", [])
+        formatted_blocks = []
+
+        for source in sources:
+            original_id = make_source_id(source["id"])
+
+            if original_id not in id_to_ref:
+                ref = f"S{next_number}"
+                next_number += 1
+
+                id_to_ref[original_id] = ref
+                ref_to_id[ref] = original_id
+
+            ref = id_to_ref[original_id]
+
+            # Preserve the existing formatter's filename and source text.
+            block = format_sources_for_model([source])
+            block = block.replace(
+                f'<source id="{original_id}"',
+                f'<source id="{ref}"',
+                1,
+            )
+            formatted_blocks.append(block)
+
+        artifact["citation_labels_assigned"] = True
+
+        updated_messages.append(
+            message.model_copy(
+                update={
+                    "content": "\n\n".join(formatted_blocks),
+                    "artifact": artifact,
+                }
+            )
+        )
+
+    if not updated_messages:
+        return None
+
+    return {
+        "ref_to_id": ref_to_id,
+        "messages": updated_messages,
+    }
+
+
 try:
     model = ChatOpenRouter(
         # max_tokens also covers the model's reasoning text. At 2048 a long
@@ -158,6 +258,7 @@ try:
         middleware=[
             add_source_hints,
             retry_empty_reply,
+            update_citation_sources,
             *([check_sufficiency] if SUFFICIENCY_ENABLED else []),
             ToolCallLimitMiddleware(
                 tool_name="search_knowledge_base",
@@ -166,6 +267,9 @@ try:
             ),
         ],
         checkpointer=checkpointer,
+        state_schema=CitationState,
+        # Use tool calling to return the final answer in the AgentBlock schema.
+        response_format=ToolStrategy(AgentBlock)
     )
 except Exception:
     logger.exception("Failed to initialize agent with model %s", AGENT_MODEL)

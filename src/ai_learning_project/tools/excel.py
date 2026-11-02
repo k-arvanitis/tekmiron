@@ -17,6 +17,7 @@ from ai_learning_project.retrieval.duckdb_store import (
     table_name,
 )
 from ai_learning_project.retrieval.retriever import search_summaries
+from ai_learning_project.tools.schemas import TableArtifact
 
 dotenv.load_dotenv()
 con = load_tables()
@@ -81,11 +82,10 @@ def answer_from_tables(question: str) -> tuple[str, dict]:
 
     tool_results = [m.content for m in messages if m.type == "tool"]
 
-    artifact = {
-        "source_type": "table",
-        "tables": tables,
-        "sql_queries": sql_queries,
-        "tool_results": tool_results,
-    }
+    artifact = TableArtifact(
+        tables=tables,
+        sql_queries=sql_queries,
+        tool_results=tool_results,
+    ).model_dump()
 
     return answer, artifact

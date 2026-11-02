@@ -1,0 +1,28 @@
+from uuid import UUID
+from pydantic import BaseModel, Field
+
+from ai_learning_project.schemas import SourceLocation
+
+
+class ChatRequest(BaseModel):
+    message: str = Field(min_length=1)
+    thread_id: str = Field(min_length=1)
+
+class CitedPassage(BaseModel):
+    source_ref: str
+    chunk_id: str | int | UUID
+    content: str | None = None
+    locations: list[SourceLocation] = Field(default_factory=list)
+
+
+class CitedSource(BaseModel):
+    citation_id: int
+    source: str | None = None
+    headings: list[str] | None = None
+    locations: list[SourceLocation] = Field(default_factory=list)
+    passages: list[CitedPassage] = Field(default_factory=list)
+
+
+class ChatResponse(BaseModel):
+    answer: str
+    sources: list[CitedSource]

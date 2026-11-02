@@ -2,66 +2,126 @@
 
 import re
 
+from ai_learning_project.prompts import REFUSAL_SENTENCE
+from ai_learning_project.schemas import AgentBlock
 from ai_learning_project.sources import make_source_id
+
+from ai_learning_project.errors import AnswerValidationError
 
 # Internal citation markers are deliberately distinct from the numeric citations
 # shown to users. The capture group contains the stable source ID.
-CITATION_PATTERN = re.compile(r"\[\[cite:([^\[\]]+)\]\]")
+CITATION_PATTERN = re.compile(r"\[\[cite:(S[1-9]\d*)\]\]")
 
 
-def finalize_citations(answer: str, sources: list[dict]) -> dict:
-    """Validate source references and assign display numbers by first use."""
+def finalize_answer(response, sources, ref_to_id):
+    if response.status == "abstained":
+        return finalize_citations(REFUSAL_SENTENCE, sources, ref_to_id)
 
-    # The registry is both an allow-list for model-generated IDs and a direct
-    # route back to the metadata associated with each retrieved chunk.
-    source_registry = {make_source_id(source["id"]): source for source in sources}
+    registry = {make_source_id(s["id"]): s for s in sources}
+    paragraphs = []
 
-    # Sources are shared dict objects that can be re-collected across turns in
-    # the same conversation (see collect_sources). Reset any citation_id left
-    # over from a previous turn before recomputing it for this one.
+    for block in response.blocks:
+        if not block.text.strip():
+            raise AnswerValidationError("Answer text must not be blank.")
+
+        if "[[cite:" in block.text:
+            raise AnswerValidationError("Answer text must not contain citation markers.")
+
+        refs = []
+
+        for evidence in block.evidence:
+            source = registry.get(ref_to_id.get(evidence.source_ref))
+
+            if source is None:
+                raise AnswerValidationError(f"Unknown source: {evidence.source_ref}")
+
+            if (
+                not evidence.quote.strip()
+                or evidence.quote not in (source.get("content") or "")
+            ):
+                print("SOURCE REF:", evidence.source_ref)
+                print("MODEL QUOTE:", repr(evidence.quote))
+                print("SOURCE TEXT:", repr(source.get("content")))
+                raise AnswerValidationError(
+                    f"Quote does not match source: {evidence.source_ref}"
+                )
+
+            if evidence.source_ref not in refs:
+                refs.append(evidence.source_ref)
+
+        markers = " ".join(f"[[cite:{ref}]]" for ref in refs)
+        paragraphs.append(f"{block.text} {markers}")
+
+    return finalize_citations(
+        "\n\n".join(paragraphs),
+        sources,
+        ref_to_id,
+    )
+
+
+def finalize_citations(
+    answer: str,
+    sources: list[dict],
+    ref_to_id: dict[str, str],
+) -> dict:
+    registry = {make_source_id(s["id"]): s for s in sources}
+    documents = {}
+
     for source in sources:
         source["citation_id"] = None
 
-    cited_source_ids = CITATION_PATTERN.findall(answer)
+    def replace_citation(match: re.Match) -> str:
+        ref = match.group(1)
+        source_id = ref_to_id.get(ref)
 
-    invalid_source_ids = {
-        source_id for source_id in cited_source_ids if source_id not in source_registry
-    }
+        if source_id not in registry:
+            raise ValueError(f"Unknown or unavailable source: {ref}")
 
-    # Never turn an invented model reference into a valid-looking citation.
-    if invalid_source_ids:
-        raise ValueError(
-            f"Answer contains invalid source IDs: {sorted(invalid_source_ids)}"
+        source = registry[source_id]
+        # Group known filenames; keep unnamed chunks separate.
+        document_key = (
+            ("filename", source["source"])
+            if source.get("source")
+            else ("chunk", source_id)
         )
 
-    citation_remap = {}
+        if document_key not in documents:
+            documents[document_key] = {
+                "citation_id": len(documents) + 1,
+                "source": source.get("source"),
+                "headings": [],
+                "locations": [],
+                "passages": [],
+            }
 
-    def replace_citation(match: re.Match) -> str:
-        """Replace one internal source marker with its display citation."""
-        source_id = match.group(1)
+        document = documents[document_key]
+        source["citation_id"] = document["citation_id"]
 
-        # ``sub`` visits matches from left to right, so assigning a number on
-        # first encounter gives citations their order of appearance.
-        if source_id not in citation_remap:
-            citation_remap[source_id] = len(citation_remap) + 1
+        if not any(p["source_ref"] == ref for p in document["passages"]):
+            document["passages"].append({
+                "source_ref": ref,
+                "chunk_id": source["id"],
+                "content": source.get("content"),
+                "locations": source.get("locations") or [],
+            })
 
-        citation_number = citation_remap[source_id]
+            for field in ("headings", "locations"):
+                for value in source.get(field) or []:
+                    if value not in document[field]:
+                        document[field].append(value)
 
-        return f"[{citation_number}]"
+        return f"[{document['citation_id']}]"
 
     answer = CITATION_PATTERN.sub(replace_citation, answer)
 
-    for source_id, citation_number in citation_remap.items():
-        source_registry[source_id]["citation_id"] = citation_number
+    # Multiple chunks from one document can produce adjacent [1] [1].
+    answer = re.sub(r"(\[\d+\])(?:[ \t]+\1)+", r"\1", answer)
 
-    # Exclude retrieved-but-unused chunks from the public source list while
-    # retaining all of them below for retrieval diagnostics.
-    cited_sources = sorted(
-        (source for source in sources if source["citation_id"] is not None),
-        key=lambda source: source["citation_id"],
-    )
-
-    return {"answer": answer, "sources": cited_sources, "retrieved_sources": sources}
+    return {
+        "answer": answer,
+        "sources": list(documents.values()),
+        "retrieved_sources": sources,
+    }
 
 
 def format_source_reference(source: dict) -> str:

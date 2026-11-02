@@ -3,7 +3,9 @@
 from langchain.tools import tool
 
 from ai_learning_project.retrieval.retriever import retrieve
+from ai_learning_project.schemas import Source, SourceLocation
 from ai_learning_project.sources import format_sources_for_model
+from ai_learning_project.tools.schemas import KnowledgeBaseArtifact
 
 
 def build_knowledge_base_sources(retrieved_chunks) -> list[dict]:
@@ -22,35 +24,34 @@ def build_knowledge_base_sources(retrieved_chunks) -> list[dict]:
         payload = point.get("payload", {})
         meta = payload.get("meta", {})
 
-        source = {
+        source = Source(
             # Filled in later, once the model's answer shows which sources it actually cited.
-            "citation_id": None,
+            citation_id=None,
             # Retrieval rank is useful for diagnostics. It is not a citation ID
             # because the displayed numbering depends on first use in the answer.
-            "retrieval_rank": i,
-            "id": point.get("id"),
-            "score": point.get("score"),
-            "content": payload.get("content"),
-            "source": meta.get("origin", {}).get("filename"),
-            "headings": meta.get("headings"),
-            "locations": [],
-        }
+            retrieval_rank=i,
+            id=point.get("id"),
+            score=point.get("score"),
+            content=payload.get("content"),
+            source=meta.get("origin", {}).get("filename"),
+            headings=meta.get("headings"),
+        )
 
         # A chunk may contain several document items, and each item may have one
         # or more provenance entries (for example, page and bounding-box data).
         for item in meta.get("doc_items", []):
             for prov in item.get("prov", []):
-                source["locations"].append(
-                    {
-                        "self_ref": item.get("self_ref"),
-                        "label": item.get("label"),
-                        "page_no": prov.get("page_no"),
-                        "bbox": prov.get("bbox"),
-                        "charspan": prov.get("charspan"),
-                    }
+                source.locations.append(
+                    SourceLocation(
+                        self_ref=item.get("self_ref"),
+                        label=item.get("label"),
+                        page_no=prov.get("page_no"),
+                        bbox=prov.get("bbox"),
+                        charspan=prov.get("charspan"),
+                    )
                 )
 
-        sources.append(source)
+        sources.append(source.model_dump())
 
     return sources
 
@@ -62,8 +63,11 @@ def search_knowledge_base(query: str) -> tuple[str, dict]:
     retrieved_chunks = retrieve(query)
 
     sources = build_knowledge_base_sources(retrieved_chunks)
+
+    # new formatted sources
     formatted_sources = format_sources_for_model(sources)
 
-    artifact = {"source_type": "knowledge_base", "sources": sources}
+    artifact = KnowledgeBaseArtifact(
+        sources=sources).model_dump()
 
     return formatted_sources, artifact

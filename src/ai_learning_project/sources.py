@@ -46,7 +46,7 @@ def collect_sources(messages) -> list[dict]:
 
         for source in artifact.get("sources", []):
             # An agent may retrieve the same chunk in multiple searches
-            source_id = make_source_id(source["id"])
+            source_id = source["id"]
             source_registry.setdefault(source_id, source)
 
     return list(source_registry.values())
