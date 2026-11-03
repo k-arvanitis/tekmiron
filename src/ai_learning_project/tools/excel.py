@@ -17,10 +17,16 @@ from ai_learning_project.retrieval.duckdb_store import (
     table_name,
 )
 from ai_learning_project.retrieval.retriever import search_summaries
+from ai_learning_project.sources import build_table_sources
 from ai_learning_project.tools.schemas import TableArtifact
 
 dotenv.load_dotenv()
 con = load_tables()
+
+TABLES = {
+    table_name(p.parent.parent.name, p.parent.name): (p.parent.parent.name, p.parent.name)
+    for p in PROCESSED_DIR.glob("*/*/cleaned.csv")
+}
 
 
 @tool
@@ -57,7 +63,8 @@ def search_tables(query: str, limit: int = 5) -> list[str]:
         meta_path = sheet_dir / "metadata.json"
         description = json.loads(meta_path.read_text())["table_description"]
 
-        tables.append(f"{describe_table(con, name)}\nDescription: {description}")
+        tables.append(
+            f"{describe_table(con, name)}\nDescription: {description}")
 
     return tables
 
@@ -72,7 +79,8 @@ def answer_from_tables(question: str) -> tuple[str, dict]:
     agent = create_agent(
         model=ChatOpenRouter(model=EXCEL_TOOL_MODEL, temperature=0),
         tools=[run_sql],
-        system_prompt=EXCEL_SQL_AGENT_PROMPT.format(tables="\n\n".join(tables)),
+        system_prompt=EXCEL_SQL_AGENT_PROMPT.format(
+            tables="\n\n".join(tables)),
     )
     messages = agent.invoke({"messages": [("user", question)]})["messages"]
     answer = messages[-1].content
@@ -86,6 +94,7 @@ def answer_from_tables(question: str) -> tuple[str, dict]:
         tables=tables,
         sql_queries=sql_queries,
         tool_results=tool_results,
+        sources=build_table_sources(sql_queries, tool_results, TABLES),
     ).model_dump()
 
     return answer, artifact

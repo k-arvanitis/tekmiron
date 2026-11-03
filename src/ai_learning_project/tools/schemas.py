@@ -15,3 +15,4 @@ class TableArtifact(BaseModel):
     tables: list[str]
     sql_queries: list[str]
     tool_results: list[str]
+    sources: list[Source]

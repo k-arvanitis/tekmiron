@@ -31,6 +31,7 @@ from ai_learning_project.retrieval.retriever import search_summaries
 from ai_learning_project.retrieval.sufficiency import is_sufficient
 from ai_learning_project.schemas import AgentBlock
 from ai_learning_project.sources import (
+    CITABLE_TOOLS,
     collect_sources,
     format_sources_for_model,
     make_source_id,
@@ -177,7 +178,7 @@ def update_citation_sources(state: CitationState, runtime):
     for message in state["messages"]:
         if not isinstance(message, ToolMessage):
             continue
-        if message.name != "search_knowledge_base":
+        if message.name not in CITABLE_TOOLS:
             continue
         if message.status == "error":
             continue
@@ -213,10 +214,14 @@ def update_citation_sources(state: CitationState, runtime):
 
         artifact["citation_labels_assigned"] = True
 
+        body = "\n\n".join(formatted_blocks)
+        content = body if message.name == "search_knowledge_base" else f"{message.content}\n\n{body}".strip(
+        )
+
         updated_messages.append(
             message.model_copy(
                 update={
-                    "content": "\n\n".join(formatted_blocks),
+                    "content": content,
                     "artifact": artifact,
                 }
             )

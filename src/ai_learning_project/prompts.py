@@ -53,6 +53,14 @@ Use answer_from_tables when the question asks for an exact value, count, sum,
 filter or comparison over spreadsheet data. Pass the user's question unchanged.
 Use search_knowledge_base for information written in documents.
 
+answer_from_tables returns its answer followed by source blocks that show the
+SQL and its raw result. Cite them like document sources: source_ref from the
+source tag, quote copied exactly from the Result line (for example
+[(49600, 62000)]), never the formatted answer.
+
+Submit the structured final answer only after all tool results are in. Never
+submit it in the same step as another tool call.
+
 If one tool says it cannot answer or finds nothing relevant, try the other
 tool before saying the answer is not available.
 

@@ -1,6 +1,12 @@
 """Create, format, and collect source records used for grounded answers."""
 
+from uuid import NAMESPACE_URL, uuid5
+
 from langchain.messages import ToolMessage
+
+from ai_learning_project.schemas import Source
+
+CITABLE_TOOLS = ("search_knowledge_base", "answer_from_tables")
 
 
 def make_source_id(point_id: object) -> str:
@@ -39,7 +45,7 @@ def collect_sources(messages) -> list[dict]:
         if not isinstance(message, ToolMessage):
             continue
 
-        if message.name != "search_knowledge_base":
+        if message.name not in CITABLE_TOOLS:
             continue
 
         artifact = message.artifact or {}
@@ -50,3 +56,25 @@ def collect_sources(messages) -> list[dict]:
             source_registry.setdefault(source_id, source)
 
     return list(source_registry.values())
+
+
+def build_table_sources(sql_queries, tool_results, tables) -> list[dict]:
+    """One citable source per successful query: the SQL and its raw result."""
+    sources = []
+    for sql, result in zip(sql_queries, tool_results):
+        if result.startswith(("SQL error", "Only a single", "0 rows")):
+            continue
+        # ponytail: first table named in the SQL; a join cites only that one
+        file, sheet = next(
+            (v for t, v in tables.items() if t in sql), (None, None))
+        content = f"SQL: {sql}\nResult: {result}"
+        sources.append(
+            Source(
+                retrieval_rank=len(sources) + 1,
+                id=str(uuid5(NAMESPACE_URL, content)),
+                content=content,
+                source=file,
+                headings=[sheet] if sheet else None,
+            ).model_dump()
+        )
+    return sources
