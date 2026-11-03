@@ -802,10 +802,16 @@ def main():
     parser.add_argument(
         "--ids", nargs="*", default=[], help="qa_ids to run (default: all)."
     )
+    parser.add_argument(
+        "--questions",
+        type=Path,
+        default=Path(__file__).parent / "northstar_gold_questions.json",
+        help="Question file (default: the dev set).",
+    )
 
     args = parser.parse_args()
 
-    eval_path = Path(__file__).parent / "northstar_gold_questions.json"
+    eval_path = args.questions
     with eval_path.open("r", encoding="utf-8") as f:
         eval_data = json.load(f)
 

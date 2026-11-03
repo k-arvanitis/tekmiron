@@ -3,11 +3,6 @@
 import os
 from pathlib import Path
 
-# config.py -> ai_learning_project -> src -> project root
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
-
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 
