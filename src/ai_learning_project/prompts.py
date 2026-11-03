@@ -195,3 +195,7 @@ Explain briefly, then give the verdict.
 SUFFICIENCY_NOTE = """
 Evidence check: the sources retrieved so far may not cover every document or fact named in the question. Search again for any named document with no source here.
 """
+
+NO_TOOL_CALL_NOTE = (
+    "Your reply did not call a tool. Submit your final answer by calling AgentBlock."
+)

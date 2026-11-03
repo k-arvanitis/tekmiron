@@ -1,0 +1,1065 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10253.76it/s]
+/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/qdrant_client/qdrant_remote.py:282: UserWarning: Qdrant client version 1.19.0 is incompatible with server version 1.17.0. Major versions should match and minor version difference must not exceed 1. Set check_compatibility=False to skip version check.
+  show_warning(
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 11295.86it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  6.93it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  6.92it/s]
+2026-11-03 12:12:16,568 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 266.63it/s]
+2026-11-03 12:12:16,580 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:12:18,810 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 20.19it/s]
+2026-11-03 12:12:19,861 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  4.21it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  8.07it/s]
+2026-11-03 12:12:21,483 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:12:24,413 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 231.58it/s]
+2026-11-03 12:12:27,028 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.03it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.02it/s]
+2026-11-03 12:12:30,851 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:12:50,907 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:12:53,671 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 259.53it/s]
+2026-11-03 12:12:55,837 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 292.00it/s]
+2026-11-03 12:12:55,848 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:12:56,934 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 200.86it/s]
+2026-11-03 12:12:58,366 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 11.23it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 11.23it/s]
+2026-11-03 12:12:59,648 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:13:08,409 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:13:12,600 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 123.63it/s]
+2026-11-03 12:13:14,829 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 11.02it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 11.01it/s]
+2026-11-03 12:13:16,003 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:13:40,509 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:13:41,009 ERROR asyncio: Task exception was never retrieved
+future: <Task finished name='Task-17' coro=<AsyncClient.aclose() done, defined at /home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py:2198> exception=RuntimeError('Event loop is closed')>
+Traceback (most recent call last):
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py", line 2205, in aclose
+    await self._transport.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_transports/default.py", line 400, in aclose
+    await self._pool.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 382, in aclose
+    await self._close_connections(closing_connections)
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 374, in _close_connections
+    await connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection.py", line 157, in aclose
+    await self._connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/http11.py", line 236, in aclose
+    await self._network_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_backends/anyio.py", line 55, in aclose
+    await self._stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/streams/tls.py", line 248, in aclose
+    await self.transport_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 1467, in aclose
+    self._transport.close()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/selector_events.py", line 864, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 762, in call_soon
+    self._check_closed()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 520, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+2026-11-03 12:13:43,882 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 227.06it/s]
+2026-11-03 12:13:48,397 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 256.72it/s]
+2026-11-03 12:13:48,410 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:13:49,411 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 257.43it/s]
+2026-11-03 12:13:51,153 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.24it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.23it/s]
+2026-11-03 12:13:52,476 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:13:55,002 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 220.72it/s]
+2026-11-03 12:13:57,393 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.06it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.06it/s]
+2026-11-03 12:13:59,484 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:14:31,695 ERROR asyncio: Task exception was never retrieved
+future: <Task finished name='Task-24' coro=<AsyncClient.aclose() done, defined at /home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py:2198> exception=RuntimeError('Event loop is closed')>
+Traceback (most recent call last):
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py", line 2205, in aclose
+    await self._transport.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_transports/default.py", line 400, in aclose
+    await self._pool.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 382, in aclose
+    await self._close_connections(closing_connections)
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 374, in _close_connections
+    await connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection.py", line 157, in aclose
+    await self._connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/http11.py", line 236, in aclose
+    await self._network_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_backends/anyio.py", line 55, in aclose
+    await self._stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/streams/tls.py", line 248, in aclose
+    await self.transport_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 1467, in aclose
+    self._transport.close()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/selector_events.py", line 864, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 762, in call_soon
+    self._check_closed()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 520, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+2026-11-03 12:14:32,282 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:14:35,789 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 239.10it/s]
+2026-11-03 12:14:36,939 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 299.46it/s]
+2026-11-03 12:14:36,959 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:14:37,980 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 230.70it/s]
+2026-11-03 12:14:39,004 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.00it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.99it/s]
+2026-11-03 12:14:40,809 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:14:42,495 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 212.76it/s]
+2026-11-03 12:14:44,467 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.03it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.03it/s]
+2026-11-03 12:14:45,338 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:15:41,608 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:15:42,446 ERROR asyncio: Task exception was never retrieved
+future: <Task finished name='Task-37' coro=<AsyncClient.aclose() done, defined at /home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py:2198> exception=RuntimeError('Event loop is closed')>
+Traceback (most recent call last):
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py", line 2205, in aclose
+    await self._transport.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_transports/default.py", line 400, in aclose
+    await self._pool.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 382, in aclose
+    await self._close_connections(closing_connections)
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 374, in _close_connections
+    await connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection.py", line 157, in aclose
+    await self._connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/http11.py", line 236, in aclose
+    await self._network_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_backends/anyio.py", line 55, in aclose
+    await self._stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/streams/tls.py", line 248, in aclose
+    await self.transport_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 1467, in aclose
+    self._transport.close()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/selector_events.py", line 864, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 762, in call_soon
+    self._check_closed()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 520, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+2026-11-03 12:15:43,063 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 213.03it/s]
+2026-11-03 12:15:48,628 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 265.08it/s]
+2026-11-03 12:15:48,640 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:15:49,625 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 244.81it/s]
+2026-11-03 12:15:51,720 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.97it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.96it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 302.49it/s]
+2026-11-03 12:15:51,982 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.95it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.95it/s]
+2026-11-03 12:15:53,401 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:15:58,910 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 252.14it/s]
+2026-11-03 12:16:00,675 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.05it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.04it/s]
+2026-11-03 12:16:01,571 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:16:32,439 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:16:34,510 ERROR asyncio: Task exception was never retrieved
+future: <Task finished name='Task-47' coro=<AsyncClient.aclose() done, defined at /home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py:2198> exception=RuntimeError('Event loop is closed')>
+Traceback (most recent call last):
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py", line 2205, in aclose
+    await self._transport.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_transports/default.py", line 400, in aclose
+    await self._pool.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 382, in aclose
+    await self._close_connections(closing_connections)
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 374, in _close_connections
+    await connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection.py", line 157, in aclose
+    await self._connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/http11.py", line 236, in aclose
+    await self._network_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_backends/anyio.py", line 55, in aclose
+    await self._stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/streams/tls.py", line 248, in aclose
+    await self.transport_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 1467, in aclose
+    self._transport.close()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/selector_events.py", line 864, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 762, in call_soon
+    self._check_closed()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 520, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+2026-11-03 12:16:36,379 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 208.98it/s]
+2026-11-03 12:16:38,645 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 267.70it/s]
+2026-11-03 12:16:38,656 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:16:39,781 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 255.59it/s]
+2026-11-03 12:16:40,995 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.75it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.74it/s]
+2026-11-03 12:16:42,314 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:16:50,418 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 180.88it/s]
+2026-11-03 12:16:52,515 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.64it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.64it/s]
+2026-11-03 12:16:54,611 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:17:17,273 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:17:18,340 ERROR asyncio: Task exception was never retrieved
+future: <Task finished name='Task-57' coro=<AsyncClient.aclose() done, defined at /home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py:2198> exception=RuntimeError('Event loop is closed')>
+Traceback (most recent call last):
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py", line 2205, in aclose
+    await self._transport.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_transports/default.py", line 400, in aclose
+    await self._pool.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 382, in aclose
+    await self._close_connections(closing_connections)
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 374, in _close_connections
+    await connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection.py", line 157, in aclose
+    await self._connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/http11.py", line 236, in aclose
+    await self._network_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_backends/anyio.py", line 55, in aclose
+    await self._stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/streams/tls.py", line 248, in aclose
+    await self.transport_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 1467, in aclose
+    self._transport.close()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/selector_events.py", line 864, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 762, in call_soon
+    self._check_closed()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 520, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+2026-11-03 12:17:18,341 ERROR asyncio: Task exception was never retrieved
+future: <Task finished name='Task-58' coro=<AsyncClient.aclose() done, defined at /home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py:2198> exception=RuntimeError('Event loop is closed')>
+Traceback (most recent call last):
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py", line 2205, in aclose
+    await self._transport.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_transports/default.py", line 400, in aclose
+    await self._pool.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 382, in aclose
+    await self._close_connections(closing_connections)
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 374, in _close_connections
+    await connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection.py", line 157, in aclose
+    await self._connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/http11.py", line 236, in aclose
+    await self._network_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_backends/anyio.py", line 55, in aclose
+    await self._stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/streams/tls.py", line 248, in aclose
+    await self.transport_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 1467, in aclose
+    self._transport.close()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/selector_events.py", line 864, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 762, in call_soon
+    self._check_closed()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 520, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+2026-11-03 12:17:20,414 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 264.27it/s]
+2026-11-03 12:17:20,795 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 305.73it/s]
+2026-11-03 12:17:20,816 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:17:22,222 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 220.37it/s]
+2026-11-03 12:17:24,378 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.05it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.04it/s]
+2026-11-03 12:17:25,555 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:17:29,941 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 212.65it/s]
+2026-11-03 12:17:32,914 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.42it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.41it/s]
+2026-11-03 12:17:34,066 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:18:10,681 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:18:12,462 ERROR asyncio: Task exception was never retrieved
+future: <Task finished name='Task-68' coro=<AsyncClient.aclose() done, defined at /home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py:2198> exception=RuntimeError('Event loop is closed')>
+Traceback (most recent call last):
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py", line 2205, in aclose
+    await self._transport.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_transports/default.py", line 400, in aclose
+    await self._pool.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 382, in aclose
+    await self._close_connections(closing_connections)
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 374, in _close_connections
+    await connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection.py", line 157, in aclose
+    await self._connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/http11.py", line 236, in aclose
+    await self._network_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_backends/anyio.py", line 55, in aclose
+    await self._stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/streams/tls.py", line 248, in aclose
+    await self.transport_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 1467, in aclose
+    self._transport.close()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/selector_events.py", line 864, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 762, in call_soon
+    self._check_closed()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 520, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+2026-11-03 12:18:13,579 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 237.33it/s]
+2026-11-03 12:18:14,366 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 281.97it/s]
+2026-11-03 12:18:14,378 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:18:15,343 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 224.98it/s]
+2026-11-03 12:18:17,595 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.73it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.72it/s]
+2026-11-03 12:18:19,054 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:18:22,941 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 222.25it/s]
+2026-11-03 12:18:25,871 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.51it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.51it/s]
+2026-11-03 12:18:26,723 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:18:59,440 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:19:01,991 ERROR asyncio: Task exception was never retrieved
+future: <Task finished name='Task-78' coro=<AsyncClient.aclose() done, defined at /home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py:2198> exception=RuntimeError('Event loop is closed')>
+Traceback (most recent call last):
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py", line 2205, in aclose
+    await self._transport.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_transports/default.py", line 400, in aclose
+    await self._pool.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 382, in aclose
+    await self._close_connections(closing_connections)
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 374, in _close_connections
+    await connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection.py", line 157, in aclose
+    await self._connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/http11.py", line 236, in aclose
+    await self._network_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_backends/anyio.py", line 55, in aclose
+    await self._stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/streams/tls.py", line 248, in aclose
+    await self.transport_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 1467, in aclose
+    self._transport.close()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/selector_events.py", line 864, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 762, in call_soon
+    self._check_closed()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 520, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+2026-11-03 12:19:03,331 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 258.22it/s]
+2026-11-03 12:19:05,899 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 258.59it/s]
+2026-11-03 12:19:05,910 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:19:06,907 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 216.30it/s]
+2026-11-03 12:19:08,840 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.06it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.06it/s]
+2026-11-03 12:19:10,294 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:19:15,430 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 262.36it/s]
+2026-11-03 12:19:17,808 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.13it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.12it/s]
+2026-11-03 12:19:18,914 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:20:02,110 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:20:03,265 ERROR asyncio: Task exception was never retrieved
+future: <Task finished name='Task-88' coro=<AsyncClient.aclose() done, defined at /home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py:2198> exception=RuntimeError('Event loop is closed')>
+Traceback (most recent call last):
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py", line 2205, in aclose
+    await self._transport.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_transports/default.py", line 400, in aclose
+    await self._pool.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 382, in aclose
+    await self._close_connections(closing_connections)
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 374, in _close_connections
+    await connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection.py", line 157, in aclose
+    await self._connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/http11.py", line 236, in aclose
+    await self._network_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_backends/anyio.py", line 55, in aclose
+    await self._stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/streams/tls.py", line 248, in aclose
+    await self.transport_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 1467, in aclose
+    self._transport.close()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/selector_events.py", line 864, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 762, in call_soon
+    self._check_closed()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 520, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+2026-11-03 12:20:04,290 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 215.45it/s]
+2026-11-03 12:20:06,664 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 262.05it/s]
+2026-11-03 12:20:06,677 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:20:07,628 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 208.72it/s]
+2026-11-03 12:20:09,276 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.58it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.58it/s]
+2026-11-03 12:20:10,641 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:20:18,305 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:20:21,950 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 219.67it/s]
+2026-11-03 12:20:23,948 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.57it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.57it/s]
+2026-11-03 12:20:25,697 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:21:41,480 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:21:45,126 ERROR asyncio: Task exception was never retrieved
+future: <Task finished name='Task-98' coro=<AsyncClient.aclose() done, defined at /home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py:2198> exception=RuntimeError('Event loop is closed')>
+Traceback (most recent call last):
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py", line 2205, in aclose
+    await self._transport.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_transports/default.py", line 400, in aclose
+    await self._pool.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 382, in aclose
+    await self._close_connections(closing_connections)
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 374, in _close_connections
+    await connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection.py", line 157, in aclose
+    await self._connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/http11.py", line 236, in aclose
+    await self._network_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_backends/anyio.py", line 55, in aclose
+    await self._stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/streams/tls.py", line 248, in aclose
+    await self.transport_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 1467, in aclose
+    self._transport.close()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/selector_events.py", line 864, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 762, in call_soon
+    self._check_closed()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 520, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+2026-11-03 12:21:46,922 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 212.57it/s]
+2026-11-03 12:21:48,913 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 266.49it/s]
+2026-11-03 12:21:48,927 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:21:49,924 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 198.01it/s]
+2026-11-03 12:21:51,886 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.03it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.03it/s]
+2026-11-03 12:21:53,082 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:22:04,171 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 129.43it/s]
+2026-11-03 12:22:07,916 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.03it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.03it/s]
+2026-11-03 12:22:10,515 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:23:02,639 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:23:05,614 ERROR asyncio: Task exception was never retrieved
+future: <Task finished name='Task-108' coro=<AsyncClient.aclose() done, defined at /home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py:2198> exception=RuntimeError('Event loop is closed')>
+Traceback (most recent call last):
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py", line 2205, in aclose
+    await self._transport.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_transports/default.py", line 400, in aclose
+    await self._pool.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 382, in aclose
+    await self._close_connections(closing_connections)
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 374, in _close_connections
+    await connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection.py", line 157, in aclose
+    await self._connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/http11.py", line 236, in aclose
+    await self._network_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_backends/anyio.py", line 55, in aclose
+    await self._stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/streams/tls.py", line 248, in aclose
+    await self.transport_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 1467, in aclose
+    self._transport.close()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/selector_events.py", line 864, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 762, in call_soon
+    self._check_closed()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 520, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+2026-11-03 12:23:05,615 ERROR asyncio: Task exception was never retrieved
+future: <Task finished name='Task-109' coro=<AsyncClient.aclose() done, defined at /home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py:2198> exception=RuntimeError('Event loop is closed')>
+Traceback (most recent call last):
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py", line 2205, in aclose
+    await self._transport.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_transports/default.py", line 400, in aclose
+    await self._pool.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 382, in aclose
+    await self._close_connections(closing_connections)
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 374, in _close_connections
+    await connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection.py", line 157, in aclose
+    await self._connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/http11.py", line 236, in aclose
+    await self._network_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_backends/anyio.py", line 55, in aclose
+    await self._stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/streams/tls.py", line 248, in aclose
+    await self.transport_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 1467, in aclose
+    self._transport.close()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/selector_events.py", line 864, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 762, in call_soon
+    self._check_closed()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 520, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+2026-11-03 12:23:06,570 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 259.20it/s]
+2026-11-03 12:23:29,463 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 287.68it/s]
+2026-11-03 12:23:29,476 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:23:30,865 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 259.77it/s]
+2026-11-03 12:23:33,342 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.55it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.55it/s]
+2026-11-03 12:23:35,278 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:23:37,118 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 227.01it/s]
+2026-11-03 12:23:41,795 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.40it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.39it/s]
+2026-11-03 12:23:43,045 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:24:22,733 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:24:24,308 ERROR asyncio: Task exception was never retrieved
+future: <Task finished name='Task-119' coro=<AsyncClient.aclose() done, defined at /home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py:2198> exception=RuntimeError('Event loop is closed')>
+Traceback (most recent call last):
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py", line 2205, in aclose
+    await self._transport.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_transports/default.py", line 400, in aclose
+    await self._pool.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 382, in aclose
+    await self._close_connections(closing_connections)
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 374, in _close_connections
+    await connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection.py", line 157, in aclose
+    await self._connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/http11.py", line 236, in aclose
+    await self._network_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_backends/anyio.py", line 55, in aclose
+    await self._stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/streams/tls.py", line 248, in aclose
+    await self.transport_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 1467, in aclose
+    self._transport.close()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/selector_events.py", line 864, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 762, in call_soon
+    self._check_closed()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 520, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+2026-11-03 12:24:25,323 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 215.27it/s]
+2026-11-03 12:24:26,529 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 171.34it/s]
+2026-11-03 12:24:26,543 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:24:27,673 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 232.27it/s]
+2026-11-03 12:24:29,093 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:24:29,961 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:24:31,255 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:24:32,646 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:25:31,326 WARNING ai_learning_project.agent: Empty model reply, retrying
+2026-11-03 12:25:32,734 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:25:47,811 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 245.86it/s]
+2026-11-03 12:25:50,162 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.49it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.49it/s]
+2026-11-03 12:25:52,709 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:25:57,052 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:26:01,400 ERROR asyncio: Task exception was never retrieved
+future: <Task finished name='Task-129' coro=<AsyncClient.aclose() done, defined at /home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py:2198> exception=RuntimeError('Event loop is closed')>
+Traceback (most recent call last):
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py", line 2205, in aclose
+    await self._transport.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_transports/default.py", line 400, in aclose
+    await self._pool.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 382, in aclose
+    await self._close_connections(closing_connections)
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 374, in _close_connections
+    await connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection.py", line 157, in aclose
+    await self._connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/http11.py", line 236, in aclose
+    await self._network_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_backends/anyio.py", line 55, in aclose
+    await self._stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/streams/tls.py", line 248, in aclose
+    await self.transport_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 1467, in aclose
+    self._transport.close()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/selector_events.py", line 864, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 762, in call_soon
+    self._check_closed()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 520, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+2026-11-03 12:26:01,401 ERROR asyncio: Task exception was never retrieved
+future: <Task finished name='Task-130' coro=<AsyncClient.aclose() done, defined at /home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py:2198> exception=RuntimeError('Event loop is closed')>
+Traceback (most recent call last):
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py", line 2205, in aclose
+    await self._transport.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_transports/default.py", line 400, in aclose
+    await self._pool.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 382, in aclose
+    await self._close_connections(closing_connections)
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 374, in _close_connections
+    await connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection.py", line 157, in aclose
+    await self._connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/http11.py", line 236, in aclose
+    await self._network_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_backends/anyio.py", line 55, in aclose
+    await self._stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/streams/tls.py", line 248, in aclose
+    await self.transport_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 1467, in aclose
+    self._transport.close()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/selector_events.py", line 864, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 762, in call_soon
+    self._check_closed()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 520, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+2026-11-03 12:26:01,999 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 226.47it/s]
+2026-11-03 12:26:07,955 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 264.98it/s]
+2026-11-03 12:26:07,967 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:26:09,024 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 202.68it/s]
+2026-11-03 12:26:10,877 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:26:11,797 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:26:12,868 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:26:13,913 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:26:19,485 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:26:26,008 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:26:27,874 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:26:28,375 ERROR asyncio: Task exception was never retrieved
+future: <Task finished name='Task-140' coro=<AsyncClient.aclose() done, defined at /home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py:2198> exception=RuntimeError('Event loop is closed')>
+Traceback (most recent call last):
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py", line 2205, in aclose
+    await self._transport.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_transports/default.py", line 400, in aclose
+    await self._pool.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 382, in aclose
+    await self._close_connections(closing_connections)
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 374, in _close_connections
+    await connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection.py", line 157, in aclose
+    await self._connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/http11.py", line 236, in aclose
+    await self._network_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_backends/anyio.py", line 55, in aclose
+    await self._stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/streams/tls.py", line 248, in aclose
+    await self.transport_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 1467, in aclose
+    self._transport.close()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/selector_events.py", line 864, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 762, in call_soon
+    self._check_closed()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 520, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+2026-11-03 12:26:30,334 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 257.92it/s]
+2026-11-03 12:26:31,478 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 303.58it/s]
+2026-11-03 12:26:31,489 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:26:32,673 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 199.09it/s]
+2026-11-03 12:26:34,377 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:26:36,709 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:27:16,226 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:27:17,494 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:27:21,428 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:27:23,922 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:27:29,239 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:27:31,127 ERROR asyncio: Task exception was never retrieved
+future: <Task finished name='Task-150' coro=<AsyncClient.aclose() done, defined at /home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py:2198> exception=RuntimeError('Event loop is closed')>
+Traceback (most recent call last):
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py", line 2205, in aclose
+    await self._transport.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_transports/default.py", line 400, in aclose
+    await self._pool.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 382, in aclose
+    await self._close_connections(closing_connections)
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 374, in _close_connections
+    await connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection.py", line 157, in aclose
+    await self._connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/http11.py", line 236, in aclose
+    await self._network_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_backends/anyio.py", line 55, in aclose
+    await self._stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/streams/tls.py", line 248, in aclose
+    await self.transport_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 1467, in aclose
+    self._transport.close()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/selector_events.py", line 864, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 762, in call_soon
+    self._check_closed()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 520, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+2026-11-03 12:27:32,752 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:28:59,622 ERROR deepeval.retry.openrouter: call timed out after 88.5s (per attempt). Increase DEEPEVAL_PER_ATTEMPT_TIMEOUT_SECONDS_OVERRIDE (None disables) or reduce work per attempt. Retrying: 1 time(s)...
+2026-11-03 12:28:59,623 INFO deepeval.retry.openrouter: Retrying in 2.0015142733948483 s (attempt 1) after TimeoutError('call timed out after 88.5s (per attempt). Increase DEEPEVAL_PER_ATTEMPT_TIMEOUT_SECONDS_OVERRIDE (None disables) or reduce work per attempt.')
+2026-11-03 12:29:03,491 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 216.80it/s]
+2026-11-03 12:29:04,946 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 287.52it/s]
+2026-11-03 12:29:04,959 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:29:06,577 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 179.56it/s]
+2026-11-03 12:29:08,784 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:29:09,889 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:29:11,311 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:29:12,852 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:29:18,708 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:29:22,760 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:29:25,702 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:29:26,247 ERROR asyncio: Task exception was never retrieved
+future: <Task finished name='Task-161' coro=<AsyncClient.aclose() done, defined at /home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py:2198> exception=RuntimeError('Event loop is closed')>
+Traceback (most recent call last):
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py", line 2205, in aclose
+    await self._transport.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_transports/default.py", line 400, in aclose
+    await self._pool.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 382, in aclose
+    await self._close_connections(closing_connections)
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 374, in _close_connections
+    await connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection.py", line 157, in aclose
+    await self._connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/http11.py", line 236, in aclose
+    await self._network_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_backends/anyio.py", line 55, in aclose
+    await self._stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/streams/tls.py", line 248, in aclose
+    await self.transport_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 1467, in aclose
+    self._transport.close()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/selector_events.py", line 864, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 762, in call_soon
+    self._check_closed()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 520, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+2026-11-03 12:29:27,226 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 225.34it/s]
+2026-11-03 12:29:28,567 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 268.75it/s]
+2026-11-03 12:29:28,579 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:29:29,573 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 233.15it/s]
+2026-11-03 12:29:31,184 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:29:32,597 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:29:33,864 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:29:34,975 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:29:40,448 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:29:43,085 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:29:47,369 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:29:49,002 ERROR asyncio: Task exception was never retrieved
+future: <Task finished name='Task-171' coro=<AsyncClient.aclose() done, defined at /home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py:2198> exception=RuntimeError('Event loop is closed')>
+Traceback (most recent call last):
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py", line 2205, in aclose
+    await self._transport.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_transports/default.py", line 400, in aclose
+    await self._pool.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 382, in aclose
+    await self._close_connections(closing_connections)
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 374, in _close_connections
+    await connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection.py", line 157, in aclose
+    await self._connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/http11.py", line 236, in aclose
+    await self._network_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_backends/anyio.py", line 55, in aclose
+    await self._stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/streams/tls.py", line 248, in aclose
+    await self.transport_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 1467, in aclose
+    self._transport.close()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/selector_events.py", line 864, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 762, in call_soon
+    self._check_closed()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 520, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+2026-11-03 12:29:49,928 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 236.41it/s]
+2026-11-03 12:29:50,807 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 291.92it/s]
+2026-11-03 12:29:50,819 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:29:52,653 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 179.38it/s]
+2026-11-03 12:29:55,051 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:29:56,109 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:29:58,085 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:29:59,487 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:30:04,411 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:30:08,503 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:30:10,612 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:30:11,979 ERROR asyncio: Task exception was never retrieved
+future: <Task finished name='Task-181' coro=<AsyncClient.aclose() done, defined at /home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py:2198> exception=RuntimeError('Event loop is closed')>
+Traceback (most recent call last):
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py", line 2205, in aclose
+    await self._transport.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_transports/default.py", line 400, in aclose
+    await self._pool.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 382, in aclose
+    await self._close_connections(closing_connections)
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 374, in _close_connections
+    await connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection.py", line 157, in aclose
+    await self._connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/http11.py", line 236, in aclose
+    await self._network_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_backends/anyio.py", line 55, in aclose
+    await self._stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/streams/tls.py", line 248, in aclose
+    await self.transport_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 1467, in aclose
+    self._transport.close()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/selector_events.py", line 864, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 762, in call_soon
+    self._check_closed()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 520, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+2026-11-03 12:30:14,254 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 263.11it/s]
+2026-11-03 12:30:15,977 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 198.39it/s]
+2026-11-03 12:30:15,992 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:30:17,084 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 209.80it/s]
+2026-11-03 12:30:18,550 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:30:19,758 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:30:20,917 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:30:21,933 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:30:25,992 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:30:30,323 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:30:37,612 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:30:39,134 ERROR asyncio: Task exception was never retrieved
+future: <Task finished name='Task-191' coro=<AsyncClient.aclose() done, defined at /home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py:2198> exception=RuntimeError('Event loop is closed')>
+Traceback (most recent call last):
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py", line 2205, in aclose
+    await self._transport.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_transports/default.py", line 400, in aclose
+    await self._pool.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 382, in aclose
+    await self._close_connections(closing_connections)
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 374, in _close_connections
+    await connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection.py", line 157, in aclose
+    await self._connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/http11.py", line 236, in aclose
+    await self._network_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_backends/anyio.py", line 55, in aclose
+    await self._stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/streams/tls.py", line 248, in aclose
+    await self.transport_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 1467, in aclose
+    self._transport.close()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/selector_events.py", line 864, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 762, in call_soon
+    self._check_closed()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 520, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+2026-11-03 12:30:40,095 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 205.21it/s]
+2026-11-03 12:30:41,863 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 262.01it/s]
+2026-11-03 12:30:41,875 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:30:42,974 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 208.28it/s]
+2026-11-03 12:30:44,927 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.67it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.66it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 181.48it/s]
+2026-11-03 12:30:45,191 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.67it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.66it/s]
+2026-11-03 12:30:46,416 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:30:57,690 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 215.52it/s]
+2026-11-03 12:31:00,100 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.38it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.38it/s]
+2026-11-03 12:31:01,746 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:31:39,075 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:31:42,110 ERROR asyncio: Task exception was never retrieved
+future: <Task finished name='Task-201' coro=<AsyncClient.aclose() done, defined at /home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py:2198> exception=RuntimeError('Event loop is closed')>
+Traceback (most recent call last):
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_client.py", line 2205, in aclose
+    await self._transport.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpx2/_transports/default.py", line 400, in aclose
+    await self._pool.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 382, in aclose
+    await self._close_connections(closing_connections)
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py", line 374, in _close_connections
+    await connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/connection.py", line 157, in aclose
+    await self._connection.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_async/http11.py", line 236, in aclose
+    await self._network_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/httpcore2/_backends/anyio.py", line 55, in aclose
+    await self._stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/streams/tls.py", line 248, in aclose
+    await self.transport_stream.aclose()
+  File "/home/karvanitis/ai-learning-project/.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 1467, in aclose
+    self._transport.close()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/selector_events.py", line 864, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 762, in call_soon
+    self._check_closed()
+  File "/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 520, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+2026-11-03 12:31:42,702 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 212.79it/s]
+2026-11-03 12:31:46,608 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 217.73it/s]
+2026-11-03 12:31:46,622 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:31:47,847 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 231.10it/s]
+2026-11-03 12:31:49,634 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 11.12it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 11.11it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 296.96it/s]
+2026-11-03 12:31:49,872 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.06it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.05it/s]
+2026-11-03 12:31:51,350 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+/home/karvanitis/.local/share/uv/python/cpython-3.11.13-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py:1936: UserWarning: Structured outputs not supported for model 'qwen/qwen3-235b-a22b-2507'. Falling back to regular generation with JSON parsing. Error: Evaluation LLM outputted an invalid JSON. Please use a better evaluation model.
+  handle._run()
+2026-11-03 12:31:55,516 INFO httpx2: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:31:58,768 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 244.34it/s]
+2026-11-03 12:31:59,575 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 11.06it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 11.05it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 296.31it/s]
+2026-11-03 12:31:59,805 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 324.24it/s]
+2026-11-03 12:31:59,815 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:32:00,721 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 224.33it/s]
+2026-11-03 12:32:02,695 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 240.66it/s]
+2026-11-03 12:32:02,720 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.64it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.63it/s]
+2026-11-03 12:32:03,541 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:32:05,549 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:32:07,497 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:32:08,529 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:32:18,301 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:32:20,482 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:32:25,635 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 267.27it/s]
+2026-11-03 12:32:26,677 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.14it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.13it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 292.92it/s]
+2026-11-03 12:32:26,954 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 303.78it/s]
+2026-11-03 12:32:26,965 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:32:27,922 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 169.48it/s]
+2026-11-03 12:32:30,273 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.78it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.77it/s]
+2026-11-03 12:32:31,856 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 260.82it/s]
+2026-11-03 12:32:42,893 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 267.97it/s]
+2026-11-03 12:32:42,908 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.04it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.04it/s]
+2026-11-03 12:32:44,136 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:32:46,119 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:32:47,296 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:32:48,203 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:32:50,401 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 272.91it/s]
+2026-11-03 12:32:51,948 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 320.00it/s]
+2026-11-03 12:32:51,958 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:32:52,864 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 222.13it/s]
+2026-11-03 12:32:55,144 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.12it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.11it/s]
+2026-11-03 12:32:56,479 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:33:52,786 WARNING ai_learning_project.agent: Empty model reply, retrying
+2026-11-03 12:33:54,024 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 227.52it/s]
+2026-11-03 12:34:05,245 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.83it/s]Batches: 100%|██████████| 2/2 [00:00<00:00,  9.83it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 291.33it/s]
+2026-11-03 12:34:05,502 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.07it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.06it/s]
+2026-11-03 12:34:06,883 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 243.44it/s]
+2026-11-03 12:34:12,043 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 282.96it/s]
+2026-11-03 12:34:12,056 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+2026-11-03 12:34:13,003 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 231.81it/s]
+2026-11-03 12:34:15,267 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.15it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.15it/s]
+2026-11-03 12:34:16,596 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 169.23it/s]
+2026-11-03 12:34:19,906 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.12it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.12it/s]
+2026-11-03 12:34:21,309 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 150.53it/s]
+2026-11-03 12:35:00,060 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-summaries/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 246.43it/s]
+2026-11-03 12:35:00,078 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.06it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.06it/s]
+2026-11-03 12:35:01,001 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:35:02,463 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00, 265.04it/s]
+2026-11-03 12:35:05,050 INFO httpx: HTTP Request: POST http://localhost:6336/collections/rag-chunks/points/query "HTTP/1.1 200 OK"
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.04it/s]Batches: 100%|██████████| 2/2 [00:00<00:00, 10.03it/s]
+2026-11-03 12:35:06,452 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:35:09,879 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:35:12,435 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-03 12:35:16,319 INFO __main__: Saved eval run to /home/karvanitis/ai-learning-project/eval/runs/2026-11-03_12-35-16_e2e.json

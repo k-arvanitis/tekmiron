@@ -1,0 +1,144 @@
+{
+  "question_type": "e2e",
+  "notes": "retry fix check 1: plain-text reply nudged to AgentBlock",
+  "agent_model": "qwen/qwen3.6-flash",
+  "question_count": 2,
+  "metrics": {
+    "count": 2,
+    "correct": 1.0,
+    "evidence_recall": 1.0,
+    "raw_query_recall": 1.0,
+    "avg_chunks": 15,
+    "avg_searches": 1.5,
+    "faithfulness": null,
+    "avg_latency_s": 11.95,
+    "by_question_type": {
+      "cross_document_compare": {
+        "count": 2,
+        "correct": 1.0,
+        "evidence_recall": 1.0,
+        "raw_query_recall": 1.0,
+        "avg_chunks": 15,
+        "avg_searches": 1.5,
+        "faithfulness": null,
+        "avg_latency_s": 11.95
+      }
+    },
+    "by_source_type": {
+      "other": {
+        "count": 2,
+        "correct": 1.0,
+        "evidence_recall": 1.0,
+        "raw_query_recall": 1.0,
+        "avg_chunks": 15,
+        "avg_searches": 1.5,
+        "faithfulness": null,
+        "avg_latency_s": 11.95
+      }
+    },
+    "failures": {},
+    "citation_errors": 0,
+    "sufficiency_vs_correct": {
+      "no_check correct=True": 2
+    },
+    "sufficiency_disagreements": []
+  },
+  "per_question": [
+    {
+      "qa_id": "ho_cross_2",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1,
+        2
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 20,
+      "search_calls": 2,
+      "final_answer": "The deadline for reporting a suspected security incident was shortened from 24 hours in the 2025 Information Security Policy to four hours in the current (2026) Information Security Policy.",
+      "citation_error": null,
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer correctly states that the deadline was shortened from 24 hours in 2025 to four hours in 2026, which matches the reference answer in both direction and values. The phrasing differs slightly but the factual content is accurate and complete, with no contradictions.",
+      "contexts": [
+        "File: Information_Security_Policy_2025.pdf\nSuspected security incidents must be reported to IT Security within 24 hours of discovery. Reportable events include lost devices, suspected malware, unauthorized account access, accidental disclosure of company information, phishing incidents, and unusual system activity. Employees must preserve relevant information and must not independently investigate or modify affected systems unless instructed by IT Security.",
+        "File: Information_Security_Policy.pdf\nSuspected or confirmed security incidents must be reported to IT Security within four hours of discovery. Examples include lost devices, misdirected customer files, suspicious login prompts, malware warnings, accidental exposure of restricted data and suspected credential compromise.",
+        "File: Information_Security_Policy.pdf\n- Passwords must be at least 12 characters long and must not be reused across personal and corporate services.\n- Passwords must be rotated every 90 days or immediately after a suspected compromise.\n- Multi-factor authentication is required for all systems that handle customer data, production access, finance records or employee records.\n- Shared accounts are not permitted unless formally approved for a service-account use case and documented by IT.",
+        "File: Information_Security_Policy_2025.pdf\nPasswords must contain at least 8 characters and must be changed at least every 180 days. Passwords must not be shared between users or reused across company and personal accounts. Multi-factor authentication is required for remote administrative access to production infrastructure. MFA is recommended, but not mandatory, for other business systems. Access rights must be based on job responsibilities and removed when no longer required.",
+        "File: Information_Security_Policy_2025.pdf\nCompany systems and network resources must primarily be used for legitimate business activities. Limited personal use is permitted where it does not interfere with work, create material security risk, or violate company policy. Users must not install unauthorized software, disable security controls, share credentials, access unlawful material, or transfer Confidential information through unapproved personal storage or messaging services.",
+        "File: Information_Security_Policy_2025.pdf\nThird-party and vendor access must be approved by the responsible Northstar manager before access is granted. Access must be limited to systems and information necessary for the contracted activity. Vendors must use individually assigned accounts where technically possible. Access permissions must be reviewed when contracts or responsibilities change and removed when the engagement ends. Confidential information shared with third parties remains subject to contractual confidentiality obligations.",
+        "File: Information_Security_Policy_2025.pdf\nThis policy defines the minimum information security requirements for Northstar Industries Ltd. It applies to all employees, contractors, temporary staff, company-managed devices, internal systems, and information processed on behalf of the company. All personnel are responsible for protecting company information and using systems in accordance with approved business purposes.",
+        "File: Information_Security_Policy_2025.pdf\nInformation must be classified using three levels: Public, Internal, and Confidential. Public information may be disclosed externally without specific approval. Internal information is intended for Northstar personnel and approved business partners. Confidential information requires controlled access and appropriate handling. Customer data, employee salary data, commercial agreements, credentials, and non-public financial information must be classified as Confidential.",
+        "File: Remote_Work_Policy_2025.pdf\nEmployees must use company-managed devices for company work and follow the Information Security Policy when working away from the office.\nNS-HR-2025-004 | Version 1.0 | Effective/Issue date: 2025-01-01 | Internal use only | Page 1",
+        "File: Information_Security_Policy.pdf\nClassification, 1 = Examples. Classification, 2 = Handling requirement. Public, 1 = Approved marketing pages, public job postings.. Public, 2 = May be shared externally after owner approval.. Internal, 1 = Internal process notes, non-sensitive project plans.. Internal, 2 = Share only with Northstar staff and approved contractors.. Confidential, 1 = Commercial roadmaps, pricing analysis, unpublished financial reports.. Confidential, 2 = Share on a need-to-know basis. External sharing requires manager approval.. Restricted, 1 = Customer data, salary data, credentials and production logs.. Restricted, 2 = Highest access protection. MFA required, limited access, encryption in storage or transit, and approved transfer routes only.",
+        "File: Information_Security_Policy.pdf\nSuspected or confirmed security incidents must be reported to IT Security within four hours of discovery. Examples include lost devices, misdirected customer files, suspicious login prompts, malware warnings, accidental exposure of restricted data and suspected credential compromise.",
+        "File: Information_Security_Policy_2025.pdf\nSuspected security incidents must be reported to IT Security within 24 hours of discovery. Reportable events include lost devices, suspected malware, unauthorized account access, accidental disclosure of company information, phishing incidents, and unusual system activity. Employees must preserve relevant information and must not independently investigate or modify affected systems unless instructed by IT Security.",
+        "File: Information_Security_Policy.pdf\n- Passwords must be at least 12 characters long and must not be reused across personal and corporate services.\n- Passwords must be rotated every 90 days or immediately after a suspected compromise.\n- Multi-factor authentication is required for all systems that handle customer data, production access, finance records or employee records.\n- Shared accounts are not permitted unless formally approved for a service-account use case and documented by IT.",
+        "File: Company_Handbook_2026.pdf\nItem, 1 = Details. Owner, 1 = HR Manager, Northstar Industries Ltd. Review cycle, 1 = Annual review each December, or earlier if employment law or operating policy changes.. Applies to, 1 = All employees and permanent contractors working for the Manchester, Dublin and Warsaw offices.. Related documents, 1 = Remote Work Policy 2026, Information Security Policy, Travel and Expense Policy.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 2",
+        "File: Company_Handbook_2026.pdf\n- Treat colleagues, customers and partners respectfully and professionally.\n- Protect customer information and internal business data according to the Information Security Policy.\n- Avoid conflicts of interest and disclose any outside activity that may affect judgement or availability.\n- Raise concerns early with a line manager, HR or the relevant management representative.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1\nNorthstar Industries Ltd\nCompany Handbook 2026",
+        "File: Remote_Work_Policy_2026.pdf\n- Employees become eligible after probation, normally after three months of tenure.\n- The normal allowance is up to three remote-working days per week.\n- The standing pattern must be agreed once with the manager and recorded in the team calendar or HR tracker.\n- Managers may require office attendance for customer workshops, quarterly planning, training, audits or team events.",
+        "File: Remote_Work_Policy_2026.pdf\nRemote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00-16:00.\nNS-HR-2026-002 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Annual_Strategy_2026.pptx\nFY2026 Priorities\nExecution themes for the remainder of the year\nWarsaw sales team investment\nScale Poland demand generation and account coverage following strong Q2 momentum.\n1\nGrow Nova adoption\nExpand mobile usage inside existing Atlas customers as a product-led support channel.\n2\nEnterprise support tier\nConvert larger Atlas accounts onto higher-support plans with stronger response commitments.\n3\nSecurity certification\nPrepare for certification and customer due-diligence requirements in larger enterprise sales cycles.\n4\nNorthstar Industries Ltd | Internal use only\nProduct Roadmap\nCommitted near-term roadmap items\nAtlas 4.3 route optimisation\nReporting enhancements\nImproved route planning and dispatch sequencing.\nExpanded management exports and dashboard options.\nNova 2.2 offline mode\nOffline mobile visibility for field users.\nQ3 2026\nQ4 2026\nQ1 2027\nNorthstar Industries Ltd | Internal use only\nClosing\nNorthstar enters H2 2026 with improving regional diversification and clear product priorities.\n+10.8% QoQ\nRevenue momentum\nDriven by Poland growth and stable UK / Ireland base\nAtlas-led\nPlatform mix\nNova remains an attached mobile product\nSales + product\nExecution focus\nPoland expansion, mobile adoption and enterprise readiness\nManagement takeaway\nMaintain Poland momentum, protect Atlas renewal performance and release roadmap items with strong customer communication.\nNorthstar Industries Ltd | Internal use only",
+        "File: Information_Security_Policy.pdf\nCustomer data and salary data are always classified as Restricted. They must not be copied into personal storage, unapproved AI tools, unmanaged spreadsheets or email attachments unless an approved secure transfer route is used.\nNS-SEC-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Company_Handbook_2026.pdf\nSales, Headcount = 90. Sales, Primary responsibilities = Account management, new business, renewals and partner coordination across UK, Ireland and Poland.. IT, Headcount = 60. IT, Primary responsibilities = Product engineering, platform operations, security, implementation and technical support.. Finance, Headcount = 35. Finance, Primary responsibilities = Billing, payroll, management reporting, procurement and financial controls.. HR, Headcount = 20. HR, Primary responsibilities = Recruitment, onboarding, employee relations, learning and performance processes.. Management, Headcount = 35. Management, Primary responsibilities = Department leadership, product strategy, regional management and corporate governance."
+      ],
+      "sufficiency": null,
+      "latency_s": 9.0,
+      "failure": null
+    },
+    {
+      "qa_id": "ho_cross_3",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        6,
+        1
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 10,
+      "search_calls": 1,
+      "final_answer": "Yes, the Atlas and Nova revenue figures in the Q2 2026 Product Revenue Mix add up to the Q2 total revenue reported in the Q2 2026 Business Review. Atlas generated £1,983,245 (96.7%) and Nova generated £66,755 (3.3%), which sum to £2,050,000. This matches the Q2 total revenue of £2,050,000 reported in the Q2 2026 Business Review.",
+      "citation_error": null,
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer includes all facts from the reference answer: the Atlas and Nova revenue figures sum to £2,050,000, matching the Q2 total revenue. The individual figures (£1,983,245 for Atlas and £66,755 for Nova) are correct and their sum is accurate. The candidate provides additional detail (percentages), which does not contradict the reference. All required facts are present and correct.",
+      "contexts": [
+        "SQL: SELECT DISTINCT \"product\", \"product_category\" FROM \"Sales_2026_Sales\" ORDER BY \"product\"\nResult: [('Atlas Enterprise', 'Platform'), ('Atlas Growth', 'Platform'), ('Atlas Starter', 'Platform'), ('Nova Add-on', 'Add-on'), (None, None)]",
+        "SQL: SELECT * FROM \"Sales_2026_Sales\" WHERE \"product\" IS NULL LIMIT 5\nResult: [('Nova', 66755.16999999998), ('Atlas', 1983244.8299999994)]",
+        "SQL: SELECT CASE WHEN \"product\" LIKE 'Atlas%' THEN 'Atlas' WHEN \"product\" LIKE 'Nova%' THEN 'Nova' END AS prod, SUM(\"revenue\") AS total_revenue FROM \"Sales_2026_Sales\" WHERE \"date\" >= '2026-04-01' AND \"date\" <= '2026-06-30' AND \"product\" IS NOT NULL GROUP BY 1\nResult: 0 rows",
+        "SQL: SELECT SUM(\"revenue\") AS total FROM \"Sales_2026_Sales\" WHERE \"date\" >= '2026-04-01' AND \"date\" <= '2026-06-30' AND (\"product\" LIKE 'Atlas%' OR \"product\" LIKE 'Nova%')\nResult: [(2049999.9999999993,)]",
+        "File: Q2_2026_Business_Review.pdf\nQ2 revenue reached £2,050,000, up 10.8% quarter on quarter. Poland was the standout region, increasing from £290,000 in Q1 to £430,000 in Q2 after a Warsaw sales-team hire and two enterprise logistics contracts closed during the quarter.",
+        "File: Q2_2026_Business_Review.pdf\nUK, Q1 2026 = £1,050,000. UK, Q2 2026 = £1,080,000. UK, QoQ change = +2.9%. UK, Comment = Largest and most mature sales base; renewal performance remained stable through Q2.. Ireland, Q1 2026 = £430,000. Ireland, Q2 2026 = £470,000. Ireland, QoQ change = +9.3%. Ireland, Comment = Expansion activity with Dublin-based retail distributors continued through the quarter.. Poland, Q1 2026 = £290,000. Poland, Q2 2026 = £430,000. Poland, QoQ change = +48.3%. Poland, Comment = Standout growth following a Warsaw sales hire and two enterprise logistics contracts.. Other EU, Q1 2026 = £80,000. Other EU, Q2 2026 = £70,000. Other EU, QoQ change = -12.5%. Other EU, Comment = Lower ad-hoc professional-services activity in non-core markets.. Total, Q1 2026 = £1,850,000. Total, Q2 2026 = £2,050,000. Total, QoQ change = +10.8%. Total, Comment = Overall growth ahead of H1 planning assumptions.",
+        "File: Q2_2026_Business_Review.pdf\nFigure: figure_002\nPicture reference: #/pictures/1\nDocument: Q2_2026_Business_Review.pdf\nPage: 1\n\n<!-- image -->\n\nVisual description: This image displays a data card or a summary box with financial information.\n\nThe card has a light gray background with rounded corners.\n\nThe content is organized into three lines of text:\n1.  **£2.05M**: This is the most prominent text, in a larger, bold, dark blue font. It represents a monetary value in British Pounds, indicating 2.05 million.\n2.  **Q2 revenue**: This text is in a smaller, dark gray font, positioned below the monetary value. It specifies that the £2.05M refers to \"Q2 revenue\" (Quarter 2 revenue).\n3.  **10.8% QoQ growth**: This text is in an even smaller, light gray font, located below \"Q2 revenue\". It indicates a \"10.8% QoQ growth\", meaning a 10.8 percent growth quarter-over-quarter.\n\nThe overall presentation is clean and concise, highlighting key financial metrics.",
+        "File: Q2_2026_Business_Review.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Q2_2026_Business_Review.pdf\nPage: 1\n\nRevenue by region: Q1 vs Q2 2026\n<!-- image -->\n\nVisual description: This is a bar chart displaying values for different regions across two quarters in 2026.\n\nThe y-axis is labeled from 0 to 1,200,000 in increments of 300,000. The x-axis shows four categories: UK, Ireland, Poland, and Other EU.\n\nThere is a legend in the top right corner indicating that light grey bars represent Q1 2026 and teal bars represent Q2 2026.\n\nThe data presented in the bar chart is as follows:\n- **UK:**\n    - Q1 2026 (light grey bar) is approximately 1,050,000.\n    - Q2 2026 (teal bar) is approximately 1,080,000.\n- **Ireland:**\n    - Q1 2026 (light grey bar) is approximately 450,000.\n    - Q2 2026 (teal bar) is approximately 490,000.\n- **Poland:**\n    - Q1 2026 (light grey bar) is approximately 300,000.\n    - Q2 2026 (teal bar) is approximately 450,000.\n- **Other EU:**\n    - Q1 2026 (light grey bar) is approximately 90,000.\n    - Q2 2026 (teal bar) is approximately 60,000.",
+        "File: Q1_2026_Business_Review.pdf\nFinance and management review for the quarter ended 31 March 2026\nUK, Q1 2026 revenue = £1,050,000. UK, Share of Q1 revenue = 56.8%. Ireland, Q1 2026 revenue = £430,000. Ireland, Share of Q1 revenue = 23.2%. Poland, Q1 2026 revenue = £290,000. Poland, Share of Q1 revenue = 15.7%. Other EU, Q1 2026 revenue = £80,000. Other EU, Share of Q1 revenue = 4.3%. Total, Q1 2026 revenue = £1,850,000. Total, Share of Q1 revenue = 100.0%",
+        "File: Product_Revenue_Mix_Q2_2026.pdf\nAtlas,  = Q2 2026 revenue £1,983,245. Atlas, Share = 96.7%. Nova,  = £66,755. Nova, Share = 3.3%. Total,  = £2,050,000. Total, Share = 100.0%",
+        "File: Q2_2026_Business_Review.pdf\nStandout region\n48.3% QoQ growth",
+        "File: Q2_2026_Regional_Account_Summary.pdf\nThe table below compares Q1 and Q2 regional revenue and records the largest Q2 account by revenue in each region.\nUK, Q1 revenue = £1,050,000. UK, Q2 revenue = £1,080,000. UK, QoQ growth = +2.9%. UK, Largest Q2 account = MerseyLink Logistics Group. Ireland, Q1 revenue = £430,000. Ireland, Q2 revenue = £470,000. Ireland, QoQ growth = +9.3%. Ireland, Largest Q2 account = Liffey Retail Distribution Ltd. Poland, Q1 revenue = £290,000. Poland, Q2 revenue = £430,000. Poland, QoQ growth = +48.3%. Poland, Largest Q2 account = Vistula Freight Services Sp. z o.o.. Other EU, Q1 revenue = £80,000. Other EU, Q2 revenue = £70,000. Other EU, QoQ growth = -12.5%. Other EU, Largest Q2 account = NordRoute Retail GmbH. Total, Q1 revenue = £1,850,000. Total, Q2 revenue = £2,050,000. Total, QoQ growth = +10.8%. Total, Largest Q2 account = -",
+        "File: Product_Revenue_Mix_Q2_2026.pdf\nAtlas accounted for 96.7% of Q2 product revenue; Nova accounted for 3.3%.",
+        "File: Product_Revenue_Mix_Q2_2026.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Product_Revenue_Mix_Q2_2026.pdf\nPage: 1\n\n<!-- image -->\n\nVisual description: The image displays a donut chart illustrating the distribution of values between two categories: \"Atlas\" and \"Nova\".\n\nThe chart is predominantly filled by the \"Atlas\" category, represented by a teal-colored segment, which occupies the vast majority of the circle. A much smaller segment, colored in a light orange/yellow, represents the \"Nova\" category.\n\nTo the right of the donut chart, a legend provides specific details for each category:\n- **Atlas:** Represented by a teal square, with a value of £1,983,245, accounting for 96.7% of the total.\n- **Nova:** Represented by a light orange/yellow square, with a value of £66,755, accounting for 3.3% of the total.\n\nThe \"Atlas\" segment is labeled directly on the left side of the donut chart, and the \"Nova\" segment is labeled directly on the right side.\n\nThe visual representation clearly shows that \"Atlas\" has a significantly larger share (96.7%) compared to \"Nova\" (3.3%), both in terms of monetary value and proportional representation in the chart. The total value represented by both categories combined is £1,983,245 + £66,755 = £2,050,000."
+      ],
+      "sufficiency": null,
+      "latency_s": 14.9,
+      "failure": null
+    }
+  ]
+}

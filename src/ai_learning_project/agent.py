@@ -13,7 +13,7 @@ from langchain.agents.middleware import (
     wrap_model_call,
 )
 from langchain.agents.structured_output import ToolStrategy
-from langchain.messages import AIMessage, ToolMessage
+from langchain.messages import AIMessage, HumanMessage, ToolMessage
 from langchain_openrouter import ChatOpenRouter
 from langgraph.checkpoint.memory import InMemorySaver
 
@@ -27,7 +27,11 @@ from ai_learning_project.config import (
     SUFFICIENCY_ENABLED,
 )
 from ai_learning_project.errors import AnswerGenerationError
-from ai_learning_project.prompts import AGENT_SYSTEM_PROMPT, SUFFICIENCY_NOTE
+from ai_learning_project.prompts import (
+    AGENT_SYSTEM_PROMPT,
+    NO_TOOL_CALL_NOTE,
+    SUFFICIENCY_NOTE,
+)
 from ai_learning_project.retrieval.retriever import search_summaries
 from ai_learning_project.retrieval.sufficiency import is_sufficient
 from ai_learning_project.schemas import AgentBlock
@@ -109,13 +113,22 @@ def retry_empty_reply(request, handler):
             None,
         )
 
-        if reply is not None and (
-            reply.tool_calls or reply.text.strip()
-        ):
+        # A turn must call a tool: AgentBlock is the only way to finish
+        if reply is not None and reply.tool_calls:
             return response
 
         if attempt < EMPTY_REPLY_RETRIES:
-            logger.warning("Empty model reply, retrying")
+            logger.warning(
+                "Model reply without a tool call, retrying (finish_reason=%s): %.200r",
+                reply.response_metadata.get("finish_reason") if reply else None,
+                reply.text if reply else None,
+            )
+            # At temperature 0 a plain re-call repeats the same text, so show the
+            # model its reply and ask for AgentBlock. Not saved to the state.
+            if reply is not None and reply.text.strip():
+                request = request.override(
+                    messages=[*request.messages, reply, HumanMessage(NO_TOOL_CALL_NOTE)]
+                )
 
     raise AnswerGenerationError(
         "Model returned no usable response after retries."
