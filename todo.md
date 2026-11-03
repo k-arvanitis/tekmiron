@@ -7,6 +7,7 @@
 - [ ] `GET /v1/documents/{document_id}`: return document metadata.
 - [ ] `GET /v1/documents/{document_id}/file`: serve the original file for viewing or download.
 - [ ] Preserve exact evidence quotes and answer-block-to-passage links for citation-specific highlighting in the source viewer.
+- [ ] Table citations with row highlighting (stage 1 done: table results are citable sources with the SQL and raw result). Stage 2: keep the original sheet row in the DuckDB tables (`_row`; `ingest_excel` drops it at `reset_index`; patch in place, re-ingesting calls the cleanup model), make the SQL tool select it for lookups, add structured fields (sheet, columns, matched rows, SQL) to `Source`/`CitedSource`/`CitedPassage`, show the real file name with extension (needs the retained upload). Known limits: a join cites only the first table; the quote check proves the answer matches the SQL result, not that the SQL was right; aggregates have no single row to highlight.
 - [ ] `DELETE /v1/documents/{document_id}`: delete the original file, processed artifacts and indexed records.
 - [ ] Add persistent conversation storage before exposing conversation-management routes.
 - [ ] `GET /v1/conversations`: list previous chats.
