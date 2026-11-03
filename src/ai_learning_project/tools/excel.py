@@ -21,52 +21,34 @@ from ai_learning_project.sources import build_table_sources
 from ai_learning_project.tools.schemas import TableArtifact
 
 dotenv.load_dotenv()
-con = load_tables()
-
-TABLES = {
-    table_name(p.parent.parent.name, p.parent.name): (p.parent.parent.name, p.parent.name)
-    for p in PROCESSED_DIR.glob("*/*/cleaned.csv")
-}
 
 
-@tool
-def run_sql(
-    sql: str,
-) -> str:
-    """Run one read-only DuckDB SELECT/WITH query on the spreadsheet tables."""
+def make_run_sql(con: duckdb.DuckDBPyConnection):
+    """Build a run_sql tool bound to one call's connection."""
 
-    sql = sql.strip().rstrip(";")
-    if ";" in sql or not re.match(r"(select|with)\b", sql, re.IGNORECASE):
-        return "Only a single SELECT or WITH query is allowed."
-    try:
-        rows = con.execute(sql).fetchmany(MAX_SQL_ROWS)
-    except duckdb.Error as e:
-        return f"SQL error: {e}"
-    return str(rows) if rows else "0 rows"
+    @tool
+    def run_sql(sql: str) -> str:
+        """Run one read-only DuckDB SELECT/WITH query on the spreadsheet tables."""
+        sql = sql.strip().rstrip(";")
+        if ";" in sql or not re.match(r"(select|with)\b", sql, re.IGNORECASE):
+            return "Only a single SELECT or WITH query is allowed."
+        try:
+            rows = con.execute(sql).fetchmany(MAX_SQL_ROWS)
+        except duckdb.Error as e:
+            return f"SQL error: {e}"
+        return str(rows) if rows else "0 rows"
+
+    return run_sql
 
 
-def search_tables(query: str, limit: int = 5) -> list[str]:
-    retrieved_summaries = search_summaries(
-        query=query, limit=limit, doc_type="excel_summary"
-    )
+def search_tables(query: str, limit: int = 5) -> dict[str, tuple[str, str]]:
+    hits = search_summaries(query=query, limit=limit, doc_type="excel_summary")
 
-    tables = []
-
-    for r in retrieved_summaries:
-        document_name = r.payload["document_name"]
-        sheet_name = r.payload["sheet_name"]
-
-        sheet_dir = PROCESSED_DIR / document_name / sheet_name
-
-        name = table_name(document_name, sheet_name)
-
-        meta_path = sheet_dir / "metadata.json"
-        description = json.loads(meta_path.read_text())["table_description"]
-
-        tables.append(
-            f"{describe_table(con, name)}\nDescription: {description}")
-
-    return tables
+    return {
+        table_name(h.payload["document_name"], h.payload["sheet_name"]):
+            (h.payload["document_name"], h.payload["sheet_name"])
+        for h in hits
+    }
 
 
 @tool(response_format="content_and_artifact")
@@ -75,10 +57,23 @@ def answer_from_tables(question: str) -> tuple[str, dict]:
     Answer a question about spreadsheet data (exact lookups, counts, sums,
     comparisons) by querying the tables with SQL. Returns a short answer.
     """
-    tables = search_tables(question)
+    sheets = search_tables(question)
+    if not sheets:
+        return "No spreadsheet data found.", TableArtifact(
+            tables=[], sql_queries=[], tool_results=[], sources=[]
+        ).model_dump()
+
+    con = load_tables(sheets)
+
+    tables = [
+        f"{describe_table(con, name)}\nDescription: "
+        f"{json.loads((PROCESSED_DIR / doc / sheet / 'metadata.json').read_text())['table_description']}"
+        for name, (doc, sheet) in sheets.items()
+    ]
+
     agent = create_agent(
         model=ChatOpenRouter(model=EXCEL_TOOL_MODEL, temperature=0),
-        tools=[run_sql],
+        tools=[make_run_sql(con)],
         system_prompt=EXCEL_SQL_AGENT_PROMPT.format(
             tables="\n\n".join(tables)),
     )
@@ -94,7 +89,7 @@ def answer_from_tables(question: str) -> tuple[str, dict]:
         tables=tables,
         sql_queries=sql_queries,
         tool_results=tool_results,
-        sources=build_table_sources(sql_queries, tool_results, TABLES),
+        sources=build_table_sources(sql_queries, tool_results, sheets),
     ).model_dump()
 
     return answer, artifact

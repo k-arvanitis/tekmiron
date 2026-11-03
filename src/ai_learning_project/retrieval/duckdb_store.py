@@ -1,7 +1,6 @@
-"""Load every processed Excel sheet into an in-memory DuckDB."""
+"""Load processed Excel sheets into an in-memory DuckDB, one connection per call."""
 
 import re
-from pathlib import Path
 
 import duckdb
 
@@ -12,21 +11,16 @@ def table_name(document_name: str, sheet_name: str) -> str:
     return re.sub(r"\W", "_", f"{document_name}_{sheet_name}")
 
 
-def load_tables(
-    processed_dir: str | Path = PROCESSED_DIR,
-) -> duckdb.DuckDBPyConnection:
+def load_tables(sheets: dict[str, tuple[str, str]]) -> duckdb.DuckDBPyConnection:
+    """Load the given {table_name: (document_name, sheet_name)} sheets."""
     con = duckdb.connect()
 
-    for csv_path in Path(processed_dir).glob("*/*/cleaned.csv"):
-        sheet_dir = csv_path.parent
-        table = table_name(sheet_dir.parent.name, sheet_dir.name)
+    for table, (document_name, sheet_name) in sheets.items():
+        csv_path = PROCESSED_DIR / document_name / sheet_name / "cleaned.csv"
         con.execute(
-            f"CREATE OR REPLACE TABLE {table} AS SELECT * FROM read_csv(?)",
+            f'CREATE OR REPLACE TABLE "{table}" AS SELECT * FROM read_csv(?)',
             [str(csv_path)],
         )
-
-    if not con.execute("SHOW TABLES").fetchall():
-        raise FileNotFoundError(f"No cleaned.csv sheets found under {processed_dir}")
 
     # Model-written SQL must not be able to read other files
     con.execute("SET enable_external_access=false")

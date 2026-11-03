@@ -96,12 +96,13 @@ def test_answer_from_tables_artifact_includes_citable_sources(monkeypatch):
         ToolMessage(content=RESULT, tool_call_id="c1", name="run_sql"),
         AIMessage(content="£49600-£62000"),
     ]
-    monkeypatch.setattr(excel, "search_tables", lambda question: ["table description"])
+    monkeypatch.setattr(excel, "search_tables", lambda question: TABLES)
+    monkeypatch.setattr(excel, "load_tables", lambda sheets: None)
+    monkeypatch.setattr(excel, "describe_table", lambda con, name: "table description")
     monkeypatch.setattr(excel, "ChatOpenRouter", lambda **kwargs: None)
     monkeypatch.setattr(
         excel, "create_agent", lambda **kwargs: SimpleNamespace(invoke=lambda _: {"messages": messages})
     )
-    monkeypatch.setattr(excel, "TABLES", TABLES)
 
     message = excel.answer_from_tables.invoke(
         {"name": "answer_from_tables", "args": {"question": "q"}, "id": "t1", "type": "tool_call"}

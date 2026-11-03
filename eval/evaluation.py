@@ -239,13 +239,11 @@ def evaluate_table_questions(questions: list[dict], notes: str) -> dict:
     Returns run-file data: metrics plus a per-question record.
     """
 
-    from ai_learning_project.tools.excel import answer_from_tables, con
+    from ai_learning_project.tools.excel import answer_from_tables
 
     missing = [q["qa_id"] for q in questions if not q.get("gold_tables")]
     if missing:
         raise ValueError(f"questions without gold_tables: {missing}")
-
-    all_tables = [t for (t,) in con.execute("SHOW TABLES").fetchall()]
 
     per_question = []
     for q in questions:
@@ -270,7 +268,8 @@ def evaluate_table_questions(questions: list[dict], notes: str) -> dict:
             t.removeprefix("Table ").split("\n")[0] for t in artifact["tables"]
         ]
         sql = " ".join(artifact["sql_queries"])
-        used = [t for t in all_tables if t in sql]
+        # The tool's connection holds only the retrieved tables
+        used = [t for t in retrieved if t in sql]
 
         ranks = [retrieved.index(
             g) + 1 if g in retrieved else None for g in gold_tables]

@@ -2,11 +2,8 @@ import importlib.util
 import sys
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import MagicMock
 
 import pytest
-
-ALL_TABLES = ["Sales_2026_Summary", "Sales_2026_Sales", "Revenue_Forecast_2027_Forecast"]
 
 
 @pytest.fixture
@@ -25,12 +22,10 @@ def ev(monkeypatch):
 
 
 def fake_tool(monkeypatch, func):
-    con = MagicMock()
-    con.execute.return_value.fetchall.return_value = [(t,) for t in ALL_TABLES]
     monkeypatch.setitem(
         sys.modules,
         "ai_learning_project.tools.excel",
-        SimpleNamespace(answer_from_tables=SimpleNamespace(func=func), con=con),
+        SimpleNamespace(answer_from_tables=SimpleNamespace(func=func)),
     )
 
 
