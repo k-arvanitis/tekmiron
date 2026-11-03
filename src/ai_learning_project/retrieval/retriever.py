@@ -148,6 +148,15 @@ def retrieve(query: str, limit: int = RERANK_LIMIT):
         return reranked_points
 
 
+def warm_up() -> None:
+    """Run each local model once so the first request skips the cold start."""
+    embed_texts(_model, ["warm up"], show_progress_bar=False)
+    _reranker_model.predict([("warm up", "warm up")])
+    # BM25 (fastembed) loads on the first sparse query, not at import
+    search_summaries("warm up", limit=1)
+    logger.info("Retrieval models warmed up")
+
+
 def main() -> list[models.ScoredPoint]:
     """CLI entry point: parse a query and limits, run retrieve(), return the results."""
     logging.basicConfig(
