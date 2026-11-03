@@ -2,7 +2,6 @@ import logging
 from pathlib import Path
 from shutil import copyfileobj
 from tempfile import TemporaryDirectory
-from uuid import uuid4
 
 from fastapi import APIRouter, HTTPException, UploadFile
 
@@ -26,7 +25,7 @@ def upload_document(file: UploadFile) -> dict[str, str]:
             )
 
         with TemporaryDirectory() as temporary_dir:
-            path = Path(temporary_dir) / f"{uuid4().hex}{extension}"
+            path = Path(temporary_dir) / Path(file.filename).name
 
             with path.open("wb") as destination:
                 copyfileobj(file.file, destination)
@@ -39,6 +38,9 @@ def upload_document(file: UploadFile) -> dict[str, str]:
 
             try:
                 document_dir = ingest_document(path)
+            except FileExistsError as error:
+                raise HTTPException(
+                    status_code=409, detail="Document already exists.") from error
             except Exception as error:
                 logger.exception("Document ingestion failed")
                 raise HTTPException(
