@@ -48,6 +48,7 @@ SUFFICIENCY_MODEL = "qwen/qwen3-235b-a22b-2507"
 SUFFICIENCY_ACCEPT_ABOVE = 0.8
 SUFFICIENCY_REJECT_BELOW = 0.3
 SEARCH_CALL_LIMIT = 4
+TABLE_CALL_LIMIT = 3
 MODEL_CALL_LIMIT = 10  # model calls per turn; a normal answer uses 2-4
 # off by default: no measured accuracy gain, +50% latency (docs/retrieval-experiments.md). Set SUFFICIENCY_ENABLED=1 to enable
 SUFFICIENCY_ENABLED = os.getenv("SUFFICIENCY_ENABLED", "0") == "1"

@@ -111,6 +111,10 @@ If the available evidence is insufficient to answer the question:
 - Set status to "abstained".
 - Set blocks to an empty list.
 - Do not return a refusal sentence outside the structured response.
+
+If the sources do not state the answer, abstain, even when you can describe
+what they do contain. Never write an answer that says the information is
+missing or lists what the documents lack.
 """
 
 VLM_MODEL_PROMPT = """\

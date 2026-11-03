@@ -22,6 +22,7 @@ from ai_learning_project.config import (
     AGENT_REASONING_EFFORT,
     EMPTY_REPLY_RETRIES,
     MODEL_CALL_LIMIT,
+    TABLE_CALL_LIMIT,
     SEARCH_CALL_LIMIT,
     SUFFICIENCY_ENABLED,
 )
@@ -263,6 +264,11 @@ try:
             ToolCallLimitMiddleware(
                 tool_name="search_knowledge_base",
                 run_limit=SEARCH_CALL_LIMIT,
+                exit_behavior="continue",
+            ),
+            ToolCallLimitMiddleware(
+                tool_name="answer_from_tables",
+                run_limit=TABLE_CALL_LIMIT,
                 exit_behavior="continue",
             ),
             ModelCallLimitMiddleware(
