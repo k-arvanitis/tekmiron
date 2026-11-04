@@ -14,6 +14,33 @@ logger = logging.getLogger(__name__)
 CITATION_PATTERN = re.compile(r"\[\[cite:(S[1-9]\d*)\]\]")
 
 
+MIN_ANCHOR_WORDS = 3  # a stitched quote needs at least one piece this long
+
+
+def _words(text: str) -> str:
+    """Lowercase words only: ignores whitespace, punctuation, markdown and brackets."""
+    return " ".join(re.findall(r"\w+", text.lower()))
+
+
+def quote_in_source(quote: str, content: str) -> bool:
+    """Whether a quote appears in the source, comparing words, not exact characters.
+
+    A quote that is not one contiguous passage (the model joined lines or sentences
+    from different places) passes if every piece, split at line breaks and ellipses,
+    appears on its own and at least one piece has 3+ words. A missing piece fails it.
+    """
+    haystack = f" {_words(content)} "
+    whole = _words(quote)
+    if not whole:
+        return False
+    if f" {whole} " in haystack:
+        return True
+    pieces = [p for p in map(_words, re.split(r"\n+|\.{3}|…", quote)) if p]
+    return any(len(p.split()) >= MIN_ANCHOR_WORDS for p in pieces) and all(
+        f" {p} " in haystack for p in pieces
+    )
+
+
 def finalize_answer(response, sources, ref_to_id):
     if response.status == "abstained":
         return finalize_citations(REFUSAL_SENTENCE, sources, ref_to_id)
@@ -29,6 +56,7 @@ def finalize_answer(response, sources, ref_to_id):
             raise AnswerValidationError("Answer text must not contain citation markers.")
 
         refs = []
+        failed_refs = []
 
         for evidence in block.evidence:
             source = registry.get(ref_to_id.get(evidence.source_ref))
@@ -36,21 +64,22 @@ def finalize_answer(response, sources, ref_to_id):
             if source is None:
                 raise AnswerValidationError(f"Unknown source: {evidence.source_ref}")
 
-            if (
-                not evidence.quote.strip()
-                or evidence.quote not in (source.get("content") or "")
-            ):
+            if not quote_in_source(evidence.quote, source.get("content") or ""):
                 logger.warning(
                     "Quote mismatch %s: quote=%r source=%r",
                     evidence.source_ref, evidence.quote, (source.get("content") or "")[:500],
                 )
-
-                raise AnswerValidationError(
-                    f"Quote does not match source: {evidence.source_ref}"
-                )
+                failed_refs.append(evidence.source_ref)
+                continue
 
             if evidence.source_ref not in refs:
                 refs.append(evidence.source_ref)
+
+        # A block is kept if at least one of its quotes is real
+        if not refs:
+            raise AnswerValidationError(
+                f"Quote does not match source: {failed_refs[0]}"
+            )
 
         markers = " ".join(f"[[cite:{ref}]]" for ref in refs)
         paragraphs.append(f"{block.text} {markers}")

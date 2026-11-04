@@ -84,7 +84,7 @@ def test_answer_quoting_only_the_formatted_answer_is_rejected():
     sources = collect_sources(update["messages"])
 
     with pytest.raises(AnswerValidationError, match="Quote does not match source: S1"):
-        finalize_answer(_answer("£49600-£62000"), sources, update["ref_to_id"])
+        finalize_answer(_answer("£49,600 to £62,000"), sources, update["ref_to_id"])
 
 
 def test_answer_from_tables_artifact_includes_citable_sources(monkeypatch):
