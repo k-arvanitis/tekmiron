@@ -6,7 +6,7 @@ from openrouter.errors import OpenRouterError
 
 from ai_learning_project.agent import retry_empty_reply
 from ai_learning_project.errors import AnswerGenerationError
-from ai_learning_project.prompts import NO_TOOL_CALL_NOTE
+from ai_learning_project.prompts import INVALID_TOOL_CALL_NOTE, NO_TOOL_CALL_NOTE
 
 TOOL_CALL = {"name": "AgentBlock", "args": {}, "id": "call-1"}
 
@@ -98,3 +98,19 @@ def test_provider_error_is_retried():
 def test_provider_error_every_time_is_raised():
     with pytest.raises(FakeProviderError):
         _run([FakeProviderError()] * 3)
+
+
+def test_unparseable_tool_call_is_retried_with_the_parse_error():
+    broken = AIMessage(
+        content="",
+        invalid_tool_calls=[
+            {"name": "AgentBlock", "args": '{"status": "answ', "id": "call-1", "error": "bad JSON"}
+        ],
+        response_metadata={"finish_reason": "tool_calls"},
+    )
+    seen = []
+    out, _ = _run([SimpleNamespace(result=[broken]), _reply("", [TOOL_CALL])], seen)
+    assert out.result[-1].tool_calls
+    retry_messages = seen[1].messages
+    assert retry_messages == [retry_messages[0]]  # the broken reply is not sent back
+    assert retry_messages[0].text == INVALID_TOOL_CALL_NOTE.format(error="bad JSON")

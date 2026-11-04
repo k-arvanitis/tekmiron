@@ -30,6 +30,7 @@ from ai_learning_project.config import (
 from ai_learning_project.errors import AnswerGenerationError
 from ai_learning_project.prompts import (
     AGENT_SYSTEM_PROMPT,
+    INVALID_TOOL_CALL_NOTE,
     NO_TOOL_CALL_NOTE,
     SUFFICIENCY_NOTE,
 )
@@ -127,10 +128,12 @@ def retry_empty_reply(request, handler):
 
         if attempt < EMPTY_REPLY_RETRIES:
             finish_reason = reply.response_metadata.get("finish_reason") if reply else None
+            invalid_calls = reply.invalid_tool_calls if reply else []
             logger.warning(
-                "Model reply without a tool call, retrying (finish_reason=%s): %.200r",
+                "Model reply without a tool call, retrying (finish_reason=%s): %.200r %s",
                 finish_reason,
                 reply.text if reply else None,
+                [(call["name"], call["error"]) for call in invalid_calls],
             )
             # The thinking used the whole max_tokens budget. The same request would
             # think just as long at temperature 0, so retry with thinking off.
@@ -142,7 +145,17 @@ def retry_empty_reply(request, handler):
                 )
             # At temperature 0 a plain re-call repeats the same text, so show the
             # model its reply and ask for AgentBlock. Not saved to the state.
-            if reply is not None and reply.text.strip():
+            # The model called a tool but its arguments were not valid JSON, so the
+            # call landed in invalid_tool_calls. Sending that reply back would show
+            # the provider a tool call without a result, so only describe the error.
+            if invalid_calls:
+                request = request.override(
+                    messages=[
+                        *request.messages,
+                        HumanMessage(INVALID_TOOL_CALL_NOTE.format(error=invalid_calls[0]["error"])),
+                    ]
+                )
+            elif reply is not None and reply.text.strip():
                 request = request.override(
                     messages=[*request.messages, reply, HumanMessage(NO_TOOL_CALL_NOTE)]
                 )

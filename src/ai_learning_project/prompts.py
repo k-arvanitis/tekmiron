@@ -199,3 +199,8 @@ Evidence check: the sources retrieved so far may not cover every document or fac
 NO_TOOL_CALL_NOTE = (
     "Your reply did not call a tool. Submit your final answer by calling AgentBlock."
 )
+
+INVALID_TOOL_CALL_NOTE = (
+    "Your last tool call could not be parsed ({error}). "
+    "Call the tool again with valid JSON arguments."
+)
