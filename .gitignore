@@ -16,3 +16,6 @@ wheels/
 #/docs
 /.vscode
 data/processed_backup_pre_header/
+
+# Personal task list
+todo.md
