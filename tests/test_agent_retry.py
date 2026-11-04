@@ -2,6 +2,7 @@ from types import SimpleNamespace
 
 import pytest
 from langchain.messages import AIMessage
+from openrouter.errors import OpenRouterError
 
 from ai_learning_project.agent import retry_empty_reply
 from ai_learning_project.errors import AnswerGenerationError
@@ -11,15 +12,29 @@ TOOL_CALL = {"name": "AgentBlock", "args": {}, "id": "call-1"}
 
 
 class FakeRequest:
-    def __init__(self, messages=()):
+    def __init__(self, messages=(), model_settings=None):
         self.messages = list(messages)
+        self.model_settings = model_settings or {}
 
-    def override(self, messages):
-        return FakeRequest(messages)
+    def override(self, messages=None, model_settings=None):
+        return FakeRequest(
+            self.messages if messages is None else messages,
+            self.model_settings if model_settings is None else model_settings,
+        )
 
 
-def _reply(text, tool_calls=()):
-    return SimpleNamespace(result=[AIMessage(content=text, tool_calls=list(tool_calls))])
+class FakeProviderError(OpenRouterError):
+    def __init__(self):
+        pass
+
+
+def _reply(text, tool_calls=(), finish_reason="stop"):
+    message = AIMessage(
+        content=text,
+        tool_calls=list(tool_calls),
+        response_metadata={"finish_reason": finish_reason},
+    )
+    return SimpleNamespace(result=[message])
 
 
 def _run(replies, seen=None):
@@ -28,7 +43,10 @@ def _run(replies, seen=None):
     def handler(request):
         if seen is not None:
             seen.append(request)
-        return next(calls)
+        reply = next(calls)
+        if isinstance(reply, Exception):
+            raise reply
+        return reply
 
     return retry_empty_reply.wrap_model_call(FakeRequest(), handler), calls
 
@@ -62,3 +80,21 @@ def test_gives_up_after_the_retry_limit():
 def test_plain_text_every_time_gives_up():
     with pytest.raises(AnswerGenerationError):
         _run([_reply("Warsaw")] * 3)
+
+
+def test_cutoff_is_retried_with_thinking_off():
+    seen = []
+    out, _ = _run([_reply("", finish_reason="length"), _reply("", [TOOL_CALL])], seen)
+    assert out.result[-1].tool_calls
+    assert "reasoning" not in seen[0].model_settings
+    assert seen[1].model_settings["reasoning"] == {"effort": "none"}
+
+
+def test_provider_error_is_retried():
+    out, _ = _run([FakeProviderError(), _reply("", [TOOL_CALL])])
+    assert out.result[-1].tool_calls
+
+
+def test_provider_error_every_time_is_raised():
+    with pytest.raises(FakeProviderError):
+        _run([FakeProviderError()] * 3)

@@ -16,6 +16,7 @@ from langchain.agents.structured_output import ToolStrategy
 from langchain.messages import AIMessage, HumanMessage, ToolMessage
 from langchain_openrouter import ChatOpenRouter
 from langgraph.checkpoint.memory import InMemorySaver
+from openrouter.errors import OpenRouterError
 
 from ai_learning_project.config import (
     AGENT_MODEL,
@@ -103,7 +104,14 @@ def add_source_hints(state, runtime):
 @wrap_model_call
 def retry_empty_reply(request, handler):
     for attempt in range(EMPTY_REPLY_RETRIES + 1):
-        response = handler(request)
+        try:
+            response = handler(request)
+        except OpenRouterError:
+            # e.g. a one-off 400 "Provider returned error"
+            if attempt == EMPTY_REPLY_RETRIES:
+                raise
+            logger.warning("Provider error, retrying", exc_info=True)
+            continue
         reply = next(
             (
                 message
@@ -118,11 +126,20 @@ def retry_empty_reply(request, handler):
             return response
 
         if attempt < EMPTY_REPLY_RETRIES:
+            finish_reason = reply.response_metadata.get("finish_reason") if reply else None
             logger.warning(
                 "Model reply without a tool call, retrying (finish_reason=%s): %.200r",
-                reply.response_metadata.get("finish_reason") if reply else None,
+                finish_reason,
                 reply.text if reply else None,
             )
+            # The thinking used the whole max_tokens budget. The same request would
+            # think just as long at temperature 0, so retry with thinking off.
+            # Only effort "none" does this for qwen3.6-flash; "enabled": False and
+            # a reasoning max_tokens cap are ignored (checked 2026-11-04).
+            if finish_reason == "length":
+                request = request.override(
+                    model_settings={**request.model_settings, "reasoning": {"effort": "none"}}
+                )
             # At temperature 0 a plain re-call repeats the same text, so show the
             # model its reply and ask for AgentBlock. Not saved to the state.
             if reply is not None and reply.text.strip():
