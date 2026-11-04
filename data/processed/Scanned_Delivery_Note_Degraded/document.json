@@ -592,12 +592,12 @@
       "meta": {
         "description": {
           "created_by": "not-implemented",
-          "text": "This image displays a numerical value, \"12,300.00\", written in a dark, possibly black, font against a light-colored, textured background that resembles paper or a similar surface. The number is centrally located within the frame.\n\nA hand-drawn blue oval encircles the entire numerical value, indicating that it is a highlighted or emphasized element. Below the number and the oval, there is a short, straight blue line, also hand-drawn, which appears to underline the highlighted value.\n\nThe numerical value itself is formatted with a comma as a thousands separator and a decimal point followed by two zeros, suggesting it represents a monetary amount or a precise measurement. There are no other visible components such as axes, labels, legends, or categories. The spatial organization is simple, with the number and its highlighting centered in the image.",
+          "text": "This image displays a numerical value, \"12,300.00\", written in a dark font against a light, textured background that resembles paper or a similar surface. The number is centrally located within the frame.\n\nThe entire numerical value is enclosed within a hand-drawn, irregular oval shape, which appears to be drawn with a dark blue or purple pen. This oval highlights the number. Below the oval, there is a single, short, hand-drawn line, also in dark blue or purple, extending from the lower left towards the lower right, further emphasizing the area.\n\nThe number itself is formatted with a comma separating the thousands place and a decimal point followed by two zeros, indicating a monetary value or a precise numerical measurement. There are no other visible labels, axes, legends, or categories. The image focuses solely on this highlighted numerical value.",
           "docling__usage": {
-            "prompt_tokens": 449,
-            "completion_tokens": 173,
-            "total_tokens": 622,
-            "cost": 0.0005672,
+            "prompt_tokens": 450,
+            "completion_tokens": 177,
+            "total_tokens": 627,
+            "cost": 0.0005775,
             "is_byok": false,
             "prompt_tokens_details": {
               "cached_tokens": 0,
@@ -606,9 +606,9 @@
               "video_tokens": 0
             },
             "cost_details": {
-              "upstream_inference_cost": 0.0005672,
-              "upstream_inference_prompt_cost": 0.0001347,
-              "upstream_inference_completions_cost": 0.0004325
+              "upstream_inference_cost": 0.0005775,
+              "upstream_inference_prompt_cost": 0.000135,
+              "upstream_inference_completions_cost": 0.0004425
             },
             "completion_tokens_details": {
               "reasoning_tokens": 0,
@@ -623,10 +623,10 @@
         {
           "page_no": 1,
           "bbox": {
-            "l": 410.35479736328125,
-            "t": 169.53472900390625,
-            "r": 542.8564453125,
-            "b": 82.34625244140625,
+            "l": 410.3542785644531,
+            "t": 169.53582763671875,
+            "r": 542.8557739257812,
+            "b": 82.345703125,
             "coord_origin": "BOTTOMLEFT"
           },
           "charspan": [
@@ -650,7 +650,7 @@
       "annotations": [
         {
           "kind": "description",
-          "text": "This image displays a numerical value, \"12,300.00\", written in a dark, possibly black, font against a light-colored, textured background that resembles paper or a similar surface. The number is centrally located within the frame.\n\nA hand-drawn blue oval encircles the entire numerical value, indicating that it is a highlighted or emphasized element. Below the number and the oval, there is a short, straight blue line, also hand-drawn, which appears to underline the highlighted value.\n\nThe numerical value itself is formatted with a comma as a thousands separator and a decimal point followed by two zeros, suggesting it represents a monetary amount or a precise measurement. There are no other visible components such as axes, labels, legends, or categories. The spatial organization is simple, with the number and its highlighting centered in the image.",
+          "text": "This image displays a numerical value, \"12,300.00\", written in a dark font against a light, textured background that resembles paper or a similar surface. The number is centrally located within the frame.\n\nThe entire numerical value is enclosed within a hand-drawn, irregular oval shape, which appears to be drawn with a dark blue or purple pen. This oval highlights the number. Below the oval, there is a single, short, hand-drawn line, also in dark blue or purple, extending from the lower left towards the lower right, further emphasizing the area.\n\nThe number itself is formatted with a comma separating the thousands place and a decimal point followed by two zeros, indicating a monetary value or a precise numerical measurement. There are no other visible labels, axes, legends, or categories. The image focuses solely on this highlighted numerical value.",
           "provenance": "not-implemented"
         }
       ]
@@ -675,12 +675,12 @@
       "meta": {
         "description": {
           "created_by": "not-implemented",
-          "text": "This image displays handwritten text on a light-colored, textured surface, possibly paper. The text is written in blue ink.\n\nIn the upper left corner, the number \"12\" is circled.\n\nTo the right of the circled \"12\", there are two lines of text.\nThe first line reads: \"pls. call IT dept\"\nThe second line, directly below the first, contains a sequence of numbers: \"22 488 77 33\".\n\nBelow the second line of text, there is a horizontal line drawn, which appears to be an underline for the numbers.",
+          "text": "The image displays a handwritten note on a light-colored, textured surface, possibly paper. The writing is in blue ink.\n\nIn the top left corner, there is the number \"12\" enclosed within a hand-drawn circle.\n\nTo the right of the circled number, there are two lines of text.\nThe first line reads: \"pls. call IT dept\".\nThe second line, directly below the first, contains a sequence of numbers: \"22 488 77 33\".\n\nBelow the second line of text, there is a double-underlined horizontal line, also drawn in blue ink. The line extends from approximately the middle of the text to the right edge of the visible writing.",
           "docling__usage": {
-            "prompt_tokens": 1223,
-            "completion_tokens": 127,
-            "total_tokens": 1350,
-            "cost": 0.0006844,
+            "prompt_tokens": 450,
+            "completion_tokens": 150,
+            "total_tokens": 600,
+            "cost": 0.00051,
             "is_byok": false,
             "prompt_tokens_details": {
               "cached_tokens": 0,
@@ -689,9 +689,9 @@
               "video_tokens": 0
             },
             "cost_details": {
-              "upstream_inference_cost": 0.0006844,
-              "upstream_inference_prompt_cost": 0.0003669,
-              "upstream_inference_completions_cost": 0.0003175
+              "upstream_inference_cost": 0.00051,
+              "upstream_inference_prompt_cost": 0.000135,
+              "upstream_inference_completions_cost": 0.000375
             },
             "completion_tokens_details": {
               "reasoning_tokens": 0,
@@ -706,10 +706,10 @@
         {
           "page_no": 1,
           "bbox": {
-            "l": 327.3568420410156,
-            "t": 719.8560791015625,
-            "r": 515.6168823242188,
-            "b": 642.9939422607422,
+            "l": 327.3572998046875,
+            "t": 719.8563232421875,
+            "r": 515.6212158203125,
+            "b": 642.9872589111328,
             "coord_origin": "BOTTOMLEFT"
           },
           "charspan": [
@@ -733,7 +733,7 @@
       "annotations": [
         {
           "kind": "description",
-          "text": "This image displays handwritten text on a light-colored, textured surface, possibly paper. The text is written in blue ink.\n\nIn the upper left corner, the number \"12\" is circled.\n\nTo the right of the circled \"12\", there are two lines of text.\nThe first line reads: \"pls. call IT dept\"\nThe second line, directly below the first, contains a sequence of numbers: \"22 488 77 33\".\n\nBelow the second line of text, there is a horizontal line drawn, which appears to be an underline for the numbers.",
+          "text": "The image displays a handwritten note on a light-colored, textured surface, possibly paper. The writing is in blue ink.\n\nIn the top left corner, there is the number \"12\" enclosed within a hand-drawn circle.\n\nTo the right of the circled number, there are two lines of text.\nThe first line reads: \"pls. call IT dept\".\nThe second line, directly below the first, contains a sequence of numbers: \"22 488 77 33\".\n\nBelow the second line of text, there is a double-underlined horizontal line, also drawn in blue ink. The line extends from approximately the middle of the text to the right edge of the visible writing.",
           "provenance": "not-implemented"
         }
       ]
@@ -752,10 +752,10 @@
         {
           "page_no": 1,
           "bbox": {
-            "l": 94.99027252197266,
-            "t": 377.27679443359375,
-            "r": 506.81890869140625,
-            "b": 251.56243896484375,
+            "l": 94.9899673461914,
+            "t": 377.2790832519531,
+            "r": 506.8192443847656,
+            "b": 251.5626220703125,
             "coord_origin": "BOTTOMLEFT"
           },
           "charspan": [

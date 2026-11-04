@@ -652,10 +652,10 @@
         {
           "page_no": 1,
           "bbox": {
-            "l": 420.4294892694967,
+            "l": 420.42936711146695,
             "t": 213.02105712890625,
-            "r": 492.53934371025696,
-            "b": 183.0384521484375,
+            "r": 492.53919101271975,
+            "b": 183.0472412109375,
             "coord_origin": "BOTTOMLEFT"
           },
           "charspan": [
@@ -692,12 +692,12 @@
       "meta": {
         "description": {
           "created_by": "not-implemented",
-          "text": "This image is a close-up photograph of a handwritten note on a textured, light-colored surface, likely paper.\n\nThe central and most prominent feature is the phrase \"OK to process\" written in blue ink. The letters are in a casual, slightly slanted, uppercase and lowercase script. The word \"OK\" is on the first line, and \"to process\" is on the second line, directly below \"OK\".\n\nThe entire phrase \"OK to process\" is encircled by a roughly oval shape, also drawn in blue ink. The oval is not perfectly symmetrical, with some slight irregularities in its curve.\n\nBelow the oval, there is a single, short, horizontal line, also in blue ink, positioned slightly to the right of the center of the oval. This line appears to be an underline or a separate mark.\n\nThe background surface has a subtle, irregular texture, suggesting paper or a similar material. There are no other visible markings, labels, axes, legends, categories, or numerical values in the image. The focus is entirely on the handwritten note.",
+          "text": "This figure is a close-up image of a handwritten note on a textured, light-colored surface, likely paper.\n\nThe most prominent feature is a hand-drawn blue oval shape, roughly centered in the image. Inside this oval, there are two lines of handwritten text, also in blue ink. The top line reads \"OK to\" and the bottom line reads \"process\". The letters are in a casual, slightly slanted script.\n\nBelow the oval, there is a single, short, horizontal blue line, which appears to be an underline or a dash, also handwritten.\n\nThe background surface has a subtle, irregular texture, suggesting paper or a similar material. There are no other visible components such as axes, legends, categories, or numerical values. The text \"OK to process\" is the central and only explicit message conveyed. The oval and the line below it serve to highlight or emphasize this text.",
           "docling__usage": {
-            "prompt_tokens": 449,
-            "completion_tokens": 217,
-            "total_tokens": 666,
-            "cost": 0.0006772,
+            "prompt_tokens": 450,
+            "completion_tokens": 184,
+            "total_tokens": 634,
+            "cost": 0.000595,
             "is_byok": false,
             "prompt_tokens_details": {
               "cached_tokens": 0,
@@ -706,9 +706,9 @@
               "video_tokens": 0
             },
             "cost_details": {
-              "upstream_inference_cost": 0.0006772,
-              "upstream_inference_prompt_cost": 0.0001347,
-              "upstream_inference_completions_cost": 0.0005425
+              "upstream_inference_cost": 0.000595,
+              "upstream_inference_prompt_cost": 0.000135,
+              "upstream_inference_completions_cost": 0.00046
             },
             "completion_tokens_details": {
               "reasoning_tokens": 0,
@@ -723,10 +723,10 @@
         {
           "page_no": 1,
           "bbox": {
-            "l": 420.00245533688656,
-            "t": 147.25927734375,
-            "r": 518.0161337694552,
-            "b": 62.9515380859375,
+            "l": 420.0013559146185,
+            "t": 147.26080322265625,
+            "r": 518.0152175842318,
+            "b": 62.951904296875,
             "coord_origin": "BOTTOMLEFT"
           },
           "charspan": [
@@ -750,7 +750,7 @@
       "annotations": [
         {
           "kind": "description",
-          "text": "This image is a close-up photograph of a handwritten note on a textured, light-colored surface, likely paper.\n\nThe central and most prominent feature is the phrase \"OK to process\" written in blue ink. The letters are in a casual, slightly slanted, uppercase and lowercase script. The word \"OK\" is on the first line, and \"to process\" is on the second line, directly below \"OK\".\n\nThe entire phrase \"OK to process\" is encircled by a roughly oval shape, also drawn in blue ink. The oval is not perfectly symmetrical, with some slight irregularities in its curve.\n\nBelow the oval, there is a single, short, horizontal line, also in blue ink, positioned slightly to the right of the center of the oval. This line appears to be an underline or a separate mark.\n\nThe background surface has a subtle, irregular texture, suggesting paper or a similar material. There are no other visible markings, labels, axes, legends, categories, or numerical values in the image. The focus is entirely on the handwritten note.",
+          "text": "This figure is a close-up image of a handwritten note on a textured, light-colored surface, likely paper.\n\nThe most prominent feature is a hand-drawn blue oval shape, roughly centered in the image. Inside this oval, there are two lines of handwritten text, also in blue ink. The top line reads \"OK to\" and the bottom line reads \"process\". The letters are in a casual, slightly slanted script.\n\nBelow the oval, there is a single, short, horizontal blue line, which appears to be an underline or a dash, also handwritten.\n\nThe background surface has a subtle, irregular texture, suggesting paper or a similar material. There are no other visible components such as axes, legends, categories, or numerical values. The text \"OK to process\" is the central and only explicit message conveyed. The oval and the line below it serve to highlight or emphasize this text.",
           "provenance": "not-implemented"
         }
       ]
@@ -778,12 +778,12 @@
       "meta": {
         "description": {
           "created_by": "not-implemented",
-          "text": "This image displays a handwritten note on a textured, light-colored surface, possibly paper.\n\nThe note consists of two main parts:\n1.  **A circled number:** In the upper left corner, the number \"18\" is written in blue ink and enclosed within a hand-drawn circle, also in blue ink.\n2.  **A phrase with an underline:** To the right of the circled number, the phrase \"please check unit prices\" is written in blue, cursive handwriting. Below this phrase, two parallel lines are drawn, also in blue ink, serving as an underline.\n\nThe handwriting style is consistent for both the number and the text, suggesting they were written by the same person. The texture of the background paper is visible throughout the image. There are no axes, legends, categories, or numerical values other than the number \"18\". The spatial organization places the circled number to the left and slightly above the main text, which is then underlined. There are no visible trends or relationships beyond the content of the note itself.",
+          "text": "This image displays a handwritten note on a textured, light gray background, resembling paper.\n\nThe note consists of a circled number and a phrase, both written in blue ink.\n\nIn the upper left quadrant of the image, there is a circle drawn in blue ink. Inside this circle, the number \"18\" is written, also in blue ink. The circle is slightly irregular, indicating it was drawn by hand.\n\nTo the right of the circled number, a phrase is written in blue, cursive handwriting. The phrase reads: \"please check unit prices\". Below this phrase, two parallel lines are drawn, underlining the words \"unit prices\". The lines are slightly wavy, consistent with handwriting.\n\nThe overall impression is that of a comment or instruction, possibly from a review or editing process, highlighting item number 18 and requesting a check of unit prices. The texture of the background suggests a paper surface, and the blue ink gives the impression of a pen.",
           "docling__usage": {
-            "prompt_tokens": 449,
-            "completion_tokens": 214,
-            "total_tokens": 663,
-            "cost": 0.0006697,
+            "prompt_tokens": 450,
+            "completion_tokens": 196,
+            "total_tokens": 646,
+            "cost": 0.000625,
             "is_byok": false,
             "prompt_tokens_details": {
               "cached_tokens": 0,
@@ -792,9 +792,9 @@
               "video_tokens": 0
             },
             "cost_details": {
-              "upstream_inference_cost": 0.0006697,
-              "upstream_inference_prompt_cost": 0.0001347,
-              "upstream_inference_completions_cost": 0.000535
+              "upstream_inference_cost": 0.000625,
+              "upstream_inference_prompt_cost": 0.000135,
+              "upstream_inference_completions_cost": 0.00049
             },
             "completion_tokens_details": {
               "reasoning_tokens": 0,
@@ -809,10 +809,10 @@
         {
           "page_no": 1,
           "bbox": {
-            "l": 339.2124483134198,
-            "t": 747.8081321716309,
-            "r": 482.167241336056,
-            "b": 663.5450744628906,
+            "l": 339.2136393542102,
+            "t": 747.8077163696289,
+            "r": 482.1670275595039,
+            "b": 663.5469512939453,
             "coord_origin": "BOTTOMLEFT"
           },
           "charspan": [
@@ -836,7 +836,7 @@
       "annotations": [
         {
           "kind": "description",
-          "text": "This image displays a handwritten note on a textured, light-colored surface, possibly paper.\n\nThe note consists of two main parts:\n1.  **A circled number:** In the upper left corner, the number \"18\" is written in blue ink and enclosed within a hand-drawn circle, also in blue ink.\n2.  **A phrase with an underline:** To the right of the circled number, the phrase \"please check unit prices\" is written in blue, cursive handwriting. Below this phrase, two parallel lines are drawn, also in blue ink, serving as an underline.\n\nThe handwriting style is consistent for both the number and the text, suggesting they were written by the same person. The texture of the background paper is visible throughout the image. There are no axes, legends, categories, or numerical values other than the number \"18\". The spatial organization places the circled number to the left and slightly above the main text, which is then underlined. There are no visible trends or relationships beyond the content of the note itself.",
+          "text": "This image displays a handwritten note on a textured, light gray background, resembling paper.\n\nThe note consists of a circled number and a phrase, both written in blue ink.\n\nIn the upper left quadrant of the image, there is a circle drawn in blue ink. Inside this circle, the number \"18\" is written, also in blue ink. The circle is slightly irregular, indicating it was drawn by hand.\n\nTo the right of the circled number, a phrase is written in blue, cursive handwriting. The phrase reads: \"please check unit prices\". Below this phrase, two parallel lines are drawn, underlining the words \"unit prices\". The lines are slightly wavy, consistent with handwriting.\n\nThe overall impression is that of a comment or instruction, possibly from a review or editing process, highlighting item number 18 and requesting a check of unit prices. The texture of the background suggests a paper surface, and the blue ink gives the impression of a pen.",
           "provenance": "not-implemented"
         }
       ]
@@ -855,10 +855,10 @@
         {
           "page_no": 1,
           "bbox": {
-            "l": 84.16043868367227,
-            "t": 405.4501647949219,
-            "r": 495.81809576911115,
-            "b": 258.35552978515625,
+            "l": 84.15886589903883,
+            "t": 405.4499816894531,
+            "r": 495.81742389994736,
+            "b": 258.35491943359375,
             "coord_origin": "BOTTOMLEFT"
           },
           "charspan": [

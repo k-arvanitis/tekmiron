@@ -7,6 +7,7 @@ from docling_core.types.doc import (
 )
 
 from ai_learning_project.ingestion.ocr import (
+    SelectivePictureSerializerProvider,
     _is_duplicate_picture_label,
     _is_text_heavy_picture,
     _items_are_spatially_close,
@@ -130,3 +131,17 @@ def test_is_text_heavy_picture_false_for_chart_with_many_short_labels():
         )
 
     assert _is_text_heavy_picture(picture, document) is False
+
+
+def test_figure_keeps_its_ocr_text_next_to_the_label_before_it():
+    # A scanned total: the label is text, the handwritten amount is a picture
+    document = DoclingDocument(name="test")
+    document.add_text(label=DocItemLabel.TEXT, text="Total (GBP):", prov=_prov(0, 120, 100, 110))
+    picture = document.add_picture(prov=_prov(0, 100, 200, 0))
+    document.add_text(
+        label=DocItemLabel.TEXT, text="12,300.00", prov=_prov(0, 100, 100, 90), parent=picture
+    )
+
+    text = SelectivePictureSerializerProvider().get_serializer(document).serialize().text
+
+    assert "Total (GBP):\n\n12,300.00\n<!-- image -->" in text

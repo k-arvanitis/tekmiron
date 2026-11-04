@@ -10,51 +10,70 @@ Finance and management review for the quarter ended 30 June 2026
 
 Revenue by region: Q1 vs Q2 2026
 
+UK
+Ireland
+Poland
+Other EU
+0
+300000
+600000
+900000
+1200000
+Q1 2026
+Q2 2026
 <!-- image -->
 
-Visual description: This is a bar chart displaying values for different regions across two quarters in 2026.
+Visual description: This is a bar chart displaying numerical values for different geographical regions across two quarters of 2026.
 
-The y-axis is labeled from 0 to 1,200,000 in increments of 300,000. The x-axis shows four categories: UK, Ireland, Poland, and Other EU.
+The chart has a vertical y-axis labeled from 0 to 1,200,000 in increments of 300,000. The horizontal x-axis is divided into four categories: "UK", "Ireland", "Poland", and "Other EU".
 
-There is a legend in the top right corner indicating that light grey bars represent Q1 2026 and teal bars represent Q2 2026.
+There is a legend in the top right corner indicating two data series:
+- A light grey square represents "Q1 2026".
+- A teal square represents "Q2 2026".
 
-The data presented in the bar chart is as follows:
-- **UK:**
-    - Q1 2026 (light grey bar) is approximately 1,050,000.
-    - Q2 2026 (teal bar) is approximately 1,080,000.
-- **Ireland:**
-    - Q1 2026 (light grey bar) is approximately 450,000.
-    - Q2 2026 (teal bar) is approximately 490,000.
-- **Poland:**
-    - Q1 2026 (light grey bar) is approximately 300,000.
-    - Q2 2026 (teal bar) is approximately 450,000.
-- **Other EU:**
-    - Q1 2026 (light grey bar) is approximately 90,000.
-    - Q2 2026 (teal bar) is approximately 60,000.
+For each geographical region, there are two vertical bars, one for Q1 2026 (light grey) and one for Q2 2026 (teal).
 
-Overall, for UK, Ireland, and Poland, the values for Q2 2026 are higher than Q1 2026. For "Other EU", the value for Q2 2026 is lower than Q1 2026. The UK consistently has the highest values for both quarters, followed by Ireland, then Poland, and finally "Other EU" with the lowest values.
+Here are the approximate values for each category:
+- **UK**:
+    - Q1 2026 (light grey bar): Approximately 1,050,000
+    - Q2 2026 (teal bar): Approximately 1,100,000
+- **Ireland**:
+    - Q1 2026 (light grey bar): Approximately 450,000
+    - Q2 2026 (teal bar): Approximately 500,000
+- **Poland**:
+    - Q1 2026 (light grey bar): Approximately 300,000
+    - Q2 2026 (teal bar): Approximately 450,000
+- **Other EU**:
+    - Q1 2026 (light grey bar): Approximately 90,000
+    - Q2 2026 (teal bar): Approximately 70,000
 
-This is a bar chart displaying values for different regions across two quarters in 2026.
+Overall, for UK, Ireland, and Poland, the Q2 2026 values are higher than the Q1 2026 values. For "Other EU", the Q2 2026 value is lower than the Q1 2026 value. The UK has the highest values for both quarters compared to other regions, while "Other EU" has the lowest values.
 
-The y-axis is labeled from 0 to 1,200,000 in increments of 300,000. The x-axis shows four categories: UK, Ireland, Poland, and Other EU.
+This is a bar chart displaying numerical values for different geographical regions across two quarters of 2026.
 
-There is a legend in the top right corner indicating that light grey bars represent Q1 2026 and teal bars represent Q2 2026.
+The chart has a vertical y-axis labeled from 0 to 1,200,000 in increments of 300,000. The horizontal x-axis is divided into four categories: "UK", "Ireland", "Poland", and "Other EU".
 
-The data presented in the bar chart is as follows:
-- **UK:**
-    - Q1 2026 (light grey bar) is approximately 1,050,000.
-    - Q2 2026 (teal bar) is approximately 1,080,000.
-- **Ireland:**
-    - Q1 2026 (light grey bar) is approximately 450,000.
-    - Q2 2026 (teal bar) is approximately 490,000.
-- **Poland:**
-    - Q1 2026 (light grey bar) is approximately 300,000.
-    - Q2 2026 (teal bar) is approximately 450,000.
-- **Other EU:**
-    - Q1 2026 (light grey bar) is approximately 90,000.
-    - Q2 2026 (teal bar) is approximately 60,000.
+There is a legend in the top right corner indicating two data series:
+- A light grey square represents "Q1 2026".
+- A teal square represents "Q2 2026".
 
-Overall, for UK, Ireland, and Poland, the values for Q2 2026 are higher than Q1 2026. For "Other EU", the value for Q2 2026 is lower than Q1 2026. The UK consistently has the highest values for both quarters, followed by Ireland, then Poland, and finally "Other EU" with the lowest values.
+For each geographical region, there are two vertical bars, one for Q1 2026 (light grey) and one for Q2 2026 (teal).
+
+Here are the approximate values for each category:
+- **UK**:
+    - Q1 2026 (light grey bar): Approximately 1,050,000
+    - Q2 2026 (teal bar): Approximately 1,100,000
+- **Ireland**:
+    - Q1 2026 (light grey bar): Approximately 450,000
+    - Q2 2026 (teal bar): Approximately 500,000
+- **Poland**:
+    - Q1 2026 (light grey bar): Approximately 300,000
+    - Q2 2026 (teal bar): Approximately 450,000
+- **Other EU**:
+    - Q1 2026 (light grey bar): Approximately 90,000
+    - Q2 2026 (teal bar): Approximately 70,000
+
+Overall, for UK, Ireland, and Poland, the Q2 2026 values are higher than the Q1 2026 values. For "Other EU", the Q2 2026 value is lower than the Q1 2026 value. The UK has the highest values for both quarters compared to other regions, while "Other EU" has the lowest values.
 
 | Region   | Q1 2026    | Q2 2026    | QoQ change   | Comment                                                                                 |
 |----------|------------|------------|--------------|-----------------------------------------------------------------------------------------|
@@ -64,29 +83,30 @@ Overall, for UK, Ireland, and Poland, the values for Q2 2026 are higher than Q1 
 | Other EU | £80,000    | £70,000    | -12.5%       | Lower ad-hoc professional-services activity in non-core markets.                        |
 | Total    | £1,850,000 | £2,050,000 | +10.8%       | Overall growth ahead of H1 planning assumptions.                                        |
 
+£2.05M
+Q2 revenue
+10.8% QoQ growth
 <!-- image -->
 
-Visual description: This image displays a data card or a summary box with financial information.
+Visual description: This image displays a data card or a summary box, presenting key financial metrics. The card has rounded corners and a light gray border, set against a plain white background.
 
-The card has a light gray background with rounded corners.
+The card contains three lines of text, providing information about revenue and growth:
 
-The content is organized into three lines of text:
-1.  **£2.05M**: This is the most prominent text, in a larger, bold, dark blue font. It represents a monetary value in British Pounds, indicating 2.05 million.
-2.  **Q2 revenue**: This text is in a smaller, dark gray font, positioned below the monetary value. It specifies that the £2.05M refers to "Q2 revenue" (Quarter 2 revenue).
-3.  **10.8% QoQ growth**: This text is in an even smaller, light gray font, located below "Q2 revenue". It indicates a "10.8% QoQ growth", meaning a 10.8 percent growth quarter-over-quarter.
+1.  **£2.05M**: This is the most prominent text, displayed in a large, bold, dark blue font. It represents a monetary value in British Pounds, indicating 2.05 Million.
+2.  **Q2 revenue**: Located directly below the monetary value, this text is in a smaller, dark gray font. It clarifies that the £2.05M figure refers to the revenue generated in the second quarter (Q2).
+3.  **10.8% QoQ growth**: This is the third line of text, also in a smaller, dark gray font, positioned below "Q2 revenue." It indicates a quarter-over-quarter (QoQ) growth rate of 10.8%.
 
-The overall presentation is clean and concise, highlighting key financial metrics.
+The information is presented in a clear, hierarchical manner, with the main financial figure highlighted at the top, followed by its description and a related growth metric. There are no axes, legends, or other graphical elements typically found in charts or graphs. The card serves as a concise display of specific financial performance indicators.
 
-This image displays a data card or a summary box with financial information.
+This image displays a data card or a summary box, presenting key financial metrics. The card has rounded corners and a light gray border, set against a plain white background.
 
-The card has a light gray background with rounded corners.
+The card contains three lines of text, providing information about revenue and growth:
 
-The content is organized into three lines of text:
-1.  **£2.05M**: This is the most prominent text, in a larger, bold, dark blue font. It represents a monetary value in British Pounds, indicating 2.05 million.
-2.  **Q2 revenue**: This text is in a smaller, dark gray font, positioned below the monetary value. It specifies that the £2.05M refers to "Q2 revenue" (Quarter 2 revenue).
-3.  **10.8% QoQ growth**: This text is in an even smaller, light gray font, located below "Q2 revenue". It indicates a "10.8% QoQ growth", meaning a 10.8 percent growth quarter-over-quarter.
+1.  **£2.05M**: This is the most prominent text, displayed in a large, bold, dark blue font. It represents a monetary value in British Pounds, indicating 2.05 Million.
+2.  **Q2 revenue**: Located directly below the monetary value, this text is in a smaller, dark gray font. It clarifies that the £2.05M figure refers to the revenue generated in the second quarter (Q2).
+3.  **10.8% QoQ growth**: This is the third line of text, also in a smaller, dark gray font, positioned below "Q2 revenue." It indicates a quarter-over-quarter (QoQ) growth rate of 10.8%.
 
-The overall presentation is clean and concise, highlighting key financial metrics.
+The information is presented in a clear, hierarchical manner, with the main financial figure highlighted at the top, followed by its description and a related growth metric. There are no axes, legends, or other graphical elements typically found in charts or graphs. The card serves as a concise display of specific financial performance indicators.
 
 ## Management narrative
 

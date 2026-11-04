@@ -647,12 +647,12 @@
       "meta": {
         "description": {
           "created_by": "not-implemented",
-          "text": "This image is a bar chart displaying numerical values for different geographical regions.\n\nThe y-axis is labeled with numerical values ranging from 0 to 1,200,000, with major tick marks at intervals of 300,000. The x-axis represents different regions: \"UK\", \"Ireland\", \"Poland\", and \"Other EU\".\n\nThere are four vertical bars, each corresponding to a region:\n- The bar for \"UK\" is the tallest, reaching approximately 1,080,000.\n- The bar for \"Ireland\" reaches approximately 480,000.\n- The bar for \"Poland\" reaches approximately 420,000.\n- The bar for \"Other EU\" is the shortest, reaching approximately 80,000.\n\nAll bars are colored in a teal shade. A legend in the top right corner indicates that the teal color represents \"Q2 2026\".\n\nIn summary, the chart shows that the UK has the highest value in Q2 2026, followed by Ireland, then Poland, and finally \"Other EU\" with the lowest value. The values are roughly 1,080,000 for UK, 480,000 for Ireland, 420,000 for Poland, and 80,000 for Other EU.",
+          "text": "The image displays a bar chart titled \"Q2 2026\" in the legend, indicating the data represents the second quarter of 2026.\n\nThe chart has a vertical y-axis labeled with numerical values ranging from 0 to 1,200,000, with major tick marks at intervals of 300,000. The horizontal x-axis is categorical, displaying four labels: \"UK\", \"Ireland\", \"Poland\", and \"Other EU\".\n\nThere are four teal-colored bars, each corresponding to one of the categories on the x-axis:\n- The bar for \"UK\" is the tallest, reaching approximately 1,080,000 on the y-axis.\n- The bar for \"Ireland\" is shorter than the UK bar, reaching approximately 480,000 on the y-axis.\n- The bar for \"Poland\" is slightly shorter than the Ireland bar, reaching approximately 420,000 on the y-axis.\n- The bar for \"Other EU\" is significantly shorter than the other bars, reaching approximately 90,000 on the y-axis.\n\nThe legend in the top right corner shows a teal square next to the text \"Q2 2026\", confirming that all bars represent data for this period. The chart visually compares the values across the four geographical categories, with the UK having the highest value and \"Other EU\" having the lowest.",
           "docling__usage": {
-            "prompt_tokens": 1739,
-            "completion_tokens": 301,
-            "total_tokens": 2040,
-            "cost": 0.0012742,
+            "prompt_tokens": 450,
+            "completion_tokens": 316,
+            "total_tokens": 766,
+            "cost": 0.000925,
             "is_byok": false,
             "prompt_tokens_details": {
               "cached_tokens": 0,
@@ -661,9 +661,9 @@
               "video_tokens": 0
             },
             "cost_details": {
-              "upstream_inference_cost": 0.0012742,
-              "upstream_inference_prompt_cost": 0.0005217,
-              "upstream_inference_completions_cost": 0.0007525
+              "upstream_inference_cost": 0.000925,
+              "upstream_inference_prompt_cost": 0.000135,
+              "upstream_inference_completions_cost": 0.00079
             },
             "completion_tokens_details": {
               "reasoning_tokens": 0,
@@ -678,10 +678,10 @@
         {
           "page_no": 1,
           "bbox": {
-            "l": 64.96178235401236,
-            "t": 517.9753633268186,
-            "r": 521.1462249429349,
-            "b": 409.8708347024356,
+            "l": 64.96016417325968,
+            "t": 517.9835409670493,
+            "r": 521.1468966406059,
+            "b": 409.8671730724816,
             "coord_origin": "BOTTOMLEFT"
           },
           "charspan": [
@@ -705,7 +705,7 @@
       "annotations": [
         {
           "kind": "description",
-          "text": "This image is a bar chart displaying numerical values for different geographical regions.\n\nThe y-axis is labeled with numerical values ranging from 0 to 1,200,000, with major tick marks at intervals of 300,000. The x-axis represents different regions: \"UK\", \"Ireland\", \"Poland\", and \"Other EU\".\n\nThere are four vertical bars, each corresponding to a region:\n- The bar for \"UK\" is the tallest, reaching approximately 1,080,000.\n- The bar for \"Ireland\" reaches approximately 480,000.\n- The bar for \"Poland\" reaches approximately 420,000.\n- The bar for \"Other EU\" is the shortest, reaching approximately 80,000.\n\nAll bars are colored in a teal shade. A legend in the top right corner indicates that the teal color represents \"Q2 2026\".\n\nIn summary, the chart shows that the UK has the highest value in Q2 2026, followed by Ireland, then Poland, and finally \"Other EU\" with the lowest value. The values are roughly 1,080,000 for UK, 480,000 for Ireland, 420,000 for Poland, and 80,000 for Other EU.",
+          "text": "The image displays a bar chart titled \"Q2 2026\" in the legend, indicating the data represents the second quarter of 2026.\n\nThe chart has a vertical y-axis labeled with numerical values ranging from 0 to 1,200,000, with major tick marks at intervals of 300,000. The horizontal x-axis is categorical, displaying four labels: \"UK\", \"Ireland\", \"Poland\", and \"Other EU\".\n\nThere are four teal-colored bars, each corresponding to one of the categories on the x-axis:\n- The bar for \"UK\" is the tallest, reaching approximately 1,080,000 on the y-axis.\n- The bar for \"Ireland\" is shorter than the UK bar, reaching approximately 480,000 on the y-axis.\n- The bar for \"Poland\" is slightly shorter than the Ireland bar, reaching approximately 420,000 on the y-axis.\n- The bar for \"Other EU\" is significantly shorter than the other bars, reaching approximately 90,000 on the y-axis.\n\nThe legend in the top right corner shows a teal square next to the text \"Q2 2026\", confirming that all bars represent data for this period. The chart visually compares the values across the four geographical categories, with the UK having the highest value and \"Other EU\" having the lowest.",
           "provenance": "not-implemented"
         }
       ]
@@ -724,10 +724,10 @@
         {
           "page_no": 1,
           "bbox": {
-            "l": 49.502042190555265,
-            "t": 658.0511545293596,
-            "r": 544.6906327675371,
-            "b": 550.3967775374501,
+            "l": 49.50058811775628,
+            "t": 658.0507578527811,
+            "r": 544.6917929726051,
+            "b": 550.3960757250422,
             "coord_origin": "BOTTOMLEFT"
           },
           "charspan": [

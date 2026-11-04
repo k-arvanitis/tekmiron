@@ -16,58 +16,64 @@ Warsaw, Poland
 
 Ship To: Northstar Industries, Warsaw Office
 
-| Item                    |   Qty |   Unit Price |         A |
+| Item                    |   Qty |   Unit Price | A         |
 |-------------------------|-------|--------------|-----------|
 | Laptop, standard config |    12 |       850.00 | 10,200.00 |
-| Monitor, 24-inch        |    12 |       140.00 |  1,680.00 |
-| Headset,USB             |    12 |        35.00 |    420.00 |
+| Monitor, 24-inch        |    12 |       140.00 | 1,680.00  |
+| Headset,USB             |    12 |        35.00 | 420.00    |
 
 Total (GBP):
 
 12,300.00
 
+check total
 <!-- image -->
 
 Requested by: IT Department
 
 Reason: Warsaw regional sales team expansion, Q1 2026
 
+OK to process
 <!-- image -->
 
-Visual description: This image is a close-up photograph of a handwritten note on a textured, light-colored surface, likely paper.
+Visual description: This figure is a close-up image of a handwritten note on a textured, light-colored surface, likely paper.
 
-The central and most prominent feature is the phrase "OK to process" written in blue ink. The letters are in a casual, slightly slanted, uppercase and lowercase script. The word "OK" is on the first line, and "to process" is on the second line, directly below "OK".
+The most prominent feature is a hand-drawn blue oval shape, roughly centered in the image. Inside this oval, there are two lines of handwritten text, also in blue ink. The top line reads "OK to" and the bottom line reads "process". The letters are in a casual, slightly slanted script.
 
-The entire phrase "OK to process" is encircled by a roughly oval shape, also drawn in blue ink. The oval is not perfectly symmetrical, with some slight irregularities in its curve.
+Below the oval, there is a single, short, horizontal blue line, which appears to be an underline or a dash, also handwritten.
 
-Below the oval, there is a single, short, horizontal line, also in blue ink, positioned slightly to the right of the center of the oval. This line appears to be an underline or a separate mark.
+The background surface has a subtle, irregular texture, suggesting paper or a similar material. There are no other visible components such as axes, legends, categories, or numerical values. The text "OK to process" is the central and only explicit message conveyed. The oval and the line below it serve to highlight or emphasize this text.
 
-The background surface has a subtle, irregular texture, suggesting paper or a similar material. There are no other visible markings, labels, axes, legends, categories, or numerical values in the image. The focus is entirely on the handwritten note.
+This figure is a close-up image of a handwritten note on a textured, light-colored surface, likely paper.
 
-This image is a close-up photograph of a handwritten note on a textured, light-colored surface, likely paper.
+The most prominent feature is a hand-drawn blue oval shape, roughly centered in the image. Inside this oval, there are two lines of handwritten text, also in blue ink. The top line reads "OK to" and the bottom line reads "process". The letters are in a casual, slightly slanted script.
 
-The central and most prominent feature is the phrase "OK to process" written in blue ink. The letters are in a casual, slightly slanted, uppercase and lowercase script. The word "OK" is on the first line, and "to process" is on the second line, directly below "OK".
+Below the oval, there is a single, short, horizontal blue line, which appears to be an underline or a dash, also handwritten.
 
-The entire phrase "OK to process" is encircled by a roughly oval shape, also drawn in blue ink. The oval is not perfectly symmetrical, with some slight irregularities in its curve.
+The background surface has a subtle, irregular texture, suggesting paper or a similar material. There are no other visible components such as axes, legends, categories, or numerical values. The text "OK to process" is the central and only explicit message conveyed. The oval and the line below it serve to highlight or emphasize this text.
 
-Below the oval, there is a single, short, horizontal line, also in blue ink, positioned slightly to the right of the center of the oval. This line appears to be an underline or a separate mark.
-
-The background surface has a subtle, irregular texture, suggesting paper or a similar material. There are no other visible markings, labels, axes, legends, categories, or numerical values in the image. The focus is entirely on the handwritten note.
-
+18
+please check
+prices
+unit
 <!-- image -->
 
-Visual description: This image displays a handwritten note on a textured, light-colored surface, possibly paper.
+Visual description: This image displays a handwritten note on a textured, light gray background, resembling paper.
 
-The note consists of two main parts:
-1.  **A circled number:** In the upper left corner, the number "18" is written in blue ink and enclosed within a hand-drawn circle, also in blue ink.
-2.  **A phrase with an underline:** To the right of the circled number, the phrase "please check unit prices" is written in blue, cursive handwriting. Below this phrase, two parallel lines are drawn, also in blue ink, serving as an underline.
+The note consists of a circled number and a phrase, both written in blue ink.
 
-The handwriting style is consistent for both the number and the text, suggesting they were written by the same person. The texture of the background paper is visible throughout the image. There are no axes, legends, categories, or numerical values other than the number "18". The spatial organization places the circled number to the left and slightly above the main text, which is then underlined. There are no visible trends or relationships beyond the content of the note itself.
+In the upper left quadrant of the image, there is a circle drawn in blue ink. Inside this circle, the number "18" is written, also in blue ink. The circle is slightly irregular, indicating it was drawn by hand.
 
-This image displays a handwritten note on a textured, light-colored surface, possibly paper.
+To the right of the circled number, a phrase is written in blue, cursive handwriting. The phrase reads: "please check unit prices". Below this phrase, two parallel lines are drawn, underlining the words "unit prices". The lines are slightly wavy, consistent with handwriting.
 
-The note consists of two main parts:
-1.  **A circled number:** In the upper left corner, the number "18" is written in blue ink and enclosed within a hand-drawn circle, also in blue ink.
-2.  **A phrase with an underline:** To the right of the circled number, the phrase "please check unit prices" is written in blue, cursive handwriting. Below this phrase, two parallel lines are drawn, also in blue ink, serving as an underline.
+The overall impression is that of a comment or instruction, possibly from a review or editing process, highlighting item number 18 and requesting a check of unit prices. The texture of the background suggests a paper surface, and the blue ink gives the impression of a pen.
 
-The handwriting style is consistent for both the number and the text, suggesting they were written by the same person. The texture of the background paper is visible throughout the image. There are no axes, legends, categories, or numerical values other than the number "18". The spatial organization places the circled number to the left and slightly above the main text, which is then underlined. There are no visible trends or relationships beyond the content of the note itself.
+This image displays a handwritten note on a textured, light gray background, resembling paper.
+
+The note consists of a circled number and a phrase, both written in blue ink.
+
+In the upper left quadrant of the image, there is a circle drawn in blue ink. Inside this circle, the number "18" is written, also in blue ink. The circle is slightly irregular, indicating it was drawn by hand.
+
+To the right of the circled number, a phrase is written in blue, cursive handwriting. The phrase reads: "please check unit prices". Below this phrase, two parallel lines are drawn, underlining the words "unit prices". The lines are slightly wavy, consistent with handwriting.
+
+The overall impression is that of a comment or instruction, possibly from a review or editing process, highlighting item number 18 and requesting a check of unit prices. The texture of the background suggests a paper surface, and the blue ink gives the impression of a pen.

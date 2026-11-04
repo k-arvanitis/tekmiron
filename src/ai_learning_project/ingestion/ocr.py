@@ -347,6 +347,23 @@ class SelectivePictureSerializer(MarkdownPictureSerializer):
                 **kwargs,
             )
 
+            # Text Docling read inside the picture (e.g. a circled handwritten total)
+            # goes before the placeholder. Before, it was dropped, so a label and its
+            # value ("Total (GBP):" ... "12,300.00") ended up far apart in the chunk
+            # and quotes joining them failed the citation check.
+            ocr_results = [
+                create_ser_result(
+                    text=re.sub(r"\s+", " ", child.text).strip(),
+                    span_source=child,
+                )
+                for child in _get_picture_text_items(item, doc)
+            ]
+            if ocr_results:
+                picture_result = create_ser_result(
+                    text="\n".join(r.text for r in ocr_results) + f"\n{picture_result.text}",
+                    span_source=[*ocr_results, picture_result],
+                )
+
             if item.meta is None or item.meta.description is None:
                 return picture_result
 

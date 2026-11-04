@@ -22,10 +22,10 @@ Baltic Line Logistics
 
 Warsaw, Poland
 
-| Description                         |   Qty |   Unit Pric |            |
+| Description                         |   Qty | Unit Pric   |            |
 |-------------------------------------|-------|-------------|------------|
-| Atlas Enterprise (annual, per seat) |    40 |    3,000.00 | 120,000.00 |
-| Nova Add-on (annual, per seat)      |    40 |      200.00 |   8,000.00 |
+| Atlas Enterprise (annual, per seat) |    40 | 3,000.00    | 120,000.00 |
+| Nova Add-on (annual, per seat)      |    40 | 200.00      | 8,000.00   |
 
 ## Subtotal:
 
@@ -33,80 +33,96 @@ VAT (0% - reverse charge, EU B2B):
 
 Total Due (GBP):
 
+128,000.00
+reverse
+charge
+0.00
+128,000.00
 <!-- image -->
 
-Visual description: This image displays a handwritten note or a digital representation mimicking a handwritten style, showing financial figures related to a "reverse charge."
+Visual description: This figure displays a handwritten note or a digital rendering mimicking a handwritten note, presenting financial information.
 
-The figure is organized into two main columns: a text column on the left and a numerical value column on the right.
+The primary visible components are:
+1.  **Handwritten Text:** On the left side, vertically aligned and enclosed by a large, hand-drawn curly brace, are the words "reverse" and "charge". "Charge" is underlined.
+2.  **Numerical Values:** On the right side, three numerical values are listed, vertically aligned.
+    *   The top value is "128,000.00".
+    *   The middle value is "0.00".
+    *   The bottom value is "128,000.00".
 
-On the left, a large, hand-drawn curly brace encompasses two lines of text:
-- The first line reads "reverse" in blue, cursive handwriting.
-- The second line reads "charge" in blue, cursive handwriting, and is underlined.
+**Spatial Organization and Relationships:**
+*   The curly brace on the left spans the vertical height of all three numerical values on the right, indicating that the text "reverse charge" is associated with all three numbers.
+*   The word "reverse" is positioned roughly next to the top numerical value (128,000.00).
+*   The word "charge" is positioned roughly next to the middle numerical value (0.00).
+*   The bottom numerical value (128,000.00) is positioned below the "charge" text and appears to be a sum or result related to the values above it, although no explicit arithmetic operator is visible.
 
-On the right, corresponding to the text, are three numerical values, formatted as currency with two decimal places:
-- Aligned with "reverse" is "128,000.00".
-- Aligned with "charge" is "0.00".
-- Below these two values, a horizontal line is drawn, and beneath this line, the value "128,000.00" is displayed. This suggests a summation or a final total.
+**Highlighted Elements:**
+*   The word "charge" is underlined, which might indicate emphasis.
+*   The entire section is enclosed by a large curly brace, visually grouping the text and numbers.
 
-The background appears to be a textured, light-colored surface, possibly resembling paper. The overall impression is that of a casual, handwritten financial calculation or entry.
+**Interpretation (based on visible elements):**
+The arrangement suggests that "reverse charge" is a category or concept being applied to or explained by the three numerical values. The top and bottom values are identical (128,000.00), while the middle value is zero. This could imply a calculation where a "reverse charge" of 0.00 is applied to an initial amount of 128,000.00, resulting in 128,000.00, or it could represent different components of a transaction related to a reverse charge mechanism. The specific meaning of the "reverse charge" in this context is not explicitly defined by the figure itself.
 
-This image displays a handwritten note or a digital representation mimicking a handwritten style, showing financial figures related to a "reverse charge."
+This figure displays a handwritten note or a digital rendering mimicking a handwritten note, presenting financial information.
 
-The figure is organized into two main columns: a text column on the left and a numerical value column on the right.
+The primary visible components are:
+1.  **Handwritten Text:** On the left side, vertically aligned and enclosed by a large, hand-drawn curly brace, are the words "reverse" and "charge". "Charge" is underlined.
+2.  **Numerical Values:** On the right side, three numerical values are listed, vertically aligned.
+    *   The top value is "128,000.00".
+    *   The middle value is "0.00".
+    *   The bottom value is "128,000.00".
 
-On the left, a large, hand-drawn curly brace encompasses two lines of text:
-- The first line reads "reverse" in blue, cursive handwriting.
-- The second line reads "charge" in blue, cursive handwriting, and is underlined.
+**Spatial Organization and Relationships:**
+*   The curly brace on the left spans the vertical height of all three numerical values on the right, indicating that the text "reverse charge" is associated with all three numbers.
+*   The word "reverse" is positioned roughly next to the top numerical value (128,000.00).
+*   The word "charge" is positioned roughly next to the middle numerical value (0.00).
+*   The bottom numerical value (128,000.00) is positioned below the "charge" text and appears to be a sum or result related to the values above it, although no explicit arithmetic operator is visible.
 
-On the right, corresponding to the text, are three numerical values, formatted as currency with two decimal places:
-- Aligned with "reverse" is "128,000.00".
-- Aligned with "charge" is "0.00".
-- Below these two values, a horizontal line is drawn, and beneath this line, the value "128,000.00" is displayed. This suggests a summation or a final total.
+**Highlighted Elements:**
+*   The word "charge" is underlined, which might indicate emphasis.
+*   The entire section is enclosed by a large curly brace, visually grouping the text and numbers.
 
-The background appears to be a textured, light-colored surface, possibly resembling paper. The overall impression is that of a casual, handwritten financial calculation or entry.
+**Interpretation (based on visible elements):**
+The arrangement suggests that "reverse charge" is a category or concept being applied to or explained by the three numerical values. The top and bottom values are identical (128,000.00), while the middle value is zero. This could imply a calculation where a "reverse charge" of 0.00 is applied to an initial amount of 128,000.00, resulting in 128,000.00, or it could represent different components of a transaction related to a reverse charge mechanism. The specific meaning of the "reverse charge" in this context is not explicitly defined by the figure itself.
 
 Payment Terms: 30 days net. Please quote invoice number on payment.
 
+Pay by
+14/05
 <!-- image -->
 
-Visual description: This image displays a handwritten note on a textured, light-colored surface, possibly paper or a whiteboard. The note is written in blue ink and consists of two lines of text, encircled by an oval shape also drawn in blue ink. Below the oval, there is a single blue line.
+Visual description: This image displays a handwritten note on a textured, light-colored surface.
 
-The text inside the oval reads:
-"Pay by
-14/05"
+The central element of the note is the text "Pay by 14/05", written in blue ink. The text is enclosed within a hand-drawn oval shape, also in blue ink, which highlights it. Below the oval and slightly to the right, there is a short, straight line, also in blue ink, which appears to be an underline or a separate mark.
 
-The word "Pay" is on the first line, and "by" is on the same line, slightly to the right. The date "14/05" is on the second line, centered below "Pay by". The handwriting is cursive for "Pay" and "by", and block-like for the numbers "14/05".
+The background surface has a subtle, repeating pattern of small, raised squares or diamonds, giving it a textured appearance. The lighting is even, and there are no shadows visible that would indicate a specific light source. The overall impression is that of a casual, informal reminder.
 
-The oval is drawn around the entire text, encompassing both lines. It is an irregular, hand-drawn oval. The single blue line below the oval is straight and extends horizontally, roughly centered beneath the oval.
+This image displays a handwritten note on a textured, light-colored surface.
 
-The background surface appears to have a subtle, repeating pattern or texture, which is visible through the light color. The overall impression is that of a reminder or instruction.
+The central element of the note is the text "Pay by 14/05", written in blue ink. The text is enclosed within a hand-drawn oval shape, also in blue ink, which highlights it. Below the oval and slightly to the right, there is a short, straight line, also in blue ink, which appears to be an underline or a separate mark.
 
-This image displays a handwritten note on a textured, light-colored surface, possibly paper or a whiteboard. The note is written in blue ink and consists of two lines of text, encircled by an oval shape also drawn in blue ink. Below the oval, there is a single blue line.
+The background surface has a subtle, repeating pattern of small, raised squares or diamonds, giving it a textured appearance. The lighting is even, and there are no shadows visible that would indicate a specific light source. The overall impression is that of a casual, informal reminder.
 
-The text inside the oval reads:
-"Pay by
-14/05"
-
-The word "Pay" is on the first line, and "by" is on the same line, slightly to the right. The date "14/05" is on the second line, centered below "Pay by". The handwriting is cursive for "Pay" and "by", and block-like for the numbers "14/05".
-
-The oval is drawn around the entire text, encompassing both lines. It is an irregular, hand-drawn oval. The single blue line below the oval is straight and extends horizontally, roughly centered beneath the oval.
-
-The background surface appears to have a subtle, repeating pattern or texture, which is visible through the light color. The overall impression is that of a reminder or instruction.
-
+7
+amounts
+Check
 <!-- image -->
 
-Visual description: The image displays a handwritten note on a textured, light-colored surface, possibly paper. The writing is in blue ink.
+Visual description: The image displays a handwritten note on a light gray, textured surface, possibly paper. The writing is in blue ink.
 
-On the left side of the image, there is a large number "7" enclosed within a hand-drawn circle.
+On the left side of the image, there is a large number "7" enclosed within a hand-drawn circle. The circle is slightly irregular.
 
-To the right of the circled "7", the words "Check amounts" are written in a slightly slanted, cursive-like script. Below these words, there are two parallel, hand-drawn lines, indicating an underline or emphasis. The lines are slightly angled upwards from left to right, mirroring the slant of the text.
+To the right of the circled "7", the words "Check amounts" are written in a cursive or semi-cursive style. The word "Check" is followed by a space, and then "amounts".
 
-The overall impression is that of a reminder or an instruction, possibly a step in a list, given the circled number "7".
+Below the words "Check amounts", there are two parallel, slightly angled lines drawn underneath, serving as an underline. The lines extend from roughly below the "C" in "Check" to below the "s" in "amounts".
 
-The image displays a handwritten note on a textured, light-colored surface, possibly paper. The writing is in blue ink.
+The overall impression is that of a reminder or an instruction, possibly from a checklist, with "7" indicating an item number and "Check amounts" being the action to be taken.
 
-On the left side of the image, there is a large number "7" enclosed within a hand-drawn circle.
+The image displays a handwritten note on a light gray, textured surface, possibly paper. The writing is in blue ink.
 
-To the right of the circled "7", the words "Check amounts" are written in a slightly slanted, cursive-like script. Below these words, there are two parallel, hand-drawn lines, indicating an underline or emphasis. The lines are slightly angled upwards from left to right, mirroring the slant of the text.
+On the left side of the image, there is a large number "7" enclosed within a hand-drawn circle. The circle is slightly irregular.
 
-The overall impression is that of a reminder or an instruction, possibly a step in a list, given the circled number "7".
+To the right of the circled "7", the words "Check amounts" are written in a cursive or semi-cursive style. The word "Check" is followed by a space, and then "amounts".
+
+Below the words "Check amounts", there are two parallel, slightly angled lines drawn underneath, serving as an underline. The lines extend from roughly below the "C" in "Check" to below the "s" in "amounts".
+
+The overall impression is that of a reminder or an instruction, possibly from a checklist, with "7" indicating an item number and "Check amounts" being the action to be taken.

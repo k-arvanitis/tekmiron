@@ -12,31 +12,35 @@ Q2 2026 product revenue was concentrated in Atlas, reflecting its position as th
 
 ## Q2 2026 Revenue by Product
 
+Atlas
+Nova
+Atlas: £1,983,245 (96.7%)
+Nova: £66,755 (3.3%)
 <!-- image -->
 
-Visual description: The image displays a donut chart illustrating the distribution of values between two categories: "Atlas" and "Nova".
+Visual description: The image displays a donut chart with a legend, illustrating the distribution of two categories: "Atlas" and "Nova."
 
-The chart is predominantly filled by the "Atlas" category, represented by a teal-colored segment, which occupies the vast majority of the circle. A much smaller segment, colored in a light orange/yellow, represents the "Nova" category.
+The donut chart is predominantly filled by the "Atlas" category, represented by a teal color, which occupies a very large portion of the circle. The "Nova" category, represented by a light orange/tan color, occupies a much smaller segment of the donut chart.
 
-To the right of the donut chart, a legend provides specific details for each category:
-- **Atlas:** Represented by a teal square, with a value of £1,983,245, accounting for 96.7% of the total.
-- **Nova:** Represented by a light orange/yellow square, with a value of £66,755, accounting for 3.3% of the total.
+To the left of the donut chart, the label "Atlas" points to the large teal segment. To the right, the label "Nova" points to the small light orange/tan segment.
 
-The "Atlas" segment is labeled directly on the left side of the donut chart, and the "Nova" segment is labeled directly on the right side.
+The legend, located in the upper right corner of the image, provides detailed information for each category:
+- The first entry in the legend is for "Atlas," indicated by a teal square. It states: "Atlas: £1,983,245 (96.7%)".
+- The second entry is for "Nova," indicated by a light orange/tan square. It states: "Nova: £66,755 (3.3%)".
 
-The visual representation clearly shows that "Atlas" has a significantly larger share (96.7%) compared to "Nova" (3.3%), both in terms of monetary value and proportional representation in the chart. The total value represented by both categories combined is £1,983,245 + £66,755 = £2,050,000.
+From the legend and the visual representation in the donut chart, it is clear that "Atlas" accounts for the vast majority of the total value, both in absolute monetary terms (£1,983,245) and as a percentage (96.7%). "Nova" represents a significantly smaller portion, with a value of £66,755 and a percentage of 3.3%. The sum of the percentages (96.7% + 3.3%) equals 100%.
 
-The image displays a donut chart illustrating the distribution of values between two categories: "Atlas" and "Nova".
+The image displays a donut chart with a legend, illustrating the distribution of two categories: "Atlas" and "Nova."
 
-The chart is predominantly filled by the "Atlas" category, represented by a teal-colored segment, which occupies the vast majority of the circle. A much smaller segment, colored in a light orange/yellow, represents the "Nova" category.
+The donut chart is predominantly filled by the "Atlas" category, represented by a teal color, which occupies a very large portion of the circle. The "Nova" category, represented by a light orange/tan color, occupies a much smaller segment of the donut chart.
 
-To the right of the donut chart, a legend provides specific details for each category:
-- **Atlas:** Represented by a teal square, with a value of £1,983,245, accounting for 96.7% of the total.
-- **Nova:** Represented by a light orange/yellow square, with a value of £66,755, accounting for 3.3% of the total.
+To the left of the donut chart, the label "Atlas" points to the large teal segment. To the right, the label "Nova" points to the small light orange/tan segment.
 
-The "Atlas" segment is labeled directly on the left side of the donut chart, and the "Nova" segment is labeled directly on the right side.
+The legend, located in the upper right corner of the image, provides detailed information for each category:
+- The first entry in the legend is for "Atlas," indicated by a teal square. It states: "Atlas: £1,983,245 (96.7%)".
+- The second entry is for "Nova," indicated by a light orange/tan square. It states: "Nova: £66,755 (3.3%)".
 
-The visual representation clearly shows that "Atlas" has a significantly larger share (96.7%) compared to "Nova" (3.3%), both in terms of monetary value and proportional representation in the chart. The total value represented by both categories combined is £1,983,245 + £66,755 = £2,050,000.
+From the legend and the visual representation in the donut chart, it is clear that "Atlas" accounts for the vast majority of the total value, both in absolute monetary terms (£1,983,245) and as a percentage (96.7%). "Nova" represents a significantly smaller portion, with a value of £66,755 and a percentage of 3.3%. The sum of the percentages (96.7% + 3.3%) equals 100%.
 
 | Product   |                            | Share   |
 |-----------|----------------------------|---------|

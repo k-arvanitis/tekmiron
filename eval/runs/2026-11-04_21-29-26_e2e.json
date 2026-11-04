@@ -1,0 +1,332 @@
+{
+  "question_type": "e2e",
+  "notes": "picture OCR text kept in chunks: held-out questions on the 10 re-ingested docs",
+  "agent_model": "qwen/qwen3.6-flash",
+  "question_count": 6,
+  "metrics": {
+    "count": 6,
+    "correct": 1.0,
+    "evidence_recall": 1.0,
+    "raw_query_recall": 1.0,
+    "avg_chunks": 11.666666666666666,
+    "avg_searches": 1.1666666666666667,
+    "faithfulness": null,
+    "avg_latency_s": 15.783333333333333,
+    "by_question_type": {
+      "single_doc_factoid": {
+        "count": 1,
+        "correct": 1.0,
+        "evidence_recall": 1.0,
+        "raw_query_recall": 1.0,
+        "avg_chunks": 10,
+        "avg_searches": 1,
+        "faithfulness": null,
+        "avg_latency_s": 6.5
+      },
+      "ocr_extraction": {
+        "count": 3,
+        "correct": 1.0,
+        "evidence_recall": 1.0,
+        "raw_query_recall": 1.0,
+        "avg_chunks": 10,
+        "avg_searches": 1,
+        "faithfulness": null,
+        "avg_latency_s": 11.7
+      },
+      "figure_grounding": {
+        "count": 1,
+        "correct": 1.0,
+        "evidence_recall": 1.0,
+        "raw_query_recall": 1.0,
+        "avg_chunks": 10,
+        "avg_searches": 1,
+        "faithfulness": null,
+        "avg_latency_s": 12.6
+      },
+      "cross_document_compare": {
+        "count": 1,
+        "correct": 1.0,
+        "evidence_recall": 1.0,
+        "raw_query_recall": 1.0,
+        "avg_chunks": 20,
+        "avg_searches": 2,
+        "faithfulness": null,
+        "avg_latency_s": 40.5
+      }
+    },
+    "by_source_type": {
+      "other": {
+        "count": 6,
+        "correct": 1.0,
+        "evidence_recall": 1.0,
+        "raw_query_recall": 1.0,
+        "avg_chunks": 11.666666666666666,
+        "avg_searches": 1.1666666666666667,
+        "faithfulness": null,
+        "avg_latency_s": 15.783333333333333
+      }
+    },
+    "failures": {},
+    "citation_errors": 0,
+    "sufficiency_vs_correct": {
+      "no_check correct=True": 6
+    },
+    "sufficiency_disagreements": []
+  },
+  "per_question": [
+    {
+      "qa_id": "ho_fact_5",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        7
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 10,
+      "search_calls": 1,
+      "final_answer": "If the Atlas APIs are unavailable, Nova displays the latest cached mobile view and prompts the user to retry when service connectivity returns.",
+      "citation_error": null,
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer includes all the facts from the reference answer: Nova shows the latest cached mobile view and prompts the user to retry when service connectivity returns. The wording is different but the meaning is the same, and there are no contradictions.",
+      "contexts": [
+        "File: Atlas_Nova_Integration_Diagram.pdf\n- Nova users authenticate against the same organisation account and role model used in Atlas.\n- Nova receives a one-way, read-only sync of selected Atlas entities: inventory status, delivery progress, shipment exceptions and driver check-in events.\n- Nova does not maintain a separate customer database, billing workflow or operational backend.\n- Write actions remain in Atlas. Nova can display exception alerts and driver check-in status, but it cannot change inventory, routes or warehouse records.",
+        "File: Atlas_Nova_Integration_Diagram.pdf\nThis note summarises the production integration pattern between Atlas v4.2 and Nova v2.1. Nova is a mobile companion application for Atlas customers and is not sold or operated as a standalone product.",
+        "File: Atlas_Nova_Integration_Diagram.pdf\nTechnical note for internal architecture and support teams",
+        "File: Atlas_Nova_Integration_Diagram.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Atlas_Nova_Integration_Diagram.pdf\nPage: 1\n\n**Bottom Flow:**\n*   **Nova Mobile App (iOS / Android):** A gold rectangular box below \"Atlas API Layer\", labeled \"Nova Mobile App\" with \"(iOS / Android)\" underneath. An arrow points downwards from \"Atlas API Layer\" to \"Nova Mobile App\", with the text \"read-only mobile access\" next to the arrow, indicating that the mobile app has read-only access to the API layer.\n*   **Filtered mobile read model:** A light gray rectangular box to the right of \"Nova Mobile App\", labeled \"Filtered mobile\" with \"read model\" underneath. An arrow points from \"Nova Mobile App\" to \"Filtered mobile read model\", with the text \"one-way filtered sync\" above the arrow, indicating a one-way filtered synchronization from the mobile app to the read model.\n\n**Principles Box:**\n*   At the bottom left, there is a light gray rectangular box labeled \"Principles\".\n*   Inside this box, two bullet points are listed:\n    *   \"Shared account and roles\"\n    *   \"No standalone backend or billing\"\n\n**Overall Structure:**\nThe diagram shows how a web application and a mobile application interact with a central API layer, which in turn communicates with a data store. The mobile app also has its own filtered read model. The principles highlight shared accounts/roles and the absence of a standalone backend or billing for the mobile component.",
+        "File: Atlas_Nova_Integration_Diagram.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Atlas_Nova_Integration_Diagram.pdf\nPage: 1\n\nAtlas Web App\nAtlas API Layer\nAtlas Data Store\nNova Mobile App\n(iOS / Android)\nFiltered mobile\nread model\nauth + role\nchecks\nsystem of\nrecord\nread-only mobile access\none-way\nfiltered sync\nPrinciples\n• Shared account and roles\n• No standalone backend or billing\n<!-- image -->\n\nVisual description: This image is a flowchart illustrating a system architecture with several components and their interactions.\n\n**Components and Relationships:**\n\nThe diagram is organized into two main horizontal flows, with a \"Principles\" box at the bottom left.\n\n**Top Flow:**\n*   **Atlas Web App:** A light gray rectangular box on the far left, labeled \"Atlas Web App\".\n*   **Atlas API Layer:** A teal rectangular box to the right of \"Atlas Web App\", labeled \"Atlas API Layer\". An arrow points from \"Atlas Web App\" to \"Atlas API Layer\", with the text \"auth + role checks\" above the arrow, indicating that the web app interacts with the API layer after authentication and role checks.\n*   **Atlas Data Store:** A light gray rectangular box on the far right, labeled \"Atlas Data Store\". An arrow points from \"Atlas API Layer\" to \"Atlas Data Store\", with the text \"system of record\" above the arrow, indicating that the API layer interacts with the data store as the system of record.",
+        "File: Atlas_Nova_Integration_Diagram.pdf\nAtlas Web App\nAtlas API Layer\nAtlas Data Store\nNova Mobile App\n(iOS / Android)\nFiltered mobile\nread model\nauth + role\nchecks\nsystem of\nrecord\nread-only mobile access\none-way\nfiltered sync\n• Shared account and roles\n• No standalone backend or billing",
+        "File: Atlas_Nova_Integration_Diagram.pdf\nArea, 1 = Operational position. Availability, 1 = Nova availability follows the Atlas production service dependency. If Atlas APIs are unavailable, Nova displays the latest cached mobile view and prompts the user to retry when service connectivity returns.. Security, 1 = MFA and customer-data access rules follow the Atlas policy. Mobile sessions inherit tenant boundaries from the same account and role controls used in Atlas.. Support, 1 = Support tickets are logged under the customer Atlas account, even when the issue is reported from Nova.\nNS-TECH-2026-002 | Version 1.0 | Effective/Issue date: 2026-04-18 | Internal use only | Page 1",
+        "File: Atlas_Nova_Integration_Diagram.pdf\nNorthstar Industries Ltd\nAtlas-Nova Integration Diagram",
+        "File: Annual_Strategy_2026.pptx\nFY2026 Priorities\nExecution themes for the remainder of the year\nWarsaw sales team investment\nScale Poland demand generation and account coverage following strong Q2 momentum.\n1\nGrow Nova adoption\nExpand mobile usage inside existing Atlas customers as a product-led support channel.\n2\nEnterprise support tier\nConvert larger Atlas accounts onto higher-support plans with stronger response commitments.\n3\nSecurity certification\nPrepare for certification and customer due-diligence requirements in larger enterprise sales cycles.\n4\nNorthstar Industries Ltd | Internal use only\nProduct Roadmap\nCommitted near-term roadmap items\nAtlas 4.3 route optimisation\nReporting enhancements\nImproved route planning and dispatch sequencing.\nExpanded management exports and dashboard options.\nNova 2.2 offline mode\nOffline mobile visibility for field users.\nQ3 2026\nQ4 2026\nQ1 2027\nNorthstar Industries Ltd | Internal use only\nClosing\nNorthstar enters H2 2026 with improving regional diversification and clear product priorities.\n+10.8% QoQ\nRevenue momentum\nDriven by Poland growth and stable UK / Ireland base\nAtlas-led\nPlatform mix\nNova remains an attached mobile product\nSales + product\nExecution focus\nPoland expansion, mobile adoption and enterprise readiness\nManagement takeaway\nMaintain Poland momentum, protect Atlas renewal performance and release roadmap items with strong customer communication.\nNorthstar Industries Ltd | Internal use only",
+        "File: Product_Revenue_Mix_Q2_2026.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Product_Revenue_Mix_Q2_2026.pdf\nPage: 1\n\nAtlas\nNova\nAtlas: £1,983,245 (96.7%)\nNova: £66,755 (3.3%)\nAtlas\nNova\nAtlas: £1,983,245 (96.7%)\nNova: £66,755 (3.3%)\n<!-- image -->\n\nVisual description: The image displays a donut chart with a legend, illustrating the distribution of two categories: \"Atlas\" and \"Nova.\"\n\nThe donut chart is predominantly filled by the \"Atlas\" category, represented by a teal color, which occupies a very large portion of the circle. The \"Nova\" category, represented by a light orange/tan color, occupies a much smaller segment of the donut chart.\n\nTo the left of the donut chart, the label \"Atlas\" points to the large teal segment. To the right, the label \"Nova\" points to the small light orange/tan segment.\n\nThe legend, located in the upper right corner of the image, provides detailed information for each category:\n- The first entry in the legend is for \"Atlas,\" indicated by a teal square. It states: \"Atlas: £1,983,245 (96.7%)\".\n- The second entry is for \"Nova,\" indicated by a light orange/tan square. It states: \"Nova: £66,755 (3.3%)\"."
+      ],
+      "sufficiency": null,
+      "latency_s": 6.5,
+      "failure": null
+    },
+    {
+      "qa_id": "ho_ocr_1",
+      "question_type": "ocr_extraction",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 10,
+      "search_calls": 1,
+      "final_answer": "Invoice INV-2026-0417 applies a 0% VAT rate under the reverse charge mechanism for an EU B2B transaction.",
+      "citation_error": null,
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The reference answer states that the VAT treatment is 0% VAT with reverse charge for an EU B2B transaction, and the VAT amount is 0.00. The candidate answer correctly identifies a 0% VAT rate and the reverse charge mechanism for an EU B2B transaction, which matches all key facts in the reference. The VAT amount of 0.00 is implied by a 0% rate under reverse charge and does not need to be explicitly stated. No contradictions are present.",
+      "contexts": [
+        "File: Scanned_Invoice_INV-2026-0417.pdf\nVAT (0% - reverse charge, EU B2B):\nTotal Due (GBP):\n128,000.00\nreverse\ncharge\n0.00\n128,000.00",
+        "File: Scanned_Invoice_INV-2026-0417.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Scanned_Invoice_INV-2026-0417.pdf\nPage: 1\n\n128,000.00\nreverse\ncharge\n0.00\n128,000.00\n<!-- image -->\n\nVisual description: This figure displays a handwritten note or a digital rendering mimicking a handwritten note, presenting financial information.\n\nThe primary visible components are:\n1.  **Handwritten Text:** On the left side, vertically aligned and enclosed by a large, hand-drawn curly brace, are the words \"reverse\" and \"charge\". \"Charge\" is underlined.\n2.  **Numerical Values:** On the right side, three numerical values are listed, vertically aligned.\n    *   The top value is \"128,000.00\".\n    *   The middle value is \"0.00\".\n    *   The bottom value is \"128,000.00\".\n\n**Spatial Organization and Relationships:**\n*   The curly brace on the left spans the vertical height of all three numerical values on the right, indicating that the text \"reverse charge\" is associated with all three numbers.\n*   The word \"reverse\" is positioned roughly next to the top numerical value (128,000.00).\n*   The word \"charge\" is positioned roughly next to the middle numerical value (0.00).\n*   The bottom numerical value (128,000.00) is positioned below the \"charge\" text and appears to be a sum or result related to the values above it, although no explicit arithmetic operator is visible.",
+        "File: Scanned_Invoice_INV-2026-0417.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Scanned_Invoice_INV-2026-0417.pdf\nPage: 1\n\n**Highlighted Elements:**\n*   The word \"charge\" is underlined, which might indicate emphasis.\n*   The entire section is enclosed by a large curly brace, visually grouping the text and numbers.\n\n**Interpretation (based on visible elements):**\nThe arrangement suggests that \"reverse charge\" is a category or concept being applied to or explained by the three numerical values. The top and bottom values are identical (128,000.00), while the middle value is zero. This could imply a calculation where a \"reverse charge\" of 0.00 is applied to an initial amount of 128,000.00, resulting in 128,000.00, or it could represent different components of a transaction related to a reverse charge mechanism. The specific meaning of the \"reverse charge\" in this context is not explicitly defined by the figure itself.\nPayment Terms: 30 days net. Please quote invoice number on payment.",
+        "File: Scanned_Invoice_INV-2026-0417.pdf\nInvoice No:\nINV-2026-0417\nInvoice Date:\n14 April 2026\nDue Date:\n14 May 2026",
+        "File: Scanned_Invoice_INV-2026-0417.pdf\nFigure: figure_002\nPicture reference: #/pictures/1\nDocument: Scanned_Invoice_INV-2026-0417.pdf\nPage: 1\n\nPay by\n14/05\nPay by\n14/05\n<!-- image -->\n\nVisual description: This image displays a handwritten note on a textured, light-colored surface.\n\nThe central element of the note is the text \"Pay by 14/05\", written in blue ink. The text is enclosed within a hand-drawn oval shape, also in blue ink, which highlights it. Below the oval and slightly to the right, there is a short, straight line, also in blue ink, which appears to be an underline or a separate mark.\n\nThe background surface has a subtle, repeating pattern of small, raised squares or diamonds, giving it a textured appearance. The lighting is even, and there are no shadows visible that would indicate a specific light source. The overall impression is that of a casual, informal reminder.",
+        "File: Scanned_Invoice_INV-2026-0417.pdf\nFigure: figure_003\nPicture reference: #/pictures/2\nDocument: Scanned_Invoice_INV-2026-0417.pdf\nPage: 1\n\n7\namounts\nCheck\n7\namounts\nCheck\n<!-- image -->\n\nVisual description: The image displays a handwritten note on a light gray, textured surface, possibly paper. The writing is in blue ink.\n\nOn the left side of the image, there is a large number \"7\" enclosed within a hand-drawn circle. The circle is slightly irregular.\n\nTo the right of the circled \"7\", the words \"Check amounts\" are written in a cursive or semi-cursive style. The word \"Check\" is followed by a space, and then \"amounts\".\n\nBelow the words \"Check amounts\", there are two parallel, slightly angled lines drawn underneath, serving as an underline. The lines extend from roughly below the \"C\" in \"Check\" to below the \"s\" in \"amounts\".\n\nThe overall impression is that of a reminder or an instruction, possibly from a checklist, with \"7\" indicating an item number and \"Check amounts\" being the action to be taken.",
+        "File: Scanned_Invoice_INV-2026-0417.pdf\nManchester, United Kingdom",
+        "File: Scanned_Invoice_INV-2026-0417.pdf\nBaltic Line Logistics\nWarsaw, Poland\nAtlas Enterprise (annual, per seat), Qty = 40. Atlas Enterprise (annual, per seat), Unit Pric = 3,000.00. Atlas Enterprise (annual, per seat),  = 120,000.00. Nova Add-on (annual, per seat), Qty = 40. Nova Add-on (annual, per seat), Unit Pric = 200.00. Nova Add-on (annual, per seat),  = 8,000.00",
+        "File: Company_Handbook_2026.pdf\n- Treat colleagues, customers and partners respectfully and professionally.\n- Protect customer information and internal business data according to the Information Security Policy.\n- Avoid conflicts of interest and disclose any outside activity that may affect judgement or availability.\n- Raise concerns early with a line manager, HR or the relevant management representative.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1\nNorthstar Industries Ltd\nCompany Handbook 2026",
+        "File: Travel_and_Expense_Policy.pdf\nExpense reports must be submitted in GBP. Where a card transaction is in another currency, the GBP value from the card statement should be used.\nNS-FIN-2026-014 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1"
+      ],
+      "sufficiency": null,
+      "latency_s": 7.3,
+      "failure": null
+    },
+    {
+      "qa_id": "ho_ocr_2",
+      "question_type": "ocr_extraction",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 10,
+      "search_calls": 1,
+      "final_answer": "Purchase order PO-2026-0212 was requested by the IT Department. The reason for the request was the Warsaw regional sales team expansion in Q1 2026.",
+      "citation_error": null,
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer includes all facts from the reference answer: the IT Department requested the purchase order, and the reason was the Warsaw regional sales team expansion in Q1 2026. There are no contradictions, and the additional detail in the candidate does not conflict with the reference.",
+      "contexts": [
+        "File: Scanned_Purchase_Order_PO-2026-0212.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Scanned_Purchase_Order_PO-2026-0212.pdf\nPage: 1\n\nWarsaw IT Supplies Sp. z o.o.\nWarsaw, Poland\nShip To: Northstar Industries, Warsaw Office\nLaptop, standard config, Qty = 12. Laptop, standard config, Unit Price = 850.00. Laptop, standard config, A = 10,200.00. Monitor, 24-inch, Qty = 12. Monitor, 24-inch, Unit Price = 140.00. Monitor, 24-inch, A = 1,680.00. Headset,USB, Qty = 12. Headset,USB, Unit Price = 35.00. Headset,USB, A = 420.00\nTotal (GBP):\n12,300.00\ncheck total\ncheck total\n<!-- image -->\nRequested by: IT Department\nReason: Warsaw regional sales team expansion, Q1 2026",
+        "File: Scanned_Purchase_Order_PO-2026-0212.pdf\nPO Number: PO-2026-0212\nPO Date: 21 February 2026",
+        "File: Scanned_Purchase_Order_PO-2026-0212.pdf\nProcurement Department",
+        "File: Scanned_Purchase_Order_PO-2026-0212.pdf\nFigure: figure_003\nPicture reference: #/pictures/2\nDocument: Scanned_Purchase_Order_PO-2026-0212.pdf\nPage: 1\n\n18\nplease check\nprices\nunit\n18\nplease check\nprices\nunit\n<!-- image -->\n\nVisual description: This image displays a handwritten note on a textured, light gray background, resembling paper.\n\nThe note consists of a circled number and a phrase, both written in blue ink.\n\nIn the upper left quadrant of the image, there is a circle drawn in blue ink. Inside this circle, the number \"18\" is written, also in blue ink. The circle is slightly irregular, indicating it was drawn by hand.\n\nTo the right of the circled number, a phrase is written in blue, cursive handwriting. The phrase reads: \"please check unit prices\". Below this phrase, two parallel lines are drawn, underlining the words \"unit prices\". The lines are slightly wavy, consistent with handwriting.\n\nThe overall impression is that of a comment or instruction, possibly from a review or editing process, highlighting item number 18 and requesting a check of unit prices. The texture of the background suggests a paper surface, and the blue ink gives the impression of a pen.",
+        "File: Scanned_Delivery_Note_Degraded.pdf\nDelivery Note No: DN-2026-0891\n6 March 2026\nDelivery Date:\nReference PO:\nPO-2026-0212",
+        "File: Scanned_Purchase_Order_PO-2026-0212.pdf\nFigure: figure_002\nPicture reference: #/pictures/1\nDocument: Scanned_Purchase_Order_PO-2026-0212.pdf\nPage: 1\n\nOK to process\nOK to process\n<!-- image -->\n\nVisual description: This figure is a close-up image of a handwritten note on a textured, light-colored surface, likely paper.\n\nThe most prominent feature is a hand-drawn blue oval shape, roughly centered in the image. Inside this oval, there are two lines of handwritten text, also in blue ink. The top line reads \"OK to\" and the bottom line reads \"process\". The letters are in a casual, slightly slanted script.\n\nBelow the oval, there is a single, short, horizontal blue line, which appears to be an underline or a dash, also handwritten.\n\nThe background surface has a subtle, irregular texture, suggesting paper or a similar material. There are no other visible components such as axes, legends, categories, or numerical values. The text \"OK to process\" is the central and only explicit message conveyed. The oval and the line below it serve to highlight or emphasize this text.",
+        "File: Annual_Strategy_2026.pptx\nFY2026 Priorities\nExecution themes for the remainder of the year\nWarsaw sales team investment\nScale Poland demand generation and account coverage following strong Q2 momentum.\n1\nGrow Nova adoption\nExpand mobile usage inside existing Atlas customers as a product-led support channel.\n2\nEnterprise support tier\nConvert larger Atlas accounts onto higher-support plans with stronger response commitments.\n3\nSecurity certification\nPrepare for certification and customer due-diligence requirements in larger enterprise sales cycles.\n4\nNorthstar Industries Ltd | Internal use only\nProduct Roadmap\nCommitted near-term roadmap items\nAtlas 4.3 route optimisation\nReporting enhancements\nImproved route planning and dispatch sequencing.\nExpanded management exports and dashboard options.\nNova 2.2 offline mode\nOffline mobile visibility for field users.\nQ3 2026\nQ4 2026\nQ1 2027\nNorthstar Industries Ltd | Internal use only\nClosing\nNorthstar enters H2 2026 with improving regional diversification and clear product priorities.\n+10.8% QoQ\nRevenue momentum\nDriven by Poland growth and stable UK / Ireland base\nAtlas-led\nPlatform mix\nNova remains an attached mobile product\nSales + product\nExecution focus\nPoland expansion, mobile adoption and enterprise readiness\nManagement takeaway\nMaintain Poland momentum, protect Atlas renewal performance and release roadmap items with strong customer communication.\nNorthstar Industries Ltd | Internal use only",
+        "File: Annual_Strategy_2026.pptx\nAnnual Strategy 2026\nNorthstar Industries Ltd\nInternal strategy deck | Management review\nNorthstar Industries Ltd | Internal use only\nNorthstar at a Glance\nCompany footprint and operating profile\n240\nEmployees\nSales 90 • IT 60 • Finance 35\n3\nOffices\nManchester • Dublin • Warsaw\nAtlas + Nova\nProducts\nCore platform and mobile companion\nUK  |  £1.08M Q2\nIreland  |  £470K Q2\nAtlas\nCore inventory and logistics platform\nVersion 4.2, launched 2021\nStandalone product for mid-size logistics and retail clients\nNova\nMobile companion app\nVersion 2.1, launched 2023\nRequires an active Atlas subscription; not sold standalone\nPoland  |  £430K Q2\nOther EU  |  £70K Q2\nNorthstar Industries Ltd | Internal use only\nH1 2026 Financial Snapshot\nQ2 revenue up 10.8% quarter on quarter\n<!-- image -->\n\nBar chart\n\n|          |   Q1 2026 |   Q2 2026 |\n|----------|-----------|-----------|\n| UK       |   1050000 |   1080000 |\n| Ireland  |    430000 |    470000 |\n| Poland   |    290000 |    430000 |\n| Other EU |     80000 |     70000 |\n£1.85M\nQ1 revenue\nUK £1.05M • Ireland £430K\n£2.05M\nQ2 revenue\nUK £1.08M • Poland standout\nAtlas £1.983M\nProduct mix\nNova £66.8K\nNorthstar Industries Ltd | Internal use only",
+        "File: Remote_Work_Policy_2026.pdf\nEffective 1 January 2026, Northstar employees may agree a standing remote-work pattern with their manager instead of requesting approval for each individual remote day.",
+        "File: Regional_Performance_Review.pptx\nRegional Performance Review – H1 2026\nInternal regional performance deck\n£2.05M\nQ2 revenue\nUp 10.8% vs Q1\nPoland\nStandout region\n48.3% QoQ growth\nUK\nLargest market\n£1.08M in Q2\nAgenda\n1. Q2 2026 revenue by region\n2. Regional takeaways and management commentary\nNorthstar Industries Ltd | Internal use only\nRevenue by Region — Q2 2026\nQuarter-end view\n<!-- image -->\n\nBar chart\n\n|          |   Q2 2026 |\n|----------|-----------|\n| UK       |   1080000 |\n| Ireland  |    470000 |\n| Poland   |    430000 |\n| Other EU |     70000 |\nUK 52.7%\nRevenue mix\nIreland 22.9% • Poland 21.0%\nPoland +48.3%\nGrowth leader\nAfter Warsaw sales-team hire\nNorthstar Industries Ltd | Internal use only\nRegional Takeaways\nManagement observations\nUK\nLargest and most mature sales base. Q2 remained stable with renewals and controlled expansion into reporting and support-tier upgrades.\nIreland\nHealthy account expansion through retail-distribution customers. Revenue growth remained steady at 9.3% QoQ.\nPoland\nStrongest growth region in H1 2026. Q2 growth was driven by a Warsaw sales-team hire and two enterprise logistics contracts.\nOther EU\nSmaller non-core revenue base with lower ad-hoc professional-services activity in Q2.\nNorthstar Industries Ltd | Internal use only"
+      ],
+      "sufficiency": null,
+      "latency_s": 5.9,
+      "failure": null
+    },
+    {
+      "qa_id": "ho_ocr_3",
+      "question_type": "ocr_extraction",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        4
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 10,
+      "search_calls": 1,
+      "final_answer": "The goods on delivery note DN-2026-0891 were received by the IT Department, Warsaw.\n\nThe items were received in good condition. The laptops were noted as 'all good' and the monitors were 'checked'.",
+      "citation_error": null,
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer includes both key facts from the reference: the IT Department in Warsaw received the goods, and they were received in good condition. The additional details about laptops and monitors do not contradict the reference and are consistent with 'received in good condition.'",
+      "contexts": [
+        "File: Scanned_Delivery_Note_Degraded.pdf\nDelivery Note No: DN-2026-0891\n6 March 2026\nDelivery Date:\nReference PO:\nPO-2026-0212",
+        "File: Scanned_Delivery_Note_Degraded.pdf\nWARSAW IT SUPPLIES SP. Z O.O.\nWarsaw,Poland",
+        "File: Scanned_Delivery_Note_Degraded.pdf\nFigure: figure_002\nPicture reference: #/pictures/1\nDocument: Scanned_Delivery_Note_Degraded.pdf\nPage: 1\n\n12\npls. call IT dept\n22 488 77 33\n12\npls. call IT dept\n22 488 77 33\n<!-- image -->\n\nVisual description: The image displays a handwritten note on a light-colored, textured surface, possibly paper. The writing is in blue ink.\n\nIn the top left corner, there is the number \"12\" enclosed within a hand-drawn circle.\n\nTo the right of the circled number, there are two lines of text.\nThe first line reads: \"pls. call IT dept\".\nThe second line, directly below the first, contains a sequence of numbers: \"22 488 77 33\".\n\nBelow the second line of text, there is a double-underlined horizontal line, also drawn in blue ink. The line extends from approximately the middle of the text to the right edge of the visible writing.",
+        "File: Scanned_Delivery_Note_Degraded.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Scanned_Delivery_Note_Degraded.pdf\nPage: 1\n\nNorthstar Industries, Warsaw Office\nLaptop, standard config, Qty Delivered = 12 all good. Monitor,24-inch, Qty Delivered = 12 checked. Headset, USB, Qty Delivered = 12\nReceived in good condition by: IT Department, Warsaw\nSignature on file.\nTotal (GBP):\n12,300.00\n12,300.00\n<!-- image -->\n\nVisual description: This image displays a numerical value, \"12,300.00\", written in a dark font against a light, textured background that resembles paper or a similar surface. The number is centrally located within the frame.\n\nThe entire numerical value is enclosed within a hand-drawn, irregular oval shape, which appears to be drawn with a dark blue or purple pen. This oval highlights the number. Below the oval, there is a single, short, hand-drawn line, also in dark blue or purple, extending from the lower left towards the lower right, further emphasizing the area.\n\nThe number itself is formatted with a comma separating the thousands place and a decimal point followed by two zeros, indicating a monetary value or a precise numerical measurement. There are no other visible labels, axes, legends, or categories. The image focuses solely on this highlighted numerical value.",
+        "File: Scanned_Purchase_Order_PO-2026-0212.pdf\nFigure: figure_002\nPicture reference: #/pictures/1\nDocument: Scanned_Purchase_Order_PO-2026-0212.pdf\nPage: 1\n\nOK to process\nOK to process\n<!-- image -->\n\nVisual description: This figure is a close-up image of a handwritten note on a textured, light-colored surface, likely paper.\n\nThe most prominent feature is a hand-drawn blue oval shape, roughly centered in the image. Inside this oval, there are two lines of handwritten text, also in blue ink. The top line reads \"OK to\" and the bottom line reads \"process\". The letters are in a casual, slightly slanted script.\n\nBelow the oval, there is a single, short, horizontal blue line, which appears to be an underline or a dash, also handwritten.\n\nThe background surface has a subtle, irregular texture, suggesting paper or a similar material. There are no other visible components such as axes, legends, categories, or numerical values. The text \"OK to process\" is the central and only explicit message conveyed. The oval and the line below it serve to highlight or emphasize this text.",
+        "File: Q2_2026_Business_Review.pdf\nUK, Q1 2026 = £1,050,000. UK, Q2 2026 = £1,080,000. UK, QoQ change = +2.9%. UK, Comment = Largest and most mature sales base; renewal performance remained stable through Q2.. Ireland, Q1 2026 = £430,000. Ireland, Q2 2026 = £470,000. Ireland, QoQ change = +9.3%. Ireland, Comment = Expansion activity with Dublin-based retail distributors continued through the quarter.. Poland, Q1 2026 = £290,000. Poland, Q2 2026 = £430,000. Poland, QoQ change = +48.3%. Poland, Comment = Standout growth following a Warsaw sales hire and two enterprise logistics contracts.. Other EU, Q1 2026 = £80,000. Other EU, Q2 2026 = £70,000. Other EU, QoQ change = -12.5%. Other EU, Comment = Lower ad-hoc professional-services activity in non-core markets.. Total, Q1 2026 = £1,850,000. Total, Q2 2026 = £2,050,000. Total, QoQ change = +10.8%. Total, Comment = Overall growth ahead of H1 planning assumptions.",
+        "File: Company_Handbook_2026.pdf\n- Treat colleagues, customers and partners respectfully and professionally.\n- Protect customer information and internal business data according to the Information Security Policy.\n- Avoid conflicts of interest and disclose any outside activity that may affect judgement or availability.\n- Raise concerns early with a line manager, HR or the relevant management representative.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1\nNorthstar Industries Ltd\nCompany Handbook 2026",
+        "File: Scanned_Purchase_Order_PO-2026-0212.pdf\nPO Number: PO-2026-0212\nPO Date: 21 February 2026",
+        "File: Information_Security_Policy.pdf\nCustomer data and salary data are always classified as Restricted. They must not be copied into personal storage, unapproved AI tools, unmanaged spreadsheets or email attachments unless an approved secure transfer route is used.\nNS-SEC-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Company_Handbook_2026.pdf\nFigure: figure_003\nPicture reference: #/pictures/2\nDocument: Company_Handbook_2026.pdf\nPage: 1\n\n2\nProducts\nAtlas and Nova\n2\nProducts\nAtlas and Nova\n<!-- image -->\n\nVisual description: This image displays a rectangular card with rounded corners, containing text information.\n\nThe card has a light gray background and a thin, slightly darker gray border.\n\nInside the card, there are three lines of text:\n1.  The top line features a large, bold number \"2\" in a dark blue color.\n2.  The second line, positioned below the number \"2\", reads \"Products\" in a smaller, dark gray font.\n3.  The third line, below \"Products\", reads \"Atlas and Nova\" in an even smaller, lighter gray font.\n\nThe text is left-aligned within the card. The number \"2\" is significantly larger than the other text elements, suggesting it might be a step number or a count. \"Products\" appears to be a category label, and \"Atlas and Nova\" are specific items or examples within that category."
+      ],
+      "sufficiency": null,
+      "latency_s": 21.9,
+      "failure": null
+    },
+    {
+      "qa_id": "ho_fig_1",
+      "question_type": "figure_grounding",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        2
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 10,
+      "search_calls": 1,
+      "final_answer": "According to the Q2 2026 Product Revenue Mix report, Nova accounted for 3.3% of Q2 product revenue.",
+      "citation_error": null,
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer correctly states that Nova accounted for 3.3% of Q2 product revenue, which matches the reference answer exactly in value. The additional wording in the candidate answer does not contradict the reference and only provides context from the report. All facts in the reference are present in the candidate answer, and there are no contradictions.",
+      "contexts": [
+        "File: Product_Revenue_Mix_Q2_2026.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Product_Revenue_Mix_Q2_2026.pdf\nPage: 1\n\nFrom the legend and the visual representation in the donut chart, it is clear that \"Atlas\" accounts for the vast majority of the total value, both in absolute monetary terms (£1,983,245) and as a percentage (96.7%). \"Nova\" represents a significantly smaller portion, with a value of £66,755 and a percentage of 3.3%. The sum of the percentages (96.7% + 3.3%) equals 100%.\nAtlas,  = Q2 2026 revenue £1,983,245. Atlas, Share = 96.7%. Nova,  = £66,755. Nova, Share = 3.3%. Total,  = £2,050,000. Total, Share = 100.0%",
+        "File: Product_Revenue_Mix_Q2_2026.pdf\nAtlas accounted for 96.7% of Q2 product revenue; Nova accounted for 3.3%.",
+        "File: Product_Revenue_Mix_Q2_2026.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Product_Revenue_Mix_Q2_2026.pdf\nPage: 1\n\nAtlas\nNova\nAtlas: £1,983,245 (96.7%)\nNova: £66,755 (3.3%)\nAtlas\nNova\nAtlas: £1,983,245 (96.7%)\nNova: £66,755 (3.3%)\n<!-- image -->\n\nVisual description: The image displays a donut chart with a legend, illustrating the distribution of two categories: \"Atlas\" and \"Nova.\"\n\nThe donut chart is predominantly filled by the \"Atlas\" category, represented by a teal color, which occupies a very large portion of the circle. The \"Nova\" category, represented by a light orange/tan color, occupies a much smaller segment of the donut chart.\n\nTo the left of the donut chart, the label \"Atlas\" points to the large teal segment. To the right, the label \"Nova\" points to the small light orange/tan segment.\n\nThe legend, located in the upper right corner of the image, provides detailed information for each category:\n- The first entry in the legend is for \"Atlas,\" indicated by a teal square. It states: \"Atlas: £1,983,245 (96.7%)\".\n- The second entry is for \"Nova,\" indicated by a light orange/tan square. It states: \"Nova: £66,755 (3.3%)\".",
+        "File: Product_Revenue_Mix_Q2_2026.pdf\nQ2 2026 product revenue was concentrated in Atlas, reflecting its position as the core standalone platform. Nova revenue is smaller because Nova is a companion application that requires an active Atlas subscription and is not sold standalone.",
+        "File: Annual_Strategy_2026.pptx\nAnnual Strategy 2026\nNorthstar Industries Ltd\nInternal strategy deck | Management review\nNorthstar Industries Ltd | Internal use only\nNorthstar at a Glance\nCompany footprint and operating profile\n240\nEmployees\nSales 90 • IT 60 • Finance 35\n3\nOffices\nManchester • Dublin • Warsaw\nAtlas + Nova\nProducts\nCore platform and mobile companion\nUK  |  £1.08M Q2\nIreland  |  £470K Q2\nAtlas\nCore inventory and logistics platform\nVersion 4.2, launched 2021\nStandalone product for mid-size logistics and retail clients\nNova\nMobile companion app\nVersion 2.1, launched 2023\nRequires an active Atlas subscription; not sold standalone\nPoland  |  £430K Q2\nOther EU  |  £70K Q2\nNorthstar Industries Ltd | Internal use only\nH1 2026 Financial Snapshot\nQ2 revenue up 10.8% quarter on quarter\n<!-- image -->\n\nBar chart\n\n|          |   Q1 2026 |   Q2 2026 |\n|----------|-----------|-----------|\n| UK       |   1050000 |   1080000 |\n| Ireland  |    430000 |    470000 |\n| Poland   |    290000 |    430000 |\n| Other EU |     80000 |     70000 |\n£1.85M\nQ1 revenue\nUK £1.05M • Ireland £430K\n£2.05M\nQ2 revenue\nUK £1.08M • Poland standout\nAtlas £1.983M\nProduct mix\nNova £66.8K\nNorthstar Industries Ltd | Internal use only",
+        "File: Product_Revenue_Mix_Q2_2026.pdf\nNova's share is expected to remain smaller than Atlas because Nova extends Atlas usage rather than operating as a separate product line.\nNS-FIN-2026-007 | Version 1.0 | Effective/Issue date: 2026-07-12 | Internal use only | Page 1",
+        "File: Regional_Performance_Review.pptx\nRegional Performance Review – H1 2026\nInternal regional performance deck\n£2.05M\nQ2 revenue\nUp 10.8% vs Q1\nPoland\nStandout region\n48.3% QoQ growth\nUK\nLargest market\n£1.08M in Q2\nAgenda\n1. Q2 2026 revenue by region\n2. Regional takeaways and management commentary\nNorthstar Industries Ltd | Internal use only\nRevenue by Region — Q2 2026\nQuarter-end view\n<!-- image -->\n\nBar chart\n\n|          |   Q2 2026 |\n|----------|-----------|\n| UK       |   1080000 |\n| Ireland  |    470000 |\n| Poland   |    430000 |\n| Other EU |     70000 |\nUK 52.7%\nRevenue mix\nIreland 22.9% • Poland 21.0%\nPoland +48.3%\nGrowth leader\nAfter Warsaw sales-team hire\nNorthstar Industries Ltd | Internal use only\nRegional Takeaways\nManagement observations\nUK\nLargest and most mature sales base. Q2 remained stable with renewals and controlled expansion into reporting and support-tier upgrades.\nIreland\nHealthy account expansion through retail-distribution customers. Revenue growth remained steady at 9.3% QoQ.\nPoland\nStrongest growth region in H1 2026. Q2 growth was driven by a Warsaw sales-team hire and two enterprise logistics contracts.\nOther EU\nSmaller non-core revenue base with lower ad-hoc professional-services activity in Q2.\nNorthstar Industries Ltd | Internal use only",
+        "File: Annual_Strategy_2026.pptx\nFY2026 Priorities\nExecution themes for the remainder of the year\nWarsaw sales team investment\nScale Poland demand generation and account coverage following strong Q2 momentum.\n1\nGrow Nova adoption\nExpand mobile usage inside existing Atlas customers as a product-led support channel.\n2\nEnterprise support tier\nConvert larger Atlas accounts onto higher-support plans with stronger response commitments.\n3\nSecurity certification\nPrepare for certification and customer due-diligence requirements in larger enterprise sales cycles.\n4\nNorthstar Industries Ltd | Internal use only\nProduct Roadmap\nCommitted near-term roadmap items\nAtlas 4.3 route optimisation\nReporting enhancements\nImproved route planning and dispatch sequencing.\nExpanded management exports and dashboard options.\nNova 2.2 offline mode\nOffline mobile visibility for field users.\nQ3 2026\nQ4 2026\nQ1 2027\nNorthstar Industries Ltd | Internal use only\nClosing\nNorthstar enters H2 2026 with improving regional diversification and clear product priorities.\n+10.8% QoQ\nRevenue momentum\nDriven by Poland growth and stable UK / Ireland base\nAtlas-led\nPlatform mix\nNova remains an attached mobile product\nSales + product\nExecution focus\nPoland expansion, mobile adoption and enterprise readiness\nManagement takeaway\nMaintain Poland momentum, protect Atlas renewal performance and release roadmap items with strong customer communication.\nNorthstar Industries Ltd | Internal use only",
+        "File: Q1_2026_Business_Review.pdf\nFinance and management review for the quarter ended 31 March 2026\nUK, Q1 2026 revenue = £1,050,000. UK, Share of Q1 revenue = 56.8%. Ireland, Q1 2026 revenue = £430,000. Ireland, Share of Q1 revenue = 23.2%. Poland, Q1 2026 revenue = £290,000. Poland, Share of Q1 revenue = 15.7%. Other EU, Q1 2026 revenue = £80,000. Other EU, Share of Q1 revenue = 4.3%. Total, Q1 2026 revenue = £1,850,000. Total, Share of Q1 revenue = 100.0%\nUK\nIreland\nPoland\nOther EU\n0\n300000\n600000\n900000\n1200000\nQ1 2026\nRegion\nQ1 2026 revenue\nShare of Q1 revenue\nUK\n£1,050,000\n56.8%\nIreland\n£430,000\n23.2%\nPoland\n£290,000\n15.7%\nOther EU\n£80,000\n4.3%\nTotal\n£1,850,000\n100.0%",
+        "File: Q2_2026_Business_Review.pdf\nUK, Q1 2026 = £1,050,000. UK, Q2 2026 = £1,080,000. UK, QoQ change = +2.9%. UK, Comment = Largest and most mature sales base; renewal performance remained stable through Q2.. Ireland, Q1 2026 = £430,000. Ireland, Q2 2026 = £470,000. Ireland, QoQ change = +9.3%. Ireland, Comment = Expansion activity with Dublin-based retail distributors continued through the quarter.. Poland, Q1 2026 = £290,000. Poland, Q2 2026 = £430,000. Poland, QoQ change = +48.3%. Poland, Comment = Standout growth following a Warsaw sales hire and two enterprise logistics contracts.. Other EU, Q1 2026 = £80,000. Other EU, Q2 2026 = £70,000. Other EU, QoQ change = -12.5%. Other EU, Comment = Lower ad-hoc professional-services activity in non-core markets.. Total, Q1 2026 = £1,850,000. Total, Q2 2026 = £2,050,000. Total, QoQ change = +10.8%. Total, Comment = Overall growth ahead of H1 planning assumptions."
+      ],
+      "sufficiency": null,
+      "latency_s": 12.6,
+      "failure": null
+    },
+    {
+      "qa_id": "ho_cross_3",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "answer_from_tables",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1,
+        11
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 20,
+      "search_calls": 2,
+      "final_answer": "Yes, the Atlas and Nova revenue figures in the Q2 2026 Product Revenue Mix add up to the Q2 total revenue reported in the Q2 2026 Business Review. According to the Product Revenue Mix report, Atlas generated £1,983,245 (96.7%) and Nova generated £66,755 (3.3%), for a combined total of £2,050,000.\n\nThe Q2 2026 Business Review reports total Q2 revenue as £2,050,000, which matches the sum of the Atlas and Nova product revenues exactly.",
+      "citation_error": null,
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer includes all facts from the reference answer: the Atlas revenue (£1,983,245), the Nova revenue (£66,755), their sum (£2,050,000), and the confirmation that this matches the Q2 total revenue in the Business Review. There are no contradictions, and the additional detail (percentages) does not conflict with the reference.",
+      "contexts": [
+        "File: Product_Revenue_Mix_Q2_2026.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Product_Revenue_Mix_Q2_2026.pdf\nPage: 1\n\nFrom the legend and the visual representation in the donut chart, it is clear that \"Atlas\" accounts for the vast majority of the total value, both in absolute monetary terms (£1,983,245) and as a percentage (96.7%). \"Nova\" represents a significantly smaller portion, with a value of £66,755 and a percentage of 3.3%. The sum of the percentages (96.7% + 3.3%) equals 100%.\nAtlas,  = Q2 2026 revenue £1,983,245. Atlas, Share = 96.7%. Nova,  = £66,755. Nova, Share = 3.3%. Total,  = £2,050,000. Total, Share = 100.0%",
+        "File: Product_Revenue_Mix_Q2_2026.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Product_Revenue_Mix_Q2_2026.pdf\nPage: 1\n\nAtlas\nNova\nAtlas: £1,983,245 (96.7%)\nNova: £66,755 (3.3%)\nAtlas\nNova\nAtlas: £1,983,245 (96.7%)\nNova: £66,755 (3.3%)\n<!-- image -->\n\nVisual description: The image displays a donut chart with a legend, illustrating the distribution of two categories: \"Atlas\" and \"Nova.\"\n\nThe donut chart is predominantly filled by the \"Atlas\" category, represented by a teal color, which occupies a very large portion of the circle. The \"Nova\" category, represented by a light orange/tan color, occupies a much smaller segment of the donut chart.\n\nTo the left of the donut chart, the label \"Atlas\" points to the large teal segment. To the right, the label \"Nova\" points to the small light orange/tan segment.\n\nThe legend, located in the upper right corner of the image, provides detailed information for each category:\n- The first entry in the legend is for \"Atlas,\" indicated by a teal square. It states: \"Atlas: £1,983,245 (96.7%)\".\n- The second entry is for \"Nova,\" indicated by a light orange/tan square. It states: \"Nova: £66,755 (3.3%)\".",
+        "File: Product_Revenue_Mix_Q2_2026.pdf\nAtlas accounted for 96.7% of Q2 product revenue; Nova accounted for 3.3%.",
+        "File: Product_Revenue_Mix_Q2_2026.pdf\nQ2 2026 product revenue was concentrated in Atlas, reflecting its position as the core standalone platform. Nova revenue is smaller because Nova is a companion application that requires an active Atlas subscription and is not sold standalone.",
+        "File: Annual_Strategy_2026.pptx\nAnnual Strategy 2026\nNorthstar Industries Ltd\nInternal strategy deck | Management review\nNorthstar Industries Ltd | Internal use only\nNorthstar at a Glance\nCompany footprint and operating profile\n240\nEmployees\nSales 90 • IT 60 • Finance 35\n3\nOffices\nManchester • Dublin • Warsaw\nAtlas + Nova\nProducts\nCore platform and mobile companion\nUK  |  £1.08M Q2\nIreland  |  £470K Q2\nAtlas\nCore inventory and logistics platform\nVersion 4.2, launched 2021\nStandalone product for mid-size logistics and retail clients\nNova\nMobile companion app\nVersion 2.1, launched 2023\nRequires an active Atlas subscription; not sold standalone\nPoland  |  £430K Q2\nOther EU  |  £70K Q2\nNorthstar Industries Ltd | Internal use only\nH1 2026 Financial Snapshot\nQ2 revenue up 10.8% quarter on quarter\n<!-- image -->\n\nBar chart\n\n|          |   Q1 2026 |   Q2 2026 |\n|----------|-----------|-----------|\n| UK       |   1050000 |   1080000 |\n| Ireland  |    430000 |    470000 |\n| Poland   |    290000 |    430000 |\n| Other EU |     80000 |     70000 |\n£1.85M\nQ1 revenue\nUK £1.05M • Ireland £430K\n£2.05M\nQ2 revenue\nUK £1.08M • Poland standout\nAtlas £1.983M\nProduct mix\nNova £66.8K\nNorthstar Industries Ltd | Internal use only",
+        "File: Product_Revenue_Mix_Q2_2026.pdf\nNova's share is expected to remain smaller than Atlas because Nova extends Atlas usage rather than operating as a separate product line.\nNS-FIN-2026-007 | Version 1.0 | Effective/Issue date: 2026-07-12 | Internal use only | Page 1",
+        "File: Annual_Strategy_2026.pptx\nFY2026 Priorities\nExecution themes for the remainder of the year\nWarsaw sales team investment\nScale Poland demand generation and account coverage following strong Q2 momentum.\n1\nGrow Nova adoption\nExpand mobile usage inside existing Atlas customers as a product-led support channel.\n2\nEnterprise support tier\nConvert larger Atlas accounts onto higher-support plans with stronger response commitments.\n3\nSecurity certification\nPrepare for certification and customer due-diligence requirements in larger enterprise sales cycles.\n4\nNorthstar Industries Ltd | Internal use only\nProduct Roadmap\nCommitted near-term roadmap items\nAtlas 4.3 route optimisation\nReporting enhancements\nImproved route planning and dispatch sequencing.\nExpanded management exports and dashboard options.\nNova 2.2 offline mode\nOffline mobile visibility for field users.\nQ3 2026\nQ4 2026\nQ1 2027\nNorthstar Industries Ltd | Internal use only\nClosing\nNorthstar enters H2 2026 with improving regional diversification and clear product priorities.\n+10.8% QoQ\nRevenue momentum\nDriven by Poland growth and stable UK / Ireland base\nAtlas-led\nPlatform mix\nNova remains an attached mobile product\nSales + product\nExecution focus\nPoland expansion, mobile adoption and enterprise readiness\nManagement takeaway\nMaintain Poland momentum, protect Atlas renewal performance and release roadmap items with strong customer communication.\nNorthstar Industries Ltd | Internal use only",
+        "File: Regional_Performance_Review.pptx\nRegional Performance Review – H1 2026\nInternal regional performance deck\n£2.05M\nQ2 revenue\nUp 10.8% vs Q1\nPoland\nStandout region\n48.3% QoQ growth\nUK\nLargest market\n£1.08M in Q2\nAgenda\n1. Q2 2026 revenue by region\n2. Regional takeaways and management commentary\nNorthstar Industries Ltd | Internal use only\nRevenue by Region — Q2 2026\nQuarter-end view\n<!-- image -->\n\nBar chart\n\n|          |   Q2 2026 |\n|----------|-----------|\n| UK       |   1080000 |\n| Ireland  |    470000 |\n| Poland   |    430000 |\n| Other EU |     70000 |\nUK 52.7%\nRevenue mix\nIreland 22.9% • Poland 21.0%\nPoland +48.3%\nGrowth leader\nAfter Warsaw sales-team hire\nNorthstar Industries Ltd | Internal use only\nRegional Takeaways\nManagement observations\nUK\nLargest and most mature sales base. Q2 remained stable with renewals and controlled expansion into reporting and support-tier upgrades.\nIreland\nHealthy account expansion through retail-distribution customers. Revenue growth remained steady at 9.3% QoQ.\nPoland\nStrongest growth region in H1 2026. Q2 growth was driven by a Warsaw sales-team hire and two enterprise logistics contracts.\nOther EU\nSmaller non-core revenue base with lower ad-hoc professional-services activity in Q2.\nNorthstar Industries Ltd | Internal use only",
+        "File: Q2_2026_Business_Review.pdf\n- Atlas adoption increased in Poland as the two new enterprise logistics customers entered onboarding and initial usage.\n- Nova usage remained steady, with limited direct revenue impact because Nova is linked to active Atlas subscriptions.\n- UK and Ireland customer activity remained stable, with expansion conversations focused on reporting and support-tier upgrades.",
+        "File: Customer_Segment_Mix_Q2_2026.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Customer_Segment_Mix_Q2_2026.pdf\nPage: 1\nCaption: Figure 1: Customer count by segment, Q2 2026.\n\nThe chart visually emphasizes that SMB constitutes the largest share, followed by Mid-Market, and then Enterprise, in decreasing order of proportion. There are no numerical values explicitly displayed on the chart, so the percentages are estimations based on the visual area of each slice.\nSMB remains the largest segment by customer count, followed by Mid-Market, with Enterprise the smallest group. Revenue concentration works in the opposite direction -- Enterprise accounts contribute disproportionately more revenue per customer than their share of the customer base would suggest.",
+        "File: Q2_2026_Business_Review.pdf\nQ2 revenue reached £2,050,000, up 10.8% quarter on quarter. Poland was the standout region, increasing from £290,000 in Q1 to £430,000 in Q2 after a Warsaw sales-team hire and two enterprise logistics contracts closed during the quarter.",
+        "File: Q2_2026_Business_Review.pdf\nUK, Q1 2026 = £1,050,000. UK, Q2 2026 = £1,080,000. UK, QoQ change = +2.9%. UK, Comment = Largest and most mature sales base; renewal performance remained stable through Q2.. Ireland, Q1 2026 = £430,000. Ireland, Q2 2026 = £470,000. Ireland, QoQ change = +9.3%. Ireland, Comment = Expansion activity with Dublin-based retail distributors continued through the quarter.. Poland, Q1 2026 = £290,000. Poland, Q2 2026 = £430,000. Poland, QoQ change = +48.3%. Poland, Comment = Standout growth following a Warsaw sales hire and two enterprise logistics contracts.. Other EU, Q1 2026 = £80,000. Other EU, Q2 2026 = £70,000. Other EU, QoQ change = -12.5%. Other EU, Comment = Lower ad-hoc professional-services activity in non-core markets.. Total, Q1 2026 = £1,850,000. Total, Q2 2026 = £2,050,000. Total, QoQ change = +10.8%. Total, Comment = Overall growth ahead of H1 planning assumptions.",
+        "File: Q2_2026_Business_Review.pdf\nFigure: figure_002\nPicture reference: #/pictures/1\nDocument: Q2_2026_Business_Review.pdf\nPage: 1\n\nQ2 revenue\n10.8% QoQ growth\n£2.05M\nQ2 revenue\n10.8% QoQ growth\n<!-- image -->\n\nVisual description: This image displays a data card or a summary box, presenting key financial metrics. The card has rounded corners and a light gray border, set against a plain white background.\n\nThe card contains three lines of text, providing information about revenue and growth:\n\n1.  **£2.05M**: This is the most prominent text, displayed in a large, bold, dark blue font. It represents a monetary value in British Pounds, indicating 2.05 Million.\n2.  **Q2 revenue**: Located directly below the monetary value, this text is in a smaller, dark gray font. It clarifies that the £2.05M figure refers to the revenue generated in the second quarter (Q2).\n3.  **10.8% QoQ growth**: This is the third line of text, also in a smaller, dark gray font, positioned below \"Q2 revenue.\" It indicates a quarter-over-quarter (QoQ) growth rate of 10.8%.\n\nThe information is presented in a clear, hierarchical manner, with the main financial figure highlighted at the top, followed by its description and a related growth metric. There are no axes, legends, or other graphical elements typically found in charts or graphs. The card serves as a concise display of specific financial performance indicators.",
+        "File: Q2_2026_Business_Review.pdf\nStandout region\n48.3% QoQ growth",
+        "File: Q1_2026_Business_Review.pdf\nFinance and management review for the quarter ended 31 March 2026\nUK, Q1 2026 revenue = £1,050,000. UK, Share of Q1 revenue = 56.8%. Ireland, Q1 2026 revenue = £430,000. Ireland, Share of Q1 revenue = 23.2%. Poland, Q1 2026 revenue = £290,000. Poland, Share of Q1 revenue = 15.7%. Other EU, Q1 2026 revenue = £80,000. Other EU, Share of Q1 revenue = 4.3%. Total, Q1 2026 revenue = £1,850,000. Total, Share of Q1 revenue = 100.0%\nUK\nIreland\nPoland\nOther EU\n0\n300000\n600000\n900000\n1200000\nQ1 2026\nRegion\nQ1 2026 revenue\nShare of Q1 revenue\nUK\n£1,050,000\n56.8%\nIreland\n£430,000\n23.2%\nPoland\n£290,000\n15.7%\nOther EU\n£80,000\n4.3%\nTotal\n£1,850,000\n100.0%",
+        "File: Q2_2026_Regional_Account_Summary.pdf\nThe table below compares Q1 and Q2 regional revenue and records the largest Q2 account by revenue in each region.\nUK, Q1 revenue = £1,050,000. UK, Q2 revenue = £1,080,000. UK, QoQ growth = +2.9%. UK, Largest Q2 account = MerseyLink Logistics Group. Ireland, Q1 revenue = £430,000. Ireland, Q2 revenue = £470,000. Ireland, QoQ growth = +9.3%. Ireland, Largest Q2 account = Liffey Retail Distribution Ltd. Poland, Q1 revenue = £290,000. Poland, Q2 revenue = £430,000. Poland, QoQ growth = +48.3%. Poland, Largest Q2 account = Vistula Freight Services Sp. z o.o.. Other EU, Q1 revenue = £80,000. Other EU, Q2 revenue = £70,000. Other EU, QoQ growth = -12.5%. Other EU, Largest Q2 account = NordRoute Retail GmbH. Total, Q1 revenue = £1,850,000. Total, Q2 revenue = £2,050,000. Total, QoQ growth = +10.8%. Total, Largest Q2 account = -",
+        "File: Q1_2026_Business_Review.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Q1_2026_Business_Review.pdf\nPage: 1\n\nBelow the bar chart is a table with two columns: \"Q1 2026 revenue\" and \"Share of Q1 revenue.\" The rows correspond to the same regions as the bar chart, plus a \"Total\" row.\n- **UK:** £1,050,000 revenue, 56.8% share.\n- **Ireland:** £430,000 revenue, 23.2% share.\n- **Poland:** £290,000 revenue, 15.7% share.\n- **Other EU:** £80,000 revenue, 4.3% share.\n- **Total:** £1,850,000 revenue, 100.0% share.\n\nThe table confirms the visual representation of the bar chart, showing that the UK has the highest revenue and share, followed by Ireland, then Poland, and finally Other EU. The total revenue for Q1 2026 is £1,850,000.",
+        "File: Product_Revenue_Mix_Q2_2026.pdf\nAtlas accounted for 96.7% of Q2 product revenue; Nova accounted for 3.3%.",
+        "File: Q2_2026_Business_Review.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Q2_2026_Business_Review.pdf\nPage: 1\n\nHere are the approximate values for each category:\n- **UK**:\n    - Q1 2026 (light grey bar): Approximately 1,050,000\n    - Q2 2026 (teal bar): Approximately 1,100,000\n- **Ireland**:\n    - Q1 2026 (light grey bar): Approximately 450,000\n    - Q2 2026 (teal bar): Approximately 500,000\n- **Poland**:\n    - Q1 2026 (light grey bar): Approximately 300,000\n    - Q2 2026 (teal bar): Approximately 450,000\n- **Other EU**:\n    - Q1 2026 (light grey bar): Approximately 90,000\n    - Q2 2026 (teal bar): Approximately 70,000\n\nOverall, for UK, Ireland, and Poland, the Q2 2026 values are higher than the Q1 2026 values. For \"Other EU\", the Q2 2026 value is lower than the Q1 2026 value. The UK has the highest values for both quarters compared to other regions, while \"Other EU\" has the lowest values.",
+        "File: Q2_2026_Business_Review.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Q2_2026_Business_Review.pdf\nPage: 1\n\nRevenue by region: Q1 vs Q2 2026\nUK\nIreland\nPoland\nOther EU\n0\n300000\n600000\n900000\n1200000\nQ1 2026\nQ2 2026\nUK\nIreland\nPoland\nOther EU\n0\n300000\n600000\n900000\n1200000\nQ1 2026\nQ2 2026\n<!-- image -->\n\nVisual description: This is a bar chart displaying numerical values for different geographical regions across two quarters of 2026.\n\nThe chart has a vertical y-axis labeled from 0 to 1,200,000 in increments of 300,000. The horizontal x-axis is divided into four categories: \"UK\", \"Ireland\", \"Poland\", and \"Other EU\".\n\nThere is a legend in the top right corner indicating two data series:\n- A light grey square represents \"Q1 2026\".\n- A teal square represents \"Q2 2026\".\n\nFor each geographical region, there are two vertical bars, one for Q1 2026 (light grey) and one for Q2 2026 (teal).",
+        "SQL: SELECT \"product\", SUM(\"revenue\") AS total_revenue, COUNT(*) AS orders\nFROM \"Sales_2026_Sales\"\nWHERE \"date\" >= '2026-04-01' AND \"date\" <= '2026-06-30'\nGROUP BY \"product\"\nORDER BY total_revenue DESC\nResult: [(2050000,)]",
+        "SQL: SELECT SUM(\"Q2 2026\") AS q2_total FROM \"Sales_2026_Summary\"\nResult: 0 rows",
+        "SQL: SELECT MIN(\"date\") AS min_date, MAX(\"date\") AS max_date, COUNT(*) AS rows FROM \"Sales_2026_Sales\"\nResult: [('2026-01-07', 'Notes: revenue is net of discount. Gross margin excludes shared overhead.', 174)]",
+        "SQL: SELECT DISTINCT \"product\" FROM \"Sales_2026_Sales\"\nResult: [(None,), ('Nova Add-on',), ('Atlas Starter',), ('Atlas Enterprise',), ('Atlas Growth',)]",
+        "SQL: SELECT SUBSTR(\"date\", 1, 7) AS month, COUNT(*) AS n, SUM(\"revenue\") AS rev\nFROM \"Sales_2026_Sales\"\nWHERE \"date\" LIKE '2026-%'\nGROUP BY month ORDER BY month\nResult: [('2026-01', 19, 403146.39999999997), ('2026-02', 30, 969734.2799999999), ('2026-03', 31, 477119.31999999995), ('2026-04', 27, 639846.4899999999), ('2026-05', 34, 821742.41), ('2026-06', 31, 588411.0999999999)]",
+        "SQL: SELECT \"product\", ROUND(SUM(\"revenue\"), 2) AS q2_revenue\nFROM \"Sales_2026_Sales\"\nWHERE \"date\" >= '2026-04-01' AND \"date\" <= '2026-06-30'\nGROUP BY \"product\"\nORDER BY q2_revenue DESC\nResult: [('Atlas Enterprise', 1098550.45), ('Atlas Growth', 542574.4), ('Atlas Starter', 342119.98), ('Nova Add-on', 66755.17)]",
+        "SQL: SELECT \"Region\", \"Q2 2026\" FROM \"Sales_2026_Summary\"\nResult: [('UK', 1080000), ('Ireland', 470000), ('Poland', 430000), ('Other EU', 70000)]"
+      ],
+      "sufficiency": null,
+      "latency_s": 40.5,
+      "failure": null
+    }
+  ]
+}

@@ -19,57 +19,72 @@ This note summarises the production integration pattern between Atlas v4.2 and N
 
 ## Architecture view
 
+Atlas Web App
+Atlas API Layer
+Atlas Data Store
+Nova Mobile App
+(iOS / Android)
+Filtered mobile
+read model
+auth + role
+checks
+system of
+record
+read-only mobile access
+one-way
+filtered sync
+Principles
+• Shared account and roles
+• No standalone backend or billing
 <!-- image -->
 
-Visual description: This is a block diagram illustrating the architecture of a system involving a web application, an API layer, a data store, and a mobile application.
+Visual description: This image is a flowchart illustrating a system architecture with several components and their interactions.
 
-The diagram is organized into two main horizontal flows, with a central API layer connecting them.
+**Components and Relationships:**
 
-**Top Flow (Web Application and Data Store):**
+The diagram is organized into two main horizontal flows, with a "Principles" box at the bottom left.
+
+**Top Flow:**
 *   **Atlas Web App:** A light gray rectangular box on the far left, labeled "Atlas Web App".
-*   **Arrow to Atlas API Layer:** An arrow points from "Atlas Web App" to "Atlas API Layer". Above this arrow, the text "auth + role checks" indicates the function performed during this interaction.
-*   **Atlas API Layer:** A green rectangular box in the center, labeled "Atlas API Layer". This acts as a central hub.
-*   **Arrow to Atlas Data Store:** An arrow points from "Atlas API Layer" to "Atlas Data Store". Above this arrow, the text "system of record" describes the role of the data store.
-*   **Atlas Data Store:** A light gray rectangular box on the far right, labeled "Atlas Data Store".
+*   **Atlas API Layer:** A teal rectangular box to the right of "Atlas Web App", labeled "Atlas API Layer". An arrow points from "Atlas Web App" to "Atlas API Layer", with the text "auth + role checks" above the arrow, indicating that the web app interacts with the API layer after authentication and role checks.
+*   **Atlas Data Store:** A light gray rectangular box on the far right, labeled "Atlas Data Store". An arrow points from "Atlas API Layer" to "Atlas Data Store", with the text "system of record" above the arrow, indicating that the API layer interacts with the data store as the system of record.
 
-**Bottom Flow (Mobile Application and Read Model):**
-*   **Arrow from Atlas API Layer:** A downward-pointing arrow originates from "Atlas API Layer". Below this arrow, the text "read-only mobile access" describes the nature of this connection.
-*   **Nova Mobile App (iOS / Android):** A yellow rectangular box below the "Atlas API Layer", labeled "Nova Mobile App" with "(iOS / Android)" underneath.
-*   **Arrow to Filtered mobile read model:** An arrow points from "Nova Mobile App (iOS / Android)" to "Filtered mobile read model". Above this arrow, the text "one-way filtered sync" describes the synchronization process.
-*   **Filtered mobile read model:** A light gray rectangular box on the far right, below the "Atlas Data Store", labeled "Filtered mobile" with "read model" underneath.
+**Bottom Flow:**
+*   **Nova Mobile App (iOS / Android):** A gold rectangular box below "Atlas API Layer", labeled "Nova Mobile App" with "(iOS / Android)" underneath. An arrow points downwards from "Atlas API Layer" to "Nova Mobile App", with the text "read-only mobile access" next to the arrow, indicating that the mobile app has read-only access to the API layer.
+*   **Filtered mobile read model:** A light gray rectangular box to the right of "Nova Mobile App", labeled "Filtered mobile" with "read model" underneath. An arrow points from "Nova Mobile App" to "Filtered mobile read model", with the text "one-way filtered sync" above the arrow, indicating a one-way filtered synchronization from the mobile app to the read model.
 
 **Principles Box:**
-In the bottom-left corner, there is a light gray rectangular box labeled "Principles". It contains two bullet points:
-*   "Shared account and roles"
-*   "No standalone backend or billing"
+*   At the bottom left, there is a light gray rectangular box labeled "Principles".
+*   Inside this box, two bullet points are listed:
+    *   "Shared account and roles"
+    *   "No standalone backend or billing"
 
-**Overall Relationships:**
-The "Atlas API Layer" serves as the interface for both the "Atlas Web App" (with authentication and role checks) and provides read-only access to the "Nova Mobile App". The "Atlas API Layer" interacts with the "Atlas Data Store" as the system of record. The "Nova Mobile App" performs a one-way filtered sync to a "Filtered mobile read model". The principles suggest a unified user management and a lean mobile backend approach.
+**Overall Structure:**
+The diagram shows how a web application and a mobile application interact with a central API layer, which in turn communicates with a data store. The mobile app also has its own filtered read model. The principles highlight shared accounts/roles and the absence of a standalone backend or billing for the mobile component.
 
-This is a block diagram illustrating the architecture of a system involving a web application, an API layer, a data store, and a mobile application.
+This image is a flowchart illustrating a system architecture with several components and their interactions.
 
-The diagram is organized into two main horizontal flows, with a central API layer connecting them.
+**Components and Relationships:**
 
-**Top Flow (Web Application and Data Store):**
+The diagram is organized into two main horizontal flows, with a "Principles" box at the bottom left.
+
+**Top Flow:**
 *   **Atlas Web App:** A light gray rectangular box on the far left, labeled "Atlas Web App".
-*   **Arrow to Atlas API Layer:** An arrow points from "Atlas Web App" to "Atlas API Layer". Above this arrow, the text "auth + role checks" indicates the function performed during this interaction.
-*   **Atlas API Layer:** A green rectangular box in the center, labeled "Atlas API Layer". This acts as a central hub.
-*   **Arrow to Atlas Data Store:** An arrow points from "Atlas API Layer" to "Atlas Data Store". Above this arrow, the text "system of record" describes the role of the data store.
-*   **Atlas Data Store:** A light gray rectangular box on the far right, labeled "Atlas Data Store".
+*   **Atlas API Layer:** A teal rectangular box to the right of "Atlas Web App", labeled "Atlas API Layer". An arrow points from "Atlas Web App" to "Atlas API Layer", with the text "auth + role checks" above the arrow, indicating that the web app interacts with the API layer after authentication and role checks.
+*   **Atlas Data Store:** A light gray rectangular box on the far right, labeled "Atlas Data Store". An arrow points from "Atlas API Layer" to "Atlas Data Store", with the text "system of record" above the arrow, indicating that the API layer interacts with the data store as the system of record.
 
-**Bottom Flow (Mobile Application and Read Model):**
-*   **Arrow from Atlas API Layer:** A downward-pointing arrow originates from "Atlas API Layer". Below this arrow, the text "read-only mobile access" describes the nature of this connection.
-*   **Nova Mobile App (iOS / Android):** A yellow rectangular box below the "Atlas API Layer", labeled "Nova Mobile App" with "(iOS / Android)" underneath.
-*   **Arrow to Filtered mobile read model:** An arrow points from "Nova Mobile App (iOS / Android)" to "Filtered mobile read model". Above this arrow, the text "one-way filtered sync" describes the synchronization process.
-*   **Filtered mobile read model:** A light gray rectangular box on the far right, below the "Atlas Data Store", labeled "Filtered mobile" with "read model" underneath.
+**Bottom Flow:**
+*   **Nova Mobile App (iOS / Android):** A gold rectangular box below "Atlas API Layer", labeled "Nova Mobile App" with "(iOS / Android)" underneath. An arrow points downwards from "Atlas API Layer" to "Nova Mobile App", with the text "read-only mobile access" next to the arrow, indicating that the mobile app has read-only access to the API layer.
+*   **Filtered mobile read model:** A light gray rectangular box to the right of "Nova Mobile App", labeled "Filtered mobile" with "read model" underneath. An arrow points from "Nova Mobile App" to "Filtered mobile read model", with the text "one-way filtered sync" above the arrow, indicating a one-way filtered synchronization from the mobile app to the read model.
 
 **Principles Box:**
-In the bottom-left corner, there is a light gray rectangular box labeled "Principles". It contains two bullet points:
-*   "Shared account and roles"
-*   "No standalone backend or billing"
+*   At the bottom left, there is a light gray rectangular box labeled "Principles".
+*   Inside this box, two bullet points are listed:
+    *   "Shared account and roles"
+    *   "No standalone backend or billing"
 
-**Overall Relationships:**
-The "Atlas API Layer" serves as the interface for both the "Atlas Web App" (with authentication and role checks) and provides read-only access to the "Nova Mobile App". The "Atlas API Layer" interacts with the "Atlas Data Store" as the system of record. The "Nova Mobile App" performs a one-way filtered sync to a "Filtered mobile read model". The principles suggest a unified user management and a lean mobile backend approach.
+**Overall Structure:**
+The diagram shows how a web application and a mobile application interact with a central API layer, which in turn communicates with a data store. The mobile app also has its own filtered read model. The principles highlight shared accounts/roles and the absence of a standalone backend or billing for the mobile component.
 
 ## Operational notes
 

@@ -20,35 +20,41 @@ The table below compares Q1 and Q2 regional revenue and records the largest Q2 a
 
 ## Q2 revenue by region
 
+UK
+Ireland
+Poland
+Other EU
+0
+300000
+600000
+900000
+1200000
+Q2 2026
 <!-- image -->
 
-Visual description: This image is a bar chart displaying numerical values for different geographical regions.
+Visual description: The image displays a bar chart titled "Q2 2026" in the legend, indicating the data represents the second quarter of 2026.
 
-The y-axis is labeled with numerical values ranging from 0 to 1,200,000, with major tick marks at intervals of 300,000. The x-axis represents different regions: "UK", "Ireland", "Poland", and "Other EU".
+The chart has a vertical y-axis labeled with numerical values ranging from 0 to 1,200,000, with major tick marks at intervals of 300,000. The horizontal x-axis is categorical, displaying four labels: "UK", "Ireland", "Poland", and "Other EU".
 
-There are four vertical bars, each corresponding to a region:
-- The bar for "UK" is the tallest, reaching approximately 1,080,000.
-- The bar for "Ireland" reaches approximately 480,000.
-- The bar for "Poland" reaches approximately 420,000.
-- The bar for "Other EU" is the shortest, reaching approximately 80,000.
+There are four teal-colored bars, each corresponding to one of the categories on the x-axis:
+- The bar for "UK" is the tallest, reaching approximately 1,080,000 on the y-axis.
+- The bar for "Ireland" is shorter than the UK bar, reaching approximately 480,000 on the y-axis.
+- The bar for "Poland" is slightly shorter than the Ireland bar, reaching approximately 420,000 on the y-axis.
+- The bar for "Other EU" is significantly shorter than the other bars, reaching approximately 90,000 on the y-axis.
 
-All bars are colored in a teal shade. A legend in the top right corner indicates that the teal color represents "Q2 2026".
+The legend in the top right corner shows a teal square next to the text "Q2 2026", confirming that all bars represent data for this period. The chart visually compares the values across the four geographical categories, with the UK having the highest value and "Other EU" having the lowest.
 
-In summary, the chart shows that the UK has the highest value in Q2 2026, followed by Ireland, then Poland, and finally "Other EU" with the lowest value. The values are roughly 1,080,000 for UK, 480,000 for Ireland, 420,000 for Poland, and 80,000 for Other EU.
+The image displays a bar chart titled "Q2 2026" in the legend, indicating the data represents the second quarter of 2026.
 
-This image is a bar chart displaying numerical values for different geographical regions.
+The chart has a vertical y-axis labeled with numerical values ranging from 0 to 1,200,000, with major tick marks at intervals of 300,000. The horizontal x-axis is categorical, displaying four labels: "UK", "Ireland", "Poland", and "Other EU".
 
-The y-axis is labeled with numerical values ranging from 0 to 1,200,000, with major tick marks at intervals of 300,000. The x-axis represents different regions: "UK", "Ireland", "Poland", and "Other EU".
+There are four teal-colored bars, each corresponding to one of the categories on the x-axis:
+- The bar for "UK" is the tallest, reaching approximately 1,080,000 on the y-axis.
+- The bar for "Ireland" is shorter than the UK bar, reaching approximately 480,000 on the y-axis.
+- The bar for "Poland" is slightly shorter than the Ireland bar, reaching approximately 420,000 on the y-axis.
+- The bar for "Other EU" is significantly shorter than the other bars, reaching approximately 90,000 on the y-axis.
 
-There are four vertical bars, each corresponding to a region:
-- The bar for "UK" is the tallest, reaching approximately 1,080,000.
-- The bar for "Ireland" reaches approximately 480,000.
-- The bar for "Poland" reaches approximately 420,000.
-- The bar for "Other EU" is the shortest, reaching approximately 80,000.
-
-All bars are colored in a teal shade. A legend in the top right corner indicates that the teal color represents "Q2 2026".
-
-In summary, the chart shows that the UK has the highest value in Q2 2026, followed by Ireland, then Poland, and finally "Other EU" with the lowest value. The values are roughly 1,080,000 for UK, 480,000 for Ireland, 420,000 for Poland, and 80,000 for Other EU.
+The legend in the top right corner shows a teal square next to the text "Q2 2026", confirming that all bars represent data for this period. The chart visually compares the values across the four geographical categories, with the UK having the highest value and "Other EU" having the lowest.
 
 ## Account note
 

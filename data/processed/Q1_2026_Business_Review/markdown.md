@@ -14,41 +14,71 @@ Finance and management review for the quarter ended 31 March 2026
 | Other EU | £80,000           | 4.3%                  |
 | Total    | £1,850,000        | 100.0%                |
 
+Financial snapshot
+Q1 2026 revenue by region
+UK
+Ireland
+Poland
+Other EU
+0
+300000
+600000
+900000
+1200000
+Q1 2026
+Region
+Q1 2026 revenue
+Share of Q1 revenue
+UK
+£1,050,000
+56.8%
+Ireland
+£430,000
+23.2%
+Poland
+£290,000
+15.7%
+Other EU
+£80,000
+4.3%
+Total
+£1,850,000
+100.0%
 <!-- image -->
 
-Visual description: The image presents a "Financial snapshot" titled "Q1 2026 revenue by region," consisting of a bar chart and a table.
+Visual description: This figure presents a "Financial snapshot" titled "Q1 2026 revenue by region," consisting of a bar chart and a table.
 
-The bar chart displays Q1 2026 revenue for different regions. The y-axis ranges from 0 to 1,200,000 in increments of 300,000. The x-axis labels the regions: UK, Ireland, Poland, and Other EU. A legend indicates that the teal-colored bars represent "Q1 2026" revenue.
+The bar chart displays Q1 2026 revenue for different regions. The y-axis represents revenue, ranging from 0 to 1,200,000 in increments of 300,000. The x-axis labels the regions: UK, Ireland, Poland, and Other EU. There is a legend in the top right corner indicating that the teal-colored bars represent "Q1 2026."
 - The UK bar is the tallest, reaching approximately 1,050,000.
-- The Ireland bar is shorter, reaching approximately 430,000.
-- The Poland bar is even shorter, reaching approximately 290,000.
-- The Other EU bar is the shortest, reaching approximately 80,000.
+- The Ireland bar is significantly shorter, around 430,000.
+- The Poland bar is shorter than Ireland's, approximately 290,000.
+- The Other EU bar is the shortest, around 80,000.
 
-Below the bar chart, a table provides the exact revenue figures and their share of the total Q1 revenue for each region. The table has three columns: "Region," "Q1 2026 revenue," and "Share of Q1 revenue."
-- **UK:** £1,050,000, 56.8%
-- **Ireland:** £430,000, 23.2%
-- **Poland:** £290,000, 15.7%
-- **Other EU:** £80,000, 4.3%
-- **Total:** £1,850,000, 100.0%
+Below the bar chart is a table with two columns: "Q1 2026 revenue" and "Share of Q1 revenue." The rows correspond to the same regions as the bar chart, plus a "Total" row.
+- **UK:** £1,050,000 revenue, 56.8% share.
+- **Ireland:** £430,000 revenue, 23.2% share.
+- **Poland:** £290,000 revenue, 15.7% share.
+- **Other EU:** £80,000 revenue, 4.3% share.
+- **Total:** £1,850,000 revenue, 100.0% share.
 
-The bar chart visually represents the data presented in the table, with the height of each bar corresponding to the Q1 2026 revenue for that region. The UK clearly has the highest revenue and the largest share, followed by Ireland, then Poland, and finally Other EU.
+The table confirms the visual representation of the bar chart, showing that the UK has the highest revenue and share, followed by Ireland, then Poland, and finally Other EU. The total revenue for Q1 2026 is £1,850,000.
 
-The image presents a "Financial snapshot" titled "Q1 2026 revenue by region," consisting of a bar chart and a table.
+This figure presents a "Financial snapshot" titled "Q1 2026 revenue by region," consisting of a bar chart and a table.
 
-The bar chart displays Q1 2026 revenue for different regions. The y-axis ranges from 0 to 1,200,000 in increments of 300,000. The x-axis labels the regions: UK, Ireland, Poland, and Other EU. A legend indicates that the teal-colored bars represent "Q1 2026" revenue.
+The bar chart displays Q1 2026 revenue for different regions. The y-axis represents revenue, ranging from 0 to 1,200,000 in increments of 300,000. The x-axis labels the regions: UK, Ireland, Poland, and Other EU. There is a legend in the top right corner indicating that the teal-colored bars represent "Q1 2026."
 - The UK bar is the tallest, reaching approximately 1,050,000.
-- The Ireland bar is shorter, reaching approximately 430,000.
-- The Poland bar is even shorter, reaching approximately 290,000.
-- The Other EU bar is the shortest, reaching approximately 80,000.
+- The Ireland bar is significantly shorter, around 430,000.
+- The Poland bar is shorter than Ireland's, approximately 290,000.
+- The Other EU bar is the shortest, around 80,000.
 
-Below the bar chart, a table provides the exact revenue figures and their share of the total Q1 revenue for each region. The table has three columns: "Region," "Q1 2026 revenue," and "Share of Q1 revenue."
-- **UK:** £1,050,000, 56.8%
-- **Ireland:** £430,000, 23.2%
-- **Poland:** £290,000, 15.7%
-- **Other EU:** £80,000, 4.3%
-- **Total:** £1,850,000, 100.0%
+Below the bar chart is a table with two columns: "Q1 2026 revenue" and "Share of Q1 revenue." The rows correspond to the same regions as the bar chart, plus a "Total" row.
+- **UK:** £1,050,000 revenue, 56.8% share.
+- **Ireland:** £430,000 revenue, 23.2% share.
+- **Poland:** £290,000 revenue, 15.7% share.
+- **Other EU:** £80,000 revenue, 4.3% share.
+- **Total:** £1,850,000 revenue, 100.0% share.
 
-The bar chart visually represents the data presented in the table, with the height of each bar corresponding to the Q1 2026 revenue for that region. The UK clearly has the highest revenue and the largest share, followed by Ireland, then Poland, and finally Other EU.
+The table confirms the visual representation of the bar chart, showing that the UK has the highest revenue and share, followed by Ireland, then Poland, and finally Other EU. The total revenue for Q1 2026 is £1,850,000.
 
 ## Regional commentary
 

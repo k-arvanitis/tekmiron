@@ -5,35 +5,45 @@ The chart below breaks down our Q2 2026 customer base by segment. As with prior 
 ## Customer Segment Mix — Q2 2026
 
 Figure 1: Customer count by segment, Q2 2026.
+Enterprise
+Mid-Market
+SMB
+Figure 1: Customer count by segment, Q2 2026.
 
 <!-- image -->
 
-Visual description: This is a pie chart displaying the distribution of three categories: SMB, Mid-Market, and Enterprise.
+Visual description: The image displays a pie chart illustrating the distribution across three categories: SMB, Mid-Market, and Enterprise.
 
-The pie chart is divided into three segments, each representing one of the categories:
-- The largest segment, colored dark blue, represents "SMB". This segment occupies approximately 55-60% of the pie.
-- The second largest segment, colored teal, represents "Mid-Market". This segment occupies approximately 25-30% of the pie.
-- The smallest segment, colored gray, represents "Enterprise". This segment occupies approximately 10-15% of the pie.
+The pie chart is divided into three distinct segments, each represented by a different color and labeled with its corresponding category.
 
-The labels for each category are placed outside their respective segments:
-- "SMB" is labeled to the right of its dark blue segment.
-- "Mid-Market" is labeled to the left of its teal segment.
-- "Enterprise" is labeled above its gray segment.
+1.  **SMB (Small and Medium-sized Businesses):** This segment is colored dark blue and occupies the largest portion of the pie chart, covering approximately half of the total area. It is positioned on the right side of the chart.
 
-The segments are arranged clockwise starting from the top: Enterprise, Mid-Market, and SMB. The visual representation clearly indicates that SMB is the dominant category, followed by Mid-Market, and then Enterprise.
+2.  **Mid-Market:** This segment is colored teal and represents the second largest portion. It is located on the bottom-left side of the chart.
 
-This is a pie chart displaying the distribution of three categories: SMB, Mid-Market, and Enterprise.
+3.  **Enterprise:** This segment is colored gray and is the smallest of the three. It is positioned on the top-left side of the chart.
 
-The pie chart is divided into three segments, each representing one of the categories:
-- The largest segment, colored dark blue, represents "SMB". This segment occupies approximately 55-60% of the pie.
-- The second largest segment, colored teal, represents "Mid-Market". This segment occupies approximately 25-30% of the pie.
-- The smallest segment, colored gray, represents "Enterprise". This segment occupies approximately 10-15% of the pie.
+Based on visual estimation of the segment sizes:
+*   The SMB segment appears to be approximately 50-55% of the total.
+*   The Mid-Market segment appears to be approximately 30-35% of the total.
+*   The Enterprise segment appears to be approximately 15-20% of the total.
 
-The labels for each category are placed outside their respective segments:
-- "SMB" is labeled to the right of its dark blue segment.
-- "Mid-Market" is labeled to the left of its teal segment.
-- "Enterprise" is labeled above its gray segment.
+The chart visually emphasizes that SMB constitutes the largest share, followed by Mid-Market, and then Enterprise, in decreasing order of proportion. There are no numerical values explicitly displayed on the chart, so the percentages are estimations based on the visual area of each slice.
 
-The segments are arranged clockwise starting from the top: Enterprise, Mid-Market, and SMB. The visual representation clearly indicates that SMB is the dominant category, followed by Mid-Market, and then Enterprise.
+The image displays a pie chart illustrating the distribution across three categories: SMB, Mid-Market, and Enterprise.
+
+The pie chart is divided into three distinct segments, each represented by a different color and labeled with its corresponding category.
+
+1.  **SMB (Small and Medium-sized Businesses):** This segment is colored dark blue and occupies the largest portion of the pie chart, covering approximately half of the total area. It is positioned on the right side of the chart.
+
+2.  **Mid-Market:** This segment is colored teal and represents the second largest portion. It is located on the bottom-left side of the chart.
+
+3.  **Enterprise:** This segment is colored gray and is the smallest of the three. It is positioned on the top-left side of the chart.
+
+Based on visual estimation of the segment sizes:
+*   The SMB segment appears to be approximately 50-55% of the total.
+*   The Mid-Market segment appears to be approximately 30-35% of the total.
+*   The Enterprise segment appears to be approximately 15-20% of the total.
+
+The chart visually emphasizes that SMB constitutes the largest share, followed by Mid-Market, and then Enterprise, in decreasing order of proportion. There are no numerical values explicitly displayed on the chart, so the percentages are estimations based on the visual area of each slice.
 
 SMB remains the largest segment by customer count, followed by Mid-Market, with Enterprise the smallest group. Revenue concentration works in the opposite direction -- Enterprise accounts contribute disproportionately more revenue per customer than their share of the customer base would suggest.

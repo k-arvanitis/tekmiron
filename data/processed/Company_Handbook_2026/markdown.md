@@ -10,81 +10,84 @@ Employee policy handbook - internal distribution
 
 Northstar Industries Ltd is a Manchester-headquartered B2B SaaS company serving mid-size logistics and retail clients across the United Kingdom, Ireland and Poland. Our two products are Atlas, the core inventory and logistics platform, and Nova, the mobile companion app for Atlas customers.
 
+240
+Employees
+90 Sales • 60 IT • 35 Finance
 <!-- image -->
 
-Visual description: This image displays a white rectangular card with rounded corners, containing text that summarizes employee information.
+Visual description: This image displays a rectangular card with rounded corners, presenting information about employees.
 
-The card is structured into three main lines of text:
-1.  **"240"**: This number is prominently displayed at the top in a large, bold, dark blue font, indicating a total count.
-2.  **"Employees"**: This word is centered below the number "240" in a smaller, dark gray font, serving as a label for the total count.
-3.  **"90 Sales • 60 IT • 35 Finance"**: This line, in an even smaller, light gray font, provides a breakdown of the total employees by department.
-    *   "90 Sales" indicates 90 employees in the Sales department.
-    *   A dark gray bullet point separates "Sales" and "IT".
-    *   "60 IT" indicates 60 employees in the IT department.
-    *   Another dark gray bullet point separates "IT" and "Finance".
-    *   "35 Finance" indicates 35 employees in the Finance department.
+The card has a light gray background and contains three lines of text.
 
-The spatial organization clearly presents the total number first, followed by its category, and then a detailed breakdown. The color and size of the text also emphasize the total number as the primary piece of information.
+The first line, prominently displayed in a larger, bold, dark blue font, shows the number "240".
 
-This image displays a white rectangular card with rounded corners, containing text that summarizes employee information.
+The second line, in a smaller, regular dark gray font, reads "Employees".
 
-The card is structured into three main lines of text:
-1.  **"240"**: This number is prominently displayed at the top in a large, bold, dark blue font, indicating a total count.
-2.  **"Employees"**: This word is centered below the number "240" in a smaller, dark gray font, serving as a label for the total count.
-3.  **"90 Sales • 60 IT • 35 Finance"**: This line, in an even smaller, light gray font, provides a breakdown of the total employees by department.
-    *   "90 Sales" indicates 90 employees in the Sales department.
-    *   A dark gray bullet point separates "Sales" and "IT".
-    *   "60 IT" indicates 60 employees in the IT department.
-    *   Another dark gray bullet point separates "IT" and "Finance".
-    *   "35 Finance" indicates 35 employees in the Finance department.
+The third line, in an even smaller, regular dark gray font, provides a breakdown of employees by department: "90 Sales • 60 IT • 35 Finance". The departments are separated by a small, dark gray circular bullet point.
 
-The spatial organization clearly presents the total number first, followed by its category, and then a detailed breakdown. The color and size of the text also emphasize the total number as the primary piece of information.
+The overall layout is hierarchical, with the total number of employees at the top, followed by the general category, and then a detailed breakdown.
 
+This image displays a rectangular card with rounded corners, presenting information about employees.
+
+The card has a light gray background and contains three lines of text.
+
+The first line, prominently displayed in a larger, bold, dark blue font, shows the number "240".
+
+The second line, in a smaller, regular dark gray font, reads "Employees".
+
+The third line, in an even smaller, regular dark gray font, provides a breakdown of employees by department: "90 Sales • 60 IT • 35 Finance". The departments are separated by a small, dark gray circular bullet point.
+
+The overall layout is hierarchical, with the total number of employees at the top, followed by the general category, and then a detailed breakdown.
+
+3
+Offices
+Manchester • Dublin • Warsaw
+<!-- image -->
+
+Visual description: The image displays a rectangular card with rounded corners, containing text information.
+
+The card is organized into three lines of text:
+1.  The first line, positioned in the top-left corner, features a large, bold number "3".
+2.  The second line, below the number "3", reads "Offices".
+3.  The third line, below "Offices", lists three cities separated by bullet points: "Manchester • Dublin • Warsaw".
+
+The text is left-aligned. The number "3" is in a dark blue color, while "Offices" and the city names are in a dark gray color. The background of the card is a light gray or off-white color.
+
+The image displays a rectangular card with rounded corners, containing text information.
+
+The card is organized into three lines of text:
+1.  The first line, positioned in the top-left corner, features a large, bold number "3".
+2.  The second line, below the number "3", reads "Offices".
+3.  The third line, below "Offices", lists three cities separated by bullet points: "Manchester • Dublin • Warsaw".
+
+The text is left-aligned. The number "3" is in a dark blue color, while "Offices" and the city names are in a dark gray color. The background of the card is a light gray or off-white color.
+
+2
+Products
+Atlas and Nova
 <!-- image -->
 
 Visual description: This image displays a rectangular card with rounded corners, containing text information.
 
-The card is predominantly white with a light gray background.
+The card has a light gray background and a thin, slightly darker gray border.
 
-At the top left, there is a large, bold number "3" in a dark blue color.
+Inside the card, there are three lines of text:
+1.  The top line features a large, bold number "2" in a dark blue color.
+2.  The second line, positioned below the number "2", reads "Products" in a smaller, dark gray font.
+3.  The third line, below "Products", reads "Atlas and Nova" in an even smaller, lighter gray font.
 
-Below the number "3", the word "Offices" is written in a slightly smaller font size and a dark gray color.
-
-Further below, on the last line, three city names are listed, separated by dark gray bullet points: "Manchester", "Dublin", and "Warsaw". These city names are in a smaller font size and a dark gray color, similar to "Offices".
-
-The overall layout suggests a summary or a count of offices located in the listed cities.
+The text is left-aligned within the card. The number "2" is significantly larger than the other text elements, suggesting it might be a step number or a count. "Products" appears to be a category label, and "Atlas and Nova" are specific items or examples within that category.
 
 This image displays a rectangular card with rounded corners, containing text information.
 
-The card is predominantly white with a light gray background.
+The card has a light gray background and a thin, slightly darker gray border.
 
-At the top left, there is a large, bold number "3" in a dark blue color.
+Inside the card, there are three lines of text:
+1.  The top line features a large, bold number "2" in a dark blue color.
+2.  The second line, positioned below the number "2", reads "Products" in a smaller, dark gray font.
+3.  The third line, below "Products", reads "Atlas and Nova" in an even smaller, lighter gray font.
 
-Below the number "3", the word "Offices" is written in a slightly smaller font size and a dark gray color.
-
-Further below, on the last line, three city names are listed, separated by dark gray bullet points: "Manchester", "Dublin", and "Warsaw". These city names are in a smaller font size and a dark gray color, similar to "Offices".
-
-The overall layout suggests a summary or a count of offices located in the listed cities.
-
-<!-- image -->
-
-Visual description: This image displays a rectangular card with rounded corners, set against a light gray background. The card itself is a lighter shade of gray, almost white, with a subtle blue-gray border.
-
-The card contains three lines of text, vertically stacked and left-aligned:
-1.  **"2"**: This is a large, bold number in a dark blue-gray color, positioned at the top left of the card.
-2.  **"Products"**: This text is in a smaller font size than the number "2" but larger than the third line. It is in a dark gray color and is positioned below the number "2".
-3.  **"Atlas and Nova"**: This text is the smallest in font size, in a medium gray color, and is positioned below "Products".
-
-The overall impression is that of a summary or category card, possibly indicating a count of "Products" which are specifically "Atlas and Nova".
-
-This image displays a rectangular card with rounded corners, set against a light gray background. The card itself is a lighter shade of gray, almost white, with a subtle blue-gray border.
-
-The card contains three lines of text, vertically stacked and left-aligned:
-1.  **"2"**: This is a large, bold number in a dark blue-gray color, positioned at the top left of the card.
-2.  **"Products"**: This text is in a smaller font size than the number "2" but larger than the third line. It is in a dark gray color and is positioned below the number "2".
-3.  **"Atlas and Nova"**: This text is the smallest in font size, in a medium gray color, and is positioned below "Products".
-
-The overall impression is that of a summary or category card, possibly indicating a count of "Products" which are specifically "Atlas and Nova".
+The text is left-aligned within the card. The number "2" is significantly larger than the other text elements, suggesting it might be a step number or a count. "Products" appears to be a category label, and "Atlas and Nova" are specific items or examples within that category.
 
 ## Company overview
 
