@@ -1,0 +1,138 @@
+{
+  "question_type": "e2e",
+  "notes": "step 4 recheck held-out: ho_fact_2 ho_ocr_3",
+  "agent_model": "qwen/qwen3.6-flash",
+  "question_count": 2,
+  "metrics": {
+    "count": 2,
+    "correct": 1.0,
+    "evidence_recall": 1.0,
+    "raw_query_recall": 1.0,
+    "avg_chunks": 10,
+    "avg_searches": 1,
+    "faithfulness": null,
+    "avg_latency_s": 17.4,
+    "by_question_type": {
+      "single_doc_factoid": {
+        "count": 1,
+        "correct": 1.0,
+        "evidence_recall": 1.0,
+        "raw_query_recall": 1.0,
+        "avg_chunks": 10,
+        "avg_searches": 1,
+        "faithfulness": null,
+        "avg_latency_s": 14.4
+      },
+      "ocr_extraction": {
+        "count": 1,
+        "correct": 1.0,
+        "evidence_recall": 1.0,
+        "raw_query_recall": 1.0,
+        "avg_chunks": 10,
+        "avg_searches": 1,
+        "faithfulness": null,
+        "avg_latency_s": 20.4
+      }
+    },
+    "by_source_type": {
+      "other": {
+        "count": 2,
+        "correct": 1.0,
+        "evidence_recall": 1.0,
+        "raw_query_recall": 1.0,
+        "avg_chunks": 10,
+        "avg_searches": 1,
+        "faithfulness": null,
+        "avg_latency_s": 17.4
+      }
+    },
+    "failures": {},
+    "citation_errors": 0,
+    "sufficiency_vs_correct": {
+      "no_check correct=True": 2
+    },
+    "sufficiency_disagreements": []
+  },
+  "per_question": [
+    {
+      "qa_id": "ho_fact_2",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "AgentBlock",
+        "AgentBlock",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        2
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 10,
+      "search_calls": 1,
+      "final_answer": "Under the current Information Security Policy, suspected security incidents must be reported to IT Security within four hours of discovery.",
+      "citation_error": null,
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer includes all the facts from the reference answer: the reporting timeframe (within four hours of discovery) and the recipient (IT Security). The wording is different but the meaning is the same, and there are no contradictions.",
+      "contexts": [
+        "File: Information_Security_Policy_2025.pdf\nSuspected security incidents must be reported to IT Security within 24 hours of discovery. Reportable events include lost devices, suspected malware, unauthorized account access, accidental disclosure of company information, phishing incidents, and unusual system activity. Employees must preserve relevant information and must not independently investigate or modify affected systems unless instructed by IT Security.",
+        "File: Information_Security_Policy.pdf\nSuspected or confirmed security incidents must be reported to IT Security within four hours of discovery. Examples include lost devices, misdirected customer files, suspicious login prompts, malware warnings, accidental exposure of restricted data and suspected credential compromise.",
+        "File: Information_Security_Policy.pdf\n- Passwords must be at least 12 characters long and must not be reused across personal and corporate services.\n- Passwords must be rotated every 90 days or immediately after a suspected compromise.\n- Multi-factor authentication is required for all systems that handle customer data, production access, finance records or employee records.\n- Shared accounts are not permitted unless formally approved for a service-account use case and documented by IT.",
+        "File: Information_Security_Policy_2025.pdf\nPasswords must contain at least 8 characters and must be changed at least every 180 days. Passwords must not be shared between users or reused across company and personal accounts. Multi-factor authentication is required for remote administrative access to production infrastructure. MFA is recommended, but not mandatory, for other business systems. Access rights must be based on job responsibilities and removed when no longer required.",
+        "File: Information_Security_Policy_2025.pdf\nThis policy defines the minimum information security requirements for Northstar Industries Ltd. It applies to all employees, contractors, temporary staff, company-managed devices, internal systems, and information processed on behalf of the company. All personnel are responsible for protecting company information and using systems in accordance with approved business purposes.",
+        "File: Information_Security_Policy_2025.pdf\nCompany systems and network resources must primarily be used for legitimate business activities. Limited personal use is permitted where it does not interfere with work, create material security risk, or violate company policy. Users must not install unauthorized software, disable security controls, share credentials, access unlawful material, or transfer Confidential information through unapproved personal storage or messaging services.",
+        "File: Information_Security_Policy_2025.pdf\nThird-party and vendor access must be approved by the responsible Northstar manager before access is granted. Access must be limited to systems and information necessary for the contracted activity. Vendors must use individually assigned accounts where technically possible. Access permissions must be reviewed when contracts or responsibilities change and removed when the engagement ends. Confidential information shared with third parties remains subject to contractual confidentiality obligations.",
+        "File: Information_Security_Policy_2025.pdf\nInformation must be classified using three levels: Public, Internal, and Confidential. Public information may be disclosed externally without specific approval. Internal information is intended for Northstar personnel and approved business partners. Confidential information requires controlled access and appropriate handling. Customer data, employee salary data, commercial agreements, credentials, and non-public financial information must be classified as Confidential.",
+        "File: Information_Security_Policy.pdf\nClassification, 1 = Examples. Classification, 2 = Handling requirement. Public, 1 = Approved marketing pages, public job postings.. Public, 2 = May be shared externally after owner approval.. Internal, 1 = Internal process notes, non-sensitive project plans.. Internal, 2 = Share only with Northstar staff and approved contractors.. Confidential, 1 = Commercial roadmaps, pricing analysis, unpublished financial reports.. Confidential, 2 = Share on a need-to-know basis. External sharing requires manager approval.. Restricted, 1 = Customer data, salary data, credentials and production logs.. Restricted, 2 = Highest access protection. MFA required, limited access, encryption in storage or transit, and approved transfer routes only.",
+        "File: Remote_Work_Policy_2026.pdf\nRemote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00-16:00.\nNS-HR-2026-002 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1"
+      ],
+      "sufficiency": null,
+      "latency_s": 14.4,
+      "failure": null
+    },
+    {
+      "qa_id": "ho_ocr_3",
+      "question_type": "ocr_extraction",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 10,
+      "search_calls": 1,
+      "final_answer": "The goods on delivery note DN-2026-0891 were received by the IT Department, Warsaw.\n\nThe laptops (12 units) were delivered in all good condition, and the monitors (12 units) were checked. The USB headsets (12 units) were also delivered.",
+      "citation_error": null,
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The reference answer states that the IT Department in Warsaw received the goods and that they were received in good condition. The candidate answer correctly identifies the IT Department, Warsaw as the recipient. It also states that the laptops were delivered in good condition, which satisfies the condition requirement. While the candidate provides additional details about monitors and USB headsets, these do not contradict the reference. All facts in the reference are present in the candidate answer, and there is no contradiction.",
+      "contexts": [
+        "File: Scanned_Delivery_Note_Degraded.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Scanned_Delivery_Note_Degraded.pdf\nPage: 1\n\nNorthstar Industries, Warsaw Office\nLaptop, standard config, Qty Delivered = 12 all good. Monitor,24-inch, Qty Delivered = 12 checked. Headset, USB, Qty Delivered = 12\nReceived in good condition by: IT Department, Warsaw\nSignature on file.\nTotal (GBP):\n<!-- image -->\n\nVisual description: This image displays a numerical value, \"12,300.00\", written in a dark, possibly black, font against a light-colored, textured background that resembles paper or a similar surface. The number is centrally located within the frame.\n\nA hand-drawn blue oval encircles the entire numerical value, indicating that it is a highlighted or emphasized element. Below the number and the oval, there is a short, straight blue line, also hand-drawn, which appears to underline the highlighted value.\n\nThe numerical value itself is formatted with a comma as a thousands separator and a decimal point followed by two zeros, suggesting it represents a monetary amount or a precise measurement. There are no other visible components such as axes, labels, legends, or categories. The spatial organization is simple, with the number and its highlighting centered in the image.",
+        "File: Scanned_Delivery_Note_Degraded.pdf\nDelivery Note No: DN-2026-0891\n6 March 2026\nDelivery Date:\nReference PO:\nPO-2026-0212",
+        "File: Scanned_Delivery_Note_Degraded.pdf\nFigure: figure_002\nPicture reference: #/pictures/1\nDocument: Scanned_Delivery_Note_Degraded.pdf\nPage: 1\n\n<!-- image -->\n\nVisual description: This image displays handwritten text on a light-colored, textured surface, possibly paper. The text is written in blue ink.\n\nIn the upper left corner, the number \"12\" is circled.\n\nTo the right of the circled \"12\", there are two lines of text.\nThe first line reads: \"pls. call IT dept\"\nThe second line, directly below the first, contains a sequence of numbers: \"22 488 77 33\".\n\nBelow the second line of text, there is a horizontal line drawn, which appears to be an underline for the numbers.",
+        "File: Scanned_Delivery_Note_Degraded.pdf\nWARSAW IT SUPPLIES SP. Z O.O.\nWarsaw,Poland",
+        "File: Company_Handbook_2026.pdf\nFigure: figure_003\nPicture reference: #/pictures/2\nDocument: Company_Handbook_2026.pdf\nPage: 1\n\n<!-- image -->\n\nVisual description: This image displays a rectangular card with rounded corners, set against a light gray background. The card itself is a lighter shade of gray, almost white, with a subtle blue-gray border.\n\nThe card contains three lines of text, vertically stacked and left-aligned:\n1.  **\"2\"**: This is a large, bold number in a dark blue-gray color, positioned at the top left of the card.\n2.  **\"Products\"**: This text is in a smaller font size than the number \"2\" but larger than the third line. It is in a dark gray color and is positioned below the number \"2\".\n3.  **\"Atlas and Nova\"**: This text is the smallest in font size, in a medium gray color, and is positioned below \"Products\".\n\nThe overall impression is that of a summary or category card, possibly indicating a count of \"Products\" which are specifically \"Atlas and Nova\".",
+        "File: Q2_2026_Regional_Account_Summary.pdf\nThe table below compares Q1 and Q2 regional revenue and records the largest Q2 account by revenue in each region.\nUK, Q1 revenue = £1,050,000. UK, Q2 revenue = £1,080,000. UK, QoQ growth = +2.9%. UK, Largest Q2 account = MerseyLink Logistics Group. Ireland, Q1 revenue = £430,000. Ireland, Q2 revenue = £470,000. Ireland, QoQ growth = +9.3%. Ireland, Largest Q2 account = Liffey Retail Distribution Ltd. Poland, Q1 revenue = £290,000. Poland, Q2 revenue = £430,000. Poland, QoQ growth = +48.3%. Poland, Largest Q2 account = Vistula Freight Services Sp. z o.o.. Other EU, Q1 revenue = £80,000. Other EU, Q2 revenue = £70,000. Other EU, QoQ growth = -12.5%. Other EU, Largest Q2 account = NordRoute Retail GmbH. Total, Q1 revenue = £1,850,000. Total, Q2 revenue = £2,050,000. Total, QoQ growth = +10.8%. Total, Largest Q2 account = -",
+        "File: Scanned_Invoice_INV-2026-0417.pdf\nBaltic Line Logistics\nWarsaw, Poland\nAtlas Enterprise (annual, per seat), Qty = 40. Atlas Enterprise (annual, per seat), Unit Pric = 3,000.00. Atlas Enterprise (annual, per seat),  = 120,000.00. Nova Add-on (annual, per seat), Qty = 40. Nova Add-on (annual, per seat), Unit Pric = 200.00. Nova Add-on (annual, per seat),  = 8,000.00",
+        "File: Q2_2026_Business_Review.pdf\nUK, Q1 2026 = £1,050,000. UK, Q2 2026 = £1,080,000. UK, QoQ change = +2.9%. UK, Comment = Largest and most mature sales base; renewal performance remained stable through Q2.. Ireland, Q1 2026 = £430,000. Ireland, Q2 2026 = £470,000. Ireland, QoQ change = +9.3%. Ireland, Comment = Expansion activity with Dublin-based retail distributors continued through the quarter.. Poland, Q1 2026 = £290,000. Poland, Q2 2026 = £430,000. Poland, QoQ change = +48.3%. Poland, Comment = Standout growth following a Warsaw sales hire and two enterprise logistics contracts.. Other EU, Q1 2026 = £80,000. Other EU, Q2 2026 = £70,000. Other EU, QoQ change = -12.5%. Other EU, Comment = Lower ad-hoc professional-services activity in non-core markets.. Total, Q1 2026 = £1,850,000. Total, Q2 2026 = £2,050,000. Total, QoQ change = +10.8%. Total, Comment = Overall growth ahead of H1 planning assumptions.",
+        "File: Q1_2026_Business_Review.pdf\nFinance and management review for the quarter ended 31 March 2026\nUK, Q1 2026 revenue = £1,050,000. UK, Share of Q1 revenue = 56.8%. Ireland, Q1 2026 revenue = £430,000. Ireland, Share of Q1 revenue = 23.2%. Poland, Q1 2026 revenue = £290,000. Poland, Share of Q1 revenue = 15.7%. Other EU, Q1 2026 revenue = £80,000. Other EU, Share of Q1 revenue = 4.3%. Total, Q1 2026 revenue = £1,850,000. Total, Share of Q1 revenue = 100.0%",
+        "File: Travel_and_Expense_Policy.pdf\nExpense reports must be submitted in GBP. Where a card transaction is in another currency, the GBP value from the card statement should be used.\nNS-FIN-2026-014 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1"
+      ],
+      "sufficiency": null,
+      "latency_s": 20.4,
+      "failure": null
+    }
+  ]
+}

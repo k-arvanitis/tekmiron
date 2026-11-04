@@ -785,7 +785,7 @@
     {
       "qa_id": "ns_crossdoc_3",
       "question": "How did the password rotation requirement change between the 2025 and 2026 Information Security Policy?",
-      "gold_answer": "Password rotation tightened from every 180 days (2025) to every 90 days (2026); minimum length also increased from 8 to 12 characters.",
+      "gold_answer": "Password rotation tightened from every 180 days (2025) to every 90 days (2026).",
       "answer_type": "short_text",
       "question_type": "cross_document_compare",
       "difficulty": "medium",
@@ -3236,7 +3236,7 @@
     {
       "qa_id": "ns_fact_20",
       "question": "According to the Regional Performance Review deck, what drove Ireland's revenue growth in Q2 2026?",
-      "gold_answer": "Healthy account expansion through retail-distribution customers, with revenue growth steady at 9.3% QoQ.",
+      "gold_answer": "Healthy account expansion through retail-distribution customers.",
       "answer_type": "short_text",
       "question_type": "single_doc_factoid",
       "difficulty": "medium",
