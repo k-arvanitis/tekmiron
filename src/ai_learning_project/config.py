@@ -5,6 +5,7 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
+UPLOADS_DIR = PROJECT_ROOT / "data" / "uploads"
 
 AGENT_MODEL = os.getenv("AGENT_MODEL", "qwen/qwen3.6-flash")
 # Off by default: on 18 thinking-heavy dev questions, "none" got 17/18 (37 s -> 7.5 s
@@ -52,3 +53,5 @@ MODEL_CALL_LIMIT = 6
 SUFFICIENCY_ENABLED = os.getenv("SUFFICIENCY_ENABLED", "0") == "1"
 # set FAITHFULNESS_ENABLED=0 to skip the DeepEval faithfulness score in e2e runs
 FAITHFULNESS_ENABLED = os.getenv("FAITHFULNESS_ENABLED", "1") == "1"
+
+DATABASE_URL = os.environ["DATABASE_URL"]

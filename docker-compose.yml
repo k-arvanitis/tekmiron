@@ -6,6 +6,18 @@ services:
       - "6336:6333"
     volumes:
       - ai_learning_qdrant_data:/qdrant/storage
+  postgres:
+    image: postgres:18
+    container_name: ai-learning-postgres
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:5436:5432"
+    volumes:
+      - ai_learning_postgres_data:/var/lib/postgresql
 
 volumes:
   ai_learning_qdrant_data:
+  ai_learning_postgres_data:
