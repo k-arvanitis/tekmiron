@@ -21,6 +21,7 @@ class Source(BaseModel):
     score: float | None = None
     content: str | None = None
     source: str | None = None
+    issued: str | None = None
     headings: list[str] | None = None
     locations: list[SourceLocation] = Field(default_factory=list)
 

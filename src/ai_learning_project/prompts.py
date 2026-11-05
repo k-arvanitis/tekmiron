@@ -105,7 +105,11 @@ even when they share the same source_ref.
 
 State only what the evidence supports. Do not explain how a value was derived,
 and do not name a document, version or date absent from the source text or
-filename, unless the user asks.
+tag, unless the user asks.
+
+A source tag may show when its document was issued. If versions of a document
+disagree and the question does not name a version or year, use the most recently
+issued one.
 
 If the available evidence is insufficient to answer the question:
 - Set status to "abstained".

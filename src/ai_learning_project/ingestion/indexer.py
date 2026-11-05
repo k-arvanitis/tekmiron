@@ -3,6 +3,8 @@
 import argparse
 import json
 import logging
+import re
+from datetime import datetime
 from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
 
@@ -25,6 +27,35 @@ from ai_learning_project.retrieval.vector_store import (
 )
 
 logger = logging.getLogger(__name__)
+
+
+ISSUED_PATTERN = re.compile(
+    r"(?:effective|issued?)(?:/issue)?(?: date)?:?\s+(\d{4}-\d{2}-\d{2}|\d{1,2} [A-Z][a-z]+ \d{4})",
+    re.IGNORECASE,
+)
+
+
+TITLE_YEAR_PATTERN = re.compile(r"^#+ .*\b(20\d{2})\b", re.MULTILINE)
+
+
+def find_issued_date(text: str) -> str | None:
+    """When a document was issued, as YYYY-MM-DD, or YYYY if only the year is known.
+
+    Taken from the first written effective or issue date, else the year in the first
+    heading ("Information Security Policy (2025)"). These forms sort correctly as text.
+    Chunks of a policy rarely mention its version, so without this the agent can only
+    tell an old and a current document apart by the file name.
+    # ponytail: regex for the two date formats in use; other wordings fall back to the title.
+    """
+    match = ISSUED_PATTERN.search(text)
+    if match:
+        date = match.group(1)
+        if "-" in date:
+            return date
+        return datetime.strptime(date, "%d %B %Y").date().isoformat()  # noqa: DTZ007
+
+    title = TITLE_YEAR_PATTERN.search(text)
+    return title.group(1) if title else None
 
 
 def upsert_chunks(
@@ -99,6 +130,11 @@ def index_processed_document(
     if not chunks:
         logger.warning("No chunks found for %s", document_dir.name)
         return
+
+    markdown_path = document_dir / "markdown.md"
+    if markdown_path.exists():
+        issued = find_issued_date(markdown_path.read_text(encoding="utf-8"))
+        chunks = [{**chunk, "issued": issued} for chunk in chunks]
 
     try:
         texts = [chunk["vector_text"] for chunk in chunks]

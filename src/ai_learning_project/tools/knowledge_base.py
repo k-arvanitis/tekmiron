@@ -34,6 +34,7 @@ def build_knowledge_base_sources(retrieved_chunks) -> list[dict]:
             score=point.get("score"),
             content=payload.get("content"),
             source=meta.get("origin", {}).get("filename"),
+            issued=payload.get("issued"),
             headings=meta.get("headings"),
         )
 

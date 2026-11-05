@@ -567,7 +567,12 @@ def _contexts(artifacts: list[dict]) -> list[str]:
     out = []
     for a in artifacts:
         if a["source_type"] == "knowledge_base":
-            out += [f'File: {s["source"]}\n{s["content"]}' for s in a["sources"]]
+            out += [
+                f'File: {s["source"]}'
+                + (f' (issued {s["issued"]})' if s.get("issued") else "")
+                + f'\n{s["content"]}'
+                for s in a["sources"]
+            ]
         elif a["source_type"] == "table":
             out += [
                 f"SQL: {sql}\nResult: {res}"

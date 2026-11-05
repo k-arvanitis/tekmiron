@@ -146,3 +146,10 @@ def test_collect_sources_reads_answer_from_tables_artifact():
     )
 
     assert collect_sources([message]) == [source]
+
+
+def test_source_tag_shows_issue_date_when_known():
+    tag = format_sources_for_model(
+        [{"id": 1, "source": "policy.pdf", "issued": "2026-01-01", "content": "text"}]
+    )
+    assert '<source id="kb:1" file="policy.pdf" issued="2026-01-01">' in tag

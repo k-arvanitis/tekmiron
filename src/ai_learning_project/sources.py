@@ -33,6 +33,8 @@ def _source_open_tag(source: dict) -> str:
     tag = f'<source id="{make_source_id(source["id"])}"'
     if source.get("source"):
         tag += f' file="{source["source"]}"'
+    if source.get("issued"):
+        tag += f' issued="{source["issued"]}"'
     return tag + ">"
 
 

@@ -2,7 +2,11 @@ from pathlib import Path
 
 import numpy as np
 
-from ai_learning_project.ingestion.indexer import upsert_chunks, upsert_summary
+from ai_learning_project.ingestion.indexer import (
+    find_issued_date,
+    upsert_chunks,
+    upsert_summary,
+)
 
 
 class _FakeClient:
@@ -80,3 +84,11 @@ def test_upsert_summary_builds_one_point_with_summary_payload():
         "document_name": "some_doc",
         "content": "a short summary",
     }
+
+
+def test_find_issued_date_reads_the_formats_in_use():
+    assert find_issued_date("2026-001 | Effective/Issue date: 2026-01-01 | x") == "2026-01-01"
+    assert find_issued_date("This policy is effective 1 January 2026.") == "2026-01-01"
+    assert find_issued_date("## Security Policy (2025)\n\nBody text.") == "2025"
+    assert find_issued_date("## Effective 1 March 2026 (2025)") == "2026-03-01"  # date wins
+    assert find_issued_date("Revenue grew in 2026.") is None  # not a heading
