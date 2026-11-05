@@ -1,0 +1,113 @@
+{
+  "question_type": "e2e",
+  "notes": "Recheck ns_crossdoc_1 x3 after smoke miss",
+  "agent_model": "qwen/qwen3.6-flash",
+  "question_count": 1,
+  "metrics": {
+    "count": 1,
+    "correct": 1.0,
+    "evidence_recall": 1.0,
+    "raw_query_recall": 1.0,
+    "avg_chunks": 20,
+    "avg_searches": 2,
+    "faithfulness": null,
+    "avg_latency_s": 5.6,
+    "by_question_type": {
+      "cross_document_compare": {
+        "count": 1,
+        "correct": 1.0,
+        "evidence_recall": 1.0,
+        "raw_query_recall": 1.0,
+        "avg_chunks": 20,
+        "avg_searches": 2,
+        "faithfulness": null,
+        "avg_latency_s": 5.6
+      }
+    },
+    "by_source_type": {
+      "other": {
+        "count": 1,
+        "correct": 1.0,
+        "evidence_recall": 1.0,
+        "raw_query_recall": 1.0,
+        "avg_chunks": 20,
+        "avg_searches": 2,
+        "faithfulness": null,
+        "avg_latency_s": 5.6
+      }
+    },
+    "failures": {},
+    "citation_errors": 0,
+    "sufficiency_vs_correct": {
+      "no_check correct=True": 1
+    },
+    "sufficiency_disagreements": []
+  },
+  "per_question": [
+    {
+      "qa_id": "ns_crossdoc_1",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1,
+        6
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 20,
+      "search_calls": 2,
+      "final_answer": "The remote-work allowance increased from up to two days per week in the 2025 policy to up to three remote-working days per week in the 2026 policy.\n\nIn addition to the increase in allowable days, the approval process changed: the 2025 policy required manager approval for each individual remote-working instance, whereas the 2026 policy allows employees to agree a standing remote-work pattern with their manager once, which is then recorded in the team calendar or HR tracker.",
+      "citation_error": null,
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer includes all facts from the reference answer: the increase from two to three remote-work days per week between 2025 and 2026. The additional detail about the approval process does not contradict the reference, which only specifies the minimum required information. Extra details are allowed as long as they do not conflict.",
+      "contexts": [
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\n- Eligible employees may work remotely up to two days per week.\n- Manager approval is required for each remote-working instance.\n- Remote working is available only after successful completion of the three-month probation period.\n- Remote days must not interfere with customer meetings, support rota coverage, team planning sessions or required office attendance.",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\nThis policy sets out the remote-working arrangement in effect during 2025. It is retained for reference where employment records, manager approvals or HR queries relate to the 2025 operating year.",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\nEmployees must request remote-working approval from their line manager before the remote day is taken. Approval can be given by email, calendar comment or the HR-approved team tracker.",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\nEmployees must use company-managed devices for company work and follow the Information Security Policy when working away from the office.\nNS-HR-2025-004 | Version 1.0 | Effective/Issue date: 2025-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\nArchived policy for the 2025 operating year",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\n- Employees become eligible after probation, normally after three months of tenure.\n- The normal allowance is up to three remote-working days per week.\n- The standing pattern must be agreed once with the manager and recorded in the team calendar or HR tracker.\n- Managers may require office attendance for customer workshops, quarterly planning, training, audits or team events.",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\nLaptop, Company position = Provided by Northstar and managed by IT.. Headset, Company position = Provided for employees who attend regular calls or support sessions.. Home-office setup allowance, Company position = One-off allowance of approximately £150 for eligible employees after manager approval.",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\nNorthstar Industries Ltd\nRemote Work Policy 2025",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\nRemote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00-16:00.\nNS-HR-2026-002 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\nEffective 1 January 2026, Northstar employees may agree a standing remote-work pattern with their manager instead of requesting approval for each individual remote day.",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\n- Employees become eligible after probation, normally after three months of tenure.\n- The normal allowance is up to three remote-working days per week.\n- The standing pattern must be agreed once with the manager and recorded in the team calendar or HR tracker.\n- Managers may require office attendance for customer workshops, quarterly planning, training, audits or team events.",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\nLaptop, Company position = Provided by Northstar and managed by IT.. Headset, Company position = Provided for employees who attend regular calls or support sessions.. Home-office setup allowance, Company position = One-off allowance of approximately £150 for eligible employees after manager approval.",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\n- Eligible employees may work remotely up to two days per week.\n- Manager approval is required for each remote-working instance.\n- Remote working is available only after successful completion of the three-month probation period.\n- Remote days must not interfere with customer meetings, support rota coverage, team planning sessions or required office attendance.",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\nEffective 1 January 2026, Northstar employees may agree a standing remote-work pattern with their manager instead of requesting approval for each individual remote day.",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\nRemote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00-16:00.\nNS-HR-2026-002 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\nCurrent remote-work policy effective 1 January 2026",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\nThis policy sets out the remote-working arrangement in effect during 2025. It is retained for reference where employment records, manager approvals or HR queries relate to the 2025 operating year.",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\nEmployees must request remote-working approval from their line manager before the remote day is taken. Approval can be given by email, calendar comment or the HR-approved team tracker.",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nItem, 1 = Details. Owner, 1 = HR Manager, Northstar Industries Ltd. Review cycle, 1 = Annual review each December, or earlier if employment law or operating policy changes.. Applies to, 1 = All employees and permanent contractors working for the Manchester, Dublin and Warsaw offices.. Related documents, 1 = Remote Work Policy 2026, Information Security Policy, Travel and Expense Policy.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 2",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\nEmployees must use company-managed devices for company work and follow the Information Security Policy when working away from the office.\nNS-HR-2025-004 | Version 1.0 | Effective/Issue date: 2025-01-01 | Internal use only | Page 1"
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          },
+          "input_tokens": 5590,
+          "total_tokens": 5949,
+          "output_tokens": 359,
+          "output_token_details": {
+            "reasoning": 0
+          }
+        }
+      },
+      "latency_s": 5.6,
+      "failure": null
+    }
+  ]
+}

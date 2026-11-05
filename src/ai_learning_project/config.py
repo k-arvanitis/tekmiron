@@ -6,6 +6,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 UPLOADS_DIR = PROJECT_ROOT / "data" / "uploads"
+SCHEMA_PATH = Path(__file__).parent / "db" / "schema.sql"
 
 AGENT_MODEL = os.getenv("AGENT_MODEL", "qwen/qwen3.6-flash")
 # Off by default: on 18 thinking-heavy dev questions, "none" got 17/18 (37 s -> 7.5 s

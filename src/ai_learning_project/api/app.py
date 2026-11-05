@@ -1,12 +1,21 @@
 import logging
 from contextlib import asynccontextmanager
 
+import psycopg
 from fastapi import FastAPI
+from langgraph.checkpoint.postgres import PostgresSaver
+from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+from psycopg.rows import dict_row
+from psycopg_pool import ConnectionPool
 
+from ai_learning_project.agent import agent
 from ai_learning_project.api.routes.chat import router as chat_router
+from ai_learning_project.api.routes.conversations import router as conversations_router
 from ai_learning_project.api.routes.documents import router as documents_router
 from ai_learning_project.api.routes.ingestion import router as ingestion_router
+from ai_learning_project.config import DATABASE_URL, SCHEMA_PATH
 from ai_learning_project.retrieval.retriever import warm_up
+from ai_learning_project.schemas import AgentBlock, AnswerBlock, Evidence
 
 logging.basicConfig(level=logging.INFO,
                     format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -15,7 +24,23 @@ logging.basicConfig(level=logging.INFO,
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     warm_up()
-    yield
+    with psycopg.connect(DATABASE_URL, autocommit=True) as conn:
+        conn.execute(SCHEMA_PATH.read_text())
+
+    # Only the API remembers chats across restarts. The agent is built with an
+    # in-memory saver, so the eval, the CLI and the tests need no database.
+    pool_settings = {"autocommit": True, "row_factory": dict_row}
+    with ConnectionPool(DATABASE_URL, kwargs=pool_settings) as pool:
+        checkpointer = PostgresSaver(
+            pool,
+            # The app's own types stored in agent state; others do not load back.
+            serde=JsonPlusSerializer(
+                allowed_msgpack_modules=[AgentBlock, AnswerBlock, Evidence]
+            ),
+        )
+        checkpointer.setup()
+        agent.checkpointer = checkpointer
+        yield
 
 app = FastAPI(
     title="AI Learning Project API",
@@ -34,3 +59,5 @@ app.include_router(chat_router)
 app.include_router(ingestion_router)
 
 app.include_router(documents_router)
+
+app.include_router(conversations_router)

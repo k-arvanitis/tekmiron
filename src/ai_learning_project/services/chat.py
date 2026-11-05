@@ -3,6 +3,7 @@ from typing import Any
 
 from ai_learning_project.agent import agent
 from ai_learning_project.citations import finalize_answer
+from ai_learning_project.db import chats
 from ai_learning_project.errors import AnswerGenerationError
 from ai_learning_project.sources import collect_sources
 
@@ -41,4 +42,16 @@ def run_chat(message: str, thread_id: str) -> dict[str, Any]:
         ref_to_id=result.get("ref_to_id", {}),
     )
 
+    chats.add_turn(thread_id, message, final_answer["answer"], final_answer["sources"])
+
     return final_answer
+
+
+def delete_conversation(thread_id: str) -> bool:
+    """Delete a chat's agent memory and history; False if the chat is unknown."""
+    if not chats.get_turns(thread_id):
+        return False
+    # History goes last: if this fails, the chat still exists to retry from.
+    agent.checkpointer.delete_thread(thread_id)
+    chats.delete_turns(thread_id)
+    return True
