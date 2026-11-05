@@ -45,7 +45,9 @@ SUFFICIENCY_ACCEPT_ABOVE = 0.8
 SUFFICIENCY_REJECT_BELOW = 0.3
 SEARCH_CALL_LIMIT = 4
 TABLE_CALL_LIMIT = 3
-MODEL_CALL_LIMIT = 10  # model calls per turn; a normal answer uses 2-4
+# Model calls per turn; a normal answer uses 2-4. Past SEARCH_CALL_LIMIT the model
+# only gets an error message and can keep trying, so this is what ends such a turn.
+MODEL_CALL_LIMIT = 6
 # off by default: no measured accuracy gain, +50% latency (docs/retrieval-experiments.md). Set SUFFICIENCY_ENABLED=1 to enable
 SUFFICIENCY_ENABLED = os.getenv("SUFFICIENCY_ENABLED", "0") == "1"
 # set FAITHFULNESS_ENABLED=0 to skip the DeepEval faithfulness score in e2e runs
