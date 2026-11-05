@@ -1,0 +1,985 @@
+{
+  "question_type": "e2e",
+  "notes": "version check, thinking off: dev questions on documents with an old and a current version",
+  "agent_model": "qwen/qwen3.6-flash",
+  "question_count": 15,
+  "metrics": {
+    "count": 15,
+    "correct": 1.0,
+    "evidence_recall": 0.9666666666666667,
+    "raw_query_recall": 0.9666666666666667,
+    "avg_chunks": 17.333333333333332,
+    "avg_searches": 1.7333333333333334,
+    "faithfulness": null,
+    "avg_latency_s": 4.386666666666667,
+    "by_question_type": {
+      "single_doc_factoid": {
+        "count": 5,
+        "correct": 1.0,
+        "evidence_recall": 1.0,
+        "raw_query_recall": 1.0,
+        "avg_chunks": 14,
+        "avg_searches": 1.4,
+        "faithfulness": null,
+        "avg_latency_s": 4.26
+      },
+      "cross_document_compare": {
+        "count": 10,
+        "correct": 1.0,
+        "evidence_recall": 0.95,
+        "raw_query_recall": 0.95,
+        "avg_chunks": 19,
+        "avg_searches": 1.9,
+        "faithfulness": null,
+        "avg_latency_s": 4.45
+      }
+    },
+    "by_source_type": {
+      "other": {
+        "count": 15,
+        "correct": 1.0,
+        "evidence_recall": 0.9666666666666667,
+        "raw_query_recall": 0.9666666666666667,
+        "avg_chunks": 17.333333333333332,
+        "avg_searches": 1.7333333333333334,
+        "faithfulness": null,
+        "avg_latency_s": 4.386666666666667
+      }
+    },
+    "failures": {
+      "correct_without_evidence": 1
+    },
+    "citation_errors": 0,
+    "sufficiency_vs_correct": {
+      "no_check correct=True": 15
+    },
+    "sufficiency_disagreements": []
+  },
+  "per_question": [
+    {
+      "qa_id": "ns_fact_5",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 10,
+      "search_calls": 1,
+      "final_answer": "Under the current 2026 Information Security Policy, multi-factor authentication is mandatory for all systems that handle customer data, production access, finance records, or employee records.",
+      "citation_error": null,
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer includes all the systems listed in the reference answer (customer data, production access, finance records, and employee records) as requiring multi-factor authentication under the 2026 policy. There are no contradictions, and the additional wording (e.g., 'Under the current 2026 Information Security Policy') does not introduce any false or conflicting information.",
+      "contexts": [
+        "File: Information_Security_Policy.pdf\n- Passwords must be at least 12 characters long and must not be reused across personal and corporate services.\n- Passwords must be rotated every 90 days or immediately after a suspected compromise.\n- Multi-factor authentication is required for all systems that handle customer data, production access, finance records or employee records.\n- Shared accounts are not permitted unless formally approved for a service-account use case and documented by IT.",
+        "File: Information_Security_Policy_2025.pdf\nPasswords must contain at least 8 characters and must be changed at least every 180 days. Passwords must not be shared between users or reused across company and personal accounts. Multi-factor authentication is required for remote administrative access to production infrastructure. MFA is recommended, but not mandatory, for other business systems. Access rights must be based on job responsibilities and removed when no longer required.",
+        "File: Information_Security_Policy.pdf\nCustomer data and salary data are always classified as Restricted. They must not be copied into personal storage, unapproved AI tools, unmanaged spreadsheets or email attachments unless an approved secure transfer route is used.\nNS-SEC-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Company_Handbook_2026.pdf\n- Treat colleagues, customers and partners respectfully and professionally.\n- Protect customer information and internal business data according to the Information Security Policy.\n- Avoid conflicts of interest and disclose any outside activity that may affect judgement or availability.\n- Raise concerns early with a line manager, HR or the relevant management representative.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1\nNorthstar Industries Ltd\nCompany Handbook 2026",
+        "File: Company_Handbook_2026.pdf\nItem, 1 = Details. Owner, 1 = HR Manager, Northstar Industries Ltd. Review cycle, 1 = Annual review each December, or earlier if employment law or operating policy changes.. Applies to, 1 = All employees and permanent contractors working for the Manchester, Dublin and Warsaw offices.. Related documents, 1 = Remote Work Policy 2026, Information Security Policy, Travel and Expense Policy.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 2",
+        "File: Remote_Work_Policy_2026.pdf\nRemote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00-16:00.\nNS-HR-2026-002 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Company_Handbook_2026.pdf\nSales, Headcount = 90. Sales, Primary responsibilities = Account management, new business, renewals and partner coordination across UK, Ireland and Poland.. IT, Headcount = 60. IT, Primary responsibilities = Product engineering, platform operations, security, implementation and technical support.. Finance, Headcount = 35. Finance, Primary responsibilities = Billing, payroll, management reporting, procurement and financial controls.. HR, Headcount = 20. HR, Primary responsibilities = Recruitment, onboarding, employee relations, learning and performance processes.. Management, Headcount = 35. Management, Primary responsibilities = Department leadership, product strategy, regional management and corporate governance.",
+        "File: Information_Security_Policy_2025.pdf\nCompany systems and network resources must primarily be used for legitimate business activities. Limited personal use is permitted where it does not interfere with work, create material security risk, or violate company policy. Users must not install unauthorized software, disable security controls, share credentials, access unlawful material, or transfer Confidential information through unapproved personal storage or messaging services.",
+        "File: Information_Security_Policy.pdf\nClassification, 1 = Examples. Classification, 2 = Handling requirement. Public, 1 = Approved marketing pages, public job postings.. Public, 2 = May be shared externally after owner approval.. Internal, 1 = Internal process notes, non-sensitive project plans.. Internal, 2 = Share only with Northstar staff and approved contractors.. Confidential, 1 = Commercial roadmaps, pricing analysis, unpublished financial reports.. Confidential, 2 = Share on a need-to-know basis. External sharing requires manager approval.. Restricted, 1 = Customer data, salary data, credentials and production logs.. Restricted, 2 = Highest access protection. MFA required, limited access, encryption in storage or transit, and approved transfer routes only.",
+        "File: Remote_Work_Policy_2026.pdf\nLaptop, Company position = Provided by Northstar and managed by IT.. Headset, Company position = Provided for employees who attend regular calls or support sessions.. Home-office setup allowance, Company position = One-off allowance of approximately £150 for eligible employees after manager approval."
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_tokens": 149,
+          "total_tokens": 4962,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 4813,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        }
+      },
+      "latency_s": 4.5,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_crossdoc_1",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1,
+        6
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 20,
+      "search_calls": 2,
+      "final_answer": "The remote-work allowance increased from up to two days per week in the 2025 policy to up to three remote-working days per week in the 2026 policy.\n\nIn addition to the increase in allowable days, the 2026 policy introduced a one-off home-office setup allowance of approximately £150 for eligible employees after manager approval, which was not present in the 2025 policy.",
+      "citation_error": null,
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate correctly states that the remote-work allowance increased from up to two days per week in 2025 to up to three days per week in 2026, which matches the reference. The additional detail about the home-office setup allowance in 2026 does not contradict the reference, as the reference only specifies the minimum required information. Therefore, all facts in the reference are present and there is no contradiction.",
+      "contexts": [
+        "File: Remote_Work_Policy_2025.pdf\n- Eligible employees may work remotely up to two days per week.\n- Manager approval is required for each remote-working instance.\n- Remote working is available only after successful completion of the three-month probation period.\n- Remote days must not interfere with customer meetings, support rota coverage, team planning sessions or required office attendance.",
+        "File: Remote_Work_Policy_2025.pdf\nThis policy sets out the remote-working arrangement in effect during 2025. It is retained for reference where employment records, manager approvals or HR queries relate to the 2025 operating year.",
+        "File: Remote_Work_Policy_2025.pdf\nEmployees must request remote-working approval from their line manager before the remote day is taken. Approval can be given by email, calendar comment or the HR-approved team tracker.",
+        "File: Remote_Work_Policy_2025.pdf\nEmployees must use company-managed devices for company work and follow the Information Security Policy when working away from the office.\nNS-HR-2025-004 | Version 1.0 | Effective/Issue date: 2025-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2025.pdf\nArchived policy for the 2025 operating year",
+        "File: Remote_Work_Policy_2026.pdf\n- Employees become eligible after probation, normally after three months of tenure.\n- The normal allowance is up to three remote-working days per week.\n- The standing pattern must be agreed once with the manager and recorded in the team calendar or HR tracker.\n- Managers may require office attendance for customer workshops, quarterly planning, training, audits or team events.",
+        "File: Remote_Work_Policy_2026.pdf\nLaptop, Company position = Provided by Northstar and managed by IT.. Headset, Company position = Provided for employees who attend regular calls or support sessions.. Home-office setup allowance, Company position = One-off allowance of approximately £150 for eligible employees after manager approval.",
+        "File: Remote_Work_Policy_2025.pdf\nNorthstar Industries Ltd\nRemote Work Policy 2025",
+        "File: Remote_Work_Policy_2026.pdf\nRemote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00-16:00.\nNS-HR-2026-002 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2026.pdf\nEffective 1 January 2026, Northstar employees may agree a standing remote-work pattern with their manager instead of requesting approval for each individual remote day.",
+        "File: Remote_Work_Policy_2026.pdf\n- Employees become eligible after probation, normally after three months of tenure.\n- The normal allowance is up to three remote-working days per week.\n- The standing pattern must be agreed once with the manager and recorded in the team calendar or HR tracker.\n- Managers may require office attendance for customer workshops, quarterly planning, training, audits or team events.",
+        "File: Remote_Work_Policy_2026.pdf\nLaptop, Company position = Provided by Northstar and managed by IT.. Headset, Company position = Provided for employees who attend regular calls or support sessions.. Home-office setup allowance, Company position = One-off allowance of approximately £150 for eligible employees after manager approval.",
+        "File: Remote_Work_Policy_2026.pdf\nEffective 1 January 2026, Northstar employees may agree a standing remote-work pattern with their manager instead of requesting approval for each individual remote day.",
+        "File: Remote_Work_Policy_2026.pdf\nRemote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00-16:00.\nNS-HR-2026-002 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2026.pdf\nCurrent remote-work policy effective 1 January 2026",
+        "File: Company_Handbook_2026.pdf\nItem, 1 = Details. Owner, 1 = HR Manager, Northstar Industries Ltd. Review cycle, 1 = Annual review each December, or earlier if employment law or operating policy changes.. Applies to, 1 = All employees and permanent contractors working for the Manchester, Dublin and Warsaw offices.. Related documents, 1 = Remote Work Policy 2026, Information Security Policy, Travel and Expense Policy.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 2",
+        "File: Remote_Work_Policy_2025.pdf\n- Eligible employees may work remotely up to two days per week.\n- Manager approval is required for each remote-working instance.\n- Remote working is available only after successful completion of the three-month probation period.\n- Remote days must not interfere with customer meetings, support rota coverage, team planning sessions or required office attendance.",
+        "File: Company_Handbook_2026.pdf\nThe standard working week is 37.5 hours. Core collaboration hours are 10:00 to 16:00 local office time, Monday to Friday, unless a customer-support rota or manager-approved schedule states otherwise.\nThe first three months of employment are a probation period. Eligibility for remote-work patterns and some role-specific benefits begins after probation unless otherwise stated in the employment contract.",
+        "File: Remote_Work_Policy_2026.pdf\nNorthstar Industries Ltd\nRemote Work Policy 2026",
+        "File: Remote_Work_Policy_2025.pdf\nThis policy sets out the remote-working arrangement in effect during 2025. It is retained for reference where employment records, manager approvals or HR queries relate to the 2025 operating year."
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_tokens": 302,
+          "total_tokens": 5550,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 5248,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        }
+      },
+      "latency_s": 4.6,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_crossdoc_2",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1,
+        8
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 20,
+      "search_calls": 2,
+      "final_answer": "Yes, the 2026 remote-work policy removed the per-instance manager approval requirement that was in place under the 2025 policy. Under the 2025 policy, manager approval was required for each remote-working instance, with employees needing to request approval from their line manager before each remote day was taken. The 2026 policy replaced this approach by allowing employees to agree a standing remote-work pattern with their manager once, which is then recorded in the team calendar or HR tracker, instead of requesting approval for each individual remote day.",
+      "citation_error": null,
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer includes all facts from the reference: it confirms that the 2025 policy required per-instance manager approval for each remote day, and that the 2026 policy replaced this with a standing pattern agreed once per employee, eliminating per-instance approval. No contradictions are present, and the additional detail (e.g., recording in team calendar or HR tracker) does not conflict with the reference.",
+      "contexts": [
+        "File: Remote_Work_Policy_2025.pdf\n- Eligible employees may work remotely up to two days per week.\n- Manager approval is required for each remote-working instance.\n- Remote working is available only after successful completion of the three-month probation period.\n- Remote days must not interfere with customer meetings, support rota coverage, team planning sessions or required office attendance.",
+        "File: Remote_Work_Policy_2025.pdf\nEmployees must request remote-working approval from their line manager before the remote day is taken. Approval can be given by email, calendar comment or the HR-approved team tracker.",
+        "File: Remote_Work_Policy_2025.pdf\nThis policy sets out the remote-working arrangement in effect during 2025. It is retained for reference where employment records, manager approvals or HR queries relate to the 2025 operating year.",
+        "File: Remote_Work_Policy_2025.pdf\nEmployees must use company-managed devices for company work and follow the Information Security Policy when working away from the office.\nNS-HR-2025-004 | Version 1.0 | Effective/Issue date: 2025-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2026.pdf\nLaptop, Company position = Provided by Northstar and managed by IT.. Headset, Company position = Provided for employees who attend regular calls or support sessions.. Home-office setup allowance, Company position = One-off allowance of approximately £150 for eligible employees after manager approval.",
+        "File: Remote_Work_Policy_2026.pdf\nEffective 1 January 2026, Northstar employees may agree a standing remote-work pattern with their manager instead of requesting approval for each individual remote day.",
+        "File: Remote_Work_Policy_2026.pdf\nRemote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00-16:00.\nNS-HR-2026-002 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2026.pdf\n- Employees become eligible after probation, normally after three months of tenure.\n- The normal allowance is up to three remote-working days per week.\n- The standing pattern must be agreed once with the manager and recorded in the team calendar or HR tracker.\n- Managers may require office attendance for customer workshops, quarterly planning, training, audits or team events.",
+        "File: Information_Security_Policy_2025.pdf\nThird-party and vendor access must be approved by the responsible Northstar manager before access is granted. Access must be limited to systems and information necessary for the contracted activity. Vendors must use individually assigned accounts where technically possible. Access permissions must be reviewed when contracts or responsibilities change and removed when the engagement ends. Confidential information shared with third parties remains subject to contractual confidentiality obligations.",
+        "File: Remote_Work_Policy_2025.pdf\nArchived policy for the 2025 operating year",
+        "File: Remote_Work_Policy_2026.pdf\nEffective 1 January 2026, Northstar employees may agree a standing remote-work pattern with their manager instead of requesting approval for each individual remote day.",
+        "File: Remote_Work_Policy_2026.pdf\nLaptop, Company position = Provided by Northstar and managed by IT.. Headset, Company position = Provided for employees who attend regular calls or support sessions.. Home-office setup allowance, Company position = One-off allowance of approximately £150 for eligible employees after manager approval.",
+        "File: Remote_Work_Policy_2025.pdf\n- Eligible employees may work remotely up to two days per week.\n- Manager approval is required for each remote-working instance.\n- Remote working is available only after successful completion of the three-month probation period.\n- Remote days must not interfere with customer meetings, support rota coverage, team planning sessions or required office attendance.",
+        "File: Remote_Work_Policy_2026.pdf\nRemote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00-16:00.\nNS-HR-2026-002 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2025.pdf\nThis policy sets out the remote-working arrangement in effect during 2025. It is retained for reference where employment records, manager approvals or HR queries relate to the 2025 operating year.",
+        "File: Remote_Work_Policy_2026.pdf\nCurrent remote-work policy effective 1 January 2026",
+        "File: Remote_Work_Policy_2026.pdf\n- Employees become eligible after probation, normally after three months of tenure.\n- The normal allowance is up to three remote-working days per week.\n- The standing pattern must be agreed once with the manager and recorded in the team calendar or HR tracker.\n- Managers may require office attendance for customer workshops, quarterly planning, training, audits or team events.",
+        "File: Company_Handbook_2026.pdf\nItem, 1 = Details. Owner, 1 = HR Manager, Northstar Industries Ltd. Review cycle, 1 = Annual review each December, or earlier if employment law or operating policy changes.. Applies to, 1 = All employees and permanent contractors working for the Manchester, Dublin and Warsaw offices.. Related documents, 1 = Remote Work Policy 2026, Information Security Policy, Travel and Expense Policy.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 2",
+        "File: Remote_Work_Policy_2025.pdf\nEmployees must request remote-working approval from their line manager before the remote day is taken. Approval can be given by email, calendar comment or the HR-approved team tracker.",
+        "File: Company_Handbook_2026.pdf\nThe standard working week is 37.5 hours. Core collaboration hours are 10:00 to 16:00 local office time, Monday to Friday, unless a customer-support rota or manager-approved schedule states otherwise.\nThe first three months of employment are a probation period. Eligibility for remote-work patterns and some role-specific benefits begins after probation unless otherwise stated in the employment contract."
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_tokens": 368,
+          "total_tokens": 5662,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 5294,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        }
+      },
+      "latency_s": 5.1,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_crossdoc_3",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1,
+        2
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 20,
+      "search_calls": 2,
+      "final_answer": "The password rotation requirement changed from every 180 days in the 2025 policy to every 90 days in the 2026 policy, tightening the rotation frequency by half.",
+      "citation_error": null,
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer includes all facts from the reference: the password rotation was every 180 days in 2025 and changed to every 90 days in 2026, which constitutes a tightening. The additional detail 'by half' is not contradictory, as it correctly describes the change. No facts are missing or incorrect.",
+      "contexts": [
+        "File: Information_Security_Policy_2025.pdf\nPasswords must contain at least 8 characters and must be changed at least every 180 days. Passwords must not be shared between users or reused across company and personal accounts. Multi-factor authentication is required for remote administrative access to production infrastructure. MFA is recommended, but not mandatory, for other business systems. Access rights must be based on job responsibilities and removed when no longer required.",
+        "File: Information_Security_Policy.pdf\n- Passwords must be at least 12 characters long and must not be reused across personal and corporate services.\n- Passwords must be rotated every 90 days or immediately after a suspected compromise.\n- Multi-factor authentication is required for all systems that handle customer data, production access, finance records or employee records.\n- Shared accounts are not permitted unless formally approved for a service-account use case and documented by IT.",
+        "File: Information_Security_Policy_2025.pdf\nCompany systems and network resources must primarily be used for legitimate business activities. Limited personal use is permitted where it does not interfere with work, create material security risk, or violate company policy. Users must not install unauthorized software, disable security controls, share credentials, access unlawful material, or transfer Confidential information through unapproved personal storage or messaging services.",
+        "File: Information_Security_Policy_2025.pdf\nThis policy defines the minimum information security requirements for Northstar Industries Ltd. It applies to all employees, contractors, temporary staff, company-managed devices, internal systems, and information processed on behalf of the company. All personnel are responsible for protecting company information and using systems in accordance with approved business purposes.",
+        "File: Information_Security_Policy_2025.pdf\nSuspected security incidents must be reported to IT Security within 24 hours of discovery. Reportable events include lost devices, suspected malware, unauthorized account access, accidental disclosure of company information, phishing incidents, and unusual system activity. Employees must preserve relevant information and must not independently investigate or modify affected systems unless instructed by IT Security.",
+        "File: Information_Security_Policy_2025.pdf\nThird-party and vendor access must be approved by the responsible Northstar manager before access is granted. Access must be limited to systems and information necessary for the contracted activity. Vendors must use individually assigned accounts where technically possible. Access permissions must be reviewed when contracts or responsibilities change and removed when the engagement ends. Confidential information shared with third parties remains subject to contractual confidentiality obligations.",
+        "File: Information_Security_Policy.pdf\nClassification, 1 = Examples. Classification, 2 = Handling requirement. Public, 1 = Approved marketing pages, public job postings.. Public, 2 = May be shared externally after owner approval.. Internal, 1 = Internal process notes, non-sensitive project plans.. Internal, 2 = Share only with Northstar staff and approved contractors.. Confidential, 1 = Commercial roadmaps, pricing analysis, unpublished financial reports.. Confidential, 2 = Share on a need-to-know basis. External sharing requires manager approval.. Restricted, 1 = Customer data, salary data, credentials and production logs.. Restricted, 2 = Highest access protection. MFA required, limited access, encryption in storage or transit, and approved transfer routes only.",
+        "File: Remote_Work_Policy_2025.pdf\nEmployees must use company-managed devices for company work and follow the Information Security Policy when working away from the office.\nNS-HR-2025-004 | Version 1.0 | Effective/Issue date: 2025-01-01 | Internal use only | Page 1",
+        "File: Information_Security_Policy_2025.pdf\nInformation must be classified using three levels: Public, Internal, and Confidential. Public information may be disclosed externally without specific approval. Internal information is intended for Northstar personnel and approved business partners. Confidential information requires controlled access and appropriate handling. Customer data, employee salary data, commercial agreements, credentials, and non-public financial information must be classified as Confidential.",
+        "File: Information_Security_Policy.pdf\nCorporate security requirements for staff and contractors",
+        "File: Information_Security_Policy.pdf\n- Passwords must be at least 12 characters long and must not be reused across personal and corporate services.\n- Passwords must be rotated every 90 days or immediately after a suspected compromise.\n- Multi-factor authentication is required for all systems that handle customer data, production access, finance records or employee records.\n- Shared accounts are not permitted unless formally approved for a service-account use case and documented by IT.",
+        "File: Information_Security_Policy_2025.pdf\nPasswords must contain at least 8 characters and must be changed at least every 180 days. Passwords must not be shared between users or reused across company and personal accounts. Multi-factor authentication is required for remote administrative access to production infrastructure. MFA is recommended, but not mandatory, for other business systems. Access rights must be based on job responsibilities and removed when no longer required.",
+        "File: Information_Security_Policy.pdf\nClassification, 1 = Examples. Classification, 2 = Handling requirement. Public, 1 = Approved marketing pages, public job postings.. Public, 2 = May be shared externally after owner approval.. Internal, 1 = Internal process notes, non-sensitive project plans.. Internal, 2 = Share only with Northstar staff and approved contractors.. Confidential, 1 = Commercial roadmaps, pricing analysis, unpublished financial reports.. Confidential, 2 = Share on a need-to-know basis. External sharing requires manager approval.. Restricted, 1 = Customer data, salary data, credentials and production logs.. Restricted, 2 = Highest access protection. MFA required, limited access, encryption in storage or transit, and approved transfer routes only.",
+        "File: Company_Handbook_2026.pdf\n- Treat colleagues, customers and partners respectfully and professionally.\n- Protect customer information and internal business data according to the Information Security Policy.\n- Avoid conflicts of interest and disclose any outside activity that may affect judgement or availability.\n- Raise concerns early with a line manager, HR or the relevant management representative.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1\nNorthstar Industries Ltd\nCompany Handbook 2026",
+        "File: Information_Security_Policy.pdf\nCustomer data and salary data are always classified as Restricted. They must not be copied into personal storage, unapproved AI tools, unmanaged spreadsheets or email attachments unless an approved secure transfer route is used.\nNS-SEC-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2026.pdf\nRemote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00-16:00.\nNS-HR-2026-002 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2026.pdf\nLaptop, Company position = Provided by Northstar and managed by IT.. Headset, Company position = Provided for employees who attend regular calls or support sessions.. Home-office setup allowance, Company position = One-off allowance of approximately £150 for eligible employees after manager approval.",
+        "File: Remote_Work_Policy_2026.pdf\n- Employees become eligible after probation, normally after three months of tenure.\n- The normal allowance is up to three remote-working days per week.\n- The standing pattern must be agreed once with the manager and recorded in the team calendar or HR tracker.\n- Managers may require office attendance for customer workshops, quarterly planning, training, audits or team events.",
+        "File: Information_Security_Policy_2025.pdf\nCompany systems and network resources must primarily be used for legitimate business activities. Limited personal use is permitted where it does not interfere with work, create material security risk, or violate company policy. Users must not install unauthorized software, disable security controls, share credentials, access unlawful material, or transfer Confidential information through unapproved personal storage or messaging services.",
+        "File: Remote_Work_Policy_2026.pdf\nEffective 1 January 2026, Northstar employees may agree a standing remote-work pattern with their manager instead of requesting approval for each individual remote day."
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_tokens": 223,
+          "total_tokens": 5893,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 5670,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        }
+      },
+      "latency_s": 3.9,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_crossdoc_4",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1,
+        2
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 20,
+      "search_calls": 2,
+      "final_answer": "No, multi-factor authentication was not mandatory in the same way under the 2025 Information Security Policy as it is in 2026. Under the 2025 policy, MFA was only required for remote administrative access to production infrastructure and was merely recommended, but not mandatory, for other business systems.\n\nIn contrast, the current Information Security Policy (2026) requires multi-factor authentication for all systems that handle customer data, production access, finance records, or employee records, making it mandatory across a much broader range of systems rather than just for remote administrative access.",
+      "citation_error": null,
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer correctly states that MFA was not mandatory in the same way in 2025 as in 2026. It accurately reflects that in 2025, MFA was required only for remote administrative access to production infrastructure and was recommended but not mandatory elsewhere. It also correctly states that in 2026, MFA became mandatory for systems handling customer data, production access, finance records, or employee records. All facts in the reference are present in the candidate answer, and there are no contradictions.",
+      "contexts": [
+        "File: Information_Security_Policy_2025.pdf\nPasswords must contain at least 8 characters and must be changed at least every 180 days. Passwords must not be shared between users or reused across company and personal accounts. Multi-factor authentication is required for remote administrative access to production infrastructure. MFA is recommended, but not mandatory, for other business systems. Access rights must be based on job responsibilities and removed when no longer required.",
+        "File: Information_Security_Policy.pdf\n- Passwords must be at least 12 characters long and must not be reused across personal and corporate services.\n- Passwords must be rotated every 90 days or immediately after a suspected compromise.\n- Multi-factor authentication is required for all systems that handle customer data, production access, finance records or employee records.\n- Shared accounts are not permitted unless formally approved for a service-account use case and documented by IT.",
+        "File: Information_Security_Policy_2025.pdf\nCompany systems and network resources must primarily be used for legitimate business activities. Limited personal use is permitted where it does not interfere with work, create material security risk, or violate company policy. Users must not install unauthorized software, disable security controls, share credentials, access unlawful material, or transfer Confidential information through unapproved personal storage or messaging services.",
+        "File: Information_Security_Policy_2025.pdf\nSuspected security incidents must be reported to IT Security within 24 hours of discovery. Reportable events include lost devices, suspected malware, unauthorized account access, accidental disclosure of company information, phishing incidents, and unusual system activity. Employees must preserve relevant information and must not independently investigate or modify affected systems unless instructed by IT Security.",
+        "File: Information_Security_Policy_2025.pdf\nThird-party and vendor access must be approved by the responsible Northstar manager before access is granted. Access must be limited to systems and information necessary for the contracted activity. Vendors must use individually assigned accounts where technically possible. Access permissions must be reviewed when contracts or responsibilities change and removed when the engagement ends. Confidential information shared with third parties remains subject to contractual confidentiality obligations.",
+        "File: Information_Security_Policy_2025.pdf\nThis policy defines the minimum information security requirements for Northstar Industries Ltd. It applies to all employees, contractors, temporary staff, company-managed devices, internal systems, and information processed on behalf of the company. All personnel are responsible for protecting company information and using systems in accordance with approved business purposes.",
+        "File: Information_Security_Policy_2025.pdf\nInformation must be classified using three levels: Public, Internal, and Confidential. Public information may be disclosed externally without specific approval. Internal information is intended for Northstar personnel and approved business partners. Confidential information requires controlled access and appropriate handling. Customer data, employee salary data, commercial agreements, credentials, and non-public financial information must be classified as Confidential.",
+        "File: Information_Security_Policy.pdf\nClassification, 1 = Examples. Classification, 2 = Handling requirement. Public, 1 = Approved marketing pages, public job postings.. Public, 2 = May be shared externally after owner approval.. Internal, 1 = Internal process notes, non-sensitive project plans.. Internal, 2 = Share only with Northstar staff and approved contractors.. Confidential, 1 = Commercial roadmaps, pricing analysis, unpublished financial reports.. Confidential, 2 = Share on a need-to-know basis. External sharing requires manager approval.. Restricted, 1 = Customer data, salary data, credentials and production logs.. Restricted, 2 = Highest access protection. MFA required, limited access, encryption in storage or transit, and approved transfer routes only.",
+        "File: Information_Security_Policy.pdf\nCorporate security requirements for staff and contractors",
+        "File: Remote_Work_Policy_2025.pdf\nEmployees must use company-managed devices for company work and follow the Information Security Policy when working away from the office.\nNS-HR-2025-004 | Version 1.0 | Effective/Issue date: 2025-01-01 | Internal use only | Page 1",
+        "File: Information_Security_Policy.pdf\n- Passwords must be at least 12 characters long and must not be reused across personal and corporate services.\n- Passwords must be rotated every 90 days or immediately after a suspected compromise.\n- Multi-factor authentication is required for all systems that handle customer data, production access, finance records or employee records.\n- Shared accounts are not permitted unless formally approved for a service-account use case and documented by IT.",
+        "File: Information_Security_Policy_2025.pdf\nPasswords must contain at least 8 characters and must be changed at least every 180 days. Passwords must not be shared between users or reused across company and personal accounts. Multi-factor authentication is required for remote administrative access to production infrastructure. MFA is recommended, but not mandatory, for other business systems. Access rights must be based on job responsibilities and removed when no longer required.",
+        "File: Information_Security_Policy.pdf\nCustomer data and salary data are always classified as Restricted. They must not be copied into personal storage, unapproved AI tools, unmanaged spreadsheets or email attachments unless an approved secure transfer route is used.\nNS-SEC-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2026.pdf\n- Employees become eligible after probation, normally after three months of tenure.\n- The normal allowance is up to three remote-working days per week.\n- The standing pattern must be agreed once with the manager and recorded in the team calendar or HR tracker.\n- Managers may require office attendance for customer workshops, quarterly planning, training, audits or team events.",
+        "File: Remote_Work_Policy_2026.pdf\nRemote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00-16:00.\nNS-HR-2026-002 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Company_Handbook_2026.pdf\n- Treat colleagues, customers and partners respectfully and professionally.\n- Protect customer information and internal business data according to the Information Security Policy.\n- Avoid conflicts of interest and disclose any outside activity that may affect judgement or availability.\n- Raise concerns early with a line manager, HR or the relevant management representative.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1\nNorthstar Industries Ltd\nCompany Handbook 2026",
+        "File: Information_Security_Policy.pdf\nClassification, 1 = Examples. Classification, 2 = Handling requirement. Public, 1 = Approved marketing pages, public job postings.. Public, 2 = May be shared externally after owner approval.. Internal, 1 = Internal process notes, non-sensitive project plans.. Internal, 2 = Share only with Northstar staff and approved contractors.. Confidential, 1 = Commercial roadmaps, pricing analysis, unpublished financial reports.. Confidential, 2 = Share on a need-to-know basis. External sharing requires manager approval.. Restricted, 1 = Customer data, salary data, credentials and production logs.. Restricted, 2 = Highest access protection. MFA required, limited access, encryption in storage or transit, and approved transfer routes only.",
+        "File: Company_Handbook_2026.pdf\nSales, Headcount = 90. Sales, Primary responsibilities = Account management, new business, renewals and partner coordination across UK, Ireland and Poland.. IT, Headcount = 60. IT, Primary responsibilities = Product engineering, platform operations, security, implementation and technical support.. Finance, Headcount = 35. Finance, Primary responsibilities = Billing, payroll, management reporting, procurement and financial controls.. HR, Headcount = 20. HR, Primary responsibilities = Recruitment, onboarding, employee relations, learning and performance processes.. Management, Headcount = 35. Management, Primary responsibilities = Department leadership, product strategy, regional management and corporate governance.",
+        "File: Remote_Work_Policy_2026.pdf\nLaptop, Company position = Provided by Northstar and managed by IT.. Headset, Company position = Provided for employees who attend regular calls or support sessions.. Home-office setup allowance, Company position = One-off allowance of approximately £150 for eligible employees after manager approval.",
+        "File: Information_Security_Policy_2025.pdf\nCompany systems and network resources must primarily be used for legitimate business activities. Limited personal use is permitted where it does not interfere with work, create material security risk, or violate company policy. Users must not install unauthorized software, disable security controls, share credentials, access unlawful material, or transfer Confidential information through unapproved personal storage or messaging services."
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_tokens": 327,
+          "total_tokens": 6112,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 5785,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        }
+      },
+      "latency_s": 4.7,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_crossdoc_7",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": false,
+      "gold_ranks": [
+        2,
+        null
+      ],
+      "evidence_recall": 0.5,
+      "raw_query_recall": 0.5,
+      "chunks_retrieved": 20,
+      "search_calls": 2,
+      "final_answer": "No, the Remote Work Policy 2026 does not relax the security requirements set out in the Information Security Policy for remote employees. The policy explicitly states that \"Remote work does not change security, availability or conduct expectations\" and that employees must continue to protect customer information and use approved systems while working remotely.",
+      "citation_error": null,
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer correctly states that the 2026 Remote Work Policy does not relax security requirements, and includes the key point that remote work does not change security, availability, or conduct expectations. It also correctly notes that employees must still protect customer information, which aligns with the reference. No contradictions are present, and all facts in the reference are covered.",
+      "contexts": [
+        "File: Remote_Work_Policy_2026.pdf\nEffective 1 January 2026, Northstar employees may agree a standing remote-work pattern with their manager instead of requesting approval for each individual remote day.",
+        "File: Remote_Work_Policy_2026.pdf\nRemote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00-16:00.\nNS-HR-2026-002 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2026.pdf\nLaptop, Company position = Provided by Northstar and managed by IT.. Headset, Company position = Provided for employees who attend regular calls or support sessions.. Home-office setup allowance, Company position = One-off allowance of approximately £150 for eligible employees after manager approval.",
+        "File: Remote_Work_Policy_2025.pdf\n- Eligible employees may work remotely up to two days per week.\n- Manager approval is required for each remote-working instance.\n- Remote working is available only after successful completion of the three-month probation period.\n- Remote days must not interfere with customer meetings, support rota coverage, team planning sessions or required office attendance.",
+        "File: Remote_Work_Policy_2026.pdf\n- Employees become eligible after probation, normally after three months of tenure.\n- The normal allowance is up to three remote-working days per week.\n- The standing pattern must be agreed once with the manager and recorded in the team calendar or HR tracker.\n- Managers may require office attendance for customer workshops, quarterly planning, training, audits or team events.",
+        "File: Remote_Work_Policy_2025.pdf\nEmployees must request remote-working approval from their line manager before the remote day is taken. Approval can be given by email, calendar comment or the HR-approved team tracker.",
+        "File: Company_Handbook_2026.pdf\nItem, 1 = Details. Owner, 1 = HR Manager, Northstar Industries Ltd. Review cycle, 1 = Annual review each December, or earlier if employment law or operating policy changes.. Applies to, 1 = All employees and permanent contractors working for the Manchester, Dublin and Warsaw offices.. Related documents, 1 = Remote Work Policy 2026, Information Security Policy, Travel and Expense Policy.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 2",
+        "File: Remote_Work_Policy_2025.pdf\nThis policy sets out the remote-working arrangement in effect during 2025. It is retained for reference where employment records, manager approvals or HR queries relate to the 2025 operating year.",
+        "File: Remote_Work_Policy_2026.pdf\nCurrent remote-work policy effective 1 January 2026",
+        "File: Information_Security_Policy_2025.pdf\nThis policy defines the minimum information security requirements for Northstar Industries Ltd. It applies to all employees, contractors, temporary staff, company-managed devices, internal systems, and information processed on behalf of the company. All personnel are responsible for protecting company information and using systems in accordance with approved business purposes.",
+        "File: Information_Security_Policy_2025.pdf\nThis policy defines the minimum information security requirements for Northstar Industries Ltd. It applies to all employees, contractors, temporary staff, company-managed devices, internal systems, and information processed on behalf of the company. All personnel are responsible for protecting company information and using systems in accordance with approved business purposes.",
+        "File: Information_Security_Policy_2025.pdf\nSuspected security incidents must be reported to IT Security within 24 hours of discovery. Reportable events include lost devices, suspected malware, unauthorized account access, accidental disclosure of company information, phishing incidents, and unusual system activity. Employees must preserve relevant information and must not independently investigate or modify affected systems unless instructed by IT Security.",
+        "File: Information_Security_Policy_2025.pdf\nPasswords must contain at least 8 characters and must be changed at least every 180 days. Passwords must not be shared between users or reused across company and personal accounts. Multi-factor authentication is required for remote administrative access to production infrastructure. MFA is recommended, but not mandatory, for other business systems. Access rights must be based on job responsibilities and removed when no longer required.",
+        "File: Remote_Work_Policy_2025.pdf\n- Eligible employees may work remotely up to two days per week.\n- Manager approval is required for each remote-working instance.\n- Remote working is available only after successful completion of the three-month probation period.\n- Remote days must not interfere with customer meetings, support rota coverage, team planning sessions or required office attendance.",
+        "File: Information_Security_Policy_2025.pdf\nCompany systems and network resources must primarily be used for legitimate business activities. Limited personal use is permitted where it does not interfere with work, create material security risk, or violate company policy. Users must not install unauthorized software, disable security controls, share credentials, access unlawful material, or transfer Confidential information through unapproved personal storage or messaging services.",
+        "File: Remote_Work_Policy_2025.pdf\nEmployees must request remote-working approval from their line manager before the remote day is taken. Approval can be given by email, calendar comment or the HR-approved team tracker.",
+        "File: Information_Security_Policy_2025.pdf\nThird-party and vendor access must be approved by the responsible Northstar manager before access is granted. Access must be limited to systems and information necessary for the contracted activity. Vendors must use individually assigned accounts where technically possible. Access permissions must be reviewed when contracts or responsibilities change and removed when the engagement ends. Confidential information shared with third parties remains subject to contractual confidentiality obligations.",
+        "File: Information_Security_Policy_2025.pdf\nInformation must be classified using three levels: Public, Internal, and Confidential. Public information may be disclosed externally without specific approval. Internal information is intended for Northstar personnel and approved business partners. Confidential information requires controlled access and appropriate handling. Customer data, employee salary data, commercial agreements, credentials, and non-public financial information must be classified as Confidential.",
+        "File: Remote_Work_Policy_2025.pdf\nEmployees must use company-managed devices for company work and follow the Information Security Policy when working away from the office.\nNS-HR-2025-004 | Version 1.0 | Effective/Issue date: 2025-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2025.pdf\nThis policy sets out the remote-working arrangement in effect during 2025. It is retained for reference where employment records, manager approvals or HR queries relate to the 2025 operating year."
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_tokens": 238,
+          "total_tokens": 5627,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 5389,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        }
+      },
+      "latency_s": 4.2,
+      "failure": "correct_without_evidence"
+    },
+    {
+      "qa_id": "ns_crossdoc_9",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 10,
+      "search_calls": 1,
+      "final_answer": "According to the Information Security Policy, salary data is always classified as Restricted because it falls under the category of sensitive personal information that requires the highest level of access protection.",
+      "citation_error": null,
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer includes all key facts from the reference: salary data is always classified as Restricted, and it requires the highest level of access protection. The candidate adds that it is sensitive personal information, which does not contradict the reference and provides additional context. There is no contradiction, and all required elements are present.",
+      "contexts": [
+        "File: Information_Security_Policy.pdf\nCustomer data and salary data are always classified as Restricted. They must not be copied into personal storage, unapproved AI tools, unmanaged spreadsheets or email attachments unless an approved secure transfer route is used.\nNS-SEC-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Information_Security_Policy.pdf\nClassification, 1 = Examples. Classification, 2 = Handling requirement. Public, 1 = Approved marketing pages, public job postings.. Public, 2 = May be shared externally after owner approval.. Internal, 1 = Internal process notes, non-sensitive project plans.. Internal, 2 = Share only with Northstar staff and approved contractors.. Confidential, 1 = Commercial roadmaps, pricing analysis, unpublished financial reports.. Confidential, 2 = Share on a need-to-know basis. External sharing requires manager approval.. Restricted, 1 = Customer data, salary data, credentials and production logs.. Restricted, 2 = Highest access protection. MFA required, limited access, encryption in storage or transit, and approved transfer routes only.",
+        "File: Information_Security_Policy_2025.pdf\nInformation must be classified using three levels: Public, Internal, and Confidential. Public information may be disclosed externally without specific approval. Internal information is intended for Northstar personnel and approved business partners. Confidential information requires controlled access and appropriate handling. Customer data, employee salary data, commercial agreements, credentials, and non-public financial information must be classified as Confidential.",
+        "File: Information_Security_Policy.pdf\n- Passwords must be at least 12 characters long and must not be reused across personal and corporate services.\n- Passwords must be rotated every 90 days or immediately after a suspected compromise.\n- Multi-factor authentication is required for all systems that handle customer data, production access, finance records or employee records.\n- Shared accounts are not permitted unless formally approved for a service-account use case and documented by IT.",
+        "File: Information_Security_Policy_2025.pdf\nCompany systems and network resources must primarily be used for legitimate business activities. Limited personal use is permitted where it does not interfere with work, create material security risk, or violate company policy. Users must not install unauthorized software, disable security controls, share credentials, access unlawful material, or transfer Confidential information through unapproved personal storage or messaging services.",
+        "File: Information_Security_Policy_2025.pdf\nPasswords must contain at least 8 characters and must be changed at least every 180 days. Passwords must not be shared between users or reused across company and personal accounts. Multi-factor authentication is required for remote administrative access to production infrastructure. MFA is recommended, but not mandatory, for other business systems. Access rights must be based on job responsibilities and removed when no longer required.",
+        "File: Information_Security_Policy_2025.pdf\nThis policy defines the minimum information security requirements for Northstar Industries Ltd. It applies to all employees, contractors, temporary staff, company-managed devices, internal systems, and information processed on behalf of the company. All personnel are responsible for protecting company information and using systems in accordance with approved business purposes.",
+        "File: Information_Security_Policy_2025.pdf\nThird-party and vendor access must be approved by the responsible Northstar manager before access is granted. Access must be limited to systems and information necessary for the contracted activity. Vendors must use individually assigned accounts where technically possible. Access permissions must be reviewed when contracts or responsibilities change and removed when the engagement ends. Confidential information shared with third parties remains subject to contractual confidentiality obligations.",
+        "File: Information_Security_Policy.pdf\nSuspected or confirmed security incidents must be reported to IT Security within four hours of discovery. Examples include lost devices, misdirected customer files, suspicious login prompts, malware warnings, accidental exposure of restricted data and suspected credential compromise.",
+        "File: Information_Security_Policy.pdf\nThis policy applies to all employees, contractors and approved third parties who access Northstar systems, customer environments or internal records."
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_tokens": 189,
+          "total_tokens": 4762,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 4573,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        }
+      },
+      "latency_s": 3.6,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_crossdoc_10",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1,
+        10
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 10,
+      "search_calls": 1,
+      "final_answer": "Yes, the Company Handbook 2026's list of related HR documents includes the Remote Work Policy 2026.",
+      "citation_error": null,
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The reference states that the Company Handbook's document control section lists 'Remote Work Policy 2026' as a related document. The candidate correctly confirms that the 2026 Handbook includes the Remote Work Policy 2026 among related documents. The candidate's answer contains all required facts from the reference and does not contradict it.",
+      "contexts": [
+        "File: Company_Handbook_2026.pdf\nItem, 1 = Details. Owner, 1 = HR Manager, Northstar Industries Ltd. Review cycle, 1 = Annual review each December, or earlier if employment law or operating policy changes.. Applies to, 1 = All employees and permanent contractors working for the Manchester, Dublin and Warsaw offices.. Related documents, 1 = Remote Work Policy 2026, Information Security Policy, Travel and Expense Policy.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 2",
+        "File: Company_Handbook_2026.pdf\nSales, Headcount = 90. Sales, Primary responsibilities = Account management, new business, renewals and partner coordination across UK, Ireland and Poland.. IT, Headcount = 60. IT, Primary responsibilities = Product engineering, platform operations, security, implementation and technical support.. Finance, Headcount = 35. Finance, Primary responsibilities = Billing, payroll, management reporting, procurement and financial controls.. HR, Headcount = 20. HR, Primary responsibilities = Recruitment, onboarding, employee relations, learning and performance processes.. Management, Headcount = 35. Management, Primary responsibilities = Department leadership, product strategy, regional management and corporate governance.",
+        "File: Remote_Work_Policy_2026.pdf\nLaptop, Company position = Provided by Northstar and managed by IT.. Headset, Company position = Provided for employees who attend regular calls or support sessions.. Home-office setup allowance, Company position = One-off allowance of approximately £150 for eligible employees after manager approval.",
+        "File: Remote_Work_Policy_2026.pdf\n- Employees become eligible after probation, normally after three months of tenure.\n- The normal allowance is up to three remote-working days per week.\n- The standing pattern must be agreed once with the manager and recorded in the team calendar or HR tracker.\n- Managers may require office attendance for customer workshops, quarterly planning, training, audits or team events.",
+        "File: Company_Handbook_2026.pdf\nThe standard working week is 37.5 hours. Core collaboration hours are 10:00 to 16:00 local office time, Monday to Friday, unless a customer-support rota or manager-approved schedule states otherwise.\nThe first three months of employment are a probation period. Eligibility for remote-work patterns and some role-specific benefits begins after probation unless otherwise stated in the employment contract.",
+        "File: Remote_Work_Policy_2026.pdf\nEffective 1 January 2026, Northstar employees may agree a standing remote-work pattern with their manager instead of requesting approval for each individual remote day.",
+        "File: Remote_Work_Policy_2026.pdf\nRemote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00-16:00.\nNS-HR-2026-002 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Company_Handbook_2026.pdf\n- Salaries are reviewed annually by Finance and HR as part of the Q4 planning cycle.\n- Full-time employees receive 25 days of annual leave, excluding public holidays applicable to their work location.\n- Employees receive company equipment required for their role, normally including laptop, headset and standard security configuration.\n- Expense claims must follow the Travel and Expense Policy and be submitted with receipts.",
+        "File: Company_Handbook_2026.pdf\n- Treat colleagues, customers and partners respectfully and professionally.\n- Protect customer information and internal business data according to the Information Security Policy.\n- Avoid conflicts of interest and disclose any outside activity that may affect judgement or availability.\n- Raise concerns early with a line manager, HR or the relevant management representative.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1\nNorthstar Industries Ltd\nCompany Handbook 2026",
+        "File: Remote_Work_Policy_2026.pdf\nCurrent remote-work policy effective 1 January 2026"
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_tokens": 145,
+          "total_tokens": 4849,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 4704,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        }
+      },
+      "latency_s": 3.0,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_date_1",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        2
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 10,
+      "search_calls": 1,
+      "final_answer": "The effective date of the current (2026) Remote Work Policy is 1 January 2026.",
+      "citation_error": null,
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer includes the correct effective date of 1 January 2026, which matches the reference answer in value. The candidate does not add any contradictory information and correctly states the fact. Extra wording is allowed as long as it does not contradict the reference.",
+      "contexts": [
+        "File: Remote_Work_Policy_2026.pdf\nCurrent remote-work policy effective 1 January 2026",
+        "File: Remote_Work_Policy_2026.pdf\nRemote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00-16:00.\nNS-HR-2026-002 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2026.pdf\nEffective 1 January 2026, Northstar employees may agree a standing remote-work pattern with their manager instead of requesting approval for each individual remote day.",
+        "File: Company_Handbook_2026.pdf\nItem, 1 = Details. Owner, 1 = HR Manager, Northstar Industries Ltd. Review cycle, 1 = Annual review each December, or earlier if employment law or operating policy changes.. Applies to, 1 = All employees and permanent contractors working for the Manchester, Dublin and Warsaw offices.. Related documents, 1 = Remote Work Policy 2026, Information Security Policy, Travel and Expense Policy.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 2",
+        "File: Remote_Work_Policy_2026.pdf\n- Employees become eligible after probation, normally after three months of tenure.\n- The normal allowance is up to three remote-working days per week.\n- The standing pattern must be agreed once with the manager and recorded in the team calendar or HR tracker.\n- Managers may require office attendance for customer workshops, quarterly planning, training, audits or team events.",
+        "File: Remote_Work_Policy_2025.pdf\nEmployees must use company-managed devices for company work and follow the Information Security Policy when working away from the office.\nNS-HR-2025-004 | Version 1.0 | Effective/Issue date: 2025-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2026.pdf\nLaptop, Company position = Provided by Northstar and managed by IT.. Headset, Company position = Provided for employees who attend regular calls or support sessions.. Home-office setup allowance, Company position = One-off allowance of approximately £150 for eligible employees after manager approval.",
+        "File: Company_Handbook_2026.pdf\n- Treat colleagues, customers and partners respectfully and professionally.\n- Protect customer information and internal business data according to the Information Security Policy.\n- Avoid conflicts of interest and disclose any outside activity that may affect judgement or availability.\n- Raise concerns early with a line manager, HR or the relevant management representative.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1\nNorthstar Industries Ltd\nCompany Handbook 2026",
+        "File: Information_Security_Policy.pdf\nCustomer data and salary data are always classified as Restricted. They must not be copied into personal storage, unapproved AI tools, unmanaged spreadsheets or email attachments unless an approved secure transfer route is used.\nNS-SEC-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2026.pdf\nNorthstar Industries Ltd\nRemote Work Policy 2026"
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_tokens": 173,
+          "total_tokens": 4720,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 4547,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        }
+      },
+      "latency_s": 3.2,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_date_2",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        3
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 20,
+      "search_calls": 2,
+      "final_answer": "The Remote Work Policy 2026 is currently in effect. It became effective on 1 January 2026, replacing the previous policy.\n\nThe Remote Work Policy 2025 has been archived and is retained only for reference regarding the 2025 operating year.",
+      "citation_error": null,
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate correctly states that the 2026 policy is in effect and became effective on 1 January 2026, which matches the reference. It also correctly notes that the 2025 policy is archived and retained for reference, aligning with the reference. No contradictions are present, and all key facts from the reference are included.",
+      "contexts": [
+        "File: Remote_Work_Policy_2026.pdf\nCurrent remote-work policy effective 1 January 2026",
+        "File: Remote_Work_Policy_2026.pdf\nRemote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00-16:00.\nNS-HR-2026-002 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2026.pdf\nEffective 1 January 2026, Northstar employees may agree a standing remote-work pattern with their manager instead of requesting approval for each individual remote day.",
+        "File: Company_Handbook_2026.pdf\nItem, 1 = Details. Owner, 1 = HR Manager, Northstar Industries Ltd. Review cycle, 1 = Annual review each December, or earlier if employment law or operating policy changes.. Applies to, 1 = All employees and permanent contractors working for the Manchester, Dublin and Warsaw offices.. Related documents, 1 = Remote Work Policy 2026, Information Security Policy, Travel and Expense Policy.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 2",
+        "File: Remote_Work_Policy_2026.pdf\n- Employees become eligible after probation, normally after three months of tenure.\n- The normal allowance is up to three remote-working days per week.\n- The standing pattern must be agreed once with the manager and recorded in the team calendar or HR tracker.\n- Managers may require office attendance for customer workshops, quarterly planning, training, audits or team events.",
+        "File: Remote_Work_Policy_2025.pdf\nEmployees must use company-managed devices for company work and follow the Information Security Policy when working away from the office.\nNS-HR-2025-004 | Version 1.0 | Effective/Issue date: 2025-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2026.pdf\nLaptop, Company position = Provided by Northstar and managed by IT.. Headset, Company position = Provided for employees who attend regular calls or support sessions.. Home-office setup allowance, Company position = One-off allowance of approximately £150 for eligible employees after manager approval.",
+        "File: Company_Handbook_2026.pdf\n- Treat colleagues, customers and partners respectfully and professionally.\n- Protect customer information and internal business data according to the Information Security Policy.\n- Avoid conflicts of interest and disclose any outside activity that may affect judgement or availability.\n- Raise concerns early with a line manager, HR or the relevant management representative.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1\nNorthstar Industries Ltd\nCompany Handbook 2026",
+        "File: Remote_Work_Policy_2025.pdf\n- Eligible employees may work remotely up to two days per week.\n- Manager approval is required for each remote-working instance.\n- Remote working is available only after successful completion of the three-month probation period.\n- Remote days must not interfere with customer meetings, support rota coverage, team planning sessions or required office attendance.",
+        "File: Information_Security_Policy.pdf\nCustomer data and salary data are always classified as Restricted. They must not be copied into personal storage, unapproved AI tools, unmanaged spreadsheets or email attachments unless an approved secure transfer route is used.\nNS-SEC-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2025.pdf\nEmployees must use company-managed devices for company work and follow the Information Security Policy when working away from the office.\nNS-HR-2025-004 | Version 1.0 | Effective/Issue date: 2025-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2025.pdf\nThis policy sets out the remote-working arrangement in effect during 2025. It is retained for reference where employment records, manager approvals or HR queries relate to the 2025 operating year.",
+        "File: Remote_Work_Policy_2025.pdf\n- Eligible employees may work remotely up to two days per week.\n- Manager approval is required for each remote-working instance.\n- Remote working is available only after successful completion of the three-month probation period.\n- Remote days must not interfere with customer meetings, support rota coverage, team planning sessions or required office attendance.",
+        "File: Remote_Work_Policy_2025.pdf\nArchived policy for the 2025 operating year",
+        "File: Remote_Work_Policy_2026.pdf\nCurrent remote-work policy effective 1 January 2026",
+        "File: Remote_Work_Policy_2025.pdf\nEmployees must request remote-working approval from their line manager before the remote day is taken. Approval can be given by email, calendar comment or the HR-approved team tracker.",
+        "File: Remote_Work_Policy_2026.pdf\nRemote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00-16:00.\nNS-HR-2026-002 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2025.pdf\nNorthstar Industries Ltd\nRemote Work Policy 2025",
+        "File: Company_Handbook_2026.pdf\nItem, 1 = Details. Owner, 1 = HR Manager, Northstar Industries Ltd. Review cycle, 1 = Annual review each December, or earlier if employment law or operating policy changes.. Applies to, 1 = All employees and permanent contractors working for the Manchester, Dublin and Warsaw offices.. Related documents, 1 = Remote Work Policy 2026, Information Security Policy, Travel and Expense Policy.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 2",
+        "File: Information_Security_Policy_2025.pdf\nPasswords must contain at least 8 characters and must be changed at least every 180 days. Passwords must not be shared between users or reused across company and personal accounts. Multi-factor authentication is required for remote administrative access to production infrastructure. MFA is recommended, but not mandatory, for other business systems. Access rights must be based on job responsibilities and removed when no longer required."
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_tokens": 342,
+          "total_tokens": 5800,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 5458,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        }
+      },
+      "latency_s": 4.8,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_date_3",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        7
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 30,
+      "search_calls": 3,
+      "final_answer": "The effective date of the current Information Security Policy (Information_Security_Policy.pdf) is January 1, 2026.",
+      "citation_error": null,
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer correctly states the effective date as January 1, 2026, which matches the reference date of 2026-01-01 in value, despite the different format. The inclusion of the document name in parentheses does not contradict the reference. No incorrect or conflicting information is present.",
+      "contexts": [
+        "File: Remote_Work_Policy_2025.pdf\nEmployees must use company-managed devices for company work and follow the Information Security Policy when working away from the office.\nNS-HR-2025-004 | Version 1.0 | Effective/Issue date: 2025-01-01 | Internal use only | Page 1",
+        "File: Information_Security_Policy_2025.pdf\nSuspected security incidents must be reported to IT Security within 24 hours of discovery. Reportable events include lost devices, suspected malware, unauthorized account access, accidental disclosure of company information, phishing incidents, and unusual system activity. Employees must preserve relevant information and must not independently investigate or modify affected systems unless instructed by IT Security.",
+        "File: Information_Security_Policy_2025.pdf\nPasswords must contain at least 8 characters and must be changed at least every 180 days. Passwords must not be shared between users or reused across company and personal accounts. Multi-factor authentication is required for remote administrative access to production infrastructure. MFA is recommended, but not mandatory, for other business systems. Access rights must be based on job responsibilities and removed when no longer required.",
+        "File: Information_Security_Policy_2025.pdf\nThis policy defines the minimum information security requirements for Northstar Industries Ltd. It applies to all employees, contractors, temporary staff, company-managed devices, internal systems, and information processed on behalf of the company. All personnel are responsible for protecting company information and using systems in accordance with approved business purposes.",
+        "File: Information_Security_Policy_2025.pdf\nThird-party and vendor access must be approved by the responsible Northstar manager before access is granted. Access must be limited to systems and information necessary for the contracted activity. Vendors must use individually assigned accounts where technically possible. Access permissions must be reviewed when contracts or responsibilities change and removed when the engagement ends. Confidential information shared with third parties remains subject to contractual confidentiality obligations.",
+        "File: Information_Security_Policy_2025.pdf\nCompany systems and network resources must primarily be used for legitimate business activities. Limited personal use is permitted where it does not interfere with work, create material security risk, or violate company policy. Users must not install unauthorized software, disable security controls, share credentials, access unlawful material, or transfer Confidential information through unapproved personal storage or messaging services.",
+        "File: Information_Security_Policy.pdf\nCustomer data and salary data are always classified as Restricted. They must not be copied into personal storage, unapproved AI tools, unmanaged spreadsheets or email attachments unless an approved secure transfer route is used.\nNS-SEC-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Information_Security_Policy_2025.pdf\nInformation must be classified using three levels: Public, Internal, and Confidential. Public information may be disclosed externally without specific approval. Internal information is intended for Northstar personnel and approved business partners. Confidential information requires controlled access and appropriate handling. Customer data, employee salary data, commercial agreements, credentials, and non-public financial information must be classified as Confidential.",
+        "File: Company_Handbook_2026.pdf\nItem, 1 = Details. Owner, 1 = HR Manager, Northstar Industries Ltd. Review cycle, 1 = Annual review each December, or earlier if employment law or operating policy changes.. Applies to, 1 = All employees and permanent contractors working for the Manchester, Dublin and Warsaw offices.. Related documents, 1 = Remote Work Policy 2026, Information Security Policy, Travel and Expense Policy.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 2",
+        "File: Information_Security_Policy.pdf\nClassification, 1 = Examples. Classification, 2 = Handling requirement. Public, 1 = Approved marketing pages, public job postings.. Public, 2 = May be shared externally after owner approval.. Internal, 1 = Internal process notes, non-sensitive project plans.. Internal, 2 = Share only with Northstar staff and approved contractors.. Confidential, 1 = Commercial roadmaps, pricing analysis, unpublished financial reports.. Confidential, 2 = Share on a need-to-know basis. External sharing requires manager approval.. Restricted, 1 = Customer data, salary data, credentials and production logs.. Restricted, 2 = Highest access protection. MFA required, limited access, encryption in storage or transit, and approved transfer routes only.",
+        "File: Information_Security_Policy.pdf\nCustomer data and salary data are always classified as Restricted. They must not be copied into personal storage, unapproved AI tools, unmanaged spreadsheets or email attachments unless an approved secure transfer route is used.\nNS-SEC-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2025.pdf\nEmployees must use company-managed devices for company work and follow the Information Security Policy when working away from the office.\nNS-HR-2025-004 | Version 1.0 | Effective/Issue date: 2025-01-01 | Internal use only | Page 1",
+        "File: Company_Handbook_2026.pdf\nItem, 1 = Details. Owner, 1 = HR Manager, Northstar Industries Ltd. Review cycle, 1 = Annual review each December, or earlier if employment law or operating policy changes.. Applies to, 1 = All employees and permanent contractors working for the Manchester, Dublin and Warsaw offices.. Related documents, 1 = Remote Work Policy 2026, Information Security Policy, Travel and Expense Policy.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 2",
+        "File: Company_Handbook_2026.pdf\n- Treat colleagues, customers and partners respectfully and professionally.\n- Protect customer information and internal business data according to the Information Security Policy.\n- Avoid conflicts of interest and disclose any outside activity that may affect judgement or availability.\n- Raise concerns early with a line manager, HR or the relevant management representative.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1\nNorthstar Industries Ltd\nCompany Handbook 2026",
+        "File: Information_Security_Policy_2025.pdf\nSuspected security incidents must be reported to IT Security within 24 hours of discovery. Reportable events include lost devices, suspected malware, unauthorized account access, accidental disclosure of company information, phishing incidents, and unusual system activity. Employees must preserve relevant information and must not independently investigate or modify affected systems unless instructed by IT Security.",
+        "File: Information_Security_Policy_2025.pdf\nCompany systems and network resources must primarily be used for legitimate business activities. Limited personal use is permitted where it does not interfere with work, create material security risk, or violate company policy. Users must not install unauthorized software, disable security controls, share credentials, access unlawful material, or transfer Confidential information through unapproved personal storage or messaging services.",
+        "File: Information_Security_Policy_2025.pdf\nPasswords must contain at least 8 characters and must be changed at least every 180 days. Passwords must not be shared between users or reused across company and personal accounts. Multi-factor authentication is required for remote administrative access to production infrastructure. MFA is recommended, but not mandatory, for other business systems. Access rights must be based on job responsibilities and removed when no longer required.",
+        "File: Information_Security_Policy_2025.pdf\nThis policy defines the minimum information security requirements for Northstar Industries Ltd. It applies to all employees, contractors, temporary staff, company-managed devices, internal systems, and information processed on behalf of the company. All personnel are responsible for protecting company information and using systems in accordance with approved business purposes.",
+        "File: Remote_Work_Policy_2026.pdf\nCurrent remote-work policy effective 1 January 2026",
+        "File: Information_Security_Policy_2025.pdf\nThird-party and vendor access must be approved by the responsible Northstar manager before access is granted. Access must be limited to systems and information necessary for the contracted activity. Vendors must use individually assigned accounts where technically possible. Access permissions must be reviewed when contracts or responsibilities change and removed when the engagement ends. Confidential information shared with third parties remains subject to contractual confidentiality obligations.",
+        "File: Information_Security_Policy.pdf\nCustomer data and salary data are always classified as Restricted. They must not be copied into personal storage, unapproved AI tools, unmanaged spreadsheets or email attachments unless an approved secure transfer route is used.\nNS-SEC-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2025.pdf\nEmployees must use company-managed devices for company work and follow the Information Security Policy when working away from the office.\nNS-HR-2025-004 | Version 1.0 | Effective/Issue date: 2025-01-01 | Internal use only | Page 1",
+        "File: Information_Security_Policy.pdf\n- Passwords must be at least 12 characters long and must not be reused across personal and corporate services.\n- Passwords must be rotated every 90 days or immediately after a suspected compromise.\n- Multi-factor authentication is required for all systems that handle customer data, production access, finance records or employee records.\n- Shared accounts are not permitted unless formally approved for a service-account use case and documented by IT.",
+        "File: Information_Security_Policy.pdf\nThis policy applies to all employees, contractors and approved third parties who access Northstar systems, customer environments or internal records.",
+        "File: Company_Handbook_2026.pdf\n- Treat colleagues, customers and partners respectfully and professionally.\n- Protect customer information and internal business data according to the Information Security Policy.\n- Avoid conflicts of interest and disclose any outside activity that may affect judgement or availability.\n- Raise concerns early with a line manager, HR or the relevant management representative.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1\nNorthstar Industries Ltd\nCompany Handbook 2026",
+        "File: Information_Security_Policy.pdf\nClassification, 1 = Examples. Classification, 2 = Handling requirement. Public, 1 = Approved marketing pages, public job postings.. Public, 2 = May be shared externally after owner approval.. Internal, 1 = Internal process notes, non-sensitive project plans.. Internal, 2 = Share only with Northstar staff and approved contractors.. Confidential, 1 = Commercial roadmaps, pricing analysis, unpublished financial reports.. Confidential, 2 = Share on a need-to-know basis. External sharing requires manager approval.. Restricted, 1 = Customer data, salary data, credentials and production logs.. Restricted, 2 = Highest access protection. MFA required, limited access, encryption in storage or transit, and approved transfer routes only.",
+        "File: Company_Handbook_2026.pdf\nItem, 1 = Details. Owner, 1 = HR Manager, Northstar Industries Ltd. Review cycle, 1 = Annual review each December, or earlier if employment law or operating policy changes.. Applies to, 1 = All employees and permanent contractors working for the Manchester, Dublin and Warsaw offices.. Related documents, 1 = Remote Work Policy 2026, Information Security Policy, Travel and Expense Policy.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 2",
+        "File: Information_Security_Policy.pdf\nSuspected or confirmed security incidents must be reported to IT Security within four hours of discovery. Examples include lost devices, misdirected customer files, suspicious login prompts, malware warnings, accidental exposure of restricted data and suspected credential compromise.",
+        "File: Information_Security_Policy_2025.pdf\nThis policy defines the minimum information security requirements for Northstar Industries Ltd. It applies to all employees, contractors, temporary staff, company-managed devices, internal systems, and information processed on behalf of the company. All personnel are responsible for protecting company information and using systems in accordance with approved business purposes.",
+        "File: Information_Security_Policy.pdf\nNorthstar Industries Ltd\nInformation Security Policy"
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_tokens": 226,
+          "total_tokens": 13862,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 13636,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        }
+      },
+      "latency_s": 6.7,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_date_4",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1,
+        2
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 20,
+      "search_calls": 2,
+      "final_answer": "No, the 2025 and 2026 Information Security Policies do not use the same data classification levels. The 2025 policy defines three classification levels: Public, Internal, and Confidential. In contrast, the 2026 policy (Information_Security_Policy.pdf) defines four classification levels: Public, Internal, Confidential, and Restricted.",
+      "citation_error": null,
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer correctly states that the 2025 and 2026 policies do not use the same data classification levels. It accurately lists the three levels from the 2025 policy (Public, Internal, Confidential) and correctly identifies that the 2026 policy added a fourth level, Restricted. There are no contradictions with the reference answer, and all facts in the reference are present in the candidate answer.",
+      "contexts": [
+        "File: Information_Security_Policy_2025.pdf\nInformation must be classified using three levels: Public, Internal, and Confidential. Public information may be disclosed externally without specific approval. Internal information is intended for Northstar personnel and approved business partners. Confidential information requires controlled access and appropriate handling. Customer data, employee salary data, commercial agreements, credentials, and non-public financial information must be classified as Confidential.",
+        "File: Information_Security_Policy.pdf\nClassification, 1 = Examples. Classification, 2 = Handling requirement. Public, 1 = Approved marketing pages, public job postings.. Public, 2 = May be shared externally after owner approval.. Internal, 1 = Internal process notes, non-sensitive project plans.. Internal, 2 = Share only with Northstar staff and approved contractors.. Confidential, 1 = Commercial roadmaps, pricing analysis, unpublished financial reports.. Confidential, 2 = Share on a need-to-know basis. External sharing requires manager approval.. Restricted, 1 = Customer data, salary data, credentials and production logs.. Restricted, 2 = Highest access protection. MFA required, limited access, encryption in storage or transit, and approved transfer routes only.",
+        "File: Information_Security_Policy_2025.pdf\nThis policy defines the minimum information security requirements for Northstar Industries Ltd. It applies to all employees, contractors, temporary staff, company-managed devices, internal systems, and information processed on behalf of the company. All personnel are responsible for protecting company information and using systems in accordance with approved business purposes.",
+        "File: Information_Security_Policy_2025.pdf\nSuspected security incidents must be reported to IT Security within 24 hours of discovery. Reportable events include lost devices, suspected malware, unauthorized account access, accidental disclosure of company information, phishing incidents, and unusual system activity. Employees must preserve relevant information and must not independently investigate or modify affected systems unless instructed by IT Security.",
+        "File: Information_Security_Policy.pdf\nCustomer data and salary data are always classified as Restricted. They must not be copied into personal storage, unapproved AI tools, unmanaged spreadsheets or email attachments unless an approved secure transfer route is used.\nNS-SEC-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Information_Security_Policy_2025.pdf\nCompany systems and network resources must primarily be used for legitimate business activities. Limited personal use is permitted where it does not interfere with work, create material security risk, or violate company policy. Users must not install unauthorized software, disable security controls, share credentials, access unlawful material, or transfer Confidential information through unapproved personal storage or messaging services.",
+        "File: Information_Security_Policy_2025.pdf\nPasswords must contain at least 8 characters and must be changed at least every 180 days. Passwords must not be shared between users or reused across company and personal accounts. Multi-factor authentication is required for remote administrative access to production infrastructure. MFA is recommended, but not mandatory, for other business systems. Access rights must be based on job responsibilities and removed when no longer required.",
+        "File: Information_Security_Policy_2025.pdf\nThird-party and vendor access must be approved by the responsible Northstar manager before access is granted. Access must be limited to systems and information necessary for the contracted activity. Vendors must use individually assigned accounts where technically possible. Access permissions must be reviewed when contracts or responsibilities change and removed when the engagement ends. Confidential information shared with third parties remains subject to contractual confidentiality obligations.",
+        "File: Information_Security_Policy.pdf\n- Passwords must be at least 12 characters long and must not be reused across personal and corporate services.\n- Passwords must be rotated every 90 days or immediately after a suspected compromise.\n- Multi-factor authentication is required for all systems that handle customer data, production access, finance records or employee records.\n- Shared accounts are not permitted unless formally approved for a service-account use case and documented by IT.",
+        "File: Remote_Work_Policy_2025.pdf\nEmployees must use company-managed devices for company work and follow the Information Security Policy when working away from the office.\nNS-HR-2025-004 | Version 1.0 | Effective/Issue date: 2025-01-01 | Internal use only | Page 1",
+        "File: Information_Security_Policy_2025.pdf\nInformation must be classified using three levels: Public, Internal, and Confidential. Public information may be disclosed externally without specific approval. Internal information is intended for Northstar personnel and approved business partners. Confidential information requires controlled access and appropriate handling. Customer data, employee salary data, commercial agreements, credentials, and non-public financial information must be classified as Confidential.",
+        "File: Information_Security_Policy.pdf\nClassification, 1 = Examples. Classification, 2 = Handling requirement. Public, 1 = Approved marketing pages, public job postings.. Public, 2 = May be shared externally after owner approval.. Internal, 1 = Internal process notes, non-sensitive project plans.. Internal, 2 = Share only with Northstar staff and approved contractors.. Confidential, 1 = Commercial roadmaps, pricing analysis, unpublished financial reports.. Confidential, 2 = Share on a need-to-know basis. External sharing requires manager approval.. Restricted, 1 = Customer data, salary data, credentials and production logs.. Restricted, 2 = Highest access protection. MFA required, limited access, encryption in storage or transit, and approved transfer routes only.",
+        "File: Information_Security_Policy.pdf\nCustomer data and salary data are always classified as Restricted. They must not be copied into personal storage, unapproved AI tools, unmanaged spreadsheets or email attachments unless an approved secure transfer route is used.\nNS-SEC-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Q2_2026_Regional_Account_Summary.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Q2_2026_Regional_Account_Summary.pdf\nPage: 1\n\nUK\nIreland\nPoland\nOther EU\n0\n300000\n600000\n900000\n1200000\nQ2 2026\n<!-- image -->\n\nVisual description: The image displays a bar chart titled \"Q2 2026\" in the legend, indicating the data represents the second quarter of 2026.\n\nThe chart has a vertical y-axis labeled with numerical values ranging from 0 to 1,200,000, with major tick marks at intervals of 300,000. The horizontal x-axis is categorical, displaying four labels: \"UK\", \"Ireland\", \"Poland\", and \"Other EU\".\n\nThere are four teal-colored bars, each corresponding to one of the categories on the x-axis:\n- The bar for \"UK\" is the tallest, reaching approximately 1,080,000 on the y-axis.\n- The bar for \"Ireland\" is shorter than the UK bar, reaching approximately 480,000 on the y-axis.\n- The bar for \"Poland\" is slightly shorter than the Ireland bar, reaching approximately 420,000 on the y-axis.\n- The bar for \"Other EU\" is significantly shorter than the other bars, reaching approximately 90,000 on the y-axis.\n\nThe legend in the top right corner shows a teal square next to the text \"Q2 2026\", confirming that all bars represent data for this period. The chart visually compares the values across the four geographical categories, with the UK having the highest value and \"Other EU\" having the lowest.",
+        "File: Q2_2026_Business_Review.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Q2_2026_Business_Review.pdf\nPage: 1\n\nRevenue by region: Q1 vs Q2 2026\nUK\nIreland\nPoland\nOther EU\n0\n300000\n600000\n900000\n1200000\nQ1 2026\nQ2 2026\nUK\nIreland\nPoland\nOther EU\n0\n300000\n600000\n900000\n1200000\nQ1 2026\nQ2 2026\n<!-- image -->\n\nVisual description: This is a bar chart displaying numerical values for different geographical regions across two quarters of 2026.\n\nThe chart has a vertical y-axis labeled from 0 to 1,200,000 in increments of 300,000. The horizontal x-axis is divided into four categories: \"UK\", \"Ireland\", \"Poland\", and \"Other EU\".\n\nThere is a legend in the top right corner indicating two data series:\n- A light grey square represents \"Q1 2026\".\n- A teal square represents \"Q2 2026\".\n\nFor each geographical region, there are two vertical bars, one for Q1 2026 (light grey) and one for Q2 2026 (teal).",
+        "File: Company_Handbook_2026.pdf\nSales, Headcount = 90. Sales, Primary responsibilities = Account management, new business, renewals and partner coordination across UK, Ireland and Poland.. IT, Headcount = 60. IT, Primary responsibilities = Product engineering, platform operations, security, implementation and technical support.. Finance, Headcount = 35. Finance, Primary responsibilities = Billing, payroll, management reporting, procurement and financial controls.. HR, Headcount = 20. HR, Primary responsibilities = Recruitment, onboarding, employee relations, learning and performance processes.. Management, Headcount = 35. Management, Primary responsibilities = Department leadership, product strategy, regional management and corporate governance.",
+        "File: Company_Handbook_2026.pdf\n- Treat colleagues, customers and partners respectfully and professionally.\n- Protect customer information and internal business data according to the Information Security Policy.\n- Avoid conflicts of interest and disclose any outside activity that may affect judgement or availability.\n- Raise concerns early with a line manager, HR or the relevant management representative.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1\nNorthstar Industries Ltd\nCompany Handbook 2026",
+        "File: Company_Handbook_2026.pdf\nItem, 1 = Details. Owner, 1 = HR Manager, Northstar Industries Ltd. Review cycle, 1 = Annual review each December, or earlier if employment law or operating policy changes.. Applies to, 1 = All employees and permanent contractors working for the Manchester, Dublin and Warsaw offices.. Related documents, 1 = Remote Work Policy 2026, Information Security Policy, Travel and Expense Policy.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 2",
+        "File: Annual_Strategy_2026.pptx\nFY2026 Priorities\nExecution themes for the remainder of the year\nWarsaw sales team investment\nScale Poland demand generation and account coverage following strong Q2 momentum.\n1\nGrow Nova adoption\nExpand mobile usage inside existing Atlas customers as a product-led support channel.\n2\nEnterprise support tier\nConvert larger Atlas accounts onto higher-support plans with stronger response commitments.\n3\nSecurity certification\nPrepare for certification and customer due-diligence requirements in larger enterprise sales cycles.\n4\nNorthstar Industries Ltd | Internal use only\nProduct Roadmap\nCommitted near-term roadmap items\nAtlas 4.3 route optimisation\nReporting enhancements\nImproved route planning and dispatch sequencing.\nExpanded management exports and dashboard options.\nNova 2.2 offline mode\nOffline mobile visibility for field users.\nQ3 2026\nQ4 2026\nQ1 2027\nNorthstar Industries Ltd | Internal use only\nClosing\nNorthstar enters H2 2026 with improving regional diversification and clear product priorities.\n+10.8% QoQ\nRevenue momentum\nDriven by Poland growth and stable UK / Ireland base\nAtlas-led\nPlatform mix\nNova remains an attached mobile product\nSales + product\nExecution focus\nPoland expansion, mobile adoption and enterprise readiness\nManagement takeaway\nMaintain Poland momentum, protect Atlas renewal performance and release roadmap items with strong customer communication.\nNorthstar Industries Ltd | Internal use only",
+        "File: Remote_Work_Policy_2026.pdf\nRemote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00-16:00.\nNS-HR-2026-002 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1"
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_tokens": 385,
+          "total_tokens": 7185,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 6800,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        }
+      },
+      "latency_s": 5.0,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_date_5",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1,
+        7
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 20,
+      "search_calls": 2,
+      "final_answer": "The Q2 2026 Business Review is more recent than the Q1 2026 Business Review. The Q2 2026 Business Review has an effective date of 2026-07-15, while the Q1 2026 Business Review has an effective date of 2026-04-15.",
+      "citation_error": null,
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate correctly identifies Q2 2026 as the more recent document and provides the correct effective date of 2026-07-15. It also includes additional but accurate information about the Q1 2026 effective date (2026-04-15), which does not contradict the reference. All facts in the reference are present and correct in the candidate answer.",
+      "contexts": [
+        "File: Q1_2026_Business_Review.pdf\nThe Q2 plan prioritises Warsaw sales-team investment, customer expansion in Ireland and Atlas-led renewals in the UK. Management expects Q2 revenue to exceed Q1 if the Poland enterprise pipeline converts on schedule.\nNS-FIN-2026-Q1 | Version 1.0 | Effective/Issue date: 2026-04-15 | Internal use only | Page 1",
+        "File: Q1_2026_Business_Review.pdf\nNorthstar Industries Ltd\nQ1 2026 Business Review",
+        "File: Q1_2026_Business_Review.pdf\nFinance and management review for the quarter ended 31 March 2026\nUK, Q1 2026 revenue = £1,050,000. UK, Share of Q1 revenue = 56.8%. Ireland, Q1 2026 revenue = £430,000. Ireland, Share of Q1 revenue = 23.2%. Poland, Q1 2026 revenue = £290,000. Poland, Share of Q1 revenue = 15.7%. Other EU, Q1 2026 revenue = £80,000. Other EU, Share of Q1 revenue = 4.3%. Total, Q1 2026 revenue = £1,850,000. Total, Share of Q1 revenue = 100.0%\nUK\nIreland\nPoland\nOther EU\n0\n300000\n600000\n900000\n1200000\nQ1 2026\nRegion\nQ1 2026 revenue\nShare of Q1 revenue\nUK\n£1,050,000\n56.8%\nIreland\n£430,000\n23.2%\nPoland\n£290,000\n15.7%\nOther EU\n£80,000\n4.3%\nTotal\n£1,850,000\n100.0%",
+        "File: Q1_2026_Business_Review.pdf\n- UK remained the largest revenue base, supported by renewals and stable Atlas usage in logistics accounts.\n- Ireland delivered steady performance through retail distribution accounts and ongoing platform expansion.\n- Poland showed a smaller but improving base at the end of Q1, creating a strong pipeline for Q2.\n- Other EU revenue reflected smaller professional-services and partner-led activity outside the primary sales regions.",
+        "File: Q2_2026_Business_Review.pdf\nUK, Q1 2026 = £1,050,000. UK, Q2 2026 = £1,080,000. UK, QoQ change = +2.9%. UK, Comment = Largest and most mature sales base; renewal performance remained stable through Q2.. Ireland, Q1 2026 = £430,000. Ireland, Q2 2026 = £470,000. Ireland, QoQ change = +9.3%. Ireland, Comment = Expansion activity with Dublin-based retail distributors continued through the quarter.. Poland, Q1 2026 = £290,000. Poland, Q2 2026 = £430,000. Poland, QoQ change = +48.3%. Poland, Comment = Standout growth following a Warsaw sales hire and two enterprise logistics contracts.. Other EU, Q1 2026 = £80,000. Other EU, Q2 2026 = £70,000. Other EU, QoQ change = -12.5%. Other EU, Comment = Lower ad-hoc professional-services activity in non-core markets.. Total, Q1 2026 = £1,850,000. Total, Q2 2026 = £2,050,000. Total, QoQ change = +10.8%. Total, Comment = Overall growth ahead of H1 planning assumptions.",
+        "File: Q1_2026_Business_Review.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Q1_2026_Business_Review.pdf\nPage: 1\n\nFinancial snapshot\nQ1 2026 revenue by region\nUK\nIreland\nPoland\nOther EU\n0\n300000\n600000\n900000\n1200000\nQ1 2026\nRegion\nQ1 2026 revenue\nShare of Q1 revenue\nUK\n£1,050,000\n56.8%\nIreland\n£430,000\n23.2%\nPoland\n£290,000\n15.7%\nOther EU\n£80,000\n4.3%\nTotal\n£1,850,000\n100.0%\n<!-- image -->\n\nVisual description: This figure presents a \"Financial snapshot\" titled \"Q1 2026 revenue by region,\" consisting of a bar chart and a table.\n\nThe bar chart displays Q1 2026 revenue for different regions. The y-axis represents revenue, ranging from 0 to 1,200,000 in increments of 300,000. The x-axis labels the regions: UK, Ireland, Poland, and Other EU. There is a legend in the top right corner indicating that the teal-colored bars represent \"Q1 2026.\"\n- The UK bar is the tallest, reaching approximately 1,050,000.\n- The Ireland bar is significantly shorter, around 430,000.\n- The Poland bar is shorter than Ireland's, approximately 290,000.\n- The Other EU bar is the shortest, around 80,000.",
+        "File: Q2_2026_Business_Review.pdf\nProduct mix\nNova steady within Atlas For Q3, management will focus on converting the Poland onboarding activity into repeatable account expansion, continuing Nova adoption within existing Atlas accounts and preparing for Atlas 4.3 route-optimisation communications.\nNS-FIN-2026-Q2 | Version 1.0 | Effective/Issue date: 2026-07-15 | Internal use only | Page 1\nNorthstar Industries Ltd\nQ2 2026 Business Review\nNS-FIN-2026-Q2 | Version 1.0 | Effective/Issue date: 2026-07-15 | Internal use only | Page 2",
+        "File: Remote_Work_Policy_2026.pdf\nCurrent remote-work policy effective 1 January 2026",
+        "File: Q2_2026_Business_Review.pdf\nNorthstar Industries Ltd\nQ2 2026 Business Review",
+        "File: Q2_2026_Business_Review.pdf\nFinance and management review for the quarter ended 30 June 2026",
+        "File: Q2_2026_Business_Review.pdf\nProduct mix\nNova steady within Atlas For Q3, management will focus on converting the Poland onboarding activity into repeatable account expansion, continuing Nova adoption within existing Atlas accounts and preparing for Atlas 4.3 route-optimisation communications.\nNS-FIN-2026-Q2 | Version 1.0 | Effective/Issue date: 2026-07-15 | Internal use only | Page 1\nNorthstar Industries Ltd\nQ2 2026 Business Review\nNS-FIN-2026-Q2 | Version 1.0 | Effective/Issue date: 2026-07-15 | Internal use only | Page 2",
+        "File: Q1_2026_Business_Review.pdf\nThe Q2 plan prioritises Warsaw sales-team investment, customer expansion in Ireland and Atlas-led renewals in the UK. Management expects Q2 revenue to exceed Q1 if the Poland enterprise pipeline converts on schedule.\nNS-FIN-2026-Q1 | Version 1.0 | Effective/Issue date: 2026-04-15 | Internal use only | Page 1",
+        "File: Q2_2026_Business_Review.pdf\nFinance and management review for the quarter ended 30 June 2026",
+        "File: Q2_2026_Business_Review.pdf\nNorthstar Industries Ltd\nQ2 2026 Business Review",
+        "File: Q2_2026_Business_Review.pdf\nUK, Q1 2026 = £1,050,000. UK, Q2 2026 = £1,080,000. UK, QoQ change = +2.9%. UK, Comment = Largest and most mature sales base; renewal performance remained stable through Q2.. Ireland, Q1 2026 = £430,000. Ireland, Q2 2026 = £470,000. Ireland, QoQ change = +9.3%. Ireland, Comment = Expansion activity with Dublin-based retail distributors continued through the quarter.. Poland, Q1 2026 = £290,000. Poland, Q2 2026 = £430,000. Poland, QoQ change = +48.3%. Poland, Comment = Standout growth following a Warsaw sales hire and two enterprise logistics contracts.. Other EU, Q1 2026 = £80,000. Other EU, Q2 2026 = £70,000. Other EU, QoQ change = -12.5%. Other EU, Comment = Lower ad-hoc professional-services activity in non-core markets.. Total, Q1 2026 = £1,850,000. Total, Q2 2026 = £2,050,000. Total, QoQ change = +10.8%. Total, Comment = Overall growth ahead of H1 planning assumptions.",
+        "File: Q2_2026_Regional_Account_Summary.pdf\nLargest-account names are recorded for management review and should not be used in external communications without customer approval.\nNS-FIN-2026-010 | Version 1.0 | Effective/Issue date: 2026-07-18 | Internal use only | Page 1",
+        "File: Product_Revenue_Mix_Q2_2026.pdf\nNova's share is expected to remain smaller than Atlas because Nova extends Atlas usage rather than operating as a separate product line.\nNS-FIN-2026-007 | Version 1.0 | Effective/Issue date: 2026-07-12 | Internal use only | Page 1",
+        "File: Q2_2026_Business_Review.pdf\nQ2 revenue reached £2,050,000, up 10.8% quarter on quarter. Poland was the standout region, increasing from £290,000 in Q1 to £430,000 in Q2 after a Warsaw sales-team hire and two enterprise logistics contracts closed during the quarter.",
+        "File: Q2_2026_Business_Review.pdf\nStandout region\n48.3% QoQ growth",
+        "File: Q2_2026_Business_Review.pdf\nFigure: figure_002\nPicture reference: #/pictures/1\nDocument: Q2_2026_Business_Review.pdf\nPage: 1\n\nQ2 revenue\n10.8% QoQ growth\n£2.05M\nQ2 revenue\n10.8% QoQ growth\n<!-- image -->\n\nVisual description: This image displays a data card or a summary box, presenting key financial metrics. The card has rounded corners and a light gray border, set against a plain white background.\n\nThe card contains three lines of text, providing information about revenue and growth:\n\n1.  **£2.05M**: This is the most prominent text, displayed in a large, bold, dark blue font. It represents a monetary value in British Pounds, indicating 2.05 Million.\n2.  **Q2 revenue**: Located directly below the monetary value, this text is in a smaller, dark gray font. It clarifies that the £2.05M figure refers to the revenue generated in the second quarter (Q2).\n3.  **10.8% QoQ growth**: This is the third line of text, also in a smaller, dark gray font, positioned below \"Q2 revenue.\" It indicates a quarter-over-quarter (QoQ) growth rate of 10.8%.\n\nThe information is presented in a clear, hierarchical manner, with the main financial figure highlighted at the top, followed by its description and a related growth metric. There are no axes, legends, or other graphical elements typically found in charts or graphs. The card serves as a concise display of specific financial performance indicators."
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_tokens": 286,
+          "total_tokens": 7221,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 6935,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        }
+      },
+      "latency_s": 4.5,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_date_6",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 10,
+      "search_calls": 1,
+      "final_answer": "The current Remote Work Policy 2026 is Version 1.0.",
+      "citation_error": null,
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The reference answer states that the current Remote Work Policy version is Version 1.0. The candidate answer correctly identifies the policy and its version as Version 1.0, which matches the reference exactly in factual content. There are no contradictions, and the candidate includes all required information from the reference.",
+      "contexts": [
+        "File: Remote_Work_Policy_2026.pdf\nRemote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00-16:00.\nNS-HR-2026-002 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2026.pdf\nEffective 1 January 2026, Northstar employees may agree a standing remote-work pattern with their manager instead of requesting approval for each individual remote day.",
+        "File: Company_Handbook_2026.pdf\nItem, 1 = Details. Owner, 1 = HR Manager, Northstar Industries Ltd. Review cycle, 1 = Annual review each December, or earlier if employment law or operating policy changes.. Applies to, 1 = All employees and permanent contractors working for the Manchester, Dublin and Warsaw offices.. Related documents, 1 = Remote Work Policy 2026, Information Security Policy, Travel and Expense Policy.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 2",
+        "File: Remote_Work_Policy_2026.pdf\nLaptop, Company position = Provided by Northstar and managed by IT.. Headset, Company position = Provided for employees who attend regular calls or support sessions.. Home-office setup allowance, Company position = One-off allowance of approximately £150 for eligible employees after manager approval.",
+        "File: Remote_Work_Policy_2026.pdf\nCurrent remote-work policy effective 1 January 2026",
+        "File: Remote_Work_Policy_2026.pdf\n- Employees become eligible after probation, normally after three months of tenure.\n- The normal allowance is up to three remote-working days per week.\n- The standing pattern must be agreed once with the manager and recorded in the team calendar or HR tracker.\n- Managers may require office attendance for customer workshops, quarterly planning, training, audits or team events.",
+        "File: Remote_Work_Policy_2026.pdf\nNorthstar Industries Ltd\nRemote Work Policy 2026",
+        "File: Company_Handbook_2026.pdf\nThe standard working week is 37.5 hours. Core collaboration hours are 10:00 to 16:00 local office time, Monday to Friday, unless a customer-support rota or manager-approved schedule states otherwise.\nThe first three months of employment are a probation period. Eligibility for remote-work patterns and some role-specific benefits begins after probation unless otherwise stated in the employment contract.",
+        "File: Remote_Work_Policy_2025.pdf\nEmployees must use company-managed devices for company work and follow the Information Security Policy when working away from the office.\nNS-HR-2025-004 | Version 1.0 | Effective/Issue date: 2025-01-01 | Internal use only | Page 1",
+        "File: Information_Security_Policy.pdf\nCustomer data and salary data are always classified as Restricted. They must not be copied into personal storage, unapproved AI tools, unmanaged spreadsheets or email attachments unless an approved secure transfer route is used.\nNS-SEC-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1"
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_tokens": 149,
+          "total_tokens": 4664,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 4515,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        }
+      },
+      "latency_s": 3.3,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_crossdoc_13",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1,
+        2
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 20,
+      "search_calls": 2,
+      "final_answer": "A new employee must wait until they have completed their probation period, which is normally three months of tenure, before they are eligible for the standing remote-work pattern.",
+      "citation_error": null,
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer correctly states that a new employee must complete their probation period, which is normally three months of tenure, before becoming eligible for the standing remote-work pattern. This matches the reference answer, which specifies a 3-month probation period as required by both the Company Handbook and the 2026 Remote Work Policy. The candidate includes all key facts from the reference without contradiction.",
+      "contexts": [
+        "File: Company_Handbook_2026.pdf\nThe standard working week is 37.5 hours. Core collaboration hours are 10:00 to 16:00 local office time, Monday to Friday, unless a customer-support rota or manager-approved schedule states otherwise.\nThe first three months of employment are a probation period. Eligibility for remote-work patterns and some role-specific benefits begins after probation unless otherwise stated in the employment contract.",
+        "File: Remote_Work_Policy_2026.pdf\n- Employees become eligible after probation, normally after three months of tenure.\n- The normal allowance is up to three remote-working days per week.\n- The standing pattern must be agreed once with the manager and recorded in the team calendar or HR tracker.\n- Managers may require office attendance for customer workshops, quarterly planning, training, audits or team events.",
+        "File: Remote_Work_Policy_2026.pdf\nEffective 1 January 2026, Northstar employees may agree a standing remote-work pattern with their manager instead of requesting approval for each individual remote day.",
+        "File: Company_Handbook_2026.pdf\nItem, 1 = Details. Owner, 1 = HR Manager, Northstar Industries Ltd. Review cycle, 1 = Annual review each December, or earlier if employment law or operating policy changes.. Applies to, 1 = All employees and permanent contractors working for the Manchester, Dublin and Warsaw offices.. Related documents, 1 = Remote Work Policy 2026, Information Security Policy, Travel and Expense Policy.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 2",
+        "File: Remote_Work_Policy_2026.pdf\nLaptop, Company position = Provided by Northstar and managed by IT.. Headset, Company position = Provided for employees who attend regular calls or support sessions.. Home-office setup allowance, Company position = One-off allowance of approximately £150 for eligible employees after manager approval.",
+        "File: Company_Handbook_2026.pdf\n- Treat colleagues, customers and partners respectfully and professionally.\n- Protect customer information and internal business data according to the Information Security Policy.\n- Avoid conflicts of interest and disclose any outside activity that may affect judgement or availability.\n- Raise concerns early with a line manager, HR or the relevant management representative.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1\nNorthstar Industries Ltd\nCompany Handbook 2026",
+        "File: Company_Handbook_2026.pdf\nEmployee policy handbook - internal distribution",
+        "File: Company_Handbook_2026.pdf\n- Salaries are reviewed annually by Finance and HR as part of the Q4 planning cycle.\n- Full-time employees receive 25 days of annual leave, excluding public holidays applicable to their work location.\n- Employees receive company equipment required for their role, normally including laptop, headset and standard security configuration.\n- Expense claims must follow the Travel and Expense Policy and be submitted with receipts.",
+        "File: Company_Handbook_2026.pdf\nSales, Headcount = 90. Sales, Primary responsibilities = Account management, new business, renewals and partner coordination across UK, Ireland and Poland.. IT, Headcount = 60. IT, Primary responsibilities = Product engineering, platform operations, security, implementation and technical support.. Finance, Headcount = 35. Finance, Primary responsibilities = Billing, payroll, management reporting, procurement and financial controls.. HR, Headcount = 20. HR, Primary responsibilities = Recruitment, onboarding, employee relations, learning and performance processes.. Management, Headcount = 35. Management, Primary responsibilities = Department leadership, product strategy, regional management and corporate governance.",
+        "File: Company_Handbook_2026.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Company_Handbook_2026.pdf\nPage: 1\n\nNorthstar Industries Ltd is a Manchester-headquartered B2B SaaS company serving mid-size logistics and retail clients across the United Kingdom, Ireland and Poland. Our two products are Atlas, the core inventory and logistics platform, and Nova, the mobile companion app for Atlas customers.\n240\nEmployees\n90 Sales • 60 IT • 35 Finance\n240\nEmployees\n90 Sales • 60 IT • 35 Finance\n<!-- image -->\n\nVisual description: This image displays a rectangular card with rounded corners, presenting information about employees.\n\nThe card has a light gray background and contains three lines of text.\n\nThe first line, prominently displayed in a larger, bold, dark blue font, shows the number \"240\".\n\nThe second line, in a smaller, regular dark gray font, reads \"Employees\".\n\nThe third line, in an even smaller, regular dark gray font, provides a breakdown of employees by department: \"90 Sales • 60 IT • 35 Finance\". The departments are separated by a small, dark gray circular bullet point.\n\nThe overall layout is hierarchical, with the total number of employees at the top, followed by the general category, and then a detailed breakdown.",
+        "File: Remote_Work_Policy_2026.pdf\n- Employees become eligible after probation, normally after three months of tenure.\n- The normal allowance is up to three remote-working days per week.\n- The standing pattern must be agreed once with the manager and recorded in the team calendar or HR tracker.\n- Managers may require office attendance for customer workshops, quarterly planning, training, audits or team events.",
+        "File: Remote_Work_Policy_2026.pdf\nEffective 1 January 2026, Northstar employees may agree a standing remote-work pattern with their manager instead of requesting approval for each individual remote day.",
+        "File: Remote_Work_Policy_2026.pdf\nLaptop, Company position = Provided by Northstar and managed by IT.. Headset, Company position = Provided for employees who attend regular calls or support sessions.. Home-office setup allowance, Company position = One-off allowance of approximately £150 for eligible employees after manager approval.",
+        "File: Company_Handbook_2026.pdf\nThe standard working week is 37.5 hours. Core collaboration hours are 10:00 to 16:00 local office time, Monday to Friday, unless a customer-support rota or manager-approved schedule states otherwise.\nThe first three months of employment are a probation period. Eligibility for remote-work patterns and some role-specific benefits begins after probation unless otherwise stated in the employment contract.",
+        "File: Remote_Work_Policy_2026.pdf\nCurrent remote-work policy effective 1 January 2026",
+        "File: Remote_Work_Policy_2026.pdf\nRemote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00-16:00.\nNS-HR-2026-002 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2025.pdf\n- Eligible employees may work remotely up to two days per week.\n- Manager approval is required for each remote-working instance.\n- Remote working is available only after successful completion of the three-month probation period.\n- Remote days must not interfere with customer meetings, support rota coverage, team planning sessions or required office attendance.",
+        "File: Company_Handbook_2026.pdf\nItem, 1 = Details. Owner, 1 = HR Manager, Northstar Industries Ltd. Review cycle, 1 = Annual review each December, or earlier if employment law or operating policy changes.. Applies to, 1 = All employees and permanent contractors working for the Manchester, Dublin and Warsaw offices.. Related documents, 1 = Remote Work Policy 2026, Information Security Policy, Travel and Expense Policy.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 2",
+        "File: Remote_Work_Policy_2026.pdf\nNorthstar Industries Ltd\nRemote Work Policy 2026",
+        "File: Remote_Work_Policy_2025.pdf\nEmployees must request remote-working approval from their line manager before the remote day is taken. Approval can be given by email, calendar comment or the HR-approved team tracker."
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_tokens": 227,
+          "total_tokens": 6030,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 5803,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        }
+      },
+      "latency_s": 4.7,
+      "failure": null
+    }
+  ]
+}
