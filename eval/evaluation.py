@@ -13,6 +13,7 @@ from pathlib import Path
 from statistics import mean
 
 import dotenv
+from langchain_core.callbacks import get_usage_metadata_callback
 from pydantic import BaseModel
 
 from ai_learning_project.citations import finalize_answer
@@ -628,10 +629,13 @@ def evaluate_e2e(questions: list[dict], notes: str) -> dict:
         }
         try:
             start = time.perf_counter()
-            result = agent.invoke(
-                {"messages": [{"role": "user", "content": q["question"]}]},
-                config={"configurable": {"thread_id": str(uuid.uuid4())}},
-            )
+            # Counts every model call of the turn, including discarded retries and
+            # the spreadsheet tool's own agent, which are not in result["messages"].
+            with get_usage_metadata_callback() as usage:
+                result = agent.invoke(
+                    {"messages": [{"role": "user", "content": q["question"]}]},
+                    config={"configurable": {"thread_id": str(uuid.uuid4())}},
+                )
             latency = time.perf_counter() - start
             messages = result["messages"]
             text = _answer_text(result)
@@ -661,6 +665,7 @@ def evaluate_e2e(questions: list[dict], notes: str) -> dict:
                 "judge_reasoning": verdict.reasoning if verdict else None,
                 "contexts": _contexts(artifacts),
                 "sufficiency": _last_sufficiency(messages),
+                "tokens": usage.usage_metadata,
                 "latency_s": round(latency, 1),
             }
             if FAITHFULNESS_ENABLED and expected_tools and status == "answered" and row["contexts"]:
