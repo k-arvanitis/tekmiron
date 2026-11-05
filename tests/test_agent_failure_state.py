@@ -97,3 +97,24 @@ def test_failed_turn_leaves_no_dangling_tool_calls_and_next_turn_works():
 
     assert second["structured_response"].status == "abstained"
     assert _dangling_tool_call_ids(second["messages"]) == []
+
+
+def test_turn_that_hits_the_limit_abstains_instead_of_failing():
+    from ai_learning_project.agent import abstain_if_no_answer
+
+    model = ScriptedModel()
+    agent = create_agent(
+        model=model,
+        tools=[dummy_tool],
+        middleware=[
+            abstain_if_no_answer,
+            ModelCallLimitMiddleware(run_limit=3, exit_behavior="end"),
+        ],
+        checkpointer=InMemorySaver(),
+        response_format=ToolStrategy(AgentBlock),
+    )
+
+    result = _turn(agent)
+
+    assert result["structured_response"].status == "abstained"
+    assert model.calls == 3

@@ -7,10 +7,11 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 
 AGENT_MODEL = os.getenv("AGENT_MODEL", "qwen/qwen3.6-flash")
-# None = model default. glm-5.3-flash needs "high": it only accepts max/high/low and
-# defaults to max, where the thinking can use the whole max_tokens budget and return
-# an empty answer. qwen3.6-flash takes no effort levels.
-AGENT_REASONING_EFFORT = os.getenv("AGENT_REASONING_EFFORT") or None
+# Off by default: on 18 thinking-heavy dev questions, "none" got 17/18 (37 s -> 7.5 s
+# average, no token cutoffs) against 18/18 with thinking on. Set it empty for the
+# model default. Other models differ: glm-5.3-flash only accepts max/high/low and
+# needs "high", because its default can use the whole max_tokens budget on thinking.
+AGENT_REASONING_EFFORT = os.getenv("AGENT_REASONING_EFFORT", "none") or None
 EMPTY_REPLY_RETRIES = 2  # extra model calls when a reply has no text and no tool call
 JUDGE_MODEL = "qwen/qwen3-235b-a22b-2507"
 DOCUMENT_SUMMARY_MODEL = "~z-ai/glm-flash-latest"

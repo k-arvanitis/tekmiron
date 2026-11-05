@@ -8,6 +8,7 @@ from langchain.agents import AgentState, create_agent
 from langchain.agents.middleware import (
     ModelCallLimitMiddleware,
     ToolCallLimitMiddleware,
+    after_agent,
     before_agent,
     before_model,
     wrap_model_call,
@@ -165,6 +166,19 @@ def retry_empty_reply(request, handler):
     )
 
 
+@after_agent
+def abstain_if_no_answer(state, runtime):
+    """Say "not found" instead of failing when a turn ends without an answer.
+
+    The model call limit is what ends a turn this way: the model keeps searching
+    for something that is not in the documents and never submits AgentBlock.
+    """
+    if state.get("structured_response") is None:
+        logger.warning("Turn ended without an answer, abstaining")
+        return {"structured_response": AgentBlock(status="abstained", blocks=[])}
+    return None
+
+
 HINT_PREFIX = "Possibly relevant sources"
 
 
@@ -301,6 +315,7 @@ try:
         system_prompt=AGENT_SYSTEM_PROMPT,
         middleware=[
             add_source_hints,
+            abstain_if_no_answer,
             retry_empty_reply,
             update_citation_sources,
             *([check_sufficiency] if SUFFICIENCY_ENABLED else []),
