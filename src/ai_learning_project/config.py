@@ -63,3 +63,9 @@ VERIFIER_TIMEOUT_MS = 30000  # not a hard limit on the whole call: a call took 1
 REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6386/0")
 INGEST_QUEUE = "ingest:queue"
 INGEST_PROCESSING = "ingest:processing"
+
+# API_KEYS="alice:key1,bob:key2" -> {"key1": "alice", "key2": "bob"}; no keys = every request is refused
+API_KEYS = dict(
+    pair.split(":", 1)[::-1] for pair in os.getenv("API_KEYS", "").split(",") if ":" in pair
+)
+RATE_LIMIT_PER_MINUTE = int(os.getenv("RATE_LIMIT_PER_MINUTE", "30"))

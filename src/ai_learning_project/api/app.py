@@ -2,13 +2,14 @@ import logging
 from contextlib import asynccontextmanager
 
 import psycopg
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from langgraph.checkpoint.postgres import PostgresSaver
 from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 
 from ai_learning_project.agent import agent
+from ai_learning_project.api.auth import require_api_key
 from ai_learning_project.api.routes.chat import router as chat_router
 from ai_learning_project.api.routes.conversations import router as conversations_router
 from ai_learning_project.api.routes.documents import router as documents_router
@@ -54,10 +55,10 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-app.include_router(chat_router)
+app.include_router(chat_router, dependencies=[Depends(require_api_key)])
 
-app.include_router(ingestion_router)
+app.include_router(ingestion_router, dependencies=[Depends(require_api_key)])
 
-app.include_router(documents_router)
+app.include_router(documents_router, dependencies=[Depends(require_api_key)])
 
-app.include_router(conversations_router)
+app.include_router(conversations_router, dependencies=[Depends(require_api_key)])
