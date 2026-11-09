@@ -6,14 +6,14 @@ from uuid import uuid4
 import psycopg
 from fastapi import APIRouter, HTTPException, UploadFile
 
-from ai_learning_project.config import UPLOADS_DIR
+from ai_learning_project.config import PROCESSED_DIR, UPLOADS_DIR
 from ai_learning_project.db import documents
 from ai_learning_project.ingestion.pipeline import (
     SPREADSHEET_EXTENSIONS,
     SUPPORTED_EXTENSIONS,
 )
 from ai_learning_project.services.documents import delete_document
-from ai_learning_project.services.ingestion import ingest_document
+from ai_learning_project.services.ingestion import enqueue
 
 logger = logging.getLogger(__name__)
 
@@ -22,7 +22,7 @@ router = APIRouter(prefix="/v1", tags=["ingestion"])
 DUPLICATE = "Document already exists."
 
 
-@router.post("/documents", status_code=201)
+@router.post("/documents", status_code=202)
 def upload_document(file: UploadFile) -> dict[str, str]:
     try:
         file_name = Path(file.filename or "").name
@@ -37,6 +37,10 @@ def upload_document(file: UploadFile) -> dict[str, str]:
         name = Path(file_name).stem
         existing = documents.get_by_name(name)
         if existing and existing["status"] != "failed":
+            raise HTTPException(status_code=409, detail=DUPLICATE)
+        # The worker overwrites processed files so a crashed job can be re-run,
+        # so a name that is already processed must be refused here.
+        if (PROCESSED_DIR / name).exists():
             raise HTTPException(status_code=409, detail=DUPLICATE)
         if existing:
             # A failed upload may have left Qdrant points behind: clear them and its row.
@@ -65,21 +69,14 @@ def upload_document(file: UploadFile) -> dict[str, str]:
             shutil.rmtree(upload_dir)
             raise HTTPException(status_code=409, detail=DUPLICATE) from error
 
-        documents.set_status(doc_id, "processing")
+        documents.set_status(doc_id, "queued")  # before the push: the worker sets "processing"
         try:
-            ingest_document(path)
-        except FileExistsError as error:
-            documents.set_status(doc_id, "failed", str(error))
-            raise HTTPException(status_code=409, detail=DUPLICATE) from error
+            enqueue(doc_id)
         except Exception as error:
-            logger.exception("Document ingestion failed")
+            logger.exception("Could not queue the document")
             documents.set_status(doc_id, "failed", str(error))
-            raise HTTPException(
-                status_code=500,
-                detail="Document ingestion failed.",
-            ) from error
+            raise HTTPException(status_code=503, detail="Queue unavailable.") from error
 
-        documents.set_status(doc_id, "done")
-        return {"document_id": doc_id, "status": "done"}
+        return {"document_id": doc_id, "status": "queued"}
     finally:
         file.file.close()

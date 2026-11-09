@@ -17,7 +17,7 @@ from ai_learning_project.db import documents
 @pytest.fixture
 def upload(monkeypatch, tmp_path):
     service = ModuleType("ai_learning_project.services.ingestion")
-    service.ingest_document = Mock()
+    service.enqueue = Mock()
     monkeypatch.setitem(sys.modules, service.__name__, service)
 
     # Load only this router: importing the application also initializes the agent.
@@ -28,7 +28,9 @@ def upload(monkeypatch, tmp_path):
     spec = importlib.util.spec_from_file_location("ingestion_router_under_test", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    monkeypatch.setattr(module, "UPLOADS_DIR", tmp_path)
+    monkeypatch.setattr(module, "UPLOADS_DIR", tmp_path / "uploads")
+    monkeypatch.setattr(module, "PROCESSED_DIR", tmp_path / "processed")
+    (tmp_path / "uploads").mkdir()
     monkeypatch.setattr(module, "delete_document", Mock())
     for function in ("insert", "set_status"):
         monkeypatch.setattr(documents, function, Mock())
@@ -39,9 +41,10 @@ def upload(monkeypatch, tmp_path):
     with TestClient(app, raise_server_exceptions=False) as client:
         yield SimpleNamespace(
             client=client,
-            ingest=service.ingest_document,
+            enqueue=service.enqueue,
             delete=module.delete_document,
-            uploads=tmp_path,
+            uploads=tmp_path / "uploads",
+            processed=tmp_path / "processed",
         )
 
 
@@ -52,24 +55,25 @@ def post(upload, name="report.pdf", content=b"%PDF-1.4"):
 def test_upload_keeps_file_name_without_directories(upload):
     response = post(upload, "../../evil.pdf")
 
-    assert response.status_code == 201
+    assert response.status_code == 202
     body = response.json()
-    assert body["status"] == "done"
-    saved_path = upload.ingest.call_args.args[0]
-    assert saved_path.name == "evil.pdf"
-    assert saved_path.parent == upload.uploads / body["document_id"]
+    assert body["status"] == "queued"
+    upload.enqueue.assert_called_once_with(body["document_id"])
+    saved_path = upload.uploads / body["document_id"] / "evil.pdf"
     documents.insert.assert_called_once_with(
         body["document_id"], "evil", "evil.pdf", "document", str(saved_path)
     )
 
 
-def test_upload_walks_the_status_to_done(upload):
-    response = post(upload)
+def test_upload_marks_the_row_queued_before_it_is_pushed(upload):
+    order = []
+    documents.set_status.side_effect = lambda *a: order.append("status")
+    upload.enqueue.side_effect = lambda *a: order.append("push")
 
-    doc_id = response.json()["document_id"]
-    statuses = [call.args[1] for call in documents.set_status.call_args_list]
-    assert statuses == ["processing", "done"]
-    assert {call.args[0] for call in documents.set_status.call_args_list} == {doc_id}
+    doc_id = post(upload).json()["document_id"]
+
+    assert order == ["status", "push"]
+    documents.set_status.assert_called_once_with(doc_id, "queued")
 
 
 def test_spreadsheet_upload_is_typed_spreadsheet(upload):
@@ -100,7 +104,7 @@ def test_upload_of_existing_document_is_a_409(upload):
 
     assert response.status_code == 409
     assert response.json() == {"detail": "Document already exists."}
-    upload.ingest.assert_not_called()
+    upload.enqueue.assert_not_called()
     upload.delete.assert_not_called()
 
 
@@ -109,7 +113,7 @@ def test_reupload_of_a_failed_document_cleans_up_and_retries(upload):
 
     response = post(upload)
 
-    assert response.status_code == 201
+    assert response.status_code == 202
     upload.delete.assert_called_once_with("doc_old")
 
 
@@ -119,24 +123,25 @@ def test_losing_an_upload_race_is_a_409_and_leaves_no_folder(upload):
     response = post(upload)
 
     assert response.status_code == 409
-    upload.ingest.assert_not_called()
+    upload.enqueue.assert_not_called()
     assert list(upload.uploads.iterdir()) == []
 
 
-def test_failed_ingestion_marks_the_row_failed(upload):
-    upload.ingest.side_effect = RuntimeError("model down")
+def test_queue_down_marks_the_row_failed_and_is_a_503(upload):
+    upload.enqueue.side_effect = ConnectionError("redis down")
 
     response = post(upload)
 
-    assert response.status_code == 500
+    assert response.status_code == 503
     doc_id = documents.insert.call_args.args[0]
-    assert documents.set_status.call_args_list[-1].args == (doc_id, "failed", "model down")
+    assert documents.set_status.call_args_list[-1].args == (doc_id, "failed", "redis down")
 
 
-def test_processed_folder_collision_is_a_409_and_marks_the_row_failed(upload):
-    upload.ingest.side_effect = FileExistsError("Document already exists: report")
+def test_already_processed_name_is_a_409_and_stores_nothing(upload):
+    (upload.processed / "report").mkdir(parents=True)
 
     response = post(upload)
 
     assert response.status_code == 409
-    assert documents.set_status.call_args_list[-1].args[1] == "failed"
+    documents.insert.assert_not_called()
+    upload.enqueue.assert_not_called()

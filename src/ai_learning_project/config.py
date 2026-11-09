@@ -62,3 +62,4 @@ VERIFIER_TIMEOUT_MS = 30000  # not a hard limit on the whole call: a call took 1
 
 REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6386/0")
 INGEST_QUEUE = "ingest:queue"
+INGEST_PROCESSING = "ingest:processing"
