@@ -56,3 +56,6 @@ SUFFICIENCY_ENABLED = os.getenv("SUFFICIENCY_ENABLED", "0") == "1"
 FAITHFULNESS_ENABLED = os.getenv("FAITHFULNESS_ENABLED", "1") == "1"
 
 DATABASE_URL = os.environ["DATABASE_URL"]
+
+REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6386/0")
+INGEST_QUEUE = "ingest:queue"

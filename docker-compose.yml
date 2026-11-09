@@ -3,7 +3,7 @@ services:
     image: qdrant/qdrant:latest
     container_name: ai-learning-qdrant
     ports:
-      - "6336:6333"
+      - "127.0.0.1:6336:6333"
     volumes:
       - ai_learning_qdrant_data:/qdrant/storage
   postgres:
@@ -17,6 +17,11 @@ services:
       - "127.0.0.1:5436:5432"
     volumes:
       - ai_learning_postgres_data:/var/lib/postgresql
+  redis:
+    image: redis:7.4-alpine
+    container_name: ai-learning-redis
+    ports:
+      - "127.0.0.1:6386:6379"
 
 volumes:
   ai_learning_qdrant_data:
