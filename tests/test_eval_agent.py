@@ -7,7 +7,7 @@ import pytest
 from langchain.messages import ToolMessage
 
 from ai_learning_project.prompts import REFUSAL_SENTENCE
-from ai_learning_project.schemas import AgentBlock, AnswerBlock, Evidence
+from ai_learning_project.schemas import AgentBlock, Evidence
 
 
 @pytest.fixture
@@ -36,9 +36,12 @@ def fake_judge(ev, monkeypatch):
 
 def _structured(text, quote="q"):
     if text == REFUSAL_SENTENCE:
-        return AgentBlock(status="abstained", blocks=[])
-    block = AnswerBlock(text=text, evidence=[Evidence(source_ref="S1", quote=quote)])
-    return AgentBlock(status="answered", blocks=[block])
+        return AgentBlock(status="abstained", answer="", evidence=[])
+    return AgentBlock(
+        status="answered",
+        answer=f"{text} [[cite:S1]]",
+        evidence=[Evidence(source_ref="S1", quote=quote)],
+    )
 
 
 def _reply(tools, text):

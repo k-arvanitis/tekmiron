@@ -33,24 +33,21 @@ class Evidence(BaseModel):
     quote: str = Field(min_length=1)
 
 
-class AnswerBlock(BaseModel):
-    model_config = ConfigDict(extra="forbid", strict=True)
-
-    text: str = Field(min_length=1)
-    evidence: list[Evidence] = Field(min_length=1)
-
-
 class AgentBlock(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
 
     status: Literal["answered", "abstained"]
-    blocks: list[AnswerBlock]
+    # Flat on purpose: the provider streams a top-level string token by token, but
+    # sends a nested list in one piece (measured on qwen3.6-flash, 2026-11-06).
+    # The answer comes before the evidence so that it streams first.
+    answer: str
+    evidence: list[Evidence]
 
     @model_validator(mode="after")
     def validate_status(self) -> Self:
-        if self.status == "answered" and not self.blocks:
-            raise ValueError("Answered responses require at least one block.")
-        if self.status == "abstained" and self.blocks:
-            raise ValueError("Abstained responses must have no blocks.")
+        if self.status == "answered" and not (self.answer.strip() and self.evidence):
+            raise ValueError("Answered responses require an answer and evidence.")
+        if self.status == "abstained" and (self.answer or self.evidence):
+            raise ValueError("Abstained responses must have no answer or evidence.")
 
         return self

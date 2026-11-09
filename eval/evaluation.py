@@ -16,7 +16,7 @@ import dotenv
 from langchain_core.callbacks import get_usage_metadata_callback
 from pydantic import BaseModel
 
-from ai_learning_project.citations import finalize_answer
+from ai_learning_project.citations import finalize_answer, remove_markers
 from ai_learning_project.config import (
     AGENT_MODEL,
     EMBEDDING_MODEL_NAME,
@@ -336,7 +336,7 @@ def _answer_status(text: str) -> str:
 def _answer_text(result: dict) -> str:
     """
     The agent's answer as plain text, without citation markers: the refusal sentence
-    if it abstained, the block texts joined otherwise, '' if it returned no structured
+    if it abstained, the answer text otherwise, '' if it returned no structured
     response. Correctness is judged on this text whether or not its quotes are valid.
     """
     response = result.get("structured_response")
@@ -344,7 +344,7 @@ def _answer_text(result: dict) -> str:
         return ""
     if response.status == "abstained":
         return REFUSAL_SENTENCE
-    return "\n\n".join(block.text for block in response.blocks)
+    return remove_markers(response.answer)
 
 
 def _citation_error(result: dict) -> str | None:

@@ -3,6 +3,8 @@
 import logging
 import re
 
+from langchain_core.utils.json import parse_partial_json
+
 from ai_learning_project.errors import AnswerValidationError
 from ai_learning_project.prompts import REFUSAL_SENTENCE
 from ai_learning_project.sources import make_source_id
@@ -46,49 +48,56 @@ def finalize_answer(response, sources, ref_to_id):
         return finalize_citations(REFUSAL_SENTENCE, sources, ref_to_id)
 
     registry = {make_source_id(s["id"]): s for s in sources}
-    paragraphs = []
+    verified = []
+    failed = []
 
-    for block in response.blocks:
-        if not block.text.strip():
-            raise AnswerValidationError("Answer text must not be blank.")
+    for evidence in response.evidence:
+        source = registry.get(ref_to_id.get(evidence.source_ref))
 
-        if "[[cite:" in block.text:
-            raise AnswerValidationError("Answer text must not contain citation markers.")
+        if source is None:
+            raise AnswerValidationError(f"Unknown source: {evidence.source_ref}")
 
-        refs = []
-        failed_refs = []
-
-        for evidence in block.evidence:
-            source = registry.get(ref_to_id.get(evidence.source_ref))
-
-            if source is None:
-                raise AnswerValidationError(f"Unknown source: {evidence.source_ref}")
-
-            if not quote_in_source(evidence.quote, source.get("content") or ""):
-                logger.warning(
-                    "Quote mismatch %s: quote=%r source=%r",
-                    evidence.source_ref, evidence.quote, (source.get("content") or "")[:500],
-                )
-                failed_refs.append(evidence.source_ref)
-                continue
-
-            if evidence.source_ref not in refs:
-                refs.append(evidence.source_ref)
-
-        # A block is kept if at least one of its quotes is real
-        if not refs:
-            raise AnswerValidationError(
-                f"Quote does not match source: {failed_refs[0]}"
+        if not quote_in_source(evidence.quote, source.get("content") or ""):
+            logger.warning(
+                "Quote mismatch %s: quote=%r source=%r",
+                evidence.source_ref, evidence.quote, (source.get("content") or "")[:500],
             )
+            failed.append(evidence.source_ref)
+        elif evidence.source_ref not in verified:
+            verified.append(evidence.source_ref)
 
-        markers = " ".join(f"[[cite:{ref}]]" for ref in refs)
-        paragraphs.append(f"{block.text} {markers}")
+    # The answer is kept if at least one of its quotes is real
+    if not verified:
+        raise AnswerValidationError(f"Quote does not match source: {failed[0]}")
 
-    return finalize_citations(
-        "\n\n".join(paragraphs),
-        sources,
-        ref_to_id,
+    # A marker without a real quote is removed, with the space before it.
+    answer = re.sub(
+        rf"\s*{CITATION_PATTERN.pattern}",
+        lambda match: match.group(0) if match.group(1) in verified else "",
+        response.answer,
     )
+
+    # The model gave real quotes but no usable marker: cite them at the end.
+    if not CITATION_PATTERN.search(answer):
+        answer += " " + " ".join(f"[[cite:{ref}]]" for ref in verified)
+
+    return {**finalize_citations(answer, sources, ref_to_id), "failed_quotes": failed}
+
+
+def remove_markers(text: str) -> str:
+    """The answer text without citation markers or the space before them."""
+    return re.sub(rf"\s*{CITATION_PATTERN.pattern}", "", text)
+
+
+def visible_answer(partial_args: str) -> str:
+    """The answer text to show so far, from AgentBlock JSON that is still being generated."""
+    try:
+        answer = parse_partial_json(partial_args).get("answer") or ""
+    except ValueError:
+        return ""
+    # A marker may still be arriving, so hold back a final "[" or an open "[[...",
+    # and the space before it: "hours [[cite:S1]]." must show as "hours.".
+    return re.sub(r"\[(\[[^\]]*\]?)?$", "", remove_markers(answer)).rstrip()
 
 
 def finalize_citations(
@@ -147,7 +156,7 @@ def finalize_citations(
     answer = CITATION_PATTERN.sub(replace_citation, answer)
 
     # Multiple chunks from one document can produce adjacent [1] [1].
-    answer = re.sub(r"(\[\d+\])(?:[ \t]+\1)+", r"\1", answer)
+    answer = re.sub(r"(\[\d+\])(?:[ \t]*\1)+", r"\1", answer)
 
     return {
         "answer": answer,

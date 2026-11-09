@@ -45,7 +45,7 @@ def _tool_call(name, args):
 
 
 def _abstain():
-    return _tool_call("AgentBlock", {"status": "abstained", "blocks": []})
+    return _tool_call("AgentBlock", {"status": "abstained", "answer": "", "evidence": []})
 
 
 def _agent(model, checkpointer=None):

@@ -1,7 +1,9 @@
 import logging
+from collections.abc import Iterator
 from typing import Any
 
 from ai_learning_project.agent import agent
+from ai_learning_project.answer_stream import answer_events
 from ai_learning_project.citations import finalize_answer
 from ai_learning_project.db import chats
 from ai_learning_project.errors import AnswerGenerationError
@@ -10,26 +12,16 @@ from ai_learning_project.sources import collect_sources
 logger = logging.getLogger(__name__)
 
 
-def run_chat(message: str, thread_id: str) -> dict[str, Any]:
-    """Run one chat turn and return its answer and source information."""
-    config = {
-        "configurable": {
-            "thread_id": thread_id,
-        }
-    }
+def _config(thread_id: str) -> dict:
+    return {"configurable": {"thread_id": thread_id}}
 
-    result = agent.invoke(
-        {
-            "messages": [
-                {
-                    "role": "user",
-                    "content": message,
-                }
-            ]
-        },
-        config=config,
-    )
 
+def _user_input(message: str) -> dict:
+    return {"messages": [{"role": "user", "content": message}]}
+
+
+def _finish_turn(result: dict, message: str, thread_id: str) -> dict[str, Any]:
+    """Check the agent's final state, save the turn and return its answer and sources."""
     response = result.get("structured_response")
     if response is None:
         raise AnswerGenerationError("Agent did not return a structured response.")
@@ -45,6 +37,26 @@ def run_chat(message: str, thread_id: str) -> dict[str, Any]:
     chats.add_turn(thread_id, message, final_answer["answer"], final_answer["sources"])
 
     return final_answer
+
+
+def run_chat(message: str, thread_id: str) -> dict[str, Any]:
+    """Run one chat turn and return its answer and source information."""
+    result = agent.invoke(_user_input(message), config=_config(thread_id))
+    return _finish_turn(result, message, thread_id)
+
+
+def stream_chat(message: str, thread_id: str) -> Iterator[dict[str, Any]]:
+    """Run one chat turn, yielding status lines, answer tokens and the checked answer.
+
+    Quotes are checked only after generation: tokens are a draft until the "final"
+    event replaces them.
+    """
+    config = _config(thread_id)
+    yield from answer_events(
+        agent.stream(_user_input(message), config, stream_mode="messages")
+    )
+    state = agent.get_state(config).values
+    yield {"type": "final", **_finish_turn(state, message, thread_id)}
 
 
 def delete_conversation(thread_id: str) -> bool:

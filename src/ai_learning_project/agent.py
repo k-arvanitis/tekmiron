@@ -175,7 +175,7 @@ def abstain_if_no_answer(state, runtime):
     """
     if state.get("structured_response") is None:
         logger.warning("Turn ended without an answer, abstaining")
-        return {"structured_response": AgentBlock(status="abstained", blocks=[])}
+        return {"structured_response": AgentBlock(status="abstained", answer="", evidence=[])}
     return None
 
 

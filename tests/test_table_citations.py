@@ -8,7 +8,7 @@ from langchain.messages import AIMessage, ToolMessage
 from ai_learning_project.agent import update_citation_sources
 from ai_learning_project.citations import finalize_answer
 from ai_learning_project.errors import AnswerValidationError
-from ai_learning_project.schemas import AgentBlock, AnswerBlock, Evidence
+from ai_learning_project.schemas import AgentBlock, Evidence
 from ai_learning_project.sources import build_table_sources, collect_sources
 from ai_learning_project.tools import excel
 
@@ -30,11 +30,11 @@ def _table_message(answer="£49600-£62000"):
 
 
 def _answer(quote):
-    block = AnswerBlock(
-        text="The range is £49,600 to £62,000.",
+    return AgentBlock(
+        status="answered",
+        answer="The range is £49,600 to £62,000. [[cite:S1]]",
         evidence=[Evidence(source_ref="S1", quote=quote)],
     )
-    return AgentBlock(status="answered", blocks=[block])
 
 
 def test_table_result_gets_a_source_number_and_keeps_the_answer_line():

@@ -15,7 +15,7 @@ from ai_learning_project.api.routes.documents import router as documents_router
 from ai_learning_project.api.routes.ingestion import router as ingestion_router
 from ai_learning_project.config import DATABASE_URL, SCHEMA_PATH
 from ai_learning_project.retrieval.retriever import warm_up
-from ai_learning_project.schemas import AgentBlock, AnswerBlock, Evidence
+from ai_learning_project.schemas import AgentBlock, Evidence
 
 logging.basicConfig(level=logging.INFO,
                     format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -35,7 +35,7 @@ async def lifespan(app: FastAPI):
             pool,
             # The app's own types stored in agent state; others do not load back.
             serde=JsonPlusSerializer(
-                allowed_msgpack_modules=[AgentBlock, AnswerBlock, Evidence]
+                allowed_msgpack_modules=[AgentBlock, Evidence]
             ),
         )
         checkpointer.setup()
