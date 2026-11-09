@@ -11,7 +11,7 @@ from ai_learning_project.schemas import AgentBlock, Evidence
 
 
 @pytest.fixture
-def ev(monkeypatch):
+def ev(monkeypatch, tmp_path):
     """eval/evaluation.py with the retriever stubbed (it loads models on import)."""
     monkeypatch.setitem(
         sys.modules,
@@ -22,6 +22,7 @@ def ev(monkeypatch):
     spec = importlib.util.spec_from_file_location("eval_evaluation", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
+    monkeypatch.setattr(mod, "RUNS_DIR", tmp_path)
     return mod
 
 
@@ -63,11 +64,21 @@ def fake_agent(monkeypatch):
             raise reply
         return reply
 
+    states = {}
+
+    def stream(payload, config, stream_mode):
+        states[config["configurable"]["thread_id"]] = invoke(payload, config)
+        return fake_agent.chunks
+
+    def get_state(config):
+        return SimpleNamespace(values=states[config["configurable"]["thread_id"]])
+
     monkeypatch.setitem(
         sys.modules,
         "ai_learning_project.agent",
-        SimpleNamespace(agent=SimpleNamespace(invoke=invoke)),
+        SimpleNamespace(agent=SimpleNamespace(invoke=invoke, stream=stream, get_state=get_state)),
     )
+    fake_agent.chunks = []
     fake_agent.replies = replies
     fake_agent.calls = calls
     return fake_agent
@@ -393,3 +404,88 @@ def test_last_sufficiency(ev):
     assert ev._last_sufficiency([tool()]) is None
     assert ev._last_sufficiency([tool(name="answer_from_tables", tag=last)]) is None
     assert ev._last_sufficiency([tool(tag=first), tool(tag=last, status="error")]) == first
+
+
+def test_e2e_records_first_status_and_first_token(ev, fake_agent):
+    fake_agent.replies["d1"] = _reply(["search_knowledge_base"], "Warsaw")
+    model = {"langgraph_node": "model"}
+    fake_agent.chunks = [
+        (SimpleNamespace(tool_call_chunks=[{"name": "search_knowledge_base", "args": ""}]), model),
+        (SimpleNamespace(tool_call_chunks=[{"name": "AgentBlock", "args": '{"answer": "War'}]), model),
+    ]
+
+    row = ev.evaluate_e2e([_doc_q()], "n")["per_question"][0]
+
+    assert row["first_status_s"] is not None
+    assert row["first_token_s"] is not None
+
+
+def test_e2e_records_failed_quotes_and_missing_markers(ev, fake_agent):
+    source = {"id": "c1", "source": "a.pdf", "content": "The Office is in Warsaw"}
+    tool = ToolMessage(
+        content="", tool_call_id="1", name="search_knowledge_base", artifact={"source_type": "documents", "query": "q", "sources": [source]}
+    )
+    ai = SimpleNamespace(type="ai", tool_calls=[{"name": "search_knowledge_base"}], content="")
+    response = AgentBlock(
+        status="answered",
+        answer="Warsaw",
+        evidence=[
+            Evidence(source_ref="S1", quote="Office is in Warsaw"),
+            Evidence(source_ref="S1", quote="Office is in Paris"),
+        ],
+    )
+    fake_agent.replies["d1"] = {
+        "messages": [ai, tool],
+        "structured_response": response,
+        "ref_to_id": {"S1": "kb:c1"},
+    }
+
+    out = ev.evaluate_e2e([_doc_q()], "n")
+
+    row = out["per_question"][0]
+    assert row["failed_quotes"] == ["S1"]
+    assert row["cited_answer"] == "Warsaw [1]"
+    assert out["metrics"]["answers_with_failed_quotes"] == 1
+    assert out["metrics"]["answers_without_markers"] == 1
+
+
+def test_e2e_saves_each_row_during_the_run(ev, fake_agent, tmp_path):
+    fake_agent.replies["d1"] = _reply(["search_knowledge_base"], "Warsaw")
+
+    ev.evaluate_e2e([_doc_q()], "n")
+
+    [partial] = tmp_path.glob("partial_*.jsonl")
+    assert '"qa_id": "d1"' in partial.read_text()
+
+
+def test_percentile_skips_rows_without_the_field(ev):
+    rows = [{"t": 1.0}, {"t": None}, {"t": 3.0}, {}]
+    assert ev._percentile(rows, "t", 0.5) == 3.0
+    assert ev._percentile(rows, "t", 0.95) == 3.0
+    assert ev._percentile([], "t", 0.5) is None
+
+
+def test_judge_retry_recovers_from_provider_errors(ev, monkeypatch):
+    monkeypatch.setattr(ev.time, "sleep", lambda seconds: None)
+    outcomes = [RuntimeError("provider down"), RuntimeError("provider down"), "verdict"]
+
+    def call():
+        outcome = outcomes.pop(0)
+        if isinstance(outcome, Exception):
+            raise outcome
+        return outcome
+
+    assert ev._with_retries(call) == "verdict"
+
+
+def test_judge_retry_gives_up_after_the_last_attempt(ev, monkeypatch):
+    monkeypatch.setattr(ev.time, "sleep", lambda seconds: None)
+    calls = []
+
+    def call():
+        calls.append(1)
+        raise RuntimeError("provider down")
+
+    with pytest.raises(RuntimeError):
+        ev._with_retries(call)
+    assert len(calls) == ev.JUDGE_ATTEMPTS

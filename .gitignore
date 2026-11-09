@@ -18,5 +18,8 @@ wheels/
 data/processed_backup_pre_header/
 data/uploads/
 
+# Eval rows saved during a run; the finished run is the .json file
+eval/runs/partial_*.jsonl
+
 # Personal task list
 todo.md

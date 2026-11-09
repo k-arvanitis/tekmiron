@@ -16,7 +16,12 @@ import dotenv
 from langchain_core.callbacks import get_usage_metadata_callback
 from pydantic import BaseModel
 
-from ai_learning_project.citations import finalize_answer, remove_markers
+from ai_learning_project.answer_stream import answer_events
+from ai_learning_project.citations import (
+    CITATION_PATTERN,
+    finalize_answer,
+    remove_markers,
+)
 from ai_learning_project.config import (
     AGENT_MODEL,
     EMBEDDING_MODEL_NAME,
@@ -35,6 +40,9 @@ dotenv.load_dotenv()
 
 
 logger = logging.getLogger(__name__)
+RUNS_DIR = Path(__file__).parent / "runs"
+JUDGE_ATTEMPTS = 3
+JUDGE_RETRY_WAIT_S = 5
 
 
 def _norm(s: str) -> str:
@@ -347,18 +355,54 @@ def _answer_text(result: dict) -> str:
     return remove_markers(response.answer)
 
 
-def _citation_error(result: dict) -> str | None:
-    """Why the answer's evidence is rejected (as the API would reject it), None if accepted."""
+def _citation_check(result: dict) -> dict:
+    """
+    What the API does with the evidence. A failed quote only drops its citation, so
+    the rejected answers in citation_error are not enough to judge citation quality.
+    """
     response = result.get("structured_response")
+    check = {
+        "citation_error": None,
+        "failed_quotes": [],
+        "cited_answer": None,
+        "markers_written": None,
+    }
     if response is None:
-        return None
+        return check
+    check["markers_written"] = bool(CITATION_PATTERN.search(response.answer))
     try:
-        finalize_answer(
+        final = finalize_answer(
             response, collect_sources(result["messages"]), result.get("ref_to_id", {})
         )
     except AnswerValidationError as e:
-        return str(e)
-    return None
+        check["citation_error"] = str(e)
+        return check
+    check["failed_quotes"] = final.get("failed_quotes", [])
+    check["cited_answer"] = final["answer"]
+    return check
+
+
+def _run_streaming(agent, question: str) -> tuple[dict, float | None, float | None]:
+    """One turn through the stream the API uses: final state, seconds to first status and token."""
+    config = {"configurable": {"thread_id": str(uuid.uuid4())}}
+    start = time.perf_counter()
+    first = {}
+    stream = agent.stream(
+        {"messages": [{"role": "user", "content": question}]},
+        config,
+        stream_mode="messages",
+    )
+    for event in answer_events(stream):
+        first.setdefault(event["type"], time.perf_counter() - start)
+    return agent.get_state(config).values, first.get("status"), first.get("token")
+
+
+def _percentile(rows: list[dict], key: str, share: float) -> float | None:
+    """Nearest-rank percentile of a field, skipping rows without it (refusals have no token)."""
+    values = sorted(r[key] for r in rows if r.get(key) is not None)
+    if not values:
+        return None
+    return values[min(int(share * len(values)), len(values) - 1)]
 
 
 def evaluate_agent(questions: list[dict], notes: str) -> dict:
@@ -507,6 +551,10 @@ def _e2e_summary(rows: list[dict]) -> dict:
         "avg_searches": _avg(rows, "search_calls"),
         "faithfulness": _avg(rows, "faithfulness"),
         "avg_latency_s": _avg(rows, "latency_s"),
+        "first_status_p50_s": _percentile(rows, "first_status_s", 0.5),
+        "first_status_p95_s": _percentile(rows, "first_status_s", 0.95),
+        "first_token_p50_s": _percentile(rows, "first_token_s", 0.5),
+        "first_token_p95_s": _percentile(rows, "first_token_s", 0.95),
     }
 
 
@@ -551,12 +599,25 @@ class Verdict(BaseModel):
     correct: bool
 
 
+def _with_retries(call):
+    """A provider error in the judge must not count a good answer as wrong."""
+    for attempt in range(1, JUDGE_ATTEMPTS + 1):
+        try:
+            return call()
+        except Exception:
+            if attempt == JUDGE_ATTEMPTS:
+                raise
+            logger.warning("Judge failed, retrying (attempt %d)", attempt, exc_info=True)
+            time.sleep(JUDGE_RETRY_WAIT_S * attempt)
+
+
 def _judge(question: str, gold: str, answer: str) -> Verdict:
     from langchain_openrouter import ChatOpenRouter
 
     llm = ChatOpenRouter(
         model=JUDGE_MODEL, temperature=0).with_structured_output(Verdict)
-    return llm.invoke(JUDGE_PROMPT.format(question=question, gold=gold, answer=answer))
+    prompt = JUDGE_PROMPT.format(question=question, gold=gold, answer=answer)
+    return _with_retries(lambda: llm.invoke(prompt))
 
 
 def _contexts(artifacts: list[dict]) -> list[str]:
@@ -623,6 +684,8 @@ def evaluate_e2e(questions: list[dict], notes: str) -> dict:
 
     from ai_learning_project.agent import agent
 
+    # Written row by row, so a crash or a dropped SSH session loses one question at most.
+    partial_path = RUNS_DIR / f"partial_{time.strftime('%Y-%m-%d_%H-%M-%S')}.jsonl"
     per_question = []
     for q in questions:
         expected_tools = set(q["expected_tools"])
@@ -637,10 +700,7 @@ def evaluate_e2e(questions: list[dict], notes: str) -> dict:
             # Counts every model call of the turn, including discarded retries and
             # the spreadsheet tool's own agent, which are not in result["messages"].
             with get_usage_metadata_callback() as usage:
-                result = agent.invoke(
-                    {"messages": [{"role": "user", "content": q["question"]}]},
-                    config={"configurable": {"thread_id": str(uuid.uuid4())}},
-                )
+                result, first_status, first_token = _run_streaming(agent, q["question"])
             latency = time.perf_counter() - start
             messages = result["messages"]
             text = _answer_text(result)
@@ -664,7 +724,7 @@ def evaluate_e2e(questions: list[dict], notes: str) -> dict:
                 "all_expected_called": expected_tools <= set(tools_called),
                 **_evidence(q, artifacts),
                 "final_answer": text,
-                "citation_error": _citation_error(result),
+                **_citation_check(result),
                 "status": status,
                 "correct": verdict.correct if verdict else status == "abstained",
                 "judge_reasoning": verdict.reasoning if verdict else None,
@@ -672,6 +732,8 @@ def evaluate_e2e(questions: list[dict], notes: str) -> dict:
                 "sufficiency": _last_sufficiency(messages),
                 "tokens": usage.usage_metadata,
                 "latency_s": round(latency, 1),
+                "first_status_s": round(first_status, 2) if first_status else None,
+                "first_token_s": round(first_token, 2) if first_token else None,
             }
             if FAITHFULNESS_ENABLED and expected_tools and status == "answered" and row["contexts"]:
                 try:
@@ -692,6 +754,8 @@ def evaluate_e2e(questions: list[dict], notes: str) -> dict:
             }
         row["failure"] = _failure(row)
         per_question.append(row)
+        with partial_path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
 
     def summary_by(key):
         groups = {}
@@ -715,6 +779,8 @@ def evaluate_e2e(questions: list[dict], notes: str) -> dict:
             "by_source_type": by_source_type,
             "failures": dict(Counter(r["failure"] for r in per_question if r["failure"])),
             "citation_errors": sum(bool(r.get("citation_error")) for r in per_question),
+            "answers_with_failed_quotes": sum(bool(r.get("failed_quotes")) for r in per_question),
+            "answers_without_markers": sum(r.get("markers_written") is False and r["status"] == "answered" for r in per_question),
             "sufficiency_vs_correct": dict(Counter(
                 f"{'no_check' if not r.get('sufficiency') else 'sufficient=' + str(r['sufficiency']['sufficient'])} "
                 f"correct={r['correct']}"
@@ -887,10 +953,9 @@ def main():
             multi_doc_questions, args.notes, label="kb_multi_doc"
         )
 
-    runs_dir = Path(__file__).parent / "runs"
-    runs_dir.mkdir(parents=True, exist_ok=True)
+    RUNS_DIR.mkdir(parents=True, exist_ok=True)
     timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-    save_path = runs_dir / f"{timestamp}_{args.eval}.json"
+    save_path = RUNS_DIR / f"{timestamp}_{args.eval}.json"
 
     with save_path.open("w", encoding="utf-8") as f:
         json.dump(eval_results, f, indent=2, ensure_ascii=False)
