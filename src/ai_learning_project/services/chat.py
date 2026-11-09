@@ -1,5 +1,6 @@
 import logging
 from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 from ai_learning_project.agent import agent
@@ -8,8 +9,12 @@ from ai_learning_project.citations import finalize_answer
 from ai_learning_project.db import chats
 from ai_learning_project.errors import AnswerGenerationError
 from ai_learning_project.sources import collect_sources
+from ai_learning_project.verification import find_unsupported
 
 logger = logging.getLogger(__name__)
+
+# In the background: the check can take many seconds and the user must not wait for it.
+answer_checks = ThreadPoolExecutor(max_workers=2)
 
 
 def _config(thread_id: str) -> dict:
@@ -18,6 +23,19 @@ def _config(thread_id: str) -> dict:
 
 def _user_input(message: str) -> dict:
     return {"messages": [{"role": "user", "content": message}]}
+
+
+def _log_answer_check(final_answer: dict, thread_id: str) -> None:
+    """Log only for now: measure the check on real answers before it changes any."""
+    try:
+        unsupported = find_unsupported(final_answer)
+    except Exception:
+        logger.exception("Answer check failed for %s", thread_id)
+        return
+    if unsupported:
+        logger.warning("Unsupported sentences in %s: %s", thread_id, unsupported)
+    else:
+        logger.info("All sentences supported in %s", thread_id)
 
 
 def _finish_turn(result: dict, message: str, thread_id: str) -> dict[str, Any]:
@@ -33,6 +51,8 @@ def _finish_turn(result: dict, message: str, thread_id: str) -> dict[str, Any]:
         sources=retrieved_sources,
         ref_to_id=result.get("ref_to_id", {}),
     )
+
+    answer_checks.submit(_log_answer_check, final_answer, thread_id)
 
     chats.add_turn(thread_id, message, final_answer["answer"], final_answer["sources"])
 

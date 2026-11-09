@@ -57,5 +57,8 @@ FAITHFULNESS_ENABLED = os.getenv("FAITHFULNESS_ENABLED", "1") == "1"
 
 DATABASE_URL = os.environ["DATABASE_URL"]
 
+VERIFIER_MODEL = "~z-ai/glm-flash-latest"
+VERIFIER_TIMEOUT_MS = 30000  # not a hard limit on the whole call: a call took 14 s at 5000
+
 REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6386/0")
 INGEST_QUEUE = "ingest:queue"

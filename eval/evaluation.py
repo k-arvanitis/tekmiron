@@ -35,6 +35,7 @@ from ai_learning_project.errors import AnswerValidationError
 from ai_learning_project.prompts import JUDGE_PROMPT, REFUSAL_SENTENCE
 from ai_learning_project.retrieval.retriever import retrieve
 from ai_learning_project.sources import collect_sources
+from ai_learning_project.verification import find_unsupported
 
 dotenv.load_dotenv()
 
@@ -366,6 +367,7 @@ def _citation_check(result: dict) -> dict:
         "failed_quotes": [],
         "cited_answer": None,
         "markers_written": None,
+        "unsupported_sentences": None,  # None: the answer check did not run or failed
     }
     if response is None:
         return check
@@ -379,6 +381,10 @@ def _citation_check(result: dict) -> dict:
         return check
     check["failed_quotes"] = final.get("failed_quotes", [])
     check["cited_answer"] = final["answer"]
+    try:
+        check["unsupported_sentences"] = find_unsupported(final)
+    except Exception:
+        logger.exception("Answer check failed")
     return check
 
 
@@ -780,6 +786,8 @@ def evaluate_e2e(questions: list[dict], notes: str) -> dict:
             "failures": dict(Counter(r["failure"] for r in per_question if r["failure"])),
             "citation_errors": sum(bool(r.get("citation_error")) for r in per_question),
             "answers_with_failed_quotes": sum(bool(r.get("failed_quotes")) for r in per_question),
+            "answers_with_unsupported_sentences": sum(bool(r.get("unsupported_sentences")) for r in per_question),
+            "answer_checks_failed": sum(r.get("cited_answer") is not None and r.get("unsupported_sentences") is None for r in per_question),
             "answers_without_markers": sum(r.get("markers_written") is False and r["status"] == "answered" for r in per_question),
             "sufficiency_vs_correct": dict(Counter(
                 f"{'no_check' if not r.get('sufficiency') else 'sufficient=' + str(r['sufficiency']['sufficient'])} "

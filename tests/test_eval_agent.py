@@ -27,6 +27,11 @@ def ev(monkeypatch, tmp_path):
 
 
 @pytest.fixture(autouse=True)
+def fake_answer_check(ev, monkeypatch):
+    monkeypatch.setattr(ev, "find_unsupported", lambda final: [])
+
+
+@pytest.fixture(autouse=True)
 def fake_judge(ev, monkeypatch):
     """Stand-in for the LLM judge: the old code match."""
     monkeypatch.setattr(

@@ -21,7 +21,12 @@ def chat(monkeypatch):
     monkeypatch.delitem(sys.modules, "ai_learning_project.services.chat", raising=False)
     for function in ("add_turn", "get_turns", "delete_turns"):
         monkeypatch.setattr(chats, function, Mock())
-    return importlib.import_module("ai_learning_project.services.chat"), fake.agent
+    service = importlib.import_module("ai_learning_project.services.chat")
+    monkeypatch.setattr(service, "find_unsupported", Mock(return_value=[]))
+    # Run the background check at once, so tests can look at what it did.
+    run_now = Mock(submit=lambda function, *args: function(*args))
+    monkeypatch.setattr(service, "answer_checks", run_now)
+    return service, fake.agent
 
 
 def test_missing_structured_response_raises(chat):
@@ -167,3 +172,41 @@ def test_stream_with_bad_quotes_raises_and_saves_nothing(chat):
         list(service.stream_chat("A question", "thread-1"))
     chats.add_turn.assert_not_called()
 
+
+def _answered_turn(agent):
+    agent.invoke.return_value = _state().values
+
+
+def test_unsupported_sentences_are_logged_and_the_answer_is_unchanged(chat, caplog):
+    service, agent = chat
+    _answered_turn(agent)
+    service.find_unsupported.return_value = ["It is 30 days [1]."]
+
+    result = service.run_chat("A question", "thread-1")
+
+    assert result["answer"] == "It is 30 days [1]."
+    assert "Unsupported sentences in thread-1" in caplog.text
+    chats.add_turn.assert_called_once()
+
+
+def test_failed_answer_check_does_not_break_the_answer(chat):
+    service, agent = chat
+    _answered_turn(agent)
+    service.find_unsupported.side_effect = RuntimeError("provider down")
+
+    result = service.run_chat("A question", "thread-1")
+
+    assert result["answer"] == "It is 30 days [1]."
+    chats.add_turn.assert_called_once()
+
+
+def test_the_answer_does_not_wait_for_the_check(chat):
+    service, agent = chat
+    _answered_turn(agent)
+    service.answer_checks = Mock()
+
+    service.run_chat("A question", "thread-1")
+
+    service.answer_checks.submit.assert_called_once()
+    service.find_unsupported.assert_not_called()
+    chats.add_turn.assert_called_once()
