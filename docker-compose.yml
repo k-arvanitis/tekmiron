@@ -1,4 +1,22 @@
 services:
+  # Local development only; production needs PostgreSQL and HTTPS.
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    container_name: ai-learning-keycloak
+    command: ["start-dev"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USERNAME:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?Set KEYCLOAK_ADMIN_PASSWORD in .env}
+      KC_DB: dev-file
+      JAVA_OPTS_KC_HEAP: "-Xms128m -Xmx512m"
+    ports:
+      - "127.0.0.1:8086:8080"
+    volumes:
+      - ai_learning_keycloak_data:/opt/keycloak/data
+    cpus: 1.0
+    mem_limit: 1g
+    memswap_limit: 1g
+    pids_limit: 256
   qdrant:
     image: qdrant/qdrant:latest
     container_name: ai-learning-qdrant
@@ -24,5 +42,6 @@ services:
       - "127.0.0.1:6386:6379"
 
 volumes:
+  ai_learning_keycloak_data:
   ai_learning_qdrant_data:
   ai_learning_postgres_data:

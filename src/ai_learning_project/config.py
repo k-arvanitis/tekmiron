@@ -64,8 +64,9 @@ REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6386/0")
 INGEST_QUEUE = "ingest:queue"
 INGEST_PROCESSING = "ingest:processing"
 
-# API_KEYS="alice:key1,bob:key2" -> {"key1": "alice", "key2": "bob"}; no keys = every request is refused
-API_KEYS = dict(
-    pair.split(":", 1)[::-1] for pair in os.getenv("API_KEYS", "").split(",") if ":" in pair
-)
+KEYCLOAK_ISSUER = os.getenv(
+    "KEYCLOAK_ISSUER", "http://localhost:8086/realms/ai-learning"
+).rstrip("/")
+KEYCLOAK_AUDIENCE = os.getenv("KEYCLOAK_AUDIENCE", "rag-api")
+KEYCLOAK_SWAGGER_CLIENT_ID = os.getenv("KEYCLOAK_SWAGGER_CLIENT_ID", "rag-swagger")
 RATE_LIMIT_PER_MINUTE = int(os.getenv("RATE_LIMIT_PER_MINUTE", "30"))

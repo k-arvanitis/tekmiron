@@ -9,7 +9,8 @@ from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 
 from ai_learning_project.agent import agent
-from ai_learning_project.api.auth import require_api_key
+from ai_learning_project.api.auth import SWAGGER_OAUTH_CONFIG, require_user
+from ai_learning_project.api.routes.authentication import router as authentication_router
 from ai_learning_project.api.routes.chat import router as chat_router
 from ai_learning_project.api.routes.conversations import router as conversations_router
 from ai_learning_project.api.routes.documents import router as documents_router
@@ -46,7 +47,8 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="AI Learning Project API",
     version="1.0.0",
-    lifespan=lifespan
+    lifespan=lifespan,
+    swagger_ui_init_oauth=SWAGGER_OAUTH_CONFIG,
 )
 
 
@@ -55,10 +57,12 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-app.include_router(chat_router, dependencies=[Depends(require_api_key)])
+app.include_router(authentication_router)
 
-app.include_router(ingestion_router, dependencies=[Depends(require_api_key)])
+app.include_router(chat_router, dependencies=[Depends(require_user)])
 
-app.include_router(documents_router, dependencies=[Depends(require_api_key)])
+app.include_router(ingestion_router, dependencies=[Depends(require_user)])
 
-app.include_router(conversations_router, dependencies=[Depends(require_api_key)])
+app.include_router(documents_router, dependencies=[Depends(require_user)])
+
+app.include_router(conversations_router, dependencies=[Depends(require_user)])
