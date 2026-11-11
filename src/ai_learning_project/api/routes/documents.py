@@ -4,7 +4,12 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import FileResponse
 
-from ai_learning_project.api.auth import AuthenticatedUser, require_admin, require_user
+from ai_learning_project.api.auth import (
+    ADMIN_ROLE,
+    AuthenticatedUser,
+    require_admin,
+    require_user,
+)
 from ai_learning_project.config import (
     DEFAULT_ACCESS,
     DOCUMENT_ACCESS,
@@ -18,9 +23,10 @@ router = APIRouter(prefix="/v1", tags=["documents"])
 User = Annotated[AuthenticatedUser, Depends(require_user)]
 
 
-def _public(row: dict) -> dict:
-    """Hide the server path; tell the client whether the original is downloadable."""
-    return {k: v for k, v in row.items() if k != "original_path"} | {
+def _public(row: dict, user: AuthenticatedUser) -> dict:
+    """Hide the server path (and the access groups, from non-admins); say if the original is downloadable."""
+    hidden = {"original_path"} | (set() if ADMIN_ROLE in user.roles else {"allowed_groups"})
+    return {k: v for k, v in row.items() if k not in hidden} | {
         "has_file": row["original_path"] is not None
     }
 
@@ -40,12 +46,12 @@ def _get_or_404(document_id: str, user: AuthenticatedUser) -> dict:
 
 @router.get("/documents")
 def list_documents(user: User) -> list[dict]:
-    return [_public(row) for row in documents.list_all() if _can_read(row, user)]
+    return [_public(row, user) for row in documents.list_all() if _can_read(row, user)]
 
 
 @router.get("/documents/{document_id}")
 def get_document(document_id: str, user: User) -> dict:
-    return _public(_get_or_404(document_id, user))
+    return _public(_get_or_404(document_id, user), user)
 
 
 @router.get("/documents/{document_id}/file")

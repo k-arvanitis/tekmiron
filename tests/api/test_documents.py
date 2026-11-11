@@ -56,6 +56,15 @@ def test_list_hides_the_server_path_and_flags_the_file(client):
     assert body[0]["has_file"] is True
 
 
+def test_only_admins_see_the_access_groups(client):
+    documents.list_all.return_value = [row(allowed_groups=["/Employees"])]
+
+    assert "allowed_groups" not in client.get("/v1/documents").json()[0]
+    assert "allowed_groups" not in client.get("/v1/documents/doc_1").json()
+    as_admin(client)
+    assert client.get("/v1/documents").json()[0]["allowed_groups"] == ["/Employees"]
+
+
 def test_get_unknown_document_is_a_404(client):
     documents.get.return_value = None
 
