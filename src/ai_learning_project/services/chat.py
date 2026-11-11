@@ -6,7 +6,7 @@ from typing import Any
 from ai_learning_project.agent import agent
 from ai_learning_project.answer_stream import answer_events
 from ai_learning_project.citations import finalize_answer
-from ai_learning_project.db import chats
+from ai_learning_project.db import chats, documents
 from ai_learning_project.errors import AnswerGenerationError
 from ai_learning_project.sources import collect_sources
 from ai_learning_project.tools.schemas import Access
@@ -53,6 +53,13 @@ def _finish_turn(result: dict, message: str, user_id: str, thread_id: str) -> di
         sources=retrieved_sources,
         ref_to_id=result.get("ref_to_id", {}),
     )
+
+    # Knowledge-base sources carry the file name, table sources the document name.
+    ids = {}
+    for row in documents.list_all():
+        ids[row["file_name"]] = ids[row["name"]] = row["id"]
+    for source in final_answer["sources"]:
+        source["document_id"] = ids.get(source["source"])
 
     answer_checks.submit(_log_answer_check, final_answer, thread_id)
 

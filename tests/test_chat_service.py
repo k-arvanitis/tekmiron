@@ -8,7 +8,7 @@ from unittest.mock import Mock
 import pytest
 from langchain_core.messages import ToolMessage
 
-from ai_learning_project.db import chats
+from ai_learning_project.db import chats, documents
 from ai_learning_project.errors import AnswerGenerationError, AnswerValidationError
 from ai_learning_project.schemas import AgentBlock, Evidence
 
@@ -21,6 +21,7 @@ def chat(monkeypatch):
     monkeypatch.delitem(sys.modules, "ai_learning_project.services.chat", raising=False)
     for function in ("add_turn", "get_turns", "delete_turns"):
         monkeypatch.setattr(chats, function, Mock())
+    monkeypatch.setattr(documents, "list_all", Mock(return_value=[]))
     service = importlib.import_module("ai_learning_project.services.chat")
     monkeypatch.setattr(service, "find_unsupported", Mock(return_value=[]))
     # Run the background check at once, so tests can look at what it did.
@@ -50,6 +51,19 @@ def test_answered_turn_is_saved_as_the_user_saw_it(chat):
     chats.add_turn.assert_called_once_with(
         "alice", "thread-1", "A question", result["answer"], result["sources"]
     )
+
+
+def test_cited_sources_carry_the_document_id(chat):
+    service, agent = chat
+    documents.list_all.return_value = [
+        {"id": "id-pdf", "name": "a", "file_name": "a.pdf"},
+        {"id": "id-xlsx", "name": "sheet", "file_name": "sheet.xlsx"},
+    ]
+    agent.invoke.return_value = _state().values
+
+    result = service.run_chat("A question", "alice", "thread-1", [])
+
+    assert result["sources"][0]["document_id"] == "id-pdf"
 
 
 def test_delete_removes_agent_memory_then_history(chat):

@@ -18,6 +18,7 @@ class CitedPassage(BaseModel):
 
 class CitedSource(BaseModel):
     citation_id: int
+    document_id: str | None = None
     source: str | None = None
     headings: list[str] | None = None
     locations: list[SourceLocation] = Field(default_factory=list)
