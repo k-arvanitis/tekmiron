@@ -48,8 +48,8 @@ def upload_document(
         if existing and existing["status"] != "failed":
             raise HTTPException(status_code=409, detail=DUPLICATE)
         # The worker overwrites processed files so a crashed job can be re-run,
-        # so a name that is already processed must be refused here.
-        if (PROCESSED_DIR / name).exists():
+        # so a name that is already processed must be refused here (a failed one is re-run).
+        if not existing and (PROCESSED_DIR / name).exists():
             raise HTTPException(status_code=409, detail=DUPLICATE)
         if existing:
             # A failed upload may have left Qdrant points behind: clear them and its row.

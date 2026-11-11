@@ -54,6 +54,35 @@ client = OpenAI(
 )
 
 
+def _sheet_metadata(prompt: str, sheet_name: str, file_stem: str) -> ExcelSheetMetadata:
+    # The cleanup model sometimes answers with an empty object: ask once more.
+    for attempt in (1, 2):
+        try:
+            completion = client.chat.completions.create(
+                model=EXCEL_CLEANUP_MODEL,
+                messages=[{"role": "user", "content": prompt}],
+                response_format={"type": "json_object"},
+            )
+        except APIError:
+            logger.exception(
+                "Excel cleanup failed for sheet %s of file %s", sheet_name, file_stem
+            )
+            raise
+        answer = completion.choices[0].message.content
+        try:
+            return ExcelSheetMetadata.model_validate_json(answer)
+        except ValidationError:
+            logger.exception(
+                "Invalid metadata JSON for sheet %s of file %s (attempt %d): %r",
+                sheet_name,
+                file_stem,
+                attempt,
+                answer,
+            )
+            if attempt == 2:
+                raise
+
+
 def ingest_excel(excel_path: str | Path, output_dir: Path = PROCESSED_DIR) -> Path:
     excel_path = Path(excel_path)
 
@@ -79,30 +108,7 @@ def ingest_excel(excel_path: str | Path, output_dir: Path = PROCESSED_DIR) -> Pa
             sheet_name=sheet_name,
             serialized_rows=serialized_rows,
         )
-        try:
-            completion = client.chat.completions.create(
-                model=EXCEL_CLEANUP_MODEL,
-                messages=[{"role": "user", "content": prompt}],
-                response_format={"type": "json_object"},
-            )
-        except APIError:
-            logger.exception(
-                "Excel cleanup failed for sheet %s of file %s",
-                sheet_name,
-                excel_path.stem,
-            )
-            raise
-        answer = completion.choices[0].message.content
-
-        try:
-            metadata = ExcelSheetMetadata.model_validate_json(answer)
-        except ValidationError:
-            logger.exception(
-                "Invalid metadata JSON for sheet %s of file %s",
-                sheet_name,
-                excel_path.stem,
-            )
-            raise
+        metadata = _sheet_metadata(prompt, sheet_name, excel_path.stem)
 
         header_row_indices = sorted(
             metadata.header_rows

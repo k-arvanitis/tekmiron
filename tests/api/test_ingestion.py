@@ -136,6 +136,13 @@ def test_reupload_of_a_failed_document_cleans_up_and_retries(upload):
     upload.delete.assert_called_once_with("doc_old")
 
 
+def test_failed_document_with_a_leftover_folder_can_be_uploaded_again(upload):
+    documents.get_by_name.return_value = {"id": "doc_old", "status": "failed"}
+    (upload.processed / "report").mkdir(parents=True)
+
+    assert post(upload).status_code == 202
+
+
 def test_losing_an_upload_race_is_a_409_and_leaves_no_folder(upload):
     documents.insert.side_effect = psycopg.errors.UniqueViolation()
 
