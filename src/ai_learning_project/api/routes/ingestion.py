@@ -7,9 +7,9 @@ from uuid import uuid4
 import psycopg
 from fastapi import APIRouter, Depends, Form, HTTPException, UploadFile
 
-from ai_learning_project.api.auth import require_admin
+from ai_learning_project.api.auth import AuthenticatedUser, require_admin
 from ai_learning_project.config import ACCESS_GROUPS, PROCESSED_DIR, UPLOADS_DIR
-from ai_learning_project.db import documents
+from ai_learning_project.db import audit, documents
 from ai_learning_project.ingestion.pipeline import (
     SPREADSHEET_EXTENSIONS,
     SUPPORTED_EXTENSIONS,
@@ -26,7 +26,9 @@ DUPLICATE = "Document already exists."
 
 @router.post("/documents", status_code=202, dependencies=[Depends(require_admin)])
 def upload_document(
-    file: UploadFile, groups: Annotated[str, Form()] = ""
+    file: UploadFile,
+    user: Annotated[AuthenticatedUser, Depends(require_admin)],
+    groups: Annotated[str, Form()] = "",
 ) -> dict[str, str]:
     allowed = [g.strip() for g in groups.split(",") if g.strip()]
     if not set(allowed) <= set(ACCESS_GROUPS):
@@ -86,6 +88,7 @@ def upload_document(
             documents.set_status(doc_id, "failed", str(error))
             raise HTTPException(status_code=503, detail="Queue unavailable.") from error
 
+        audit.record(user.user_id, user.username, "upload", doc_id, name, allowed or None)
         return {"document_id": doc_id, "status": "queued"}
     finally:
         file.file.close()

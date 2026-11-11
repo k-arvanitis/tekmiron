@@ -27,6 +27,7 @@ def claims():
         "aud": auth.KEYCLOAK_AUDIENCE, "iat": int(time.time()),
         "exp": int(time.time()) + 300, "typ": "Bearer",
         "groups": ["/Employees"], "realm_access": {"roles": ["employee"]},
+        "preferred_username": "bob",
     }
 
 
@@ -54,7 +55,7 @@ def test_me_returns_verified_identity(client, private_key, claims):
     response = client.get("/me", headers=headers(private_key, claims))
     assert response.status_code == 200
     assert response.json() == {
-        "user_id": "bob-id", "groups": ["/Employees"], "roles": ["employee"]
+        "user_id": "bob-id", "groups": ["/Employees"], "roles": ["employee"], "username": "bob"
     }
     assert auth.redis.pipeline.return_value.incr.call_args.args[0].startswith("rate:bob-id:")
 
@@ -88,9 +89,9 @@ def test_required_claims(client, private_key, claims, field):
 
 def test_missing_memberships_grants_no_groups_or_roles(client, private_key, claims):
     del claims["groups"]
-    del claims["realm_access"]
+    del claims["realm_access"], claims["preferred_username"]
     response = client.get("/me", headers=headers(private_key, claims))
-    assert response.json() == {"user_id": "bob-id", "groups": [], "roles": []}
+    assert response.json() == {"user_id": "bob-id", "groups": [], "roles": [], "username": ""}
 
 
 def test_signature_from_another_key_rejected(client, claims):

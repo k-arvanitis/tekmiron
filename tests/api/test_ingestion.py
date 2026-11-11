@@ -12,7 +12,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from ai_learning_project.api.auth import AuthenticatedUser, require_user
-from ai_learning_project.db import documents
+from ai_learning_project.db import audit, documents
 
 
 @pytest.fixture
@@ -36,11 +36,12 @@ def upload(monkeypatch, tmp_path):
     for function in ("insert", "set_status"):
         monkeypatch.setattr(documents, function, Mock())
     monkeypatch.setattr(documents, "get_by_name", Mock(return_value=None))
+    monkeypatch.setattr(audit, "record", Mock())
 
     app = FastAPI()
     app.include_router(module.router)
     app.dependency_overrides[require_user] = lambda: AuthenticatedUser(
-        user_id="root", groups=[], roles=["rag-admin"]
+        user_id="root", groups=[], roles=["rag-admin"], username="karvanitis"
     )
     with TestClient(app, raise_server_exceptions=False) as client:
         yield SimpleNamespace(
@@ -82,6 +83,20 @@ def test_unknown_group_is_a_422_and_stores_nothing(upload):
 
     assert response.status_code == 422
     documents.insert.assert_not_called()
+
+
+def test_upload_is_recorded_in_the_audit_log(upload):
+    body = post(upload, "a.pdf", data={"groups": "/HR"}).json()
+
+    audit.record.assert_called_once_with(
+        "root", "karvanitis", "upload", body["document_id"], "a", ["/HR"]
+    )
+
+
+def test_a_rejected_upload_is_not_recorded(upload):
+    post(upload, "a.exe")
+
+    audit.record.assert_not_called()
 
 
 def test_upload_marks_the_row_queued_before_it_is_pushed(upload):

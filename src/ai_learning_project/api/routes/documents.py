@@ -10,7 +10,7 @@ from ai_learning_project.config import (
     DOCUMENT_ACCESS,
     UPLOADS_DIR,
 )
-from ai_learning_project.db import documents
+from ai_learning_project.db import audit, documents
 from ai_learning_project.services.documents import delete_document
 
 router = APIRouter(prefix="/v1", tags=["documents"])
@@ -62,6 +62,9 @@ def get_document_file(document_id: str, user: User) -> FileResponse:
 def remove_document(
     document_id: str, user: Annotated[AuthenticatedUser, Depends(require_admin)]
 ) -> None:
-    _get_or_404(document_id, user)
+    row = _get_or_404(document_id, user)
     if not delete_document(document_id):
         raise HTTPException(status_code=404, detail="Document not found.")
+    audit.record(
+        user.user_id, user.username, "delete", document_id, row["name"], row["allowed_groups"]
+    )

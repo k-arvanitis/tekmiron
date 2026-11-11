@@ -27,3 +27,15 @@ CREATE TABLE IF NOT EXISTS chat_turns (
 -- Turns saved before per-user chats have no owner and are no longer listed.
 ALTER TABLE chat_turns ADD COLUMN IF NOT EXISTS user_id text;
 CREATE INDEX IF NOT EXISTS chat_turns_user_thread ON chat_turns (user_id, thread_id, id);
+
+CREATE TABLE IF NOT EXISTS audit_log (
+    id            bigserial PRIMARY KEY,
+    user_id       text NOT NULL,
+    username      text NOT NULL,
+    action        text NOT NULL CHECK (action IN ('upload', 'delete')),
+    document_id   text NOT NULL,
+    document_name text NOT NULL,
+    allowed_groups text[],
+    created_at    timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS audit_log_created_at ON audit_log (created_at);

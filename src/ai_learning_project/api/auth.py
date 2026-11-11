@@ -43,6 +43,7 @@ class AuthenticatedUser(BaseModel):
     user_id: str
     groups: list[str]
     roles: list[str]
+    username: str = ""
 
 
 def require_user(
@@ -79,6 +80,7 @@ def require_user(
             user_id=claims["sub"],
             groups=claims.get("groups", []),
             roles=realm_access.get("roles", []),
+            username=claims.get("preferred_username", ""),
         )
     except PyJWKClientConnectionError as error:
         raise HTTPException(status_code=503, detail="Identity service unavailable.") from error

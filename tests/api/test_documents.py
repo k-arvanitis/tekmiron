@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 
 from ai_learning_project.api.auth import AuthenticatedUser, require_user
 from ai_learning_project.api.routes import documents as routes
-from ai_learning_project.db import documents
+from ai_learning_project.db import audit, documents
 
 
 def row(**overrides):
@@ -31,6 +31,7 @@ def client(monkeypatch, tmp_path):
     monkeypatch.setattr(routes, "UPLOADS_DIR", tmp_path)
     monkeypatch.setattr(routes, "delete_document", Mock(return_value=True))
     monkeypatch.setattr(documents, "get", Mock(return_value=row()))
+    monkeypatch.setattr(audit, "record", Mock())
     monkeypatch.setattr(documents, "list_all", Mock(return_value=[row()]))
     app = FastAPI()
     app.include_router(routes.router)
@@ -90,8 +91,13 @@ def test_delete_returns_204_and_404(client):
     as_admin(client)
     assert client.delete("/v1/documents/doc_1").status_code == 204
 
+    audit.record.assert_called_once()
+    assert audit.record.call_args.args[2:5] == ("delete", "doc_1", "report")
+
+    audit.record.reset_mock()
     routes.delete_document.return_value = False
     assert client.delete("/v1/documents/doc_1").status_code == 404
+    audit.record.assert_not_called()
 
 
 def test_hr_only_document_is_hidden_from_employees(client):
