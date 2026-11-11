@@ -20,6 +20,7 @@ def chat_client(monkeypatch):
     service.run_chat = Mock()
     service.stream_chat = Mock()
     monkeypatch.setitem(sys.modules, service.__name__, service)
+    from ai_learning_project.api.auth import AuthenticatedUser, require_user
 
     # Load only this router: importing the application also initializes ingestion.
     path = (
@@ -31,6 +32,9 @@ def chat_client(monkeypatch):
     spec.loader.exec_module(module)
     app = FastAPI()
     app.include_router(module.router)
+    app.dependency_overrides[require_user] = lambda: AuthenticatedUser(
+        user_id="u1", groups=["/Employees"], roles=[]
+    )
     with TestClient(app, raise_server_exceptions=False) as client:
         yield client, service.run_chat
 
@@ -72,7 +76,12 @@ def test_chat_returns_cited_answer_and_passages(chat_client):
         body["sources"][0]["passages"][0]["content"] == source["passages"][0]["content"]
     )
     assert body["sources"][0]["passages"][0]["locations"][0]["page_no"] == 3
-    run_chat.assert_called_once_with(message="When are claims due?", thread_id="chat-1")
+    run_chat.assert_called_once_with(
+        message="When are claims due?",
+        user_id="u1",
+        thread_id="chat-1",
+        groups=["/Employees"],
+    )
 
 
 def test_chat_returns_abstention_without_sources(chat_client):

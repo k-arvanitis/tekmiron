@@ -16,10 +16,13 @@ CREATE TABLE IF NOT EXISTS documents (
 CREATE TABLE IF NOT EXISTS chat_turns (
     id         bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     thread_id  text NOT NULL,
+    user_id    text,
     question   text NOT NULL,
     answer     text NOT NULL,
     sources    jsonb NOT NULL,
     created_at timestamptz NOT NULL DEFAULT now()
 );
 
-CREATE INDEX IF NOT EXISTS chat_turns_thread_id ON chat_turns (thread_id, id);
+-- Turns saved before per-user chats have no owner and are no longer listed.
+ALTER TABLE chat_turns ADD COLUMN IF NOT EXISTS user_id text;
+CREATE INDEX IF NOT EXISTS chat_turns_user_thread ON chat_turns (user_id, thread_id, id);

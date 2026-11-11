@@ -9,6 +9,7 @@ from ai_learning_project.citations import finalize_answer
 from ai_learning_project.db import chats
 from ai_learning_project.errors import AnswerGenerationError
 from ai_learning_project.sources import collect_sources
+from ai_learning_project.tools.schemas import Access
 from ai_learning_project.verification import find_unsupported
 
 logger = logging.getLogger(__name__)
@@ -17,8 +18,9 @@ logger = logging.getLogger(__name__)
 answer_checks = ThreadPoolExecutor(max_workers=2)
 
 
-def _config(thread_id: str) -> dict:
-    return {"configurable": {"thread_id": thread_id}}
+def _config(user_id: str, thread_id: str) -> dict:
+    # The agent memory is keyed by thread id alone, so scope it by user.
+    return {"configurable": {"thread_id": f"{user_id}:{thread_id}"}}
 
 
 def _user_input(message: str) -> dict:
@@ -38,7 +40,7 @@ def _log_answer_check(final_answer: dict, thread_id: str) -> None:
         logger.info("All sentences supported in %s", thread_id)
 
 
-def _finish_turn(result: dict, message: str, thread_id: str) -> dict[str, Any]:
+def _finish_turn(result: dict, message: str, user_id: str, thread_id: str) -> dict[str, Any]:
     """Check the agent's final state, save the turn and return its answer and sources."""
     response = result.get("structured_response")
     if response is None:
@@ -54,36 +56,44 @@ def _finish_turn(result: dict, message: str, thread_id: str) -> dict[str, Any]:
 
     answer_checks.submit(_log_answer_check, final_answer, thread_id)
 
-    chats.add_turn(thread_id, message, final_answer["answer"], final_answer["sources"])
+    chats.add_turn(user_id, thread_id, message, final_answer["answer"], final_answer["sources"])
 
     return final_answer
 
 
-def run_chat(message: str, thread_id: str) -> dict[str, Any]:
+def run_chat(
+    message: str, user_id: str, thread_id: str, groups: list[str]
+) -> dict[str, Any]:
     """Run one chat turn and return its answer and source information."""
-    result = agent.invoke(_user_input(message), config=_config(thread_id))
-    return _finish_turn(result, message, thread_id)
+    result = agent.invoke(
+        _user_input(message), config=_config(user_id, thread_id), context=Access(groups)
+    )
+    return _finish_turn(result, message, user_id, thread_id)
 
 
-def stream_chat(message: str, thread_id: str) -> Iterator[dict[str, Any]]:
+def stream_chat(
+    message: str, user_id: str, thread_id: str, groups: list[str]
+) -> Iterator[dict[str, Any]]:
     """Run one chat turn, yielding status lines, answer tokens and the checked answer.
 
     Quotes are checked only after generation: tokens are a draft until the "final"
     event replaces them.
     """
-    config = _config(thread_id)
+    config = _config(user_id, thread_id)
     yield from answer_events(
-        agent.stream(_user_input(message), config, stream_mode="messages")
+        agent.stream(
+            _user_input(message), config, context=Access(groups), stream_mode="messages"
+        )
     )
     state = agent.get_state(config).values
-    yield {"type": "final", **_finish_turn(state, message, thread_id)}
+    yield {"type": "final", **_finish_turn(state, message, user_id, thread_id)}
 
 
-def delete_conversation(thread_id: str) -> bool:
+def delete_conversation(user_id: str, thread_id: str) -> bool:
     """Delete a chat's agent memory and history; False if the chat is unknown."""
-    if not chats.get_turns(thread_id):
+    if not chats.get_turns(user_id, thread_id):
         return False
     # History goes last: if this fails, the chat still exists to retry from.
-    agent.checkpointer.delete_thread(thread_id)
-    chats.delete_turns(thread_id)
+    agent.checkpointer.delete_thread(f"{user_id}:{thread_id}")
+    chats.delete_turns(user_id, thread_id)
     return True

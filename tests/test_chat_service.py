@@ -34,7 +34,7 @@ def test_missing_structured_response_raises(chat):
     agent.invoke.return_value = {"messages": []}
 
     with pytest.raises(AnswerGenerationError):
-        service.run_chat("A question", "thread-1")
+        service.run_chat("A question", "alice", "thread-1", [])
     chats.add_turn.assert_not_called()
 
 
@@ -45,10 +45,10 @@ def test_answered_turn_is_saved_as_the_user_saw_it(chat):
         "structured_response": AgentBlock(status="abstained", answer="", evidence=[]),
     }
 
-    result = service.run_chat("A question", "thread-1")
+    result = service.run_chat("A question", "alice", "thread-1", [])
 
     chats.add_turn.assert_called_once_with(
-        "thread-1", "A question", result["answer"], result["sources"]
+        "alice", "thread-1", "A question", result["answer"], result["sources"]
     )
 
 
@@ -56,10 +56,10 @@ def test_delete_removes_agent_memory_then_history(chat):
     service, agent = chat
     chats.get_turns.return_value = [{"question": "A question"}]
 
-    assert service.delete_conversation("thread-1") is True
+    assert service.delete_conversation("alice", "thread-1") is True
 
-    agent.checkpointer.delete_thread.assert_called_once_with("thread-1")
-    chats.delete_turns.assert_called_once_with("thread-1")
+    agent.checkpointer.delete_thread.assert_called_once_with("alice:thread-1")
+    chats.delete_turns.assert_called_once_with("alice", "thread-1")
 
 
 def test_failure_deleting_agent_memory_keeps_the_history(chat):
@@ -68,7 +68,7 @@ def test_failure_deleting_agent_memory_keeps_the_history(chat):
     agent.checkpointer.delete_thread.side_effect = RuntimeError("database down")
 
     with pytest.raises(RuntimeError):
-        service.delete_conversation("thread-1")
+        service.delete_conversation("alice", "thread-1")
 
     chats.delete_turns.assert_not_called()
 
@@ -77,7 +77,7 @@ def test_delete_of_unknown_chat_touches_nothing(chat):
     service, agent = chat
     chats.get_turns.return_value = []
 
-    assert service.delete_conversation("nope") is False
+    assert service.delete_conversation("alice", "nope") is False
     agent.checkpointer.delete_thread.assert_not_called()
 
 
@@ -121,13 +121,13 @@ def test_stream_sends_status_then_tokens_then_checked_answer(chat):
     )
     agent.get_state.return_value = _state()
 
-    events = list(service.stream_chat("A question", "thread-1"))
+    events = list(service.stream_chat("A question", "alice", "thread-1", []))
 
     assert [e["type"] for e in events] == ["status", "token", "token", "token", "final"]
     assert "".join(e["text"] for e in events if e["type"] == "token") == "It is 30 days."
     assert events[-1]["answer"] == "It is 30 days [1]."
     chats.add_turn.assert_called_once_with(
-        "thread-1", "A question", "It is 30 days [1].", events[-1]["sources"]
+        "alice", "thread-1", "A question", "It is 30 days [1].", events[-1]["sources"]
     )
 
 
@@ -139,7 +139,7 @@ def test_stream_tells_the_client_to_drop_its_draft_on_a_retry(chat):
     )
     agent.get_state.return_value = _state()
 
-    events = list(service.stream_chat("A question", "thread-1"))
+    events = list(service.stream_chat("A question", "alice", "thread-1", []))
 
     assert [(e["type"], e.get("text")) for e in events[:3]] == [
         ("token", "First"),
@@ -156,7 +156,7 @@ def test_stream_ignores_the_table_tool_model_and_other_tool_arguments(chat):
     ]
     agent.get_state.return_value = _state()
 
-    events = list(service.stream_chat("A question", "thread-1"))
+    events = list(service.stream_chat("A question", "alice", "thread-1", []))
 
     assert [e["type"] for e in events] == ["status", "final"]
 
@@ -169,7 +169,7 @@ def test_stream_with_bad_quotes_raises_and_saves_nothing(chat):
     agent.get_state.return_value = state
 
     with pytest.raises(AnswerValidationError):
-        list(service.stream_chat("A question", "thread-1"))
+        list(service.stream_chat("A question", "alice", "thread-1", []))
     chats.add_turn.assert_not_called()
 
 
@@ -182,7 +182,7 @@ def test_unsupported_sentences_are_logged_and_the_answer_is_unchanged(chat, capl
     _answered_turn(agent)
     service.find_unsupported.return_value = ["It is 30 days [1]."]
 
-    result = service.run_chat("A question", "thread-1")
+    result = service.run_chat("A question", "alice", "thread-1", [])
 
     assert result["answer"] == "It is 30 days [1]."
     assert "Unsupported sentences in thread-1" in caplog.text
@@ -194,7 +194,7 @@ def test_failed_answer_check_does_not_break_the_answer(chat):
     _answered_turn(agent)
     service.find_unsupported.side_effect = RuntimeError("provider down")
 
-    result = service.run_chat("A question", "thread-1")
+    result = service.run_chat("A question", "alice", "thread-1", [])
 
     assert result["answer"] == "It is 30 days [1]."
     chats.add_turn.assert_called_once()
@@ -205,8 +205,22 @@ def test_the_answer_does_not_wait_for_the_check(chat):
     _answered_turn(agent)
     service.answer_checks = Mock()
 
-    service.run_chat("A question", "thread-1")
+    service.run_chat("A question", "alice", "thread-1", [])
 
     service.answer_checks.submit.assert_called_once()
     service.find_unsupported.assert_not_called()
     chats.add_turn.assert_called_once()
+
+
+def test_two_users_with_the_same_thread_id_get_separate_agent_memory(chat):
+    service, agent = chat
+    agent.invoke.return_value = {
+        "messages": [],
+        "structured_response": AgentBlock(status="abstained", answer="", evidence=[]),
+    }
+
+    service.run_chat("A question", "alice", "thread-1", [])
+    service.run_chat("A question", "bob", "thread-1", [])
+
+    threads = [c.kwargs["config"]["configurable"]["thread_id"] for c in agent.invoke.call_args_list]
+    assert threads == ["alice:thread-1", "bob:thread-1"]
