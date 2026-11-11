@@ -1,5 +1,6 @@
 from types import SimpleNamespace
 
+import httpx
 import pytest
 from langchain.messages import AIMessage
 from openrouter.errors import OpenRouterError
@@ -114,3 +115,8 @@ def test_unparseable_tool_call_is_retried_with_the_parse_error():
     retry_messages = seen[1].messages
     assert retry_messages == [retry_messages[0]]  # the broken reply is not sent back
     assert retry_messages[0].text == INVALID_TOOL_CALL_NOTE.format(error="bad JSON")
+
+
+def test_read_timeout_is_retried():
+    out, _ = _run([httpx.ReadTimeout("timed out"), _reply("", [TOOL_CALL])])
+    assert out.result[-1].tool_calls

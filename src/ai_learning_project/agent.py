@@ -4,6 +4,7 @@ import logging
 from typing import NotRequired
 
 import dotenv
+import httpx
 from langchain.agents import AgentState, create_agent
 from langchain.agents.middleware import (
     ModelCallLimitMiddleware,
@@ -46,8 +47,8 @@ from ai_learning_project.sources import (
 )
 from ai_learning_project.tools.excel import answer_from_tables
 from ai_learning_project.tools.knowledge_base import search_knowledge_base
-
 from ai_learning_project.tools.schemas import Access, groups_of
+
 dotenv.load_dotenv()
 
 
@@ -90,8 +91,8 @@ def add_source_hints(state, runtime):
     accumulate in the history.
     """
     question = state["messages"][-1].content
-    sheets = search_summaries(
     groups = groups_of(runtime)
+    sheets = search_summaries(
         question, limit=HINT_LIMIT, doc_type="excel_summary", groups=groups)
     docs = search_summaries(question, limit=HINT_LIMIT,
                             doc_type="document_summary", groups=groups)
@@ -110,8 +111,8 @@ def retry_empty_reply(request, handler):
     for attempt in range(EMPTY_REPLY_RETRIES + 1):
         try:
             response = handler(request)
-        except OpenRouterError:
-            # e.g. a one-off 400 "Provider returned error"
+        except (OpenRouterError, httpx.TimeoutException):
+            # e.g. a one-off 400 "Provider returned error", or a read timeout (ns_crossdoc_11)
             if attempt == EMPTY_REPLY_RETRIES:
                 raise
             logger.warning("Provider error, retrying", exc_info=True)
@@ -338,8 +339,8 @@ try:
         ],
         checkpointer=checkpointer,
         state_schema=CitationState,
-        # Use tool calling to return the final answer in the AgentBlock schema.
         context_schema=Access,
+        # Use tool calling to return the final answer in the AgentBlock schema.
         response_format=ToolStrategy(AgentBlock)
     )
 except Exception:

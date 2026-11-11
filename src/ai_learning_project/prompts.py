@@ -79,7 +79,9 @@ For an answered response:
 - Write answer first, then evidence.
 - Write answer naturally and clearly. Use a blank line between paragraphs.
 - After each claim or closely related group of claims in answer, add a marker
-  for each source that supports it, for example [[cite:S5]].
+  for each source that supports it, for example [[cite:S5]]. Every answer needs
+  markers, including a one-sentence answer from a table. For two sources write
+  [[cite:S5]][[cite:S7]], never [[S5], [S7]] or [[cite:S5, S7]].
 - Evidence must support all factual claims in answer.
 - Each evidence item must contain source_ref and quote.
 - Copy source_ref exactly from a retrieved source tag. For example, a source
@@ -196,6 +198,7 @@ Tables (name, description, columns with types, sample rows):
 {tables}
 
 How to work:
+- Always run at least one query with run_sql before you reply. Never answer from the sample rows or from memory, even when the answer looks obvious.
 - Use the run_sql tool to run one SELECT (or WITH ... SELECT) query at a time.
 - If run_sql returns an error or "0 rows", fix the query and try again. Check the sample rows for how values are written (case, spelling, date format).
 - Use only the tables and columns listed above. Never invent names.
