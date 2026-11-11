@@ -140,6 +140,8 @@ def test_chat_unexpected_value_error_is_a_500(chat_client):
         {"message": "", "thread_id": "chat-1"},
         {"message": "A question", "thread_id": ""},
         {"message": "A question"},
+        {"message": "x" * 2001, "thread_id": "chat-1"},
+        {"message": "A question", "thread_id": "t" * 101},
     ],
 )
 def test_chat_rejects_invalid_requests_before_calling_service(chat_client, payload):

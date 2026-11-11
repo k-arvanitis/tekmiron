@@ -2,6 +2,7 @@
 
 import json
 import re
+import threading
 
 import dotenv
 import duckdb
@@ -9,7 +10,12 @@ from langchain.agents import create_agent
 from langchain.tools import ToolRuntime, tool
 from langchain_openrouter import ChatOpenRouter
 
-from ai_learning_project.config import EXCEL_TOOL_MODEL, MAX_SQL_ROWS, PROCESSED_DIR
+from ai_learning_project.config import (
+    EXCEL_TOOL_MODEL,
+    MAX_SQL_ROWS,
+    PROCESSED_DIR,
+    SQL_TIMEOUT_S,
+)
 from ai_learning_project.prompts import EXCEL_SQL_AGENT_PROMPT
 from ai_learning_project.retrieval.duckdb_store import (
     describe_table,
@@ -32,10 +38,14 @@ def make_run_sql(con: duckdb.DuckDBPyConnection):
         sql = sql.strip().rstrip(";")
         if ";" in sql or not re.match(r"(select|with)\b", sql, re.IGNORECASE):
             return "Only a single SELECT or WITH query is allowed."
+        timer = threading.Timer(SQL_TIMEOUT_S, con.interrupt)
+        timer.start()
         try:
             rows = con.execute(sql).fetchmany(MAX_SQL_ROWS)
         except duckdb.Error as e:
             return f"SQL error: {e}"
+        finally:
+            timer.cancel()
         return str(rows) if rows else "0 rows"
 
     return run_sql

@@ -61,6 +61,13 @@ def test_run_sql_reports_errors_and_empty_results_as_text(run_sql):
     assert run("SELECT * FROM t WHERE department = 'X'") == "0 rows"
 
 
+def test_run_sql_stops_a_query_that_runs_too_long(run_sql, monkeypatch):
+    excel, _, run = run_sql
+    monkeypatch.setattr(excel, "SQL_TIMEOUT_S", 0.2)
+    slow = "SELECT count(*) FROM range(100000000) a, range(100000000) b"
+    assert run(slow).startswith("SQL error")
+
+
 def test_run_sql_limits_rows(run_sql, monkeypatch):
     excel, _, run = run_sql
     monkeypatch.setattr(excel, "MAX_SQL_ROWS", 1)
@@ -86,3 +93,14 @@ def test_load_tables_reads_only_the_given_sheets_from_disk(tmp_path, monkeypatch
     assert [t for (t,) in con.execute("SHOW TABLES").fetchall()] == ["New_Upload_Sheet_1"]
     with pytest.raises(duckdb.Error):
         con.execute(f"SELECT * FROM read_csv('{tmp_path}/Other/Sheet 1/cleaned.csv')")
+
+
+def test_loaded_connection_has_a_memory_and_thread_limit(tmp_path, monkeypatch):
+    monkeypatch.setattr(duckdb_store, "PROCESSED_DIR", tmp_path)
+    monkeypatch.setattr(duckdb_store, "DUCKDB_MEMORY_LIMIT", "256MB")
+    monkeypatch.setattr(duckdb_store, "DUCKDB_THREADS", 1)
+
+    con = load_tables({})
+
+    assert con.execute("SELECT current_setting('threads')").fetchone()[0] == 1
+    assert "MiB" in con.execute("SELECT current_setting('memory_limit')").fetchone()[0]

@@ -2,12 +2,13 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field
 
+from ai_learning_project.config import MAX_MESSAGE_CHARS, MAX_THREAD_ID_CHARS
 from ai_learning_project.schemas import SourceLocation
 
 
 class ChatRequest(BaseModel):
-    message: str = Field(min_length=1)
-    thread_id: str = Field(min_length=1)
+    message: str = Field(min_length=1, max_length=MAX_MESSAGE_CHARS)
+    thread_id: str = Field(min_length=1, max_length=MAX_THREAD_ID_CHARS)
 
 class CitedPassage(BaseModel):
     source_ref: str

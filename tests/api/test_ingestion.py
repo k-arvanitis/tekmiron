@@ -46,6 +46,7 @@ def upload(monkeypatch, tmp_path):
     with TestClient(app, raise_server_exceptions=False) as client:
         yield SimpleNamespace(
             client=client,
+            module=module,
             app=app,
             enqueue=service.enqueue,
             delete=module.delete_document,
@@ -121,6 +122,16 @@ def test_unsupported_extension_is_a_415_and_stores_nothing(upload):
 
     assert response.status_code == 415
     documents.insert.assert_not_called()
+
+
+def test_oversized_file_is_a_413_and_stores_nothing(upload, monkeypatch):
+    monkeypatch.setattr(upload.module, "MAX_UPLOAD_BYTES", 4)
+
+    response = post(upload, content=b"12345")
+
+    assert response.status_code == 413
+    documents.insert.assert_not_called()
+    assert list(upload.uploads.iterdir()) == []
 
 
 def test_empty_file_is_a_400_and_leaves_no_folder(upload):

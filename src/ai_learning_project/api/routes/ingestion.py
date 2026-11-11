@@ -8,7 +8,12 @@ import psycopg
 from fastapi import APIRouter, Depends, Form, HTTPException, UploadFile
 
 from ai_learning_project.api.auth import AuthenticatedUser, require_admin
-from ai_learning_project.config import ACCESS_GROUPS, PROCESSED_DIR, UPLOADS_DIR
+from ai_learning_project.config import (
+    ACCESS_GROUPS,
+    MAX_UPLOAD_BYTES,
+    PROCESSED_DIR,
+    UPLOADS_DIR,
+)
 from ai_learning_project.db import audit, documents
 from ai_learning_project.ingestion.pipeline import (
     SPREADSHEET_EXTENSIONS,
@@ -44,6 +49,9 @@ def upload_document(
                 status_code=415,
                 detail="Unsupported file type.",
             )
+
+        if file.size and file.size > MAX_UPLOAD_BYTES:
+            raise HTTPException(status_code=413, detail="File too large.")
 
         name = Path(file_name).stem
         existing = documents.get_by_name(name)

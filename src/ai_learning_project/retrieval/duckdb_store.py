@@ -4,7 +4,11 @@ import re
 
 import duckdb
 
-from ai_learning_project.config import PROCESSED_DIR
+from ai_learning_project.config import (
+    DUCKDB_MEMORY_LIMIT,
+    DUCKDB_THREADS,
+    PROCESSED_DIR,
+)
 
 
 def table_name(document_name: str, sheet_name: str) -> str:
@@ -22,6 +26,8 @@ def load_tables(sheets: dict[str, tuple[str, str]]) -> duckdb.DuckDBPyConnection
             [str(csv_path)],
         )
 
+    con.execute(f"SET memory_limit='{DUCKDB_MEMORY_LIMIT}'")
+    con.execute(f"SET threads={DUCKDB_THREADS}")
     # Model-written SQL must not be able to read other files
     con.execute("SET enable_external_access=false")
     return con
