@@ -37,6 +37,11 @@ QDRANT_CHUNKS_COLLECTION = "rag-chunks"
 QDRANT_SUMMARIES_COLLECTION = "rag-summaries"
 # Must match EMBEDDING_MODEL_NAME's output dimension.
 QDRANT_DENSE_VECTOR_SIZE = 384
+# Keycloak group paths allowed to read a document, by file stem; unlisted documents use the default.
+ACCESS_GROUPS = ["/Employees", "/HR"]
+DEFAULT_ACCESS = ["/Employees", "/HR"]
+DOCUMENT_ACCESS = {"Salary_Bands_2026": ["/HR"], "Employee_Directory": ["/HR"]}
+ADMIN_ROLE = "rag-admin"
 VLM_MODEL = "google/gemini-2.5-flash"
 
 ENRICHMENT_MAX_WORKERS = 8

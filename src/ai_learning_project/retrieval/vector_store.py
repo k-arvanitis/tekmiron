@@ -49,6 +49,16 @@ def create_collection(
             "sparse": models.SparseVectorParams(modifier=models.Modifier.IDF)
         },
     )
+    create_access_index(client, collection_name)
+
+
+def create_access_index(client: QdrantClient, collection_name: str):
+    """Index the group list that retrieval filters on."""
+    client.create_payload_index(
+        collection_name,
+        field_name="allowed_groups",
+        field_schema=models.PayloadSchemaType.KEYWORD,
+    )
 
 
 def reset_collection(client: QdrantClient, collection_name: str):

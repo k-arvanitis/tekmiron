@@ -6,7 +6,7 @@ import re
 import dotenv
 import duckdb
 from langchain.agents import create_agent
-from langchain.tools import tool
+from langchain.tools import ToolRuntime, tool
 from langchain_openrouter import ChatOpenRouter
 
 from ai_learning_project.config import EXCEL_TOOL_MODEL, MAX_SQL_ROWS, PROCESSED_DIR
@@ -18,7 +18,7 @@ from ai_learning_project.retrieval.duckdb_store import (
 )
 from ai_learning_project.retrieval.retriever import search_summaries
 from ai_learning_project.sources import build_table_sources
-from ai_learning_project.tools.schemas import TableArtifact
+from ai_learning_project.tools.schemas import TableArtifact, groups_of
 
 dotenv.load_dotenv()
 
@@ -41,8 +41,8 @@ def make_run_sql(con: duckdb.DuckDBPyConnection):
     return run_sql
 
 
-def search_tables(query: str, limit: int = 5) -> dict[str, tuple[str, str]]:
-    hits = search_summaries(query=query, limit=limit, doc_type="excel_summary")
+def search_tables(query: str, limit: int = 5, groups: list[str] | None = None) -> dict[str, tuple[str, str]]:
+    hits = search_summaries(query=query, limit=limit, doc_type="excel_summary", groups=groups)
 
     return {
         table_name(h.payload["document_name"], h.payload["sheet_name"]):
@@ -52,12 +52,12 @@ def search_tables(query: str, limit: int = 5) -> dict[str, tuple[str, str]]:
 
 
 @tool(response_format="content_and_artifact")
-def answer_from_tables(question: str) -> tuple[str, dict]:
+def answer_from_tables(question: str, runtime: ToolRuntime = None) -> tuple[str, dict]:
     """
     Answer a question about spreadsheet data (exact lookups, counts, sums,
     comparisons) by querying the tables with SQL. Returns a short answer.
     """
-    sheets = search_tables(question)
+    sheets = search_tables(question, groups=groups_of(runtime))
     if not sheets:
         return "No spreadsheet data found.", TableArtifact(
             tables=[], sql_queries=[], tool_results=[], sources=[]

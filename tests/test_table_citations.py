@@ -96,7 +96,7 @@ def test_answer_from_tables_artifact_includes_citable_sources(monkeypatch):
         ToolMessage(content=RESULT, tool_call_id="c1", name="run_sql"),
         AIMessage(content="£49600-£62000"),
     ]
-    monkeypatch.setattr(excel, "search_tables", lambda question: TABLES)
+    monkeypatch.setattr(excel, "search_tables", lambda question, groups=None: TABLES)
     monkeypatch.setattr(excel, "load_tables", lambda sheets: None)
     monkeypatch.setattr(excel, "describe_table", lambda con, name: "table description")
     monkeypatch.setattr(excel, "ChatOpenRouter", lambda **kwargs: None)

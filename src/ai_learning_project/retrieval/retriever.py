@@ -44,24 +44,33 @@ _reranker_model = load_reranker()
 _search_lock = threading.Lock()
 
 
-def search_summaries(query: str, limit: int = 10, doc_type: str | None = None):
+def _filter(doc_type: str | None, groups: list[str] | None) -> models.Filter | None:
+    """Keep only points of this type that one of the caller's groups may read."""
+    must = []
+    if doc_type:
+        must.append(models.FieldCondition(key="type", match=models.MatchValue(value=doc_type)))
+    if groups is not None:
+        must.append(models.FieldCondition(key="allowed_groups", match=models.MatchAny(any=groups)))
+    return models.Filter(must=must) if must else None
+
+
+def search_summaries(
+    query: str,
+    limit: int = 10,
+    doc_type: str | None = None,
+    groups: list[str] | None = None,
+):
     """
     Retrieve most relevant document summaries from the summaries Qdrant collection.
+
+    groups=None applies no access filter (CLI and eval); the API always passes the user's groups.
     """
     # Take turns with other searches; see the comment on _search_lock.
     with _search_lock:
         dense_embedding = embed_texts(_model, [query])[0]
 
         prefetch_limit = max(RETRIEVAL_PREFETCH_LIMIT, limit * 2)
-        query_filter = None
-        if doc_type:
-            query_filter = models.Filter(
-                must=[
-                    models.FieldCondition(
-                        key="type", match=models.MatchValue(value=doc_type)
-                    )
-                ]
-            )
+        query_filter = _filter(doc_type, groups)
 
         try:
             response = _client.query_points(
@@ -94,7 +103,7 @@ def search_summaries(query: str, limit: int = 10, doc_type: str | None = None):
         return retrieved_points
 
 
-def retrieve(query: str, limit: int = RERANK_LIMIT):
+def retrieve(query: str, limit: int = RERANK_LIMIT, groups: list[str] | None = None):
     """
     Retrieve the most relevant chunks for a query.
 
@@ -104,6 +113,8 @@ def retrieve(query: str, limit: int = RERANK_LIMIT):
     Args:
         query: The user's search text.
         limit: Number of reranked results to return.
+        groups: Caller's groups; only chunks allowed for one of them are searched.
+            None applies no access filter (CLI and eval); the API always passes the user's groups.
 
     Returns:
         The top ``limit`` reranked points, with payload attached.
@@ -114,6 +125,7 @@ def retrieve(query: str, limit: int = RERANK_LIMIT):
         dense_embedding = embed_texts(_model, [query])[0]
 
         prefetch_limit = max(RETRIEVAL_PREFETCH_LIMIT, limit * 2)
+        access_filter = _filter(None, groups)
 
         try:
             response = _client.query_points(
@@ -123,11 +135,13 @@ def retrieve(query: str, limit: int = RERANK_LIMIT):
                         query=models.Document(text=query, model="Qdrant/bm25"),
                         using="sparse",
                         limit=prefetch_limit,
+                        filter=access_filter,
                     ),
                     models.Prefetch(
                         query=dense_embedding.tolist(),
                         using="dense",
                         limit=prefetch_limit,
+                        filter=access_filter,
                     ),
                 ],
                 # Fuse

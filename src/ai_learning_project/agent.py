@@ -47,6 +47,7 @@ from ai_learning_project.sources import (
 from ai_learning_project.tools.excel import answer_from_tables
 from ai_learning_project.tools.knowledge_base import search_knowledge_base
 
+from ai_learning_project.tools.schemas import Access, groups_of
 dotenv.load_dotenv()
 
 
@@ -90,9 +91,10 @@ def add_source_hints(state, runtime):
     """
     question = state["messages"][-1].content
     sheets = search_summaries(
-        question, limit=HINT_LIMIT, doc_type="excel_summary")
+    groups = groups_of(runtime)
+        question, limit=HINT_LIMIT, doc_type="excel_summary", groups=groups)
     docs = search_summaries(question, limit=HINT_LIMIT,
-                            doc_type="document_summary")
+                            doc_type="document_summary", groups=groups)
 
     hint = (
         "Possibly relevant sources (use only to choose a tool; "
@@ -337,6 +339,7 @@ try:
         checkpointer=checkpointer,
         state_schema=CitationState,
         # Use tool calling to return the final answer in the AgentBlock schema.
+        context_schema=Access,
         response_format=ToolStrategy(AgentBlock)
     )
 except Exception:

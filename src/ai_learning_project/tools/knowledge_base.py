@@ -1,11 +1,11 @@
 """Knowledge-base tool available to the agent."""
 
-from langchain.tools import tool
+from langchain.tools import ToolRuntime, tool
 
 from ai_learning_project.retrieval.retriever import retrieve
 from ai_learning_project.schemas import Source, SourceLocation
 from ai_learning_project.sources import format_sources_for_model
-from ai_learning_project.tools.schemas import KnowledgeBaseArtifact
+from ai_learning_project.tools.schemas import KnowledgeBaseArtifact, groups_of
 
 
 def build_knowledge_base_sources(retrieved_chunks) -> list[dict]:
@@ -58,10 +58,10 @@ def build_knowledge_base_sources(retrieved_chunks) -> list[dict]:
 
 
 @tool(response_format="content_and_artifact")
-def search_knowledge_base(query: str) -> tuple[str, dict]:
+def search_knowledge_base(query: str, runtime: ToolRuntime = None) -> tuple[str, dict]:
     """Search the knowledge base for evidence relevant to the user's question."""
 
-    retrieved_chunks = retrieve(query)
+    retrieved_chunks = retrieve(query, groups=groups_of(runtime))
 
     sources = build_knowledge_base_sources(retrieved_chunks)
 
