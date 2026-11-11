@@ -10,13 +10,14 @@ CREATE TABLE IF NOT EXISTS documents (
     original_path text,
     created_at    timestamptz NOT NULL DEFAULT now()
 );
+ALTER TABLE documents ADD COLUMN IF NOT EXISTS allowed_groups text[];
 
 -- One row per answered turn, exactly as the user saw it, citations included.
 -- The agent's own memory is in LangGraph's checkpoint tables.
 CREATE TABLE IF NOT EXISTS chat_turns (
     id         bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    thread_id  text NOT NULL,
     user_id    text,
+    thread_id  text NOT NULL,
     question   text NOT NULL,
     answer     text NOT NULL,
     sources    jsonb NOT NULL,

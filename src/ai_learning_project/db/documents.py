@@ -3,19 +3,26 @@
 import psycopg
 from psycopg.rows import dict_row
 
-from ai_learning_project.config import DATABASE_URL
+from ai_learning_project.config import DATABASE_URL, DEFAULT_ACCESS, DOCUMENT_ACCESS
 
 
 def _connect() -> psycopg.Connection:
     return psycopg.connect(DATABASE_URL, row_factory=dict_row)
 
 
-def insert(doc_id: str, name: str, file_name: str, doc_type: str, original_path: str):
+def insert(
+    doc_id: str,
+    name: str,
+    file_name: str,
+    doc_type: str,
+    original_path: str,
+    allowed_groups: list[str] | None = None,
+):
     with _connect() as conn:
         conn.execute(
-            "INSERT INTO documents (id, name, file_name, doc_type, original_path) "
-            "VALUES (%s, %s, %s, %s, %s)",
-            (doc_id, name, file_name, doc_type, original_path),
+            "INSERT INTO documents (id, name, file_name, doc_type, original_path, allowed_groups) "
+            "VALUES (%s, %s, %s, %s, %s, %s)",
+            (doc_id, name, file_name, doc_type, original_path, allowed_groups),
         )
 
 
@@ -39,6 +46,12 @@ def get_by_name(name: str) -> dict | None:
         return conn.execute(
             "SELECT * FROM documents WHERE name = %s", (name,)
         ).fetchone()
+
+
+def access_for(name: str) -> list[str]:
+    """Groups chosen at upload, else the config entry, else the default."""
+    row = get_by_name(name)
+    return (row or {}).get("allowed_groups") or DOCUMENT_ACCESS.get(name, DEFAULT_ACCESS)
 
 
 def list_all() -> list[dict]:

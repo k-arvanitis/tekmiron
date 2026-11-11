@@ -1,13 +1,21 @@
 from pathlib import Path
+from typing import Annotated
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import FileResponse
 
-from ai_learning_project.config import UPLOADS_DIR
+from ai_learning_project.api.auth import AuthenticatedUser, require_admin, require_user
+from ai_learning_project.config import (
+    DEFAULT_ACCESS,
+    DOCUMENT_ACCESS,
+    UPLOADS_DIR,
+)
 from ai_learning_project.db import documents
 from ai_learning_project.services.documents import delete_document
 
 router = APIRouter(prefix="/v1", tags=["documents"])
+
+User = Annotated[AuthenticatedUser, Depends(require_user)]
 
 
 def _public(row: dict) -> dict:
@@ -17,26 +25,32 @@ def _public(row: dict) -> dict:
     }
 
 
-def _get_or_404(document_id: str) -> dict:
+def _can_read(row: dict, user: AuthenticatedUser) -> bool:
+    groups = row["allowed_groups"] or DOCUMENT_ACCESS.get(row["name"], DEFAULT_ACCESS)
+    return bool(set(groups) & set(user.groups))
+
+
+def _get_or_404(document_id: str, user: AuthenticatedUser) -> dict:
     row = documents.get(document_id)
-    if row is None:
+    # Same 404 for a missing and a forbidden document: don't reveal it exists.
+    if row is None or not _can_read(row, user):
         raise HTTPException(status_code=404, detail="Document not found.")
     return row
 
 
 @router.get("/documents")
-def list_documents() -> list[dict]:
-    return [_public(row) for row in documents.list_all()]
+def list_documents(user: User) -> list[dict]:
+    return [_public(row) for row in documents.list_all() if _can_read(row, user)]
 
 
 @router.get("/documents/{document_id}")
-def get_document(document_id: str) -> dict:
-    return _public(_get_or_404(document_id))
+def get_document(document_id: str, user: User) -> dict:
+    return _public(_get_or_404(document_id, user))
 
 
 @router.get("/documents/{document_id}/file")
-def get_document_file(document_id: str) -> FileResponse:
-    row = _get_or_404(document_id)
+def get_document_file(document_id: str, user: User) -> FileResponse:
+    row = _get_or_404(document_id, user)
     path = Path(row["original_path"]) if row["original_path"] else None
     # The path comes from the database row, never from the URL.
     if path is None or not path.is_relative_to(UPLOADS_DIR) or not path.is_file():
@@ -45,6 +59,9 @@ def get_document_file(document_id: str) -> FileResponse:
 
 
 @router.delete("/documents/{document_id}", status_code=204)
-def remove_document(document_id: str) -> None:
+def remove_document(
+    document_id: str, user: Annotated[AuthenticatedUser, Depends(require_admin)]
+) -> None:
+    _get_or_404(document_id, user)
     if not delete_document(document_id):
         raise HTTPException(status_code=404, detail="Document not found.")

@@ -1,12 +1,19 @@
 from pathlib import Path
 
 import numpy as np
+import pytest
 
+from ai_learning_project.db import documents
 from ai_learning_project.ingestion.indexer import (
     find_issued_date,
     upsert_chunks,
     upsert_summary,
 )
+
+
+@pytest.fixture(autouse=True)
+def no_registry_row(monkeypatch):
+    monkeypatch.setattr(documents, "get_by_name", lambda name: None)
 
 
 class _FakeClient:
@@ -37,7 +44,7 @@ def test_upsert_chunks_builds_one_point_per_chunk_with_dense_and_sparse_vectors(
     assert collection_name == "chunks"
     assert len(points) == 2
     assert points[0].vector["dense"] == [0.1, 0.2]
-    assert points[0].payload == chunks[0]
+    assert points[0].payload == {**chunks[0], "allowed_groups": ["/Employees", "/HR"]}
 
 
 def test_upsert_chunks_point_ids_are_deterministic_per_document_and_index():
@@ -83,6 +90,7 @@ def test_upsert_summary_builds_one_point_with_summary_payload():
         "type": "document_summary",
         "document_name": "some_doc",
         "content": "a short summary",
+        "allowed_groups": ["/Employees", "/HR"],
     }
 
 
@@ -92,3 +100,30 @@ def test_find_issued_date_reads_the_formats_in_use():
     assert find_issued_date("## Security Policy (2025)\n\nBody text.") == "2025"
     assert find_issued_date("## Effective 1 March 2026 (2025)") == "2026-03-01"  # date wins
     assert find_issued_date("Revenue grew in 2026.") is None  # not a heading
+
+
+def test_upsert_chunks_tags_hr_documents_with_hr_only():
+    client = _FakeClient()
+    upsert_chunks(
+        client=client,
+        collection_name="chunks",
+        document_dir=Path("Salary_Bands_2026"),
+        chunks=[{"vector_text": "t", "content": "c"}],
+        embeddings=[np.array([0.1])],
+    )
+
+    assert client.calls[0][1][0].payload["allowed_groups"] == ["/HR"]
+
+
+def test_upsert_chunks_uses_the_groups_chosen_at_upload(monkeypatch):
+    monkeypatch.setattr(documents, "get_by_name", lambda name: {"allowed_groups": ["/HR"]})
+    client = _FakeClient()
+    upsert_chunks(
+        client=client,
+        collection_name="chunks",
+        document_dir=Path("some_doc"),
+        chunks=[{"vector_text": "t", "content": "c"}],
+        embeddings=[np.array([0.1])],
+    )
+
+    assert client.calls[0][1][0].payload["allowed_groups"] == ["/HR"]

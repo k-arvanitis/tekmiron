@@ -1,12 +1,14 @@
 import logging
 import shutil
 from pathlib import Path
+from typing import Annotated
 from uuid import uuid4
 
 import psycopg
-from fastapi import APIRouter, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, Form, HTTPException, UploadFile
 
-from ai_learning_project.config import PROCESSED_DIR, UPLOADS_DIR
+from ai_learning_project.api.auth import require_admin
+from ai_learning_project.config import ACCESS_GROUPS, PROCESSED_DIR, UPLOADS_DIR
 from ai_learning_project.db import documents
 from ai_learning_project.ingestion.pipeline import (
     SPREADSHEET_EXTENSIONS,
@@ -22,8 +24,15 @@ router = APIRouter(prefix="/v1", tags=["ingestion"])
 DUPLICATE = "Document already exists."
 
 
-@router.post("/documents", status_code=202)
-def upload_document(file: UploadFile) -> dict[str, str]:
+@router.post("/documents", status_code=202, dependencies=[Depends(require_admin)])
+def upload_document(
+    file: UploadFile, groups: Annotated[str, Form()] = ""
+) -> dict[str, str]:
+    allowed = [g.strip() for g in groups.split(",") if g.strip()]
+    if not set(allowed) <= set(ACCESS_GROUPS):
+        raise HTTPException(
+            status_code=422, detail=f"Groups must be from: {', '.join(ACCESS_GROUPS)}."
+        )
     try:
         file_name = Path(file.filename or "").name
         extension = Path(file_name).suffix.lower()
@@ -63,7 +72,7 @@ def upload_document(file: UploadFile) -> dict[str, str]:
 
         doc_type = "spreadsheet" if extension in SPREADSHEET_EXTENSIONS else "document"
         try:
-            documents.insert(doc_id, name, file_name, doc_type, str(path))
+            documents.insert(doc_id, name, file_name, doc_type, str(path), allowed or None)
         except psycopg.errors.UniqueViolation as error:
             # Two uploads of the same name raced: the other one won.
             shutil.rmtree(upload_dir)

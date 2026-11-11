@@ -12,6 +12,7 @@ from redis import Redis
 from redis.exceptions import RedisError
 
 from ai_learning_project.config import (
+    ADMIN_ROLE,
     KEYCLOAK_AUDIENCE,
     KEYCLOAK_ISSUER,
     KEYCLOAK_SWAGGER_CLIENT_ID,
@@ -95,4 +96,12 @@ def require_user(
         raise HTTPException(status_code=503, detail="Rate limit service unavailable.") from error
     if count > RATE_LIMIT_PER_MINUTE:
         raise HTTPException(status_code=429, detail="Rate limit exceeded.")
+    return user
+
+
+def require_admin(
+    user: Annotated[AuthenticatedUser, Depends(require_user)],
+) -> AuthenticatedUser:
+    if ADMIN_ROLE not in user.roles:
+        raise HTTPException(status_code=403, detail="Admin only.")
     return user

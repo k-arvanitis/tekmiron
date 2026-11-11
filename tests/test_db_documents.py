@@ -16,12 +16,12 @@ def conn(monkeypatch):
 
 
 def test_insert_passes_values_as_parameters_not_in_the_sql(conn):
-    documents.insert("id1", "report", "report.pdf", "document", "/p")
+    documents.insert("id1", "report", "report.pdf", "document", "/p", ["/HR"])
 
     sql, params = conn.execute.call_args.args
-    assert params == ("id1", "report", "report.pdf", "document", "/p")
+    assert params == ("id1", "report", "report.pdf", "document", "/p", ["/HR"])
     assert "report" not in sql
-    assert sql.count("%s") == 5
+    assert sql.count("%s") == 6
 
 
 def test_set_status_stores_the_error(conn):

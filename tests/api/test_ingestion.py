@@ -11,6 +11,7 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from ai_learning_project.api.auth import AuthenticatedUser, require_user
 from ai_learning_project.db import documents
 
 
@@ -38,9 +39,13 @@ def upload(monkeypatch, tmp_path):
 
     app = FastAPI()
     app.include_router(module.router)
+    app.dependency_overrides[require_user] = lambda: AuthenticatedUser(
+        user_id="root", groups=[], roles=["rag-admin"]
+    )
     with TestClient(app, raise_server_exceptions=False) as client:
         yield SimpleNamespace(
             client=client,
+            app=app,
             enqueue=service.enqueue,
             delete=module.delete_document,
             uploads=tmp_path / "uploads",
@@ -48,8 +53,8 @@ def upload(monkeypatch, tmp_path):
         )
 
 
-def post(upload, name="report.pdf", content=b"%PDF-1.4"):
-    return upload.client.post("/v1/documents", files={"file": (name, content)})
+def post(upload, name="report.pdf", content=b"%PDF-1.4", data=None):
+    return upload.client.post("/v1/documents", files={"file": (name, content)}, data=data)
 
 
 def test_upload_keeps_file_name_without_directories(upload):
@@ -61,8 +66,22 @@ def test_upload_keeps_file_name_without_directories(upload):
     upload.enqueue.assert_called_once_with(body["document_id"])
     saved_path = upload.uploads / body["document_id"] / "evil.pdf"
     documents.insert.assert_called_once_with(
-        body["document_id"], "evil", "evil.pdf", "document", str(saved_path)
+        body["document_id"], "evil", "evil.pdf", "document", str(saved_path), None
     )
+
+
+def test_upload_stores_the_chosen_groups(upload):
+    response = post(upload, "a.pdf", data={"groups": "/HR"})
+
+    assert response.status_code == 202
+    assert documents.insert.call_args.args[5] == ["/HR"]
+
+
+def test_unknown_group_is_a_422_and_stores_nothing(upload):
+    response = post(upload, "a.pdf", data={"groups": "/Everyone"})
+
+    assert response.status_code == 422
+    documents.insert.assert_not_called()
 
 
 def test_upload_marks_the_row_queued_before_it_is_pushed(upload):
@@ -145,3 +164,12 @@ def test_already_processed_name_is_a_409_and_stores_nothing(upload):
     assert response.status_code == 409
     documents.insert.assert_not_called()
     upload.enqueue.assert_not_called()
+
+
+def test_only_an_admin_can_upload(upload):
+    upload.app.dependency_overrides[require_user] = lambda: AuthenticatedUser(
+        user_id="bob", groups=["/Employees"], roles=[]
+    )
+
+    assert post(upload).status_code == 403
+    assert list(upload.uploads.iterdir()) == []

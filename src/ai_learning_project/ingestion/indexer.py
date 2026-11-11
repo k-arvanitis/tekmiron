@@ -16,6 +16,7 @@ from ai_learning_project.config import (
     QDRANT_CHUNKS_COLLECTION,
     QDRANT_SUMMARIES_COLLECTION,
 )
+from ai_learning_project.db import documents
 from ai_learning_project.retrieval.embeddings import (
     embed_texts,
     load_embedding_model,
@@ -76,6 +77,7 @@ def upsert_chunks(
     - the original enriched chunk as payload
     """
     points = []
+    groups = documents.access_for(document_dir.name)
 
     for i, (chunk, embedding) in enumerate(zip(chunks, embeddings)):
         point_id = str(uuid5(NAMESPACE_URL, f"{document_dir.name}:{i}"))
@@ -88,7 +90,10 @@ def upsert_chunks(
                     text=chunk["vector_text"], model="Qdrant/bm25"
                 ),
             },
-            payload=chunk,
+            payload={
+                **chunk,
+                "allowed_groups": groups,
+            },
         )
 
         points.append(point)
@@ -178,6 +183,7 @@ def upsert_summary(
         "document_name": document_dir.name,
         # Same key as chunk payloads, so every point keeps its text in "content".
         "content": summary,
+        "allowed_groups": documents.access_for(document_dir.name),
     }
     if sheet_name:
         payload["sheet_name"] = sheet_name
