@@ -1,0 +1,325 @@
+{
+  "question_type": "e2e",
+  "notes": "notes",
+  "agent_model": "qwen/qwen3.6-flash",
+  "question_count": 4,
+  "metrics": {
+    "count": 4,
+    "correct": 1.0,
+    "evidence_recall": 0.0,
+    "raw_query_recall": 1.0,
+    "avg_chunks": 0,
+    "avg_searches": 0,
+    "faithfulness": null,
+    "avg_latency_s": 7.475,
+    "first_status_p50_s": 1.28,
+    "first_status_p95_s": 2.06,
+    "first_token_p50_s": 6.42,
+    "first_token_p95_s": 10.35,
+    "by_question_type": {
+      "table_lookup": {
+        "count": 2,
+        "correct": 1.0,
+        "evidence_recall": null,
+        "raw_query_recall": null,
+        "avg_chunks": null,
+        "avg_searches": null,
+        "faithfulness": null,
+        "avg_latency_s": 6.4,
+        "first_status_p50_s": 2.06,
+        "first_status_p95_s": 2.06,
+        "first_token_p50_s": 6.42,
+        "first_token_p95_s": 6.42
+      },
+      "numeric_reasoning": {
+        "count": 1,
+        "correct": 1.0,
+        "evidence_recall": null,
+        "raw_query_recall": null,
+        "avg_chunks": null,
+        "avg_searches": null,
+        "faithfulness": null,
+        "avg_latency_s": 5.9,
+        "first_status_p50_s": 1.13,
+        "first_status_p95_s": 1.13,
+        "first_token_p50_s": 5.48,
+        "first_token_p95_s": 5.48
+      },
+      "cross_document_compare": {
+        "count": 1,
+        "correct": 1.0,
+        "evidence_recall": 0.0,
+        "raw_query_recall": 1.0,
+        "avg_chunks": 0,
+        "avg_searches": 0,
+        "faithfulness": null,
+        "avg_latency_s": 11.2,
+        "first_status_p50_s": 1.28,
+        "first_status_p95_s": 1.28,
+        "first_token_p50_s": 10.35,
+        "first_token_p95_s": 10.35
+      }
+    },
+    "by_source_type": {
+      "spreadsheet": {
+        "count": 4,
+        "correct": 1.0,
+        "faithfulness": null,
+        "avg_latency_s": 7.475,
+        "first_status_p50_s": 1.28,
+        "first_status_p95_s": 2.06,
+        "first_token_p50_s": 6.42,
+        "first_token_p95_s": 10.35
+      }
+    },
+    "failures": {},
+    "citation_errors": 0,
+    "answers_with_failed_quotes": 0,
+    "answers_with_unsupported_sentences": 1,
+    "answer_checks_failed": 0,
+    "answers_without_markers": 1,
+    "sufficiency_vs_correct": {
+      "no_check correct=True": 4
+    },
+    "sufficiency_disagreements": []
+  },
+  "per_question": [
+    {
+      "qa_id": "ns_sql_1",
+      "question_type": "table_lookup",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "table_found": true,
+      "result_has_values": true,
+      "final_answer": "The annual salary range for a Senior IT employee at Northstar is £49,600 to £62,000.",
+      "citation_error": null,
+      "failed_quotes": [],
+      "cited_answer": "The annual salary range for a Senior IT employee at Northstar is £49,600 to £62,000.\n\n[1]",
+      "markers_written": true,
+      "unsupported_sentences": [],
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer includes the exact salary range of £49,600 to £62,000, which matches the reference answer of £49,600-£62,000. The format differs slightly (\"to\" vs \"-\"), but the values are equivalent. There are no contradictions or missing facts.",
+      "contexts": [
+        "SQL: SELECT \"min_gbp\", \"max_gbp\" FROM \"Salary_Bands_2026_Salary_Bands\" WHERE \"department\" = 'IT' AND \"level\" = 'Senior'\nResult: [(49600, 62000)]"
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 3808,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "total_tokens": 3954,
+          "output_tokens": 146
+        },
+        "z-ai/glm-5.3-flash": {
+          "output_token_details": {
+            "reasoning": 43
+          },
+          "input_tokens": 2774,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "total_tokens": 2877,
+          "output_tokens": 103
+        }
+      },
+      "latency_s": 7.0,
+      "first_status_s": 2.06,
+      "first_token_s": 6.42,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_sql_2",
+      "question_type": "table_lookup",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "table_found": true,
+      "result_has_values": true,
+      "final_answer": "Krakow Freight Solutions signed up on April 14, 2026.",
+      "citation_error": null,
+      "failed_quotes": [],
+      "cited_answer": "Krakow Freight Solutions signed up on April 14, 2026. [1]",
+      "markers_written": false,
+      "unsupported_sentences": [],
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer states that Krakow Freight Solutions signed up on April 14, 2026, which matches the reference date of 2026-04-14 in value, despite the different format. There are no contradictions, and all required facts from the reference are present.",
+      "contexts": [
+        "SQL: SELECT \"customer_name\", \"signup_date\" FROM \"Customers_2026_Customers_2026\" WHERE \"customer_name\" ILIKE '%Krakow%'\nResult: [('Krakow Freight Solutions', datetime.date(2026, 4, 14)), ('Krakow Retail Group', datetime.date(2024, 3, 4)), ('Krakow Trading Ltd', datetime.date(2025, 2, 8)), ('Krakow Warehousing', datetime.date(2022, 5, 23))]"
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 3940,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "total_tokens": 4077,
+          "output_tokens": 137
+        },
+        "z-ai/glm-5.3-flash": {
+          "output_token_details": {
+            "reasoning": 49
+          },
+          "input_tokens": 2962,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "total_tokens": 3057,
+          "output_tokens": 95
+        }
+      },
+      "latency_s": 5.8,
+      "first_status_s": 1.26,
+      "first_token_s": 5.24,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_agg_1",
+      "question_type": "numeric_reasoning",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "table_found": true,
+      "result_has_values": true,
+      "final_answer": "Northstar's total revenue across all regions in Q2 2026 was £2,050,000.",
+      "citation_error": null,
+      "failed_quotes": [],
+      "cited_answer": "Northstar's total revenue across all regions in Q2 2026 was £2,050,000 [1].",
+      "markers_written": true,
+      "unsupported_sentences": [],
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer states the exact revenue amount as the reference answer, £2,050,000, for Northstar's total revenue across all regions in Q2 2026. The wording differs slightly but the factual content matches completely, and there is no contradiction.",
+      "contexts": [
+        "SQL: SELECT SUM(\"Q2 2026\") AS total_q2_2026 FROM \"Sales_2026_Summary\"\nResult: [(2050000,)]"
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 3851,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "total_tokens": 3994,
+          "output_tokens": 143
+        },
+        "z-ai/glm-5.3-flash": {
+          "output_token_details": {
+            "reasoning": 65
+          },
+          "input_tokens": 2804,
+          "input_token_details": {
+            "cache_read": 1024,
+            "cache_creation": 0
+          },
+          "total_tokens": 2908,
+          "output_tokens": 104
+        }
+      },
+      "latency_s": 5.9,
+      "first_status_s": 1.13,
+      "first_token_s": 5.48,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_crosssource_2",
+      "question_type": "cross_document_compare",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables",
+        "AgentBlock"
+      ],
+      "all_expected_called": false,
+      "evidence_found": true,
+      "gold_ranks": [
+        null
+      ],
+      "evidence_recall": 0.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 0,
+      "search_calls": 0,
+      "table_found": true,
+      "result_has_values": true,
+      "final_answer": "The two customers in the Enterprise segment, Poland region, signed in Q2 2026 are:\n\n1. Krakow Freight Solutions (CUST-0035)\n2. Baltic Line Logistics (CUST-0036)",
+      "citation_error": null,
+      "failed_quotes": [],
+      "cited_answer": "The two customers in the Enterprise segment, Poland region, signed in Q2 2026 are:\n\n1. Krakow Freight Solutions (CUST-0035)\n2. Baltic Line Logistics (CUST-0036)\n\n[1]",
+      "markers_written": true,
+      "unsupported_sentences": [
+        "[1]"
+      ],
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate correctly identifies both customers: Krakow Freight Solutions and Baltic Line Logistics, with matching criteria (Enterprise segment, Poland region, signed in Q2 2026). The reference specifies that Warsaw Distribution should be excluded due to its 2022 signup date, and the candidate does not include it, which is correct. The candidate does not contradict any fact in the reference and includes all required information. Extra details like customer IDs (CUST-0035, CUST-0036) are not contradictory. All facts in the reference are present in the candidate.",
+      "contexts": [
+        "SQL: SELECT customer_id, customer_name FROM \"Customers_2026_Customers_2026\" WHERE segment = 'Enterprise' AND region = 'Poland' AND signup_date >= '2026-04-01' AND signup_date <= '2026-06-30'\nResult: [('CUST-0035', 'Krakow Freight Solutions'), ('CUST-0036', 'Baltic Line Logistics')]"
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 4003,
+          "input_token_details": {
+            "cache_read": 0,
+            "cache_creation": 0
+          },
+          "total_tokens": 4203,
+          "output_tokens": 200
+        },
+        "z-ai/glm-5.3-flash": {
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 2935,
+          "input_token_details": {
+            "cache_read": 1380,
+            "cache_creation": 0
+          },
+          "total_tokens": 3030,
+          "output_tokens": 95
+        }
+      },
+      "latency_s": 11.2,
+      "first_status_s": 1.28,
+      "first_token_s": 10.35,
+      "failure": null
+    }
+  ]
+}

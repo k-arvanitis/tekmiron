@@ -1,0 +1,43 @@
+{
+  "run": "2026-11-09_16-47-53_e2e",
+  "note": "Hand labels of the answers flagged by the answer check (checked against cited passages). Labels: hallucination, citation_gap, cross_doc_inference, premise_echo, unsupported_detail.",
+  "rows": [
+    {
+      "qa_id": "ns_fact_6",
+      "label": "citation_gap",
+      "why": "Sentence is true ('No standalone backend or billing' in ctx12-15), but the cited source S12 failed the quote check and the marker was removed.",
+      "flagged_against_all_retrieved_text": "0/3"
+    },
+    {
+      "qa_id": "ns_ocr_2",
+      "label": "unsupported_detail",
+      "why": "'issued by Northstar Industries Ltd': the name is in no retrieved text of this row. The date (14 April 2026) is supported by an uncited chunk. Probably true in the scan, but not in the text.",
+      "flagged_against_all_retrieved_text": "3/3"
+    },
+    {
+      "qa_id": "ns_sql_12",
+      "label": "premise_echo",
+      "why": "'Cork Trading Ltd' is in no retrieved text; the SQL selected product by order_id only. The name comes from the question.",
+      "flagged_against_all_retrieved_text": "3/3"
+    },
+    {
+      "qa_id": "ns_crosssource_4",
+      "label": "citation_gap",
+      "why": "Region and numbers are in the SQL result and the documents; the sentence carries no marker, only the cause sentence is cited.",
+      "flagged_against_all_retrieved_text": "0/3"
+    },
+    {
+      "qa_id": "ns_date_5",
+      "label": "cross_doc_inference",
+      "why": "Both effective dates are in retrieved chunks (Q1 and Q2 review); one marker [1] cannot cover two documents, and 'more recent' is a comparison.",
+      "flagged_against_all_retrieved_text": "0/3 (1 parse failure)"
+    },
+    {
+      "qa_id": "ns_crossdoc_12",
+      "label": "cross_doc_inference",
+      "why": "'Not related' is a conclusion drawn from two documents (different parties, items, amounts); no passage says it. Matches the gold answer.",
+      "flagged_against_all_retrieved_text": "1/3"
+    }
+  ],
+  "recheck": "3 runs each, same verifier, sources = all retrieved contexts of the row. Scratch script, no code change."
+}

@@ -1,0 +1,805 @@
+{
+  "question_type": "e2e",
+  "notes": "notes",
+  "agent_model": "qwen/qwen3.6-flash",
+  "question_count": 10,
+  "metrics": {
+    "count": 10,
+    "correct": 1.0,
+    "evidence_recall": 1.0,
+    "raw_query_recall": 1.0,
+    "avg_chunks": 13.333333333333334,
+    "avg_searches": 1.3333333333333333,
+    "faithfulness": null,
+    "avg_latency_s": 8.05,
+    "first_status_p50_s": 1.3,
+    "first_status_p95_s": 2.01,
+    "first_token_p50_s": 4.06,
+    "first_token_p95_s": 17.4,
+    "by_question_type": {
+      "single_doc_factoid": {
+        "count": 2,
+        "correct": 1.0,
+        "evidence_recall": 1.0,
+        "raw_query_recall": 1.0,
+        "avg_chunks": 10,
+        "avg_searches": 1,
+        "faithfulness": null,
+        "avg_latency_s": 4.05,
+        "first_status_p50_s": 2.01,
+        "first_status_p95_s": 2.01,
+        "first_token_p50_s": 4.06,
+        "first_token_p95_s": 4.06
+      },
+      "table_lookup": {
+        "count": 2,
+        "correct": 1.0,
+        "evidence_recall": null,
+        "raw_query_recall": null,
+        "avg_chunks": null,
+        "avg_searches": null,
+        "faithfulness": null,
+        "avg_latency_s": 12.5,
+        "first_status_p50_s": 1.33,
+        "first_status_p95_s": 1.33,
+        "first_token_p50_s": 17.4,
+        "first_token_p95_s": 17.4
+      },
+      "numeric_reasoning": {
+        "count": 1,
+        "correct": 1.0,
+        "evidence_recall": null,
+        "raw_query_recall": null,
+        "avg_chunks": null,
+        "avg_searches": null,
+        "faithfulness": null,
+        "avg_latency_s": 7.3,
+        "first_status_p50_s": 1.41,
+        "first_status_p95_s": 1.41,
+        "first_token_p50_s": 6.77,
+        "first_token_p95_s": 6.77
+      },
+      "ocr_extraction": {
+        "count": 2,
+        "correct": 1.0,
+        "evidence_recall": 1.0,
+        "raw_query_recall": 1.0,
+        "avg_chunks": 10,
+        "avg_searches": 1,
+        "faithfulness": null,
+        "avg_latency_s": 8.25,
+        "first_status_p50_s": 1.47,
+        "first_status_p95_s": 1.47,
+        "first_token_p50_s": 12.04,
+        "first_token_p95_s": 12.04
+      },
+      "cross_document_compare": {
+        "count": 2,
+        "correct": 1.0,
+        "evidence_recall": 1.0,
+        "raw_query_recall": 1.0,
+        "avg_chunks": 20,
+        "avg_searches": 2,
+        "faithfulness": null,
+        "avg_latency_s": 5.6,
+        "first_status_p50_s": 1.3,
+        "first_status_p95_s": 1.3,
+        "first_token_p50_s": 3.78,
+        "first_token_p95_s": 3.78
+      },
+      "unanswerable": {
+        "count": 1,
+        "correct": 1.0,
+        "evidence_recall": null,
+        "raw_query_recall": null,
+        "avg_chunks": null,
+        "avg_searches": null,
+        "faithfulness": null,
+        "avg_latency_s": 12.4,
+        "first_status_p50_s": 1.18,
+        "first_status_p95_s": 1.18,
+        "first_token_p50_s": null,
+        "first_token_p95_s": null
+      }
+    },
+    "by_source_type": {
+      "other": {
+        "count": 7,
+        "correct": 1.0,
+        "evidence_recall": 1.0,
+        "raw_query_recall": 1.0,
+        "avg_chunks": 13.333333333333334,
+        "avg_searches": 1.3333333333333333,
+        "faithfulness": null,
+        "avg_latency_s": 6.885714285714285,
+        "first_status_p50_s": 1.27,
+        "first_status_p95_s": 2.01,
+        "first_token_p50_s": 3.78,
+        "first_token_p95_s": 12.04
+      },
+      "spreadsheet": {
+        "count": 3,
+        "correct": 1.0,
+        "faithfulness": null,
+        "avg_latency_s": 10.766666666666666,
+        "first_status_p50_s": 1.33,
+        "first_status_p95_s": 1.41,
+        "first_token_p50_s": 6.77,
+        "first_token_p95_s": 17.4
+      }
+    },
+    "failures": {},
+    "citation_errors": 0,
+    "answers_with_failed_quotes": 0,
+    "answers_with_unsupported_sentences": 0,
+    "answer_checks_failed": 0,
+    "answers_without_markers": 1,
+    "sufficiency_vs_correct": {
+      "no_check correct=True": 10
+    },
+    "sufficiency_disagreements": []
+  },
+  "per_question": [
+    {
+      "qa_id": "ns_fact_1",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 10,
+      "search_calls": 1,
+      "final_answer": "Northstar Industries' standard working week is 37.5 hours.",
+      "citation_error": null,
+      "failed_quotes": [],
+      "cited_answer": "Northstar Industries' standard working week is 37.5 hours [1].",
+      "markers_written": true,
+      "unsupported_sentences": [],
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer states that Northstar Industries' standard working week is 37.5 hours, which matches the reference answer exactly in value. There are no contradictions, and all required information is present.",
+      "contexts": [
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nThe standard working week is 37.5 hours. Core collaboration hours are 10:00 to 16:00 local office time, Monday to Friday, unless a customer-support rota or manager-approved schedule states otherwise.\nThe first three months of employment are a probation period. Eligibility for remote-work patterns and some role-specific benefits begins after probation unless otherwise stated in the employment contract.",
+        "File: Product_Atlas_Manual.pdf (issued 2026-05-10)\nStandard support, Availability = 08:00-18:00 UK time, weekdays. Standard support, Response target = Critical issues: 4 hours. Non-critical issues: next business day.. Enterprise support tier, Availability = Optional 24/7 plan. Enterprise support tier, Response target = Critical issues handled according to the customer support schedule and service commitments.\nNS-PROD-ATL-2026-004 | Version 1.0 | Effective/Issue date: 2026-05-10 | Internal use only | Page 1",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\n- Salaries are reviewed annually by Finance and HR as part of the Q4 planning cycle.\n- Full-time employees receive 25 days of annual leave, excluding public holidays applicable to their work location.\n- Employees receive company equipment required for their role, normally including laptop, headset and standard security configuration.\n- Expense claims must follow the Travel and Expense Policy and be submitted with receipts.",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\nRemote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00-16:00.\nNS-HR-2026-002 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\n- Employees become eligible after probation, normally after three months of tenure.\n- The normal allowance is up to three remote-working days per week.\n- The standing pattern must be agreed once with the manager and recorded in the team calendar or HR tracker.\n- Managers may require office attendance for customer workshops, quarterly planning, training, audits or team events.",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nSales, Headcount = 90. Sales, Primary responsibilities = Account management, new business, renewals and partner coordination across UK, Ireland and Poland.. IT, Headcount = 60. IT, Primary responsibilities = Product engineering, platform operations, security, implementation and technical support.. Finance, Headcount = 35. Finance, Primary responsibilities = Billing, payroll, management reporting, procurement and financial controls.. HR, Headcount = 20. HR, Primary responsibilities = Recruitment, onboarding, employee relations, learning and performance processes.. Management, Headcount = 35. Management, Primary responsibilities = Department leadership, product strategy, regional management and corporate governance.",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\n- Treat colleagues, customers and partners respectfully and professionally.\n- Protect customer information and internal business data according to the Information Security Policy.\n- Avoid conflicts of interest and disclose any outside activity that may affect judgement or availability.\n- Raise concerns early with a line manager, HR or the relevant management representative.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1\nNorthstar Industries Ltd\nCompany Handbook 2026",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nItem, 1 = Details. Owner, 1 = HR Manager, Northstar Industries Ltd. Review cycle, 1 = Annual review each December, or earlier if employment law or operating policy changes.. Applies to, 1 = All employees and permanent contractors working for the Manchester, Dublin and Warsaw offices.. Related documents, 1 = Remote Work Policy 2026, Information Security Policy, Travel and Expense Policy.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 2",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nEmployee policy handbook - internal distribution",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Company_Handbook_2026.pdf\nPage: 1\n\nNorthstar Industries Ltd is a Manchester-headquartered B2B SaaS company serving mid-size logistics and retail clients across the United Kingdom, Ireland and Poland. Our two products are Atlas, the core inventory and logistics platform, and Nova, the mobile companion app for Atlas customers.\n240\nEmployees\n90 Sales • 60 IT • 35 Finance\n240\nEmployees\n90 Sales • 60 IT • 35 Finance\n<!-- image -->\n\nVisual description: This image displays a rectangular card with rounded corners, presenting information about employees.\n\nThe card has a light gray background and contains three lines of text.\n\nThe first line, prominently displayed in a larger, bold, dark blue font, shows the number \"240\".\n\nThe second line, in a smaller, regular dark gray font, reads \"Employees\".\n\nThe third line, in an even smaller, regular dark gray font, provides a breakdown of employees by department: \"90 Sales • 60 IT • 35 Finance\". The departments are separated by a small, dark gray circular bullet point.\n\nThe overall layout is hierarchical, with the total number of employees at the top, followed by the general category, and then a detailed breakdown."
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_tokens": 124,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 5222,
+          "total_tokens": 5346,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        }
+      },
+      "latency_s": 4.5,
+      "first_status_s": 2.01,
+      "first_token_s": 4.06,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_fact_2",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 10,
+      "search_calls": 1,
+      "final_answer": "Full-time Northstar employees receive 25 days of annual leave, excluding public holidays applicable to their work location.",
+      "citation_error": null,
+      "failed_quotes": [],
+      "cited_answer": "Full-time Northstar employees receive 25 days of annual leave, excluding public holidays applicable to their work location. [1]",
+      "markers_written": true,
+      "unsupported_sentences": [],
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer correctly states that full-time Northstar employees receive 25 days of annual leave, which matches the reference. The additional detail about public holidays does not contradict the reference, as the reference does not specify anything about public holidays and the candidate's statement is consistent with the minimum requirement.",
+      "contexts": [
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\n- Salaries are reviewed annually by Finance and HR as part of the Q4 planning cycle.\n- Full-time employees receive 25 days of annual leave, excluding public holidays applicable to their work location.\n- Employees receive company equipment required for their role, normally including laptop, headset and standard security configuration.\n- Expense claims must follow the Travel and Expense Policy and be submitted with receipts.",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nSales, Headcount = 90. Sales, Primary responsibilities = Account management, new business, renewals and partner coordination across UK, Ireland and Poland.. IT, Headcount = 60. IT, Primary responsibilities = Product engineering, platform operations, security, implementation and technical support.. Finance, Headcount = 35. Finance, Primary responsibilities = Billing, payroll, management reporting, procurement and financial controls.. HR, Headcount = 20. HR, Primary responsibilities = Recruitment, onboarding, employee relations, learning and performance processes.. Management, Headcount = 35. Management, Primary responsibilities = Department leadership, product strategy, regional management and corporate governance.",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\n- Treat colleagues, customers and partners respectfully and professionally.\n- Protect customer information and internal business data according to the Information Security Policy.\n- Avoid conflicts of interest and disclose any outside activity that may affect judgement or availability.\n- Raise concerns early with a line manager, HR or the relevant management representative.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1\nNorthstar Industries Ltd\nCompany Handbook 2026",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nItem, 1 = Details. Owner, 1 = HR Manager, Northstar Industries Ltd. Review cycle, 1 = Annual review each December, or earlier if employment law or operating policy changes.. Applies to, 1 = All employees and permanent contractors working for the Manchester, Dublin and Warsaw offices.. Related documents, 1 = Remote Work Policy 2026, Information Security Policy, Travel and Expense Policy.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 2",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nEmployee policy handbook - internal distribution",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nThe standard working week is 37.5 hours. Core collaboration hours are 10:00 to 16:00 local office time, Monday to Friday, unless a customer-support rota or manager-approved schedule states otherwise.\nThe first three months of employment are a probation period. Eligibility for remote-work patterns and some role-specific benefits begins after probation unless otherwise stated in the employment contract.",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Company_Handbook_2026.pdf\nPage: 1\n\nNorthstar Industries Ltd is a Manchester-headquartered B2B SaaS company serving mid-size logistics and retail clients across the United Kingdom, Ireland and Poland. Our two products are Atlas, the core inventory and logistics platform, and Nova, the mobile companion app for Atlas customers.\n240\nEmployees\n90 Sales • 60 IT • 35 Finance\n240\nEmployees\n90 Sales • 60 IT • 35 Finance\n<!-- image -->\n\nVisual description: This image displays a rectangular card with rounded corners, presenting information about employees.\n\nThe card has a light gray background and contains three lines of text.\n\nThe first line, prominently displayed in a larger, bold, dark blue font, shows the number \"240\".\n\nThe second line, in a smaller, regular dark gray font, reads \"Employees\".\n\nThe third line, in an even smaller, regular dark gray font, provides a breakdown of employees by department: \"90 Sales • 60 IT • 35 Finance\". The departments are separated by a small, dark gray circular bullet point.\n\nThe overall layout is hierarchical, with the total number of employees at the top, followed by the general category, and then a detailed breakdown.",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nFigure: figure_002\nPicture reference: #/pictures/1\nDocument: Company_Handbook_2026.pdf\nPage: 1\n\n3\nOffices\nManchester • Dublin • Warsaw\n3\nOffices\nManchester • Dublin • Warsaw\n<!-- image -->\n\nVisual description: The image displays a rectangular card with rounded corners, containing text information.\n\nThe card is organized into three lines of text:\n1.  The first line, positioned in the top-left corner, features a large, bold number \"3\".\n2.  The second line, below the number \"3\", reads \"Offices\".\n3.  The third line, below \"Offices\", lists three cities separated by bullet points: \"Manchester • Dublin • Warsaw\".\n\nThe text is left-aligned. The number \"3\" is in a dark blue color, while \"Offices\" and the city names are in a dark gray color. The background of the card is a light gray or off-white color.",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nFigure: figure_003\nPicture reference: #/pictures/2\nDocument: Company_Handbook_2026.pdf\nPage: 1\n\n2\nProducts\nAtlas and Nova\n2\nProducts\nAtlas and Nova\n<!-- image -->\n\nVisual description: This image displays a rectangular card with rounded corners, containing text information.\n\nThe card has a light gray background and a thin, slightly darker gray border.\n\nInside the card, there are three lines of text:\n1.  The top line features a large, bold number \"2\" in a dark blue color.\n2.  The second line, positioned below the number \"2\", reads \"Products\" in a smaller, dark gray font.\n3.  The third line, below \"Products\", reads \"Atlas and Nova\" in an even smaller, lighter gray font.\n\nThe text is left-aligned within the card. The number \"2\" is significantly larger than the other text elements, suggesting it might be a step number or a count. \"Products\" appears to be a category label, and \"Atlas and Nova\" are specific items or examples within that category.",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nNorthstar Industries Ltd\nCompany Handbook 2026"
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_tokens": 144,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 5406,
+          "total_tokens": 5550,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        }
+      },
+      "latency_s": 3.6,
+      "first_status_s": 1.2,
+      "first_token_s": 2.99,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_sql_1",
+      "question_type": "table_lookup",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "table_found": true,
+      "result_has_values": true,
+      "final_answer": "The annual salary range for a Senior IT employee at Northstar is £49,600 to £62,000.",
+      "citation_error": null,
+      "failed_quotes": [],
+      "cited_answer": "The annual salary range for a Senior IT employee at Northstar is £49,600 to £62,000.\n\n[1]",
+      "markers_written": true,
+      "unsupported_sentences": [],
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer includes the exact salary range of £49,600 to £62,000, which matches the reference answer in value. The format differs slightly (‘-’ vs ‘to’), but the rules state that format differences for currency ranges are acceptable as long as the values match. There are no contradictions or additional conflicting details.",
+      "contexts": [
+        "SQL: SELECT \"min_gbp\", \"max_gbp\" FROM \"Salary_Bands_2026_Salary_Bands\" WHERE \"department\" = 'IT' AND \"level\" = 'Senior'\nResult: [(49600, 62000)]"
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_tokens": 146,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 3788,
+          "total_tokens": 3934,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        },
+        "z-ai/glm-5.3-flash": {
+          "output_tokens": 116,
+          "output_token_details": {
+            "reasoning": 55
+          },
+          "input_tokens": 2726,
+          "total_tokens": 2842,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        }
+      },
+      "latency_s": 18.0,
+      "first_status_s": 1.33,
+      "first_token_s": 17.4,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_sql_2",
+      "question_type": "table_lookup",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "table_found": true,
+      "result_has_values": true,
+      "final_answer": "Krakow Freight Solutions signed up on April 14, 2026.",
+      "citation_error": null,
+      "failed_quotes": [],
+      "cited_answer": "Krakow Freight Solutions signed up on April 14, 2026. [1]",
+      "markers_written": false,
+      "unsupported_sentences": [],
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer states that Krakow Freight Solutions signed up on April 14, 2026, which matches the reference date of 2026-04-14 in value, despite the different format. There are no contradictions, and all required facts from the reference are present.",
+      "contexts": [
+        "SQL: SELECT \"customer_name\", \"signup_date\" FROM \"Customers_2026_Customers_2026\" WHERE \"customer_name\" ILIKE '%Krakow%'\nResult: [('Krakow Freight Solutions', datetime.date(2026, 4, 14)), ('Krakow Retail Group', datetime.date(2024, 3, 4)), ('Krakow Trading Ltd', datetime.date(2025, 2, 8)), ('Krakow Warehousing', datetime.date(2022, 5, 23))]"
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_tokens": 137,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 3940,
+          "total_tokens": 4077,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        },
+        "z-ai/glm-5.3-flash": {
+          "output_tokens": 97,
+          "output_token_details": {
+            "reasoning": 47
+          },
+          "input_tokens": 2918,
+          "total_tokens": 3015,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 2560
+          }
+        }
+      },
+      "latency_s": 7.0,
+      "first_status_s": 1.08,
+      "first_token_s": 6.37,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_agg_1",
+      "question_type": "numeric_reasoning",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "table_found": true,
+      "result_has_values": true,
+      "final_answer": "Northstar's total revenue across all regions in Q2 2026 was £2,050,000.",
+      "citation_error": null,
+      "failed_quotes": [],
+      "cited_answer": "Northstar's total revenue across all regions in Q2 2026 was £2,050,000.\n\n[1]",
+      "markers_written": true,
+      "unsupported_sentences": [],
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer includes the exact revenue amount (£2,050,000) for Northstar across all regions in Q2 2026 as stated in the reference. The wording differs slightly but conveys the same factual content without contradiction.",
+      "contexts": [
+        "SQL: SELECT SUM(\"Q2 2026\") FROM \"Sales_2026_Summary\"\nResult: [(2050000,)]"
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_tokens": 147,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 3842,
+          "total_tokens": 3989,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        },
+        "z-ai/glm-5.3-flash": {
+          "output_tokens": 67,
+          "output_token_details": {
+            "reasoning": 30
+          },
+          "input_tokens": 2696,
+          "total_tokens": 2763,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        }
+      },
+      "latency_s": 7.3,
+      "first_status_s": 1.41,
+      "first_token_s": 6.77,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_ocr_1",
+      "question_type": "ocr_extraction",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 10,
+      "search_calls": 1,
+      "final_answer": "The total amount due on invoice INV-2026-0417 is £128,000.00.",
+      "citation_error": null,
+      "failed_quotes": [],
+      "cited_answer": "The total amount due on invoice INV-2026-0417 is £128,000.00 [1].",
+      "markers_written": true,
+      "unsupported_sentences": [],
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer includes the correct invoice number and the exact amount due in pounds, matching the reference answer. The format of the currency is different (using commas and two decimal places instead of a comma in the thousands place), but the value is identical. There are no contradictions, and all required facts from the reference are present.",
+      "contexts": [
+        "SQL: SELECT * FROM \"Sales_2026_Sales\" WHERE \"order_id\" = 'INV-2026-0417'\nResult: 0 rows",
+        "File: Scanned_Invoice_INV-2026-0417.pdf\nVAT (0% - reverse charge, EU B2B):\nTotal Due (GBP):\n128,000.00\nreverse\ncharge\n0.00\n128,000.00",
+        "File: Scanned_Invoice_INV-2026-0417.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Scanned_Invoice_INV-2026-0417.pdf\nPage: 1\n\n**Highlighted Elements:**\n*   The word \"charge\" is underlined, which might indicate emphasis.\n*   The entire section is enclosed by a large curly brace, visually grouping the text and numbers.\n\n**Interpretation (based on visible elements):**\nThe arrangement suggests that \"reverse charge\" is a category or concept being applied to or explained by the three numerical values. The top and bottom values are identical (128,000.00), while the middle value is zero. This could imply a calculation where a \"reverse charge\" of 0.00 is applied to an initial amount of 128,000.00, resulting in 128,000.00, or it could represent different components of a transaction related to a reverse charge mechanism. The specific meaning of the \"reverse charge\" in this context is not explicitly defined by the figure itself.\nPayment Terms: 30 days net. Please quote invoice number on payment.",
+        "File: Scanned_Invoice_INV-2026-0417.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Scanned_Invoice_INV-2026-0417.pdf\nPage: 1\n\n128,000.00\nreverse\ncharge\n0.00\n128,000.00\n<!-- image -->\n\nVisual description: This figure displays a handwritten note or a digital rendering mimicking a handwritten note, presenting financial information.\n\nThe primary visible components are:\n1.  **Handwritten Text:** On the left side, vertically aligned and enclosed by a large, hand-drawn curly brace, are the words \"reverse\" and \"charge\". \"Charge\" is underlined.\n2.  **Numerical Values:** On the right side, three numerical values are listed, vertically aligned.\n    *   The top value is \"128,000.00\".\n    *   The middle value is \"0.00\".\n    *   The bottom value is \"128,000.00\".\n\n**Spatial Organization and Relationships:**\n*   The curly brace on the left spans the vertical height of all three numerical values on the right, indicating that the text \"reverse charge\" is associated with all three numbers.\n*   The word \"reverse\" is positioned roughly next to the top numerical value (128,000.00).\n*   The word \"charge\" is positioned roughly next to the middle numerical value (0.00).\n*   The bottom numerical value (128,000.00) is positioned below the \"charge\" text and appears to be a sum or result related to the values above it, although no explicit arithmetic operator is visible.",
+        "File: Scanned_Invoice_INV-2026-0417.pdf\nFigure: figure_002\nPicture reference: #/pictures/1\nDocument: Scanned_Invoice_INV-2026-0417.pdf\nPage: 1\n\nPay by\n14/05\nPay by\n14/05\n<!-- image -->\n\nVisual description: This image displays a handwritten note on a textured, light-colored surface.\n\nThe central element of the note is the text \"Pay by 14/05\", written in blue ink. The text is enclosed within a hand-drawn oval shape, also in blue ink, which highlights it. Below the oval and slightly to the right, there is a short, straight line, also in blue ink, which appears to be an underline or a separate mark.\n\nThe background surface has a subtle, repeating pattern of small, raised squares or diamonds, giving it a textured appearance. The lighting is even, and there are no shadows visible that would indicate a specific light source. The overall impression is that of a casual, informal reminder.",
+        "File: Scanned_Invoice_INV-2026-0417.pdf\nBaltic Line Logistics\nWarsaw, Poland\nAtlas Enterprise (annual, per seat), Qty = 40. Atlas Enterprise (annual, per seat), Unit Pric = 3,000.00. Atlas Enterprise (annual, per seat),  = 120,000.00. Nova Add-on (annual, per seat), Qty = 40. Nova Add-on (annual, per seat), Unit Pric = 200.00. Nova Add-on (annual, per seat),  = 8,000.00",
+        "File: Scanned_Invoice_INV-2026-0417.pdf\nInvoice No:\nINV-2026-0417\nInvoice Date:\n14 April 2026\nDue Date:\n14 May 2026",
+        "File: Scanned_Invoice_INV-2026-0417.pdf\nFigure: figure_003\nPicture reference: #/pictures/2\nDocument: Scanned_Invoice_INV-2026-0417.pdf\nPage: 1\n\n7\namounts\nCheck\n7\namounts\nCheck\n<!-- image -->\n\nVisual description: The image displays a handwritten note on a light gray, textured surface, possibly paper. The writing is in blue ink.\n\nOn the left side of the image, there is a large number \"7\" enclosed within a hand-drawn circle. The circle is slightly irregular.\n\nTo the right of the circled \"7\", the words \"Check amounts\" are written in a cursive or semi-cursive style. The word \"Check\" is followed by a space, and then \"amounts\".\n\nBelow the words \"Check amounts\", there are two parallel, slightly angled lines drawn underneath, serving as an underline. The lines extend from roughly below the \"C\" in \"Check\" to below the \"s\" in \"amounts\".\n\nThe overall impression is that of a reminder or an instruction, possibly from a checklist, with \"7\" indicating an item number and \"Check amounts\" being the action to be taken.",
+        "File: Scanned_Invoice_INV-2026-0417.pdf\nManchester, United Kingdom",
+        "File: Q2_2026_Business_Review.pdf (issued 2026-07-15)\nUK, Q1 2026 = £1,050,000. UK, Q2 2026 = £1,080,000. UK, QoQ change = +2.9%. UK, Comment = Largest and most mature sales base; renewal performance remained stable through Q2.. Ireland, Q1 2026 = £430,000. Ireland, Q2 2026 = £470,000. Ireland, QoQ change = +9.3%. Ireland, Comment = Expansion activity with Dublin-based retail distributors continued through the quarter.. Poland, Q1 2026 = £290,000. Poland, Q2 2026 = £430,000. Poland, QoQ change = +48.3%. Poland, Comment = Standout growth following a Warsaw sales hire and two enterprise logistics contracts.. Other EU, Q1 2026 = £80,000. Other EU, Q2 2026 = £70,000. Other EU, QoQ change = -12.5%. Other EU, Comment = Lower ad-hoc professional-services activity in non-core markets.. Total, Q1 2026 = £1,850,000. Total, Q2 2026 = £2,050,000. Total, QoQ change = +10.8%. Total, Comment = Overall growth ahead of H1 planning assumptions.",
+        "File: Q1_2026_Business_Review.pdf (issued 2026-04-15)\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Q1_2026_Business_Review.pdf\nPage: 1\n\nBelow the bar chart is a table with two columns: \"Q1 2026 revenue\" and \"Share of Q1 revenue.\" The rows correspond to the same regions as the bar chart, plus a \"Total\" row.\n- **UK:** £1,050,000 revenue, 56.8% share.\n- **Ireland:** £430,000 revenue, 23.2% share.\n- **Poland:** £290,000 revenue, 15.7% share.\n- **Other EU:** £80,000 revenue, 4.3% share.\n- **Total:** £1,850,000 revenue, 100.0% share.\n\nThe table confirms the visual representation of the bar chart, showing that the UK has the highest revenue and share, followed by Ireland, then Poland, and finally Other EU. The total revenue for Q1 2026 is £1,850,000."
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_tokens": 192,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 8115,
+          "total_tokens": 8307,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        },
+        "z-ai/glm-5.3-flash": {
+          "output_tokens": 391,
+          "output_token_details": {
+            "reasoning": 293
+          },
+          "input_tokens": 2948,
+          "total_tokens": 3339,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        }
+      },
+      "latency_s": 12.6,
+      "first_status_s": 1.27,
+      "first_token_s": 12.04,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_ocr_2",
+      "question_type": "ocr_extraction",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        8
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 10,
+      "search_calls": 1,
+      "final_answer": "Invoice INV-2026-0417 is billed to Baltic Line Logistics.",
+      "citation_error": null,
+      "failed_quotes": [],
+      "cited_answer": "Invoice INV-2026-0417 is billed to Baltic Line Logistics.\n\n[1]",
+      "markers_written": true,
+      "unsupported_sentences": [],
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The reference answer is 'Baltic Line Logistics'. The candidate states that the invoice is billed to Baltic Line Logistics, which includes the correct company name and does not contradict the reference. The additional context (mentioning the invoice) does not conflict with the reference. All required facts are present.",
+      "contexts": [
+        "File: Scanned_Invoice_INV-2026-0417.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Scanned_Invoice_INV-2026-0417.pdf\nPage: 1\n\n128,000.00\nreverse\ncharge\n0.00\n128,000.00\n<!-- image -->\n\nVisual description: This figure displays a handwritten note or a digital rendering mimicking a handwritten note, presenting financial information.\n\nThe primary visible components are:\n1.  **Handwritten Text:** On the left side, vertically aligned and enclosed by a large, hand-drawn curly brace, are the words \"reverse\" and \"charge\". \"Charge\" is underlined.\n2.  **Numerical Values:** On the right side, three numerical values are listed, vertically aligned.\n    *   The top value is \"128,000.00\".\n    *   The middle value is \"0.00\".\n    *   The bottom value is \"128,000.00\".\n\n**Spatial Organization and Relationships:**\n*   The curly brace on the left spans the vertical height of all three numerical values on the right, indicating that the text \"reverse charge\" is associated with all three numbers.\n*   The word \"reverse\" is positioned roughly next to the top numerical value (128,000.00).\n*   The word \"charge\" is positioned roughly next to the middle numerical value (0.00).\n*   The bottom numerical value (128,000.00) is positioned below the \"charge\" text and appears to be a sum or result related to the values above it, although no explicit arithmetic operator is visible.",
+        "File: Scanned_Invoice_INV-2026-0417.pdf\nFigure: figure_002\nPicture reference: #/pictures/1\nDocument: Scanned_Invoice_INV-2026-0417.pdf\nPage: 1\n\nPay by\n14/05\nPay by\n14/05\n<!-- image -->\n\nVisual description: This image displays a handwritten note on a textured, light-colored surface.\n\nThe central element of the note is the text \"Pay by 14/05\", written in blue ink. The text is enclosed within a hand-drawn oval shape, also in blue ink, which highlights it. Below the oval and slightly to the right, there is a short, straight line, also in blue ink, which appears to be an underline or a separate mark.\n\nThe background surface has a subtle, repeating pattern of small, raised squares or diamonds, giving it a textured appearance. The lighting is even, and there are no shadows visible that would indicate a specific light source. The overall impression is that of a casual, informal reminder.",
+        "File: Scanned_Invoice_INV-2026-0417.pdf\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Scanned_Invoice_INV-2026-0417.pdf\nPage: 1\n\n**Highlighted Elements:**\n*   The word \"charge\" is underlined, which might indicate emphasis.\n*   The entire section is enclosed by a large curly brace, visually grouping the text and numbers.\n\n**Interpretation (based on visible elements):**\nThe arrangement suggests that \"reverse charge\" is a category or concept being applied to or explained by the three numerical values. The top and bottom values are identical (128,000.00), while the middle value is zero. This could imply a calculation where a \"reverse charge\" of 0.00 is applied to an initial amount of 128,000.00, resulting in 128,000.00, or it could represent different components of a transaction related to a reverse charge mechanism. The specific meaning of the \"reverse charge\" in this context is not explicitly defined by the figure itself.\nPayment Terms: 30 days net. Please quote invoice number on payment.",
+        "File: Scanned_Invoice_INV-2026-0417.pdf\nFigure: figure_003\nPicture reference: #/pictures/2\nDocument: Scanned_Invoice_INV-2026-0417.pdf\nPage: 1\n\n7\namounts\nCheck\n7\namounts\nCheck\n<!-- image -->\n\nVisual description: The image displays a handwritten note on a light gray, textured surface, possibly paper. The writing is in blue ink.\n\nOn the left side of the image, there is a large number \"7\" enclosed within a hand-drawn circle. The circle is slightly irregular.\n\nTo the right of the circled \"7\", the words \"Check amounts\" are written in a cursive or semi-cursive style. The word \"Check\" is followed by a space, and then \"amounts\".\n\nBelow the words \"Check amounts\", there are two parallel, slightly angled lines drawn underneath, serving as an underline. The lines extend from roughly below the \"C\" in \"Check\" to below the \"s\" in \"amounts\".\n\nThe overall impression is that of a reminder or an instruction, possibly from a checklist, with \"7\" indicating an item number and \"Check amounts\" being the action to be taken.",
+        "File: Scanned_Invoice_INV-2026-0417.pdf\nVAT (0% - reverse charge, EU B2B):\nTotal Due (GBP):\n128,000.00\nreverse\ncharge\n0.00\n128,000.00",
+        "File: Scanned_Invoice_INV-2026-0417.pdf\nManchester, United Kingdom",
+        "File: Scanned_Invoice_INV-2026-0417.pdf\nInvoice No:\nINV-2026-0417\nInvoice Date:\n14 April 2026\nDue Date:\n14 May 2026",
+        "File: Scanned_Invoice_INV-2026-0417.pdf\nBaltic Line Logistics\nWarsaw, Poland\nAtlas Enterprise (annual, per seat), Qty = 40. Atlas Enterprise (annual, per seat), Unit Pric = 3,000.00. Atlas Enterprise (annual, per seat),  = 120,000.00. Nova Add-on (annual, per seat), Qty = 40. Nova Add-on (annual, per seat), Unit Pric = 200.00. Nova Add-on (annual, per seat),  = 8,000.00",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\nRemote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00-16:00.\nNS-HR-2026-002 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Q2_2026_Regional_Account_Summary.pdf (issued 2026-07-18)\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Q2_2026_Regional_Account_Summary.pdf\nPage: 1\n\nUK\nIreland\nPoland\nOther EU\n0\n300000\n600000\n900000\n1200000\nQ2 2026\n<!-- image -->\n\nVisual description: The image displays a bar chart titled \"Q2 2026\" in the legend, indicating the data represents the second quarter of 2026.\n\nThe chart has a vertical y-axis labeled with numerical values ranging from 0 to 1,200,000, with major tick marks at intervals of 300,000. The horizontal x-axis is categorical, displaying four labels: \"UK\", \"Ireland\", \"Poland\", and \"Other EU\".\n\nThere are four teal-colored bars, each corresponding to one of the categories on the x-axis:\n- The bar for \"UK\" is the tallest, reaching approximately 1,080,000 on the y-axis.\n- The bar for \"Ireland\" is shorter than the UK bar, reaching approximately 480,000 on the y-axis.\n- The bar for \"Poland\" is slightly shorter than the Ireland bar, reaching approximately 420,000 on the y-axis.\n- The bar for \"Other EU\" is significantly shorter than the other bars, reaching approximately 90,000 on the y-axis.\n\nThe legend in the top right corner shows a teal square next to the text \"Q2 2026\", confirming that all bars represent data for this period. The chart visually compares the values across the four geographical categories, with the UK having the highest value and \"Other EU\" having the lowest."
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_tokens": 131,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 5931,
+          "total_tokens": 6062,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        }
+      },
+      "latency_s": 3.9,
+      "first_status_s": 1.47,
+      "first_token_s": 3.38,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_crossdoc_1",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1,
+        6
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 20,
+      "search_calls": 2,
+      "final_answer": "The remote-work allowance increased from up to two days per week in the 2025 policy to up to three remote-working days per week in the 2026 policy.\n\nAdditionally, the approval process changed: under the 2025 policy, manager approval was required for each individual remote-working instance, whereas the 2026 policy allows employees to agree on a standing remote-work pattern with their manager once, which is then recorded in the team calendar or HR tracker, rather than requesting approval for each day.",
+      "citation_error": null,
+      "failed_quotes": [],
+      "cited_answer": "The remote-work allowance increased from up to two days per week in the 2025 policy to up to three remote-working days per week in the 2026 policy [1][2].\n\nAdditionally, the approval process changed: under the 2025 policy, manager approval was required for each individual remote-working instance [1], whereas the 2026 policy allows employees to agree on a standing remote-work pattern with their manager once, which is then recorded in the team calendar or HR tracker, rather than requesting approval for each day [2].",
+      "markers_written": true,
+      "unsupported_sentences": [],
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer includes all facts from the reference answer: the remote-work allowance increased from 2 days per week in 2025 to 3 days per week in 2026. The candidate also provides additional information about the approval process, which does not contradict the reference. The reference does not claim exclusivity, so extra details are acceptable.",
+      "contexts": [
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\n- Eligible employees may work remotely up to two days per week.\n- Manager approval is required for each remote-working instance.\n- Remote working is available only after successful completion of the three-month probation period.\n- Remote days must not interfere with customer meetings, support rota coverage, team planning sessions or required office attendance.",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\nThis policy sets out the remote-working arrangement in effect during 2025. It is retained for reference where employment records, manager approvals or HR queries relate to the 2025 operating year.",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\nEmployees must request remote-working approval from their line manager before the remote day is taken. Approval can be given by email, calendar comment or the HR-approved team tracker.",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\nEmployees must use company-managed devices for company work and follow the Information Security Policy when working away from the office.\nNS-HR-2025-004 | Version 1.0 | Effective/Issue date: 2025-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\nArchived policy for the 2025 operating year",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\n- Employees become eligible after probation, normally after three months of tenure.\n- The normal allowance is up to three remote-working days per week.\n- The standing pattern must be agreed once with the manager and recorded in the team calendar or HR tracker.\n- Managers may require office attendance for customer workshops, quarterly planning, training, audits or team events.",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\nNorthstar Industries Ltd\nRemote Work Policy 2025",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\nLaptop, Company position = Provided by Northstar and managed by IT.. Headset, Company position = Provided for employees who attend regular calls or support sessions.. Home-office setup allowance, Company position = One-off allowance of approximately £150 for eligible employees after manager approval.",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\nEffective 1 January 2026, Northstar employees may agree a standing remote-work pattern with their manager instead of requesting approval for each individual remote day.",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\nRemote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00-16:00.\nNS-HR-2026-002 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\n- Employees become eligible after probation, normally after three months of tenure.\n- The normal allowance is up to three remote-working days per week.\n- The standing pattern must be agreed once with the manager and recorded in the team calendar or HR tracker.\n- Managers may require office attendance for customer workshops, quarterly planning, training, audits or team events.",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\nLaptop, Company position = Provided by Northstar and managed by IT.. Headset, Company position = Provided for employees who attend regular calls or support sessions.. Home-office setup allowance, Company position = One-off allowance of approximately £150 for eligible employees after manager approval.",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\nEffective 1 January 2026, Northstar employees may agree a standing remote-work pattern with their manager instead of requesting approval for each individual remote day.",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\n- Eligible employees may work remotely up to two days per week.\n- Manager approval is required for each remote-working instance.\n- Remote working is available only after successful completion of the three-month probation period.\n- Remote days must not interfere with customer meetings, support rota coverage, team planning sessions or required office attendance.",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\nRemote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00-16:00.\nNS-HR-2026-002 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\nCurrent remote-work policy effective 1 January 2026",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\nThis policy sets out the remote-working arrangement in effect during 2025. It is retained for reference where employment records, manager approvals or HR queries relate to the 2025 operating year.",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\nEmployees must request remote-working approval from their line manager before the remote day is taken. Approval can be given by email, calendar comment or the HR-approved team tracker.",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\nNorthstar Industries Ltd\nRemote Work Policy 2026",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\nEmployees must use company-managed devices for company work and follow the Information Security Policy when working away from the office.\nNS-HR-2025-004 | Version 1.0 | Effective/Issue date: 2025-01-01 | Internal use only | Page 1"
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_tokens": 369,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 5519,
+          "total_tokens": 5888,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        }
+      },
+      "latency_s": 5.1,
+      "first_status_s": 1.24,
+      "first_token_s": 3.55,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_crossdoc_2",
+      "question_type": "cross_document_compare",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1,
+        7
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 20,
+      "search_calls": 2,
+      "final_answer": "Yes, the 2026 remote-work policy removed the per-instance manager approval requirement. Under the 2025 policy, \"Manager approval is required for each remote-working instance,\" and employees had to request approval before each remote day was taken. The 2026 policy replaced this with a standing arrangement, stating that \"Effective 1 January 2026, Northstar employees may agree a standing remote-work pattern with their manager instead of requesting approval for each individual remote day\". Under the new policy, \"The standing pattern must be agreed once with the manager and recorded in the team calendar or HR tracker\".",
+      "citation_error": null,
+      "failed_quotes": [],
+      "cited_answer": "Yes, the 2026 remote-work policy removed the per-instance manager approval requirement. Under the 2025 policy, \"Manager approval is required for each remote-working instance,\" and employees had to request approval before each remote day was taken [1]. The 2026 policy replaced this with a standing arrangement, stating that \"Effective 1 January 2026, Northstar employees may agree a standing remote-work pattern with their manager instead of requesting approval for each individual remote day\" [2]. Under the new policy, \"The standing pattern must be agreed once with the manager and recorded in the team calendar or HR tracker\" [2].",
+      "markers_written": true,
+      "unsupported_sentences": [],
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer correctly states that the 2026 policy removed per-instance manager approval, which aligns with the reference. It accurately contrasts the 2025 policy (requiring approval for each remote day) with the 2026 policy (replacing it with a standing arrangement agreed once with the manager). All facts in the reference are present in the candidate answer, and there are no contradictions.",
+      "contexts": [
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\n- Eligible employees may work remotely up to two days per week.\n- Manager approval is required for each remote-working instance.\n- Remote working is available only after successful completion of the three-month probation period.\n- Remote days must not interfere with customer meetings, support rota coverage, team planning sessions or required office attendance.",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\nEmployees must request remote-working approval from their line manager before the remote day is taken. Approval can be given by email, calendar comment or the HR-approved team tracker.",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\nThis policy sets out the remote-working arrangement in effect during 2025. It is retained for reference where employment records, manager approvals or HR queries relate to the 2025 operating year.",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\nEmployees must use company-managed devices for company work and follow the Information Security Policy when working away from the office.\nNS-HR-2025-004 | Version 1.0 | Effective/Issue date: 2025-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\nLaptop, Company position = Provided by Northstar and managed by IT.. Headset, Company position = Provided for employees who attend regular calls or support sessions.. Home-office setup allowance, Company position = One-off allowance of approximately £150 for eligible employees after manager approval.",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\nEffective 1 January 2026, Northstar employees may agree a standing remote-work pattern with their manager instead of requesting approval for each individual remote day.",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\n- Employees become eligible after probation, normally after three months of tenure.\n- The normal allowance is up to three remote-working days per week.\n- The standing pattern must be agreed once with the manager and recorded in the team calendar or HR tracker.\n- Managers may require office attendance for customer workshops, quarterly planning, training, audits or team events.",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\nRemote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00-16:00.\nNS-HR-2026-002 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\nArchived policy for the 2025 operating year",
+        "File: Information_Security_Policy_2025.pdf (issued 2025)\nThird-party and vendor access must be approved by the responsible Northstar manager before access is granted. Access must be limited to systems and information necessary for the contracted activity. Vendors must use individually assigned accounts where technically possible. Access permissions must be reviewed when contracts or responsibilities change and removed when the engagement ends. Confidential information shared with third parties remains subject to contractual confidentiality obligations.",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\n- Eligible employees may work remotely up to two days per week.\n- Manager approval is required for each remote-working instance.\n- Remote working is available only after successful completion of the three-month probation period.\n- Remote days must not interfere with customer meetings, support rota coverage, team planning sessions or required office attendance.",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\nThis policy sets out the remote-working arrangement in effect during 2025. It is retained for reference where employment records, manager approvals or HR queries relate to the 2025 operating year.",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\nEmployees must request remote-working approval from their line manager before the remote day is taken. Approval can be given by email, calendar comment or the HR-approved team tracker.",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\nEffective 1 January 2026, Northstar employees may agree a standing remote-work pattern with their manager instead of requesting approval for each individual remote day.",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\nLaptop, Company position = Provided by Northstar and managed by IT.. Headset, Company position = Provided for employees who attend regular calls or support sessions.. Home-office setup allowance, Company position = One-off allowance of approximately £150 for eligible employees after manager approval.",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\nRemote work does not change security, availability or conduct expectations. Employees must protect customer information, use approved systems and remain reachable during core hours 10:00-16:00.\nNS-HR-2026-002 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\nEmployees must use company-managed devices for company work and follow the Information Security Policy when working away from the office.\nNS-HR-2025-004 | Version 1.0 | Effective/Issue date: 2025-01-01 | Internal use only | Page 1",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\nCurrent remote-work policy effective 1 January 2026",
+        "File: Remote_Work_Policy_2026.pdf (issued 2026-01-01)\n- Employees become eligible after probation, normally after three months of tenure.\n- The normal allowance is up to three remote-working days per week.\n- The standing pattern must be agreed once with the manager and recorded in the team calendar or HR tracker.\n- Managers may require office attendance for customer workshops, quarterly planning, training, audits or team events.",
+        "File: Remote_Work_Policy_2025.pdf (issued 2025-01-01)\nArchived policy for the 2025 operating year"
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_tokens": 468,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 5511,
+          "total_tokens": 5979,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        }
+      },
+      "latency_s": 6.1,
+      "first_status_s": 1.3,
+      "first_token_s": 3.78,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_refusal_1",
+      "question_type": "unanswerable",
+      "source_type": "other",
+      "answerable": false,
+      "tools_called": [
+        "answer_from_tables",
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "final_answer": "I could not find this in the indexed documents.",
+      "citation_error": null,
+      "failed_quotes": [],
+      "cited_answer": "I could not find this in the indexed documents.",
+      "markers_written": false,
+      "unsupported_sentences": [],
+      "status": "abstained",
+      "correct": true,
+      "judge_reasoning": null,
+      "contexts": [
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Company_Handbook_2026.pdf\nPage: 1\n\nNorthstar Industries Ltd is a Manchester-headquartered B2B SaaS company serving mid-size logistics and retail clients across the United Kingdom, Ireland and Poland. Our two products are Atlas, the core inventory and logistics platform, and Nova, the mobile companion app for Atlas customers.\n240\nEmployees\n90 Sales • 60 IT • 35 Finance\n240\nEmployees\n90 Sales • 60 IT • 35 Finance\n<!-- image -->\n\nVisual description: This image displays a rectangular card with rounded corners, presenting information about employees.\n\nThe card has a light gray background and contains three lines of text.\n\nThe first line, prominently displayed in a larger, bold, dark blue font, shows the number \"240\".\n\nThe second line, in a smaller, regular dark gray font, reads \"Employees\".\n\nThe third line, in an even smaller, regular dark gray font, provides a breakdown of employees by department: \"90 Sales • 60 IT • 35 Finance\". The departments are separated by a small, dark gray circular bullet point.\n\nThe overall layout is hierarchical, with the total number of employees at the top, followed by the general category, and then a detailed breakdown.",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nItem, 1 = Details. Owner, 1 = HR Manager, Northstar Industries Ltd. Review cycle, 1 = Annual review each December, or earlier if employment law or operating policy changes.. Applies to, 1 = All employees and permanent contractors working for the Manchester, Dublin and Warsaw offices.. Related documents, 1 = Remote Work Policy 2026, Information Security Policy, Travel and Expense Policy.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 2",
+        "File: Annual_Strategy_2026.pptx\nFY2026 Priorities\nExecution themes for the remainder of the year\nWarsaw sales team investment\nScale Poland demand generation and account coverage following strong Q2 momentum.\n1\nGrow Nova adoption\nExpand mobile usage inside existing Atlas customers as a product-led support channel.\n2\nEnterprise support tier\nConvert larger Atlas accounts onto higher-support plans with stronger response commitments.\n3\nSecurity certification\nPrepare for certification and customer due-diligence requirements in larger enterprise sales cycles.\n4\nNorthstar Industries Ltd | Internal use only\nProduct Roadmap\nCommitted near-term roadmap items\nAtlas 4.3 route optimisation\nReporting enhancements\nImproved route planning and dispatch sequencing.\nExpanded management exports and dashboard options.\nNova 2.2 offline mode\nOffline mobile visibility for field users.\nQ3 2026\nQ4 2026\nQ1 2027\nNorthstar Industries Ltd | Internal use only\nClosing\nNorthstar enters H2 2026 with improving regional diversification and clear product priorities.\n+10.8% QoQ\nRevenue momentum\nDriven by Poland growth and stable UK / Ireland base\nAtlas-led\nPlatform mix\nNova remains an attached mobile product\nSales + product\nExecution focus\nPoland expansion, mobile adoption and enterprise readiness\nManagement takeaway\nMaintain Poland momentum, protect Atlas renewal performance and release roadmap items with strong customer communication.\nNorthstar Industries Ltd | Internal use only",
+        "File: Annual_Strategy_2026.pptx\nAnnual Strategy 2026\nNorthstar Industries Ltd\nInternal strategy deck | Management review\nNorthstar Industries Ltd | Internal use only\nNorthstar at a Glance\nCompany footprint and operating profile\n240\nEmployees\nSales 90 • IT 60 • Finance 35\n3\nOffices\nManchester • Dublin • Warsaw\nAtlas + Nova\nProducts\nCore platform and mobile companion\nUK  |  £1.08M Q2\nIreland  |  £470K Q2\nAtlas\nCore inventory and logistics platform\nVersion 4.2, launched 2021\nStandalone product for mid-size logistics and retail clients\nNova\nMobile companion app\nVersion 2.1, launched 2023\nRequires an active Atlas subscription; not sold standalone\nPoland  |  £430K Q2\nOther EU  |  £70K Q2\nNorthstar Industries Ltd | Internal use only\nH1 2026 Financial Snapshot\nQ2 revenue up 10.8% quarter on quarter\n<!-- image -->\n\nBar chart\n\n|          |   Q1 2026 |   Q2 2026 |\n|----------|-----------|-----------|\n| UK       |   1050000 |   1080000 |\n| Ireland  |    430000 |    470000 |\n| Poland   |    290000 |    430000 |\n| Other EU |     80000 |     70000 |\n£1.85M\nQ1 revenue\nUK £1.05M • Ireland £430K\n£2.05M\nQ2 revenue\nUK £1.08M • Poland standout\nAtlas £1.983M\nProduct mix\nNova £66.8K\nNorthstar Industries Ltd | Internal use only",
+        "File: Scanned_Purchase_Order_PO-2026-0212.pdf\nPO Number: PO-2026-0212\nPO Date: 21 February 2026",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\n- Treat colleagues, customers and partners respectfully and professionally.\n- Protect customer information and internal business data according to the Information Security Policy.\n- Avoid conflicts of interest and disclose any outside activity that may affect judgement or availability.\n- Raise concerns early with a line manager, HR or the relevant management representative.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1\nNorthstar Industries Ltd\nCompany Handbook 2026",
+        "File: Information_Security_Policy_2025.pdf (issued 2025)\nThis policy defines the minimum information security requirements for Northstar Industries Ltd. It applies to all employees, contractors, temporary staff, company-managed devices, internal systems, and information processed on behalf of the company. All personnel are responsible for protecting company information and using systems in accordance with approved business purposes.",
+        "File: Q1_2026_Business_Review.pdf (issued 2026-04-15)\nNorthstar Industries Ltd\nQ1 2026 Business Review",
+        "File: Regional_Performance_Review.pptx\nRegional Performance Review – H1 2026\nInternal regional performance deck\n£2.05M\nQ2 revenue\nUp 10.8% vs Q1\nPoland\nStandout region\n48.3% QoQ growth\nUK\nLargest market\n£1.08M in Q2\nAgenda\n1. Q2 2026 revenue by region\n2. Regional takeaways and management commentary\nNorthstar Industries Ltd | Internal use only\nRevenue by Region — Q2 2026\nQuarter-end view\n<!-- image -->\n\nBar chart\n\n|          |   Q2 2026 |\n|----------|-----------|\n| UK       |   1080000 |\n| Ireland  |    470000 |\n| Poland   |    430000 |\n| Other EU |     70000 |\nUK 52.7%\nRevenue mix\nIreland 22.9% • Poland 21.0%\nPoland +48.3%\nGrowth leader\nAfter Warsaw sales-team hire\nNorthstar Industries Ltd | Internal use only\nRegional Takeaways\nManagement observations\nUK\nLargest and most mature sales base. Q2 remained stable with renewals and controlled expansion into reporting and support-tier upgrades.\nIreland\nHealthy account expansion through retail-distribution customers. Revenue growth remained steady at 9.3% QoQ.\nPoland\nStrongest growth region in H1 2026. Q2 growth was driven by a Warsaw sales-team hire and two enterprise logistics contracts.\nOther EU\nSmaller non-core revenue base with lower ad-hoc professional-services activity in Q2.\nNorthstar Industries Ltd | Internal use only",
+        "File: Q2_2026_Business_Review.pdf (issued 2026-07-15)\nFinance and management review for the quarter ended 30 June 2026",
+        "File: Annual_Strategy_2026.pptx\nFY2026 Priorities\nExecution themes for the remainder of the year\nWarsaw sales team investment\nScale Poland demand generation and account coverage following strong Q2 momentum.\n1\nGrow Nova adoption\nExpand mobile usage inside existing Atlas customers as a product-led support channel.\n2\nEnterprise support tier\nConvert larger Atlas accounts onto higher-support plans with stronger response commitments.\n3\nSecurity certification\nPrepare for certification and customer due-diligence requirements in larger enterprise sales cycles.\n4\nNorthstar Industries Ltd | Internal use only\nProduct Roadmap\nCommitted near-term roadmap items\nAtlas 4.3 route optimisation\nReporting enhancements\nImproved route planning and dispatch sequencing.\nExpanded management exports and dashboard options.\nNova 2.2 offline mode\nOffline mobile visibility for field users.\nQ3 2026\nQ4 2026\nQ1 2027\nNorthstar Industries Ltd | Internal use only\nClosing\nNorthstar enters H2 2026 with improving regional diversification and clear product priorities.\n+10.8% QoQ\nRevenue momentum\nDriven by Poland growth and stable UK / Ireland base\nAtlas-led\nPlatform mix\nNova remains an attached mobile product\nSales + product\nExecution focus\nPoland expansion, mobile adoption and enterprise readiness\nManagement takeaway\nMaintain Poland momentum, protect Atlas renewal performance and release roadmap items with strong customer communication.\nNorthstar Industries Ltd | Internal use only",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nItem, 1 = Details. Owner, 1 = HR Manager, Northstar Industries Ltd. Review cycle, 1 = Annual review each December, or earlier if employment law or operating policy changes.. Applies to, 1 = All employees and permanent contractors working for the Manchester, Dublin and Warsaw offices.. Related documents, 1 = Remote Work Policy 2026, Information Security Policy, Travel and Expense Policy.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 2",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Company_Handbook_2026.pdf\nPage: 1\n\nNorthstar Industries Ltd is a Manchester-headquartered B2B SaaS company serving mid-size logistics and retail clients across the United Kingdom, Ireland and Poland. Our two products are Atlas, the core inventory and logistics platform, and Nova, the mobile companion app for Atlas customers.\n240\nEmployees\n90 Sales • 60 IT • 35 Finance\n240\nEmployees\n90 Sales • 60 IT • 35 Finance\n<!-- image -->\n\nVisual description: This image displays a rectangular card with rounded corners, presenting information about employees.\n\nThe card has a light gray background and contains three lines of text.\n\nThe first line, prominently displayed in a larger, bold, dark blue font, shows the number \"240\".\n\nThe second line, in a smaller, regular dark gray font, reads \"Employees\".\n\nThe third line, in an even smaller, regular dark gray font, provides a breakdown of employees by department: \"90 Sales • 60 IT • 35 Finance\". The departments are separated by a small, dark gray circular bullet point.\n\nThe overall layout is hierarchical, with the total number of employees at the top, followed by the general category, and then a detailed breakdown.",
+        "File: Annual_Strategy_2026.pptx\nAnnual Strategy 2026\nNorthstar Industries Ltd\nInternal strategy deck | Management review\nNorthstar Industries Ltd | Internal use only\nNorthstar at a Glance\nCompany footprint and operating profile\n240\nEmployees\nSales 90 • IT 60 • Finance 35\n3\nOffices\nManchester • Dublin • Warsaw\nAtlas + Nova\nProducts\nCore platform and mobile companion\nUK  |  £1.08M Q2\nIreland  |  £470K Q2\nAtlas\nCore inventory and logistics platform\nVersion 4.2, launched 2021\nStandalone product for mid-size logistics and retail clients\nNova\nMobile companion app\nVersion 2.1, launched 2023\nRequires an active Atlas subscription; not sold standalone\nPoland  |  £430K Q2\nOther EU  |  £70K Q2\nNorthstar Industries Ltd | Internal use only\nH1 2026 Financial Snapshot\nQ2 revenue up 10.8% quarter on quarter\n<!-- image -->\n\nBar chart\n\n|          |   Q1 2026 |   Q2 2026 |\n|----------|-----------|-----------|\n| UK       |   1050000 |   1080000 |\n| Ireland  |    430000 |    470000 |\n| Poland   |    290000 |    430000 |\n| Other EU |     80000 |     70000 |\n£1.85M\nQ1 revenue\nUK £1.05M • Ireland £430K\n£2.05M\nQ2 revenue\nUK £1.08M • Poland standout\nAtlas £1.983M\nProduct mix\nNova £66.8K\nNorthstar Industries Ltd | Internal use only",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\n- Treat colleagues, customers and partners respectfully and professionally.\n- Protect customer information and internal business data according to the Information Security Policy.\n- Avoid conflicts of interest and disclose any outside activity that may affect judgement or availability.\n- Raise concerns early with a line manager, HR or the relevant management representative.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1\nNorthstar Industries Ltd\nCompany Handbook 2026",
+        "File: Regional_Performance_Review.pptx\nRegional Performance Review – H1 2026\nInternal regional performance deck\n£2.05M\nQ2 revenue\nUp 10.8% vs Q1\nPoland\nStandout region\n48.3% QoQ growth\nUK\nLargest market\n£1.08M in Q2\nAgenda\n1. Q2 2026 revenue by region\n2. Regional takeaways and management commentary\nNorthstar Industries Ltd | Internal use only\nRevenue by Region — Q2 2026\nQuarter-end view\n<!-- image -->\n\nBar chart\n\n|          |   Q2 2026 |\n|----------|-----------|\n| UK       |   1080000 |\n| Ireland  |    470000 |\n| Poland   |    430000 |\n| Other EU |     70000 |\nUK 52.7%\nRevenue mix\nIreland 22.9% • Poland 21.0%\nPoland +48.3%\nGrowth leader\nAfter Warsaw sales-team hire\nNorthstar Industries Ltd | Internal use only\nRegional Takeaways\nManagement observations\nUK\nLargest and most mature sales base. Q2 remained stable with renewals and controlled expansion into reporting and support-tier upgrades.\nIreland\nHealthy account expansion through retail-distribution customers. Revenue growth remained steady at 9.3% QoQ.\nPoland\nStrongest growth region in H1 2026. Q2 growth was driven by a Warsaw sales-team hire and two enterprise logistics contracts.\nOther EU\nSmaller non-core revenue base with lower ad-hoc professional-services activity in Q2.\nNorthstar Industries Ltd | Internal use only",
+        "File: Product_Revenue_Mix_Q2_2026.pdf (issued 2026-07-12)\nNorthstar Industries Ltd\nProduct Revenue Mix - Q2 2026",
+        "File: Q2_2026_Business_Review.pdf (issued 2026-07-15)\nProduct mix\nNova steady within Atlas For Q3, management will focus on converting the Poland onboarding activity into repeatable account expansion, continuing Nova adoption within existing Atlas accounts and preparing for Atlas 4.3 route-optimisation communications.\nNS-FIN-2026-Q2 | Version 1.0 | Effective/Issue date: 2026-07-15 | Internal use only | Page 1\nNorthstar Industries Ltd\nQ2 2026 Business Review\nNS-FIN-2026-Q2 | Version 1.0 | Effective/Issue date: 2026-07-15 | Internal use only | Page 2",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nFigure: figure_002\nPicture reference: #/pictures/1\nDocument: Company_Handbook_2026.pdf\nPage: 1\n\n3\nOffices\nManchester • Dublin • Warsaw\n3\nOffices\nManchester • Dublin • Warsaw\n<!-- image -->\n\nVisual description: The image displays a rectangular card with rounded corners, containing text information.\n\nThe card is organized into three lines of text:\n1.  The first line, positioned in the top-left corner, features a large, bold number \"3\".\n2.  The second line, below the number \"3\", reads \"Offices\".\n3.  The third line, below \"Offices\", lists three cities separated by bullet points: \"Manchester • Dublin • Warsaw\".\n\nThe text is left-aligned. The number \"3\" is in a dark blue color, while \"Offices\" and the city names are in a dark gray color. The background of the card is a light gray or off-white color.",
+        "File: Information_Security_Policy_2025.pdf (issued 2025)\nThis policy defines the minimum information security requirements for Northstar Industries Ltd. It applies to all employees, contractors, temporary staff, company-managed devices, internal systems, and information processed on behalf of the company. All personnel are responsible for protecting company information and using systems in accordance with approved business purposes.",
+        "File: Annual_Strategy_2026.pptx\nFY2026 Priorities\nExecution themes for the remainder of the year\nWarsaw sales team investment\nScale Poland demand generation and account coverage following strong Q2 momentum.\n1\nGrow Nova adoption\nExpand mobile usage inside existing Atlas customers as a product-led support channel.\n2\nEnterprise support tier\nConvert larger Atlas accounts onto higher-support plans with stronger response commitments.\n3\nSecurity certification\nPrepare for certification and customer due-diligence requirements in larger enterprise sales cycles.\n4\nNorthstar Industries Ltd | Internal use only\nProduct Roadmap\nCommitted near-term roadmap items\nAtlas 4.3 route optimisation\nReporting enhancements\nImproved route planning and dispatch sequencing.\nExpanded management exports and dashboard options.\nNova 2.2 offline mode\nOffline mobile visibility for field users.\nQ3 2026\nQ4 2026\nQ1 2027\nNorthstar Industries Ltd | Internal use only\nClosing\nNorthstar enters H2 2026 with improving regional diversification and clear product priorities.\n+10.8% QoQ\nRevenue momentum\nDriven by Poland growth and stable UK / Ireland base\nAtlas-led\nPlatform mix\nNova remains an attached mobile product\nSales + product\nExecution focus\nPoland expansion, mobile adoption and enterprise readiness\nManagement takeaway\nMaintain Poland momentum, protect Atlas renewal performance and release roadmap items with strong customer communication.\nNorthstar Industries Ltd | Internal use only",
+        "File: Regional_Performance_Review.pptx\nRegional Performance Review – H1 2026\nInternal regional performance deck\n£2.05M\nQ2 revenue\nUp 10.8% vs Q1\nPoland\nStandout region\n48.3% QoQ growth\nUK\nLargest market\n£1.08M in Q2\nAgenda\n1. Q2 2026 revenue by region\n2. Regional takeaways and management commentary\nNorthstar Industries Ltd | Internal use only\nRevenue by Region — Q2 2026\nQuarter-end view\n<!-- image -->\n\nBar chart\n\n|          |   Q2 2026 |\n|----------|-----------|\n| UK       |   1080000 |\n| Ireland  |    470000 |\n| Poland   |    430000 |\n| Other EU |     70000 |\nUK 52.7%\nRevenue mix\nIreland 22.9% • Poland 21.0%\nPoland +48.3%\nGrowth leader\nAfter Warsaw sales-team hire\nNorthstar Industries Ltd | Internal use only\nRegional Takeaways\nManagement observations\nUK\nLargest and most mature sales base. Q2 remained stable with renewals and controlled expansion into reporting and support-tier upgrades.\nIreland\nHealthy account expansion through retail-distribution customers. Revenue growth remained steady at 9.3% QoQ.\nPoland\nStrongest growth region in H1 2026. Q2 growth was driven by a Warsaw sales-team hire and two enterprise logistics contracts.\nOther EU\nSmaller non-core revenue base with lower ad-hoc professional-services activity in Q2.\nNorthstar Industries Ltd | Internal use only",
+        "File: Annual_Strategy_2026.pptx\nAnnual Strategy 2026\nNorthstar Industries Ltd\nInternal strategy deck | Management review\nNorthstar Industries Ltd | Internal use only\nNorthstar at a Glance\nCompany footprint and operating profile\n240\nEmployees\nSales 90 • IT 60 • Finance 35\n3\nOffices\nManchester • Dublin • Warsaw\nAtlas + Nova\nProducts\nCore platform and mobile companion\nUK  |  £1.08M Q2\nIreland  |  £470K Q2\nAtlas\nCore inventory and logistics platform\nVersion 4.2, launched 2021\nStandalone product for mid-size logistics and retail clients\nNova\nMobile companion app\nVersion 2.1, launched 2023\nRequires an active Atlas subscription; not sold standalone\nPoland  |  £430K Q2\nOther EU  |  £70K Q2\nNorthstar Industries Ltd | Internal use only\nH1 2026 Financial Snapshot\nQ2 revenue up 10.8% quarter on quarter\n<!-- image -->\n\nBar chart\n\n|          |   Q1 2026 |   Q2 2026 |\n|----------|-----------|-----------|\n| UK       |   1050000 |   1080000 |\n| Ireland  |    430000 |    470000 |\n| Poland   |    290000 |    430000 |\n| Other EU |     80000 |     70000 |\n£1.85M\nQ1 revenue\nUK £1.05M • Ireland £430K\n£2.05M\nQ2 revenue\nUK £1.08M • Poland standout\nAtlas £1.983M\nProduct mix\nNova £66.8K\nNorthstar Industries Ltd | Internal use only",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\n- Treat colleagues, customers and partners respectfully and professionally.\n- Protect customer information and internal business data according to the Information Security Policy.\n- Avoid conflicts of interest and disclose any outside activity that may affect judgement or availability.\n- Raise concerns early with a line manager, HR or the relevant management representative.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1\nNorthstar Industries Ltd\nCompany Handbook 2026",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Company_Handbook_2026.pdf\nPage: 1\n\nNorthstar Industries Ltd is a Manchester-headquartered B2B SaaS company serving mid-size logistics and retail clients across the United Kingdom, Ireland and Poland. Our two products are Atlas, the core inventory and logistics platform, and Nova, the mobile companion app for Atlas customers.\n240\nEmployees\n90 Sales • 60 IT • 35 Finance\n240\nEmployees\n90 Sales • 60 IT • 35 Finance\n<!-- image -->\n\nVisual description: This image displays a rectangular card with rounded corners, presenting information about employees.\n\nThe card has a light gray background and contains three lines of text.\n\nThe first line, prominently displayed in a larger, bold, dark blue font, shows the number \"240\".\n\nThe second line, in a smaller, regular dark gray font, reads \"Employees\".\n\nThe third line, in an even smaller, regular dark gray font, provides a breakdown of employees by department: \"90 Sales • 60 IT • 35 Finance\". The departments are separated by a small, dark gray circular bullet point.\n\nThe overall layout is hierarchical, with the total number of employees at the top, followed by the general category, and then a detailed breakdown.",
+        "File: Q1_2026_Business_Review.pdf (issued 2026-04-15)\nFinance and management review for the quarter ended 31 March 2026\nUK, Q1 2026 revenue = £1,050,000. UK, Share of Q1 revenue = 56.8%. Ireland, Q1 2026 revenue = £430,000. Ireland, Share of Q1 revenue = 23.2%. Poland, Q1 2026 revenue = £290,000. Poland, Share of Q1 revenue = 15.7%. Other EU, Q1 2026 revenue = £80,000. Other EU, Share of Q1 revenue = 4.3%. Total, Q1 2026 revenue = £1,850,000. Total, Share of Q1 revenue = 100.0%\nUK\nIreland\nPoland\nOther EU\n0\n300000\n600000\n900000\n1200000\nQ1 2026\nRegion\nQ1 2026 revenue\nShare of Q1 revenue\nUK\n£1,050,000\n56.8%\nIreland\n£430,000\n23.2%\nPoland\n£290,000\n15.7%\nOther EU\n£80,000\n4.3%\nTotal\n£1,850,000\n100.0%",
+        "File: Q2_2026_Business_Review.pdf (issued 2026-07-15)\nProduct mix\nNova steady within Atlas For Q3, management will focus on converting the Poland onboarding activity into repeatable account expansion, continuing Nova adoption within existing Atlas accounts and preparing for Atlas 4.3 route-optimisation communications.\nNS-FIN-2026-Q2 | Version 1.0 | Effective/Issue date: 2026-07-15 | Internal use only | Page 1\nNorthstar Industries Ltd\nQ2 2026 Business Review\nNS-FIN-2026-Q2 | Version 1.0 | Effective/Issue date: 2026-07-15 | Internal use only | Page 2",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nItem, 1 = Details. Owner, 1 = HR Manager, Northstar Industries Ltd. Review cycle, 1 = Annual review each December, or earlier if employment law or operating policy changes.. Applies to, 1 = All employees and permanent contractors working for the Manchester, Dublin and Warsaw offices.. Related documents, 1 = Remote Work Policy 2026, Information Security Policy, Travel and Expense Policy.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 2",
+        "File: Q2_2026_Business_Review.pdf (issued 2026-07-15)\nFinance and management review for the quarter ended 30 June 2026",
+        "File: Q2_2026_Regional_Account_Summary.pdf (issued 2026-07-18)\nRegional revenue and key-account snapshot",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Company_Handbook_2026.pdf\nPage: 1\n\nNorthstar Industries Ltd is a Manchester-headquartered B2B SaaS company serving mid-size logistics and retail clients across the United Kingdom, Ireland and Poland. Our two products are Atlas, the core inventory and logistics platform, and Nova, the mobile companion app for Atlas customers.\n240\nEmployees\n90 Sales • 60 IT • 35 Finance\n240\nEmployees\n90 Sales • 60 IT • 35 Finance\n<!-- image -->\n\nVisual description: This image displays a rectangular card with rounded corners, presenting information about employees.\n\nThe card has a light gray background and contains three lines of text.\n\nThe first line, prominently displayed in a larger, bold, dark blue font, shows the number \"240\".\n\nThe second line, in a smaller, regular dark gray font, reads \"Employees\".\n\nThe third line, in an even smaller, regular dark gray font, provides a breakdown of employees by department: \"90 Sales • 60 IT • 35 Finance\". The departments are separated by a small, dark gray circular bullet point.\n\nThe overall layout is hierarchical, with the total number of employees at the top, followed by the general category, and then a detailed breakdown.",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nItem, 1 = Details. Owner, 1 = HR Manager, Northstar Industries Ltd. Review cycle, 1 = Annual review each December, or earlier if employment law or operating policy changes.. Applies to, 1 = All employees and permanent contractors working for the Manchester, Dublin and Warsaw offices.. Related documents, 1 = Remote Work Policy 2026, Information Security Policy, Travel and Expense Policy.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 2",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\n- Treat colleagues, customers and partners respectfully and professionally.\n- Protect customer information and internal business data according to the Information Security Policy.\n- Avoid conflicts of interest and disclose any outside activity that may affect judgement or availability.\n- Raise concerns early with a line manager, HR or the relevant management representative.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1\nNorthstar Industries Ltd\nCompany Handbook 2026",
+        "File: Annual_Strategy_2026.pptx\nFY2026 Priorities\nExecution themes for the remainder of the year\nWarsaw sales team investment\nScale Poland demand generation and account coverage following strong Q2 momentum.\n1\nGrow Nova adoption\nExpand mobile usage inside existing Atlas customers as a product-led support channel.\n2\nEnterprise support tier\nConvert larger Atlas accounts onto higher-support plans with stronger response commitments.\n3\nSecurity certification\nPrepare for certification and customer due-diligence requirements in larger enterprise sales cycles.\n4\nNorthstar Industries Ltd | Internal use only\nProduct Roadmap\nCommitted near-term roadmap items\nAtlas 4.3 route optimisation\nReporting enhancements\nImproved route planning and dispatch sequencing.\nExpanded management exports and dashboard options.\nNova 2.2 offline mode\nOffline mobile visibility for field users.\nQ3 2026\nQ4 2026\nQ1 2027\nNorthstar Industries Ltd | Internal use only\nClosing\nNorthstar enters H2 2026 with improving regional diversification and clear product priorities.\n+10.8% QoQ\nRevenue momentum\nDriven by Poland growth and stable UK / Ireland base\nAtlas-led\nPlatform mix\nNova remains an attached mobile product\nSales + product\nExecution focus\nPoland expansion, mobile adoption and enterprise readiness\nManagement takeaway\nMaintain Poland momentum, protect Atlas renewal performance and release roadmap items with strong customer communication.\nNorthstar Industries Ltd | Internal use only",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nFigure: figure_003\nPicture reference: #/pictures/2\nDocument: Company_Handbook_2026.pdf\nPage: 1\n\n2\nProducts\nAtlas and Nova\n2\nProducts\nAtlas and Nova\n<!-- image -->\n\nVisual description: This image displays a rectangular card with rounded corners, containing text information.\n\nThe card has a light gray background and a thin, slightly darker gray border.\n\nInside the card, there are three lines of text:\n1.  The top line features a large, bold number \"2\" in a dark blue color.\n2.  The second line, positioned below the number \"2\", reads \"Products\" in a smaller, dark gray font.\n3.  The third line, below \"Products\", reads \"Atlas and Nova\" in an even smaller, lighter gray font.\n\nThe text is left-aligned within the card. The number \"2\" is significantly larger than the other text elements, suggesting it might be a step number or a count. \"Products\" appears to be a category label, and \"Atlas and Nova\" are specific items or examples within that category.",
+        "File: Annual_Strategy_2026.pptx\nAnnual Strategy 2026\nNorthstar Industries Ltd\nInternal strategy deck | Management review\nNorthstar Industries Ltd | Internal use only\nNorthstar at a Glance\nCompany footprint and operating profile\n240\nEmployees\nSales 90 • IT 60 • Finance 35\n3\nOffices\nManchester • Dublin • Warsaw\nAtlas + Nova\nProducts\nCore platform and mobile companion\nUK  |  £1.08M Q2\nIreland  |  £470K Q2\nAtlas\nCore inventory and logistics platform\nVersion 4.2, launched 2021\nStandalone product for mid-size logistics and retail clients\nNova\nMobile companion app\nVersion 2.1, launched 2023\nRequires an active Atlas subscription; not sold standalone\nPoland  |  £430K Q2\nOther EU  |  £70K Q2\nNorthstar Industries Ltd | Internal use only\nH1 2026 Financial Snapshot\nQ2 revenue up 10.8% quarter on quarter\n<!-- image -->\n\nBar chart\n\n|          |   Q1 2026 |   Q2 2026 |\n|----------|-----------|-----------|\n| UK       |   1050000 |   1080000 |\n| Ireland  |    430000 |    470000 |\n| Poland   |    290000 |    430000 |\n| Other EU |     80000 |     70000 |\n£1.85M\nQ1 revenue\nUK £1.05M • Ireland £430K\n£2.05M\nQ2 revenue\nUK £1.08M • Poland standout\nAtlas £1.983M\nProduct mix\nNova £66.8K\nNorthstar Industries Ltd | Internal use only",
+        "File: Regional_Performance_Review.pptx\nRegional Performance Review – H1 2026\nInternal regional performance deck\n£2.05M\nQ2 revenue\nUp 10.8% vs Q1\nPoland\nStandout region\n48.3% QoQ growth\nUK\nLargest market\n£1.08M in Q2\nAgenda\n1. Q2 2026 revenue by region\n2. Regional takeaways and management commentary\nNorthstar Industries Ltd | Internal use only\nRevenue by Region — Q2 2026\nQuarter-end view\n<!-- image -->\n\nBar chart\n\n|          |   Q2 2026 |\n|----------|-----------|\n| UK       |   1080000 |\n| Ireland  |    470000 |\n| Poland   |    430000 |\n| Other EU |     70000 |\nUK 52.7%\nRevenue mix\nIreland 22.9% • Poland 21.0%\nPoland +48.3%\nGrowth leader\nAfter Warsaw sales-team hire\nNorthstar Industries Ltd | Internal use only\nRegional Takeaways\nManagement observations\nUK\nLargest and most mature sales base. Q2 remained stable with renewals and controlled expansion into reporting and support-tier upgrades.\nIreland\nHealthy account expansion through retail-distribution customers. Revenue growth remained steady at 9.3% QoQ.\nPoland\nStrongest growth region in H1 2026. Q2 growth was driven by a Warsaw sales-team hire and two enterprise logistics contracts.\nOther EU\nSmaller non-core revenue base with lower ad-hoc professional-services activity in Q2.\nNorthstar Industries Ltd | Internal use only",
+        "File: Information_Security_Policy_2025.pdf (issued 2025)\nThis policy defines the minimum information security requirements for Northstar Industries Ltd. It applies to all employees, contractors, temporary staff, company-managed devices, internal systems, and information processed on behalf of the company. All personnel are responsible for protecting company information and using systems in accordance with approved business purposes.",
+        "File: Information_Security_Policy_2025.pdf (issued 2025)\nInformation must be classified using three levels: Public, Internal, and Confidential. Public information may be disclosed externally without specific approval. Internal information is intended for Northstar personnel and approved business partners. Confidential information requires controlled access and appropriate handling. Customer data, employee salary data, commercial agreements, credentials, and non-public financial information must be classified as Confidential.",
+        "File: Product_Revenue_Mix_Q2_2026.pdf (issued 2026-07-12)\nNorthstar Industries Ltd\nProduct Revenue Mix - Q2 2026"
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "output_tokens": 183,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 34961,
+          "total_tokens": 35144,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          }
+        },
+        "z-ai/glm-5.3-flash": {
+          "input_tokens": 1296,
+          "output_tokens": 26,
+          "total_tokens": 1322,
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "reasoning": 9
+          }
+        }
+      },
+      "latency_s": 12.4,
+      "first_status_s": 1.18,
+      "first_token_s": null,
+      "failure": null
+    }
+  ]
+}

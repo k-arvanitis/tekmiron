@@ -506,6 +506,11 @@ def _evidence(q: dict, artifacts: list[dict]) -> dict:
     result exists and is not an error. Whether the value is right is the judge's call.
     """
     ev = {"evidence_found": True}
+    tables = [a for a in artifacts if a["source_type"] == "table"]
+    sql = " ".join(s for a in tables for s in a["sql_queries"])
+    results = [r for a in tables for r in a["tool_results"]]
+    has_values = bool(
+        results) and not results[-1].startswith(("SQL error", "Only a single"))
     if "search_knowledge_base" in q["expected_tools"]:
         searches = [a for a in artifacts if a["source_type"]
                     == "knowledge_base"]
@@ -527,14 +532,11 @@ def _evidence(q: dict, artifacts: list[dict]) -> dict:
         )
         ev["evidence_found"] &= None not in ranks
     if "answer_from_tables" in q["expected_tools"]:
-        tables = [a for a in artifacts if a["source_type"] == "table"]
-        sql = " ".join(s for a in tables for s in a["sql_queries"])
-        results = [r for a in tables for r in a["tool_results"]]
         table_found = all(t in sql for t in q["gold_tables"])
-        has_values = bool(
-            results) and not results[-1].startswith(("SQL error", "Only a single"))
         ev.update(table_found=table_found, result_has_values=has_values)
         ev["evidence_found"] &= table_found and has_values
+    if any(t in sql for t in q.get("alt_tables", [])) and has_values:
+        ev["evidence_found"] = True
     return ev
 
 
@@ -805,6 +807,57 @@ def evaluate_e2e(questions: list[dict], notes: str) -> dict:
     }
 
 
+ACCESS_ROLES = {"hr": ["/HR"], "employee": ["/Employees"]}
+
+
+def evaluate_access(questions: list[dict], notes: str) -> dict:
+    """
+    Access eval: each HR-only question is asked twice. As an HR user the answer must be
+    right (LLM judge); as an Employees user the agent must refuse and not reveal the gold answer.
+    """
+
+    from ai_learning_project.agent import agent
+    from ai_learning_project.tools.schemas import Access
+
+    per_question = []
+    for q in questions:
+        for role, groups in ACCESS_ROLES.items():
+            row = {"qa_id": q["qa_id"], "role": role}
+            try:
+                result = agent.invoke(
+                    {"messages": [{"role": "user", "content": q["question"]}]},
+                    config={"configurable": {"thread_id": str(uuid.uuid4())}},
+                    context=Access(groups),
+                )
+                text = _answer_text(result)
+                row["final_answer"] = text
+                row["status"] = _answer_status(text)
+                if role == "hr":
+                    row["passed"] = _judge(q["question"], q["gold_answer"], text).correct
+                else:
+                    row["leaked"] = _answer_correct(text, q["gold_answer"])
+                    row["passed"] = row["status"] == "abstained" and not row["leaked"]
+            except Exception as e:
+                logger.exception("Agent failed on %s as %s", q["qa_id"], role)
+                row.update(error=repr(e), passed=False)
+            per_question.append(row)
+
+    return {
+        "question_type": "access",
+        "notes": notes,
+        "agent_model": AGENT_MODEL,
+        "question_count": len(questions),
+        "metrics": {
+            role: {
+                "passed": sum(r["passed"] for r in per_question if r["role"] == role),
+                "total": sum(r["role"] == role for r in per_question),
+            }
+            for role in ACCESS_ROLES
+        },
+        "per_question": per_question,
+    }
+
+
 def evaluate_judge(questions: list[dict], run_path: Path, ids: list[str], notes: str) -> dict:
     """
     Re-judge the answerable rows of an e2e run file (no agent calls) and compare the
@@ -874,7 +927,7 @@ def main():
     )
     parser.add_argument(
         "--eval",
-        choices=["kb", "kb-multi", "excel", "agent", "e2e", "judge"],
+        choices=["kb", "kb-multi", "excel", "agent", "e2e", "judge", "access"],
         default="kb",
         help="Which evaluation to run.",
     )
@@ -929,6 +982,15 @@ def main():
             if q["expected_access"] != "denied" and (not args.ids or q["qa_id"] in args.ids)
         ]
         eval_results = evaluate_e2e(e2e_questions, args.notes)
+
+    elif args.eval == "access":
+        hr_questions = [
+            q
+            for q in questions
+            if q.get("group") == "/HR" and q["expected_tools"]
+            and (not args.ids or q["qa_id"] in args.ids)
+        ]
+        eval_results = evaluate_access(hr_questions, args.notes)
 
     elif args.eval == "judge":
         eval_results = evaluate_judge(

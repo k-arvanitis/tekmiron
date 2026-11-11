@@ -1,0 +1,204 @@
+{
+  "question_type": "e2e",
+  "notes": "smoke after queue step",
+  "agent_model": "qwen/qwen3.6-flash",
+  "question_count": 2,
+  "metrics": {
+    "count": 2,
+    "correct": 1.0,
+    "evidence_recall": 1.0,
+    "raw_query_recall": 1.0,
+    "avg_chunks": 10,
+    "avg_searches": 1,
+    "faithfulness": null,
+    "avg_latency_s": 5.5,
+    "first_status_p50_s": 1.94,
+    "first_status_p95_s": 1.94,
+    "first_token_p50_s": 6.02,
+    "first_token_p95_s": 6.02,
+    "by_question_type": {
+      "single_doc_factoid": {
+        "count": 1,
+        "correct": 1.0,
+        "evidence_recall": 1.0,
+        "raw_query_recall": 1.0,
+        "avg_chunks": 10,
+        "avg_searches": 1,
+        "faithfulness": null,
+        "avg_latency_s": 4.4,
+        "first_status_p50_s": 1.94,
+        "first_status_p95_s": 1.94,
+        "first_token_p50_s": 3.96,
+        "first_token_p95_s": 3.96
+      },
+      "table_lookup": {
+        "count": 1,
+        "correct": 1.0,
+        "evidence_recall": null,
+        "raw_query_recall": null,
+        "avg_chunks": null,
+        "avg_searches": null,
+        "faithfulness": null,
+        "avg_latency_s": 6.6,
+        "first_status_p50_s": 1.74,
+        "first_status_p95_s": 1.74,
+        "first_token_p50_s": 6.02,
+        "first_token_p95_s": 6.02
+      }
+    },
+    "by_source_type": {
+      "other": {
+        "count": 1,
+        "correct": 1.0,
+        "evidence_recall": 1.0,
+        "raw_query_recall": 1.0,
+        "avg_chunks": 10,
+        "avg_searches": 1,
+        "faithfulness": null,
+        "avg_latency_s": 4.4,
+        "first_status_p50_s": 1.94,
+        "first_status_p95_s": 1.94,
+        "first_token_p50_s": 3.96,
+        "first_token_p95_s": 3.96
+      },
+      "spreadsheet": {
+        "count": 1,
+        "correct": 1.0,
+        "faithfulness": null,
+        "avg_latency_s": 6.6,
+        "first_status_p50_s": 1.74,
+        "first_status_p95_s": 1.74,
+        "first_token_p50_s": 6.02,
+        "first_token_p95_s": 6.02
+      }
+    },
+    "failures": {},
+    "citation_errors": 0,
+    "answers_with_failed_quotes": 0,
+    "answers_with_unsupported_sentences": 0,
+    "answer_checks_failed": 0,
+    "answers_without_markers": 0,
+    "sufficiency_vs_correct": {
+      "no_check correct=True": 2
+    },
+    "sufficiency_disagreements": []
+  },
+  "per_question": [
+    {
+      "qa_id": "ns_fact_1",
+      "question_type": "single_doc_factoid",
+      "source_type": "other",
+      "answerable": true,
+      "tools_called": [
+        "search_knowledge_base",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "gold_ranks": [
+        1
+      ],
+      "evidence_recall": 1.0,
+      "raw_query_recall": 1.0,
+      "chunks_retrieved": 10,
+      "search_calls": 1,
+      "final_answer": "Northstar Industries' standard working week is 37.5 hours.",
+      "citation_error": null,
+      "failed_quotes": [],
+      "cited_answer": "Northstar Industries' standard working week is 37.5 hours [1].",
+      "markers_written": true,
+      "unsupported_sentences": [],
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer states that Northstar Industries' standard working week is 37.5 hours, which matches the reference answer exactly in value. There are no contradictions, and all required information from the reference is present.",
+      "contexts": [
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nThe standard working week is 37.5 hours. Core collaboration hours are 10:00 to 16:00 local office time, Monday to Friday, unless a customer-support rota or manager-approved schedule states otherwise.\nThe first three months of employment are a probation period. Eligibility for remote-work patterns and some role-specific benefits begins after probation unless otherwise stated in the employment contract.",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nEmployee policy handbook - internal distribution",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nItem, 1 = Details. Owner, 1 = HR Manager, Northstar Industries Ltd. Review cycle, 1 = Annual review each December, or earlier if employment law or operating policy changes.. Applies to, 1 = All employees and permanent contractors working for the Manchester, Dublin and Warsaw offices.. Related documents, 1 = Remote Work Policy 2026, Information Security Policy, Travel and Expense Policy.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 2",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\n- Treat colleagues, customers and partners respectfully and professionally.\n- Protect customer information and internal business data according to the Information Security Policy.\n- Avoid conflicts of interest and disclose any outside activity that may affect judgement or availability.\n- Raise concerns early with a line manager, HR or the relevant management representative.\nNS-HR-2026-001 | Version 1.0 | Effective/Issue date: 2026-01-01 | Internal use only | Page 1\nNorthstar Industries Ltd\nCompany Handbook 2026",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\n- Salaries are reviewed annually by Finance and HR as part of the Q4 planning cycle.\n- Full-time employees receive 25 days of annual leave, excluding public holidays applicable to their work location.\n- Employees receive company equipment required for their role, normally including laptop, headset and standard security configuration.\n- Expense claims must follow the Travel and Expense Policy and be submitted with receipts.",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nSales, Headcount = 90. Sales, Primary responsibilities = Account management, new business, renewals and partner coordination across UK, Ireland and Poland.. IT, Headcount = 60. IT, Primary responsibilities = Product engineering, platform operations, security, implementation and technical support.. Finance, Headcount = 35. Finance, Primary responsibilities = Billing, payroll, management reporting, procurement and financial controls.. HR, Headcount = 20. HR, Primary responsibilities = Recruitment, onboarding, employee relations, learning and performance processes.. Management, Headcount = 35. Management, Primary responsibilities = Department leadership, product strategy, regional management and corporate governance.",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nFigure: figure_001\nPicture reference: #/pictures/0\nDocument: Company_Handbook_2026.pdf\nPage: 1\n\nNorthstar Industries Ltd is a Manchester-headquartered B2B SaaS company serving mid-size logistics and retail clients across the United Kingdom, Ireland and Poland. Our two products are Atlas, the core inventory and logistics platform, and Nova, the mobile companion app for Atlas customers.\n240\nEmployees\n90 Sales • 60 IT • 35 Finance\n240\nEmployees\n90 Sales • 60 IT • 35 Finance\n<!-- image -->\n\nVisual description: This image displays a rectangular card with rounded corners, presenting information about employees.\n\nThe card has a light gray background and contains three lines of text.\n\nThe first line, prominently displayed in a larger, bold, dark blue font, shows the number \"240\".\n\nThe second line, in a smaller, regular dark gray font, reads \"Employees\".\n\nThe third line, in an even smaller, regular dark gray font, provides a breakdown of employees by department: \"90 Sales • 60 IT • 35 Finance\". The departments are separated by a small, dark gray circular bullet point.\n\nThe overall layout is hierarchical, with the total number of employees at the top, followed by the general category, and then a detailed breakdown.",
+        "File: Product_Atlas_Manual.pdf (issued 2026-05-10)\nStandard support, Availability = 08:00-18:00 UK time, weekdays. Standard support, Response target = Critical issues: 4 hours. Non-critical issues: next business day.. Enterprise support tier, Availability = Optional 24/7 plan. Enterprise support tier, Response target = Critical issues handled according to the customer support schedule and service commitments.\nNS-PROD-ATL-2026-004 | Version 1.0 | Effective/Issue date: 2026-05-10 | Internal use only | Page 1",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nFigure: figure_003\nPicture reference: #/pictures/2\nDocument: Company_Handbook_2026.pdf\nPage: 1\n\n2\nProducts\nAtlas and Nova\n2\nProducts\nAtlas and Nova\n<!-- image -->\n\nVisual description: This image displays a rectangular card with rounded corners, containing text information.\n\nThe card has a light gray background and a thin, slightly darker gray border.\n\nInside the card, there are three lines of text:\n1.  The top line features a large, bold number \"2\" in a dark blue color.\n2.  The second line, positioned below the number \"2\", reads \"Products\" in a smaller, dark gray font.\n3.  The third line, below \"Products\", reads \"Atlas and Nova\" in an even smaller, lighter gray font.\n\nThe text is left-aligned within the card. The number \"2\" is significantly larger than the other text elements, suggesting it might be a step number or a count. \"Products\" appears to be a category label, and \"Atlas and Nova\" are specific items or examples within that category.",
+        "File: Company_Handbook_2026.pdf (issued 2026-01-01)\nFigure: figure_002\nPicture reference: #/pictures/1\nDocument: Company_Handbook_2026.pdf\nPage: 1\n\n3\nOffices\nManchester • Dublin • Warsaw\n3\nOffices\nManchester • Dublin • Warsaw\n<!-- image -->\n\nVisual description: The image displays a rectangular card with rounded corners, containing text information.\n\nThe card is organized into three lines of text:\n1.  The first line, positioned in the top-left corner, features a large, bold number \"3\".\n2.  The second line, below the number \"3\", reads \"Offices\".\n3.  The third line, below \"Offices\", lists three cities separated by bullet points: \"Manchester • Dublin • Warsaw\".\n\nThe text is left-aligned. The number \"3\" is in a dark blue color, while \"Offices\" and the city names are in a dark gray color. The background of the card is a light gray or off-white color."
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          },
+          "total_tokens": 5536,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 5411,
+          "output_tokens": 125
+        }
+      },
+      "latency_s": 4.4,
+      "first_status_s": 1.94,
+      "first_token_s": 3.96,
+      "failure": null
+    },
+    {
+      "qa_id": "ns_sql_1",
+      "question_type": "table_lookup",
+      "source_type": "spreadsheet",
+      "answerable": true,
+      "tools_called": [
+        "answer_from_tables",
+        "AgentBlock"
+      ],
+      "all_expected_called": true,
+      "evidence_found": true,
+      "table_found": true,
+      "result_has_values": true,
+      "final_answer": "The annual salary range for a Senior IT employee at Northstar is £49,600 to £62,000.",
+      "citation_error": null,
+      "failed_quotes": [],
+      "cited_answer": "The annual salary range for a Senior IT employee at Northstar is £49,600 to £62,000 [1].",
+      "markers_written": true,
+      "unsupported_sentences": [],
+      "status": "answered",
+      "correct": true,
+      "judge_reasoning": "The candidate answer includes the exact salary range of £49,600 to £62,000, which matches the reference answer in value despite using 'to' instead of a hyphen. There are no contradictions, and all required facts from the reference are present.",
+      "contexts": [
+        "SQL: SELECT \"min_gbp\", \"max_gbp\" FROM \"Salary_Bands_2026_Salary_Bands\" WHERE \"department\" = 'IT' AND \"level\" = 'Senior'\nResult: [(49600, 62000)]"
+      ],
+      "sufficiency": null,
+      "tokens": {
+        "qwen/qwen3.6-flash": {
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          },
+          "total_tokens": 3852,
+          "output_token_details": {
+            "reasoning": 0
+          },
+          "input_tokens": 3706,
+          "output_tokens": 146
+        },
+        "z-ai/glm-5.3-flash": {
+          "input_token_details": {
+            "cache_creation": 0,
+            "cache_read": 0
+          },
+          "total_tokens": 2841,
+          "output_token_details": {
+            "reasoning": 61
+          },
+          "input_tokens": 2725,
+          "output_tokens": 116
+        }
+      },
+      "latency_s": 6.6,
+      "first_status_s": 1.74,
+      "first_token_s": 6.02,
+      "failure": null
+    }
+  ]
+}
