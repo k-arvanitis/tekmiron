@@ -81,4 +81,5 @@ KEYCLOAK_ISSUER = os.getenv(
 ).rstrip("/")
 KEYCLOAK_AUDIENCE = os.getenv("KEYCLOAK_AUDIENCE", "rag-api")
 KEYCLOAK_SWAGGER_CLIENT_ID = os.getenv("KEYCLOAK_SWAGGER_CLIENT_ID", "rag-swagger")
+UI_ORIGIN = os.getenv("UI_ORIGIN", "http://localhost:5173")
 RATE_LIMIT_PER_MINUTE = int(os.getenv("RATE_LIMIT_PER_MINUTE", "30"))

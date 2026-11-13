@@ -10,6 +10,7 @@ from psycopg_pool import ConnectionPool
 
 from ai_learning_project.agent import agent
 from ai_learning_project.api.auth import SWAGGER_OAUTH_CONFIG, require_user
+from ai_learning_project.api.cors import add_cors
 from ai_learning_project.api.routes.authentication import router as authentication_router
 from ai_learning_project.api.routes.chat import router as chat_router
 from ai_learning_project.api.routes.conversations import router as conversations_router
@@ -50,6 +51,8 @@ app = FastAPI(
     lifespan=lifespan,
     swagger_ui_init_oauth=SWAGGER_OAUTH_CONFIG,
 )
+
+add_cors(app)
 
 
 @app.get("/health", tags=["health"])
