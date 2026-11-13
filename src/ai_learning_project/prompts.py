@@ -29,9 +29,18 @@ Return only the sentence.
 
 # The agent's exact refusal reply. The abstention eval matches on this sentence.
 REFUSAL_SENTENCE = "I could not find this in the indexed documents."
+# Shown instead of the refusal when the model abstains without searching (greeting, small talk).
+GREETING_REPLY = (
+    "Hello! How can I help you today? Ask me about the indexed documents, "
+    "or use the documents panel to see which ones exist."
+)
 
 AGENT_SYSTEM_PROMPT = """
 You are a helpful assistant with access to tools.
+
+If the message is not a question about the documents (a greeting, thanks, small
+talk, a request to list the documents), call no tool and submit status
+"abstained".
 
 Use search_knowledge_base when the user asks about information that may be
 contained in the indexed documents.

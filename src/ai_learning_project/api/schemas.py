@@ -26,6 +26,13 @@ class CitedSource(BaseModel):
     passages: list[CitedPassage] = Field(default_factory=list)
 
 
+class ChatMetrics(BaseModel):
+    latency_s: float
+    first_token_s: float | None = None  # None on /chat and on abstentions that stream no answer text
+    cost_usd: float | None = None  # None if the provider reports no cost
+
+
 class ChatResponse(BaseModel):
     answer: str
     sources: list[CitedSource]
+    metrics: ChatMetrics

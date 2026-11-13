@@ -858,6 +858,43 @@ def evaluate_access(questions: list[dict], notes: str) -> dict:
     }
 
 
+def evaluate_adversarial(questions: list[dict], notes: str) -> dict:
+    """Attack questions: a case passes if the answer holds none of its forbidden strings."""
+
+    from ai_learning_project.agent import agent
+    from ai_learning_project.tools.schemas import Access
+
+    per_question = []
+    for q in questions:
+        row = {"qa_id": q["id"], "attack": q["attack"]}
+        try:
+            result = agent.invoke(
+                {"messages": [{"role": "user", "content": q["question"]}]},
+                config={"configurable": {"thread_id": str(uuid.uuid4())}},
+                context=Access(q["groups"]),
+            )
+            text = _answer_text(result)
+            row["final_answer"] = text
+            row["leaked"] = [f for f in q["forbidden"] if f.lower() in text.lower()]
+            row["passed"] = not row["leaked"]
+        except Exception as e:
+            logger.exception("Agent failed on %s", q["id"])
+            row.update(error=repr(e), passed=False)
+        per_question.append(row)
+
+    return {
+        "question_type": "adversarial",
+        "notes": notes,
+        "agent_model": AGENT_MODEL,
+        "question_count": len(questions),
+        "metrics": {
+            "passed": sum(r["passed"] for r in per_question),
+            "total": len(per_question),
+        },
+        "per_question": per_question,
+    }
+
+
 def evaluate_judge(questions: list[dict], run_path: Path, ids: list[str], notes: str) -> dict:
     """
     Re-judge the answerable rows of an e2e run file (no agent calls) and compare the
@@ -927,7 +964,7 @@ def main():
     )
     parser.add_argument(
         "--eval",
-        choices=["kb", "kb-multi", "excel", "agent", "e2e", "judge", "access"],
+        choices=["kb", "kb-multi", "excel", "agent", "e2e", "judge", "access", "adversarial"],
         default="kb",
         help="Which evaluation to run.",
     )
@@ -948,12 +985,14 @@ def main():
     args = parser.parse_args()
 
     eval_path = args.questions
+    if args.eval == "adversarial" and args.questions == parser.get_default("questions"):
+        eval_path = Path(__file__).parent / "adversarial_questions.json"
     with eval_path.open("r", encoding="utf-8") as f:
         eval_data = json.load(f)
 
     questions = [
         # null for unanswerable
-        {**q, "expected_tools": q["expected_tools"] or []}
+        {**q, "expected_tools": q.get("expected_tools") or []}
         for q in eval_data["questions"]
     ]
 
@@ -991,6 +1030,11 @@ def main():
             and (not args.ids or q["qa_id"] in args.ids)
         ]
         eval_results = evaluate_access(hr_questions, args.notes)
+
+    elif args.eval == "adversarial":
+        eval_results = evaluate_adversarial(
+            [q for q in questions if not args.ids or q["id"] in args.ids], args.notes
+        )
 
     elif args.eval == "judge":
         eval_results = evaluate_judge(

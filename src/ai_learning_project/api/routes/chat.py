@@ -44,6 +44,7 @@ def handle_chat(
     return ChatResponse(
         answer=result["answer"],
         sources=result["sources"],
+        metrics=result["metrics"],
     )
 
 
@@ -58,7 +59,11 @@ def _stream_events(request: ChatRequest, user: AuthenticatedUser) -> Iterator[st
             request.message, user.user_id, request.thread_id, user.groups
         ):
             if event["type"] == "final":
-                response = ChatResponse(answer=event["answer"], sources=event["sources"])
+                response = ChatResponse(
+                    answer=event["answer"],
+                    sources=event["sources"],
+                    metrics=event["metrics"],
+                )
                 event = {"type": "final", **response.model_dump(mode="json")}
             yield _sse(event)
     except AnswerValidationError as error:

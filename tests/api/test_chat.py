@@ -59,6 +59,7 @@ def test_chat_returns_cited_answer_and_passages(chat_client):
         "answer": "Submit claims within 30 days. [1]",
         "sources": [source],
         "retrieved_sources": [{"id": "internal-only"}],
+        "metrics": {"latency_s": 1.5, "first_token_s": 0.4, "cost_usd": 0.002},
     }
 
     response = client.post(
@@ -67,7 +68,8 @@ def test_chat_returns_cited_answer_and_passages(chat_client):
 
     assert response.status_code == 200
     body = response.json()
-    assert set(body) == {"answer", "sources"}
+    assert set(body) == {"answer", "sources", "metrics"}
+    assert body["metrics"] == run_chat.return_value["metrics"]
     assert body["answer"] == run_chat.return_value["answer"]
     assert len(body["sources"]) == 1
     assert body["sources"][0]["source"] == "policy.pdf"
@@ -88,14 +90,22 @@ def test_chat_returns_abstention_without_sources(chat_client):
     from ai_learning_project.prompts import REFUSAL_SENTENCE
 
     client, run_chat = chat_client
-    run_chat.return_value = {"answer": REFUSAL_SENTENCE, "sources": []}
+    run_chat.return_value = {
+        "answer": REFUSAL_SENTENCE,
+        "sources": [],
+        "metrics": {"latency_s": 2.0},
+    }
 
     response = client.post(
         "/v1/chat", json={"message": "An unknown fact?", "thread_id": "chat-1"}
     )
 
     assert response.status_code == 200
-    assert response.json() == {"answer": REFUSAL_SENTENCE, "sources": []}
+    assert response.json() == {
+        "answer": REFUSAL_SENTENCE,
+        "sources": [],
+        "metrics": {"latency_s": 2.0, "first_token_s": None, "cost_usd": None},
+    }
 
 
 @pytest.mark.parametrize(
@@ -175,7 +185,7 @@ def test_stream_sends_events_and_hides_internal_fields(chat_client):
     def events(*_):
         yield {"type": "status", "text": "Searching documents..."}
         yield {"type": "token", "text": "Soon"}
-        yield {"type": "final", "answer": "Soon [1]", "sources": [], "retrieved_sources": ["internal"]}
+        yield {"type": "final", "answer": "Soon [1]", "sources": [], "metrics": {"latency_s": 1.5, "first_token_s": 0.4, "cost_usd": 0.002}, "retrieved_sources": ["internal"]}
 
     client = _stream_chat_client(chat_client, events)
 
@@ -186,7 +196,7 @@ def test_stream_sends_events_and_hides_internal_fields(chat_client):
     assert _events(response) == [
         {"type": "status", "text": "Searching documents..."},
         {"type": "token", "text": "Soon"},
-        {"type": "final", "answer": "Soon [1]", "sources": []},
+        {"type": "final", "answer": "Soon [1]", "sources": [], "metrics": {"latency_s": 1.5, "first_token_s": 0.4, "cost_usd": 0.002}},
     ]
 
 

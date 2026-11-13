@@ -1,13 +1,17 @@
 import logging
+import time
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
+from langchain_core.callbacks import BaseCallbackHandler
+
 from ai_learning_project.agent import agent
 from ai_learning_project.answer_stream import answer_events
-from ai_learning_project.citations import finalize_answer
+from ai_learning_project.citations import finalize_answer, finalize_citations
 from ai_learning_project.db import chats, documents
 from ai_learning_project.errors import AnswerGenerationError
+from ai_learning_project.prompts import GREETING_REPLY
 from ai_learning_project.sources import collect_sources
 from ai_learning_project.tools.schemas import Access
 from ai_learning_project.verification import find_unsupported
@@ -18,9 +22,32 @@ logger = logging.getLogger(__name__)
 answer_checks = ThreadPoolExecutor(max_workers=2)
 
 
-def _config(user_id: str, thread_id: str) -> dict:
+class CostHandler(BaseCallbackHandler):
+    """Sum the OpenRouter cost (USD) of every model call in a turn, table tool included."""
+
+    def __init__(self) -> None:
+        self.usd: float | None = None
+
+    def on_llm_end(self, response, **kwargs) -> None:
+        for generations in response.generations:
+            for generation in generations:
+                cost = generation.message.response_metadata.get("cost")
+                if cost is not None:
+                    self.usd = (self.usd or 0) + cost
+
+
+def _config(user_id: str, thread_id: str, cost: CostHandler) -> dict:
     # The agent memory is keyed by thread id alone, so scope it by user.
-    return {"configurable": {"thread_id": f"{user_id}:{thread_id}"}}
+    return {"configurable": {"thread_id": f"{user_id}:{thread_id}"}, "callbacks": [cost]}
+
+
+def _metrics(start: float, first_token: float | None, cost: CostHandler) -> dict:
+    # The background answer check is not counted: the user does not wait for it.
+    return {
+        "latency_s": round(time.perf_counter() - start, 2),
+        "first_token_s": first_token,
+        "cost_usd": cost.usd,
+    }
 
 
 def _user_input(message: str) -> dict:
@@ -40,6 +67,15 @@ def _log_answer_check(final_answer: dict, thread_id: str) -> None:
         logger.info("All sentences supported in %s", thread_id)
 
 
+def _used_tool_this_turn(messages: list) -> bool:
+    """Memory holds earlier turns, so look only after the last human message.
+
+    The final answer is itself a tool call (AgentBlock), which does not count.
+    """
+    last_human = max(i for i, m in enumerate(messages) if m.type == "human")
+    return any(m.type == "tool" and m.name != "AgentBlock" for m in messages[last_human:])
+
+
 def _finish_turn(result: dict, message: str, user_id: str, thread_id: str) -> dict[str, Any]:
     """Check the agent's final state, save the turn and return its answer and sources."""
     response = result.get("structured_response")
@@ -53,6 +89,8 @@ def _finish_turn(result: dict, message: str, user_id: str, thread_id: str) -> di
         sources=retrieved_sources,
         ref_to_id=result.get("ref_to_id", {}),
     )
+    if response.status == "abstained" and not _used_tool_this_turn(result["messages"]):
+        final_answer = finalize_citations(GREETING_REPLY, [], {})
 
     # Knowledge-base sources carry the file name, table sources the document name.
     ids = {}
@@ -72,10 +110,12 @@ def run_chat(
     message: str, user_id: str, thread_id: str, groups: list[str]
 ) -> dict[str, Any]:
     """Run one chat turn and return its answer and source information."""
+    cost, start = CostHandler(), time.perf_counter()
     result = agent.invoke(
-        _user_input(message), config=_config(user_id, thread_id), context=Access(groups)
+        _user_input(message), config=_config(user_id, thread_id, cost), context=Access(groups)
     )
-    return _finish_turn(result, message, user_id, thread_id)
+    final = _finish_turn(result, message, user_id, thread_id)
+    return {**final, "metrics": _metrics(start, None, cost)}
 
 
 def stream_chat(
@@ -86,14 +126,19 @@ def stream_chat(
     Quotes are checked only after generation: tokens are a draft until the "final"
     event replaces them.
     """
-    config = _config(user_id, thread_id)
-    yield from answer_events(
+    cost, start, first_token = CostHandler(), time.perf_counter(), None
+    config = _config(user_id, thread_id, cost)
+    for event in answer_events(
         agent.stream(
             _user_input(message), config, context=Access(groups), stream_mode="messages"
         )
-    )
+    ):
+        if event["type"] == "token" and first_token is None:
+            first_token = round(time.perf_counter() - start, 2)
+        yield event
     state = agent.get_state(config).values
-    yield {"type": "final", **_finish_turn(state, message, user_id, thread_id)}
+    final = _finish_turn(state, message, user_id, thread_id)
+    yield {"type": "final", **final, "metrics": _metrics(start, first_token, cost)}
 
 
 def delete_conversation(user_id: str, thread_id: str) -> bool:

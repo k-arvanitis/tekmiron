@@ -6,10 +6,11 @@ from types import ModuleType, SimpleNamespace
 from unittest.mock import Mock
 
 import pytest
-from langchain_core.messages import ToolMessage
+from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 
 from ai_learning_project.db import chats, documents
 from ai_learning_project.errors import AnswerGenerationError, AnswerValidationError
+from ai_learning_project.prompts import GREETING_REPLY, REFUSAL_SENTENCE
 from ai_learning_project.schemas import AgentBlock, Evidence
 
 
@@ -42,7 +43,7 @@ def test_missing_structured_response_raises(chat):
 def test_answered_turn_is_saved_as_the_user_saw_it(chat):
     service, agent = chat
     agent.invoke.return_value = {
-        "messages": [],
+        "messages": [HumanMessage("A question")],
         "structured_response": AgentBlock(status="abstained", answer="", evidence=[]),
     }
 
@@ -229,7 +230,7 @@ def test_the_answer_does_not_wait_for_the_check(chat):
 def test_two_users_with_the_same_thread_id_get_separate_agent_memory(chat):
     service, agent = chat
     agent.invoke.return_value = {
-        "messages": [],
+        "messages": [HumanMessage("A question")],
         "structured_response": AgentBlock(status="abstained", answer="", evidence=[]),
     }
 
@@ -238,3 +239,72 @@ def test_two_users_with_the_same_thread_id_get_separate_agent_memory(chat):
 
     threads = [c.kwargs["config"]["configurable"]["thread_id"] for c in agent.invoke.call_args_list]
     assert threads == ["alice:thread-1", "bob:thread-1"]
+
+
+def test_cost_handler_sums_every_model_call_and_stays_none_without_cost(chat):
+    from langchain_core.messages import AIMessage
+    from langchain_core.outputs import ChatGeneration, LLMResult
+
+    def result(metadata):
+        return LLMResult(generations=[[ChatGeneration(message=AIMessage("x", response_metadata=metadata))]])
+
+    cost = chat[0].CostHandler()
+    cost.on_llm_end(result({}))
+    assert cost.usd is None
+    cost.on_llm_end(result({"cost": 0.001}))
+    cost.on_llm_end(result({"cost": 0.002}))
+    assert cost.usd == pytest.approx(0.003)
+
+
+def test_stream_final_event_carries_latency_first_token_and_cost(chat):
+    service, agent = chat
+    agent.stream.return_value = _stream(
+        _tool_chunk("AgentBlock", '{"status": "answered", "answer": "It is 30 days [[cite:S1]]."}'),
+    )
+    agent.get_state.return_value = _state()
+
+    final = list(service.stream_chat("A question", "alice", "thread-1", []))[-1]
+
+    assert set(final["metrics"]) == {"latency_s", "first_token_s", "cost_usd"}
+    assert 0 <= final["metrics"]["first_token_s"] <= final["metrics"]["latency_s"]
+    assert final["metrics"]["cost_usd"] is None
+
+
+def test_run_chat_metrics_have_no_first_token(chat):
+    service, agent = chat
+    agent.invoke.return_value = _state().values
+
+    metrics = service.run_chat("A question", "alice", "thread-1", [])["metrics"]
+
+    assert metrics["first_token_s"] is None
+    assert metrics["latency_s"] >= 0
+
+
+def _abstained(*messages):
+    return {
+        "messages": list(messages),
+        "structured_response": AgentBlock(status="abstained", answer="", evidence=[]),
+    }
+
+
+def test_abstaining_without_any_tool_call_this_turn_gets_the_greeting_reply(chat):
+    service, agent = chat
+    old_search = ToolMessage(content="", tool_call_id="1", name="search_knowledge_base", artifact={"sources": []})
+    agent.invoke.return_value = _abstained(
+        old_search, HumanMessage("Earlier question"), AIMessage("Earlier answer"), HumanMessage("hi"),
+        ToolMessage(content="Returning structured response", tool_call_id="2", name="AgentBlock"),
+    )
+
+    answer = service.run_chat("hi", "alice", "thread-1", [])["answer"]
+
+    assert answer == GREETING_REPLY
+
+
+def test_abstaining_after_a_search_keeps_the_refusal(chat):
+    service, agent = chat
+    search = ToolMessage(content="", tool_call_id="1", name="search_knowledge_base", artifact={"sources": []})
+    agent.invoke.return_value = _abstained(HumanMessage("A question"), search)
+
+    answer = service.run_chat("A question", "alice", "thread-1", [])["answer"]
+
+    assert answer == REFUSAL_SENTENCE
