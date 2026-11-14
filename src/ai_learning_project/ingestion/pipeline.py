@@ -3,6 +3,7 @@
 import argparse
 import logging
 import shutil
+import time
 from pathlib import Path
 from uuid import uuid4
 
@@ -63,17 +64,31 @@ def process_file(
     return document_dir
 
 
-def keep_original(path: Path) -> None:
-    """Copy a folder-ingested file to data/uploads/<id>/ and register it, as an API upload does."""
+def new_upload_path(file_name: str) -> tuple[str, Path]:
+    """A new document id and its original's path, data/uploads/<id>/<file_name> (folder created).
+
+    Shared by the API upload and folder ingestion, so both keep originals the same way.
+    """
+    doc_id = str(uuid4())
+    path = UPLOADS_DIR / doc_id / file_name
+    path.parent.mkdir(parents=True)
+    return doc_id, path
+
+
+def register(doc_id: str, path: Path, allowed_groups: list[str] | None = None) -> None:
+    """Add the documents row for a saved original."""
+    doc_type = "spreadsheet" if path.suffix.lower() in SPREADSHEET_EXTENSIONS else "document"
+    documents.insert(doc_id, path.stem, path.name, doc_type, str(path), allowed_groups)
+
+
+def keep_original(path: Path, seconds: float) -> None:
+    """Folder ingestion: keep the file and register it as done, like an API upload that finished."""
     if documents.get_by_name(path.stem):
         return
-    doc_id = str(uuid4())
-    kept = UPLOADS_DIR / doc_id / path.name
-    kept.parent.mkdir(parents=True)
+    doc_id, kept = new_upload_path(path.name)
     shutil.copy2(path, kept)
-    doc_type = "spreadsheet" if path.suffix.lower() in SPREADSHEET_EXTENSIONS else "document"
-    documents.insert(doc_id, path.stem, path.name, doc_type, str(kept))
-    documents.set_status(doc_id, "done")
+    register(doc_id, kept)
+    documents.finish(doc_id, "done", None, seconds)
 
 
 def process_folder(
@@ -89,8 +104,9 @@ def process_folder(
         if not path.is_file() or path.suffix.lower() not in SUPPORTED_EXTENSIONS:
             continue
         try:
+            start = time.perf_counter()
             process_file(path, model, client, output_dir, override)
-            keep_original(path)
+            keep_original(path, round(time.perf_counter() - start, 1))
         except FileExistsError:
             logger.info("Skipping already processed: %s", path.name)
         except Exception:

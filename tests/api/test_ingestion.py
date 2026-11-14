@@ -13,6 +13,7 @@ from fastapi.testclient import TestClient
 
 from ai_learning_project.api.auth import AuthenticatedUser, require_user
 from ai_learning_project.db import audit, documents
+from ai_learning_project.ingestion import pipeline
 
 
 @pytest.fixture
@@ -29,7 +30,7 @@ def upload(monkeypatch, tmp_path):
     spec = importlib.util.spec_from_file_location("ingestion_router_under_test", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    monkeypatch.setattr(module, "UPLOADS_DIR", tmp_path / "uploads")
+    monkeypatch.setattr(pipeline, "UPLOADS_DIR", tmp_path / "uploads")
     monkeypatch.setattr(module, "PROCESSED_DIR", tmp_path / "processed")
     (tmp_path / "uploads").mkdir()
     monkeypatch.setattr(module, "delete_document", Mock())

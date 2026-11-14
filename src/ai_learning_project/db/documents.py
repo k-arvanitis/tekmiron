@@ -34,6 +34,19 @@ def set_status(doc_id: str, status: str, error: str | None = None):
         )
 
 
+def set_processing_time(doc_id: str, seconds: float):
+    with _connect() as conn:
+        conn.execute(
+            "UPDATE documents SET processing_s = %s WHERE id = %s", (seconds, doc_id)
+        )
+
+
+def finish(doc_id: str, status: str, error: str | None, seconds: float):
+    """Save the time first, so a client that sees the final status also sees the time."""
+    set_processing_time(doc_id, seconds)
+    set_status(doc_id, status, error)
+
+
 def get(doc_id: str) -> dict | None:
     with _connect() as conn:
         return conn.execute(

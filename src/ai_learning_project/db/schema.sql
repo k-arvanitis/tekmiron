@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS documents (
     created_at    timestamptz NOT NULL DEFAULT now()
 );
 ALTER TABLE documents ADD COLUMN IF NOT EXISTS allowed_groups text[];
+ALTER TABLE documents ADD COLUMN IF NOT EXISTS processing_s real;
 
 -- One row per answered turn, exactly as the user saw it, citations included.
 -- The agent's own memory is in LangGraph's checkpoint tables.

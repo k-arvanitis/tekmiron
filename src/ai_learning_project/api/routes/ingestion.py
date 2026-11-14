@@ -2,7 +2,6 @@ import logging
 import shutil
 from pathlib import Path
 from typing import Annotated
-from uuid import uuid4
 
 import psycopg
 from fastapi import APIRouter, Depends, Form, HTTPException, UploadFile
@@ -12,12 +11,12 @@ from ai_learning_project.config import (
     ACCESS_GROUPS,
     MAX_UPLOAD_BYTES,
     PROCESSED_DIR,
-    UPLOADS_DIR,
 )
 from ai_learning_project.db import audit, documents
 from ai_learning_project.ingestion.pipeline import (
-    SPREADSHEET_EXTENSIONS,
     SUPPORTED_EXTENSIONS,
+    new_upload_path,
+    register,
 )
 from ai_learning_project.services.documents import delete_document
 from ai_learning_project.services.ingestion import enqueue
@@ -65,10 +64,8 @@ def upload_document(
             # A failed upload may have left Qdrant points behind: clear them and its row.
             delete_document(existing["id"])
 
-        doc_id = str(uuid4())
-        upload_dir = UPLOADS_DIR / doc_id
-        upload_dir.mkdir(parents=True)
-        path = upload_dir / file_name
+        doc_id, path = new_upload_path(file_name)
+        upload_dir = path.parent
 
         with path.open("wb") as destination:
             shutil.copyfileobj(file.file, destination)
@@ -80,9 +77,8 @@ def upload_document(
                 detail="The uploaded file is empty.",
             )
 
-        doc_type = "spreadsheet" if extension in SPREADSHEET_EXTENSIONS else "document"
         try:
-            documents.insert(doc_id, name, file_name, doc_type, str(path), allowed or None)
+            register(doc_id, path, allowed or None)
         except psycopg.errors.UniqueViolation as error:
             # Two uploads of the same name raced: the other one won.
             shutil.rmtree(upload_dir)

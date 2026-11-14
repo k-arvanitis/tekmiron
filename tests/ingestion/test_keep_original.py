@@ -17,11 +17,13 @@ def test_process_folder_copies_the_file_and_registers_it(tmp_path):
         documents.get_by_name.return_value = None
         pipeline.process_folder(None, None, str(source), output_dir=tmp_path / "out")
 
-    doc_id, name, file_name, doc_type, path = documents.insert.call_args.args
-    assert (name, file_name, doc_type) == ("Policy", "Policy.pdf", "document")
+    doc_id, name, file_name, doc_type, path, groups = documents.insert.call_args.args
+    assert (name, file_name, doc_type, groups) == ("Policy", "Policy.pdf", "document", None)
     assert path == str(tmp_path / "uploads" / doc_id / "Policy.pdf")
     assert (tmp_path / "uploads" / doc_id / "Policy.pdf").read_bytes() == b"pdf"
-    documents.set_status.assert_called_once_with(doc_id, "done")
+    finished = documents.finish.call_args.args
+    assert finished[:3] == (doc_id, "done", None)
+    assert isinstance(finished[3], float)
 
 
 def test_already_registered_name_is_not_copied_again(tmp_path):
