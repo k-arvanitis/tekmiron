@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 
 dependencies = [
+    "celery[redis]>=5.7.0",
     "deepeval==4.2.8",
     "docling>=2.126.0",
     "docling-core[chunking]>=2.96.0",

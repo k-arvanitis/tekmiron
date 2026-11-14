@@ -73,8 +73,7 @@ VERIFIER_MODEL = "~z-ai/glm-flash-latest"
 VERIFIER_TIMEOUT_MS = 30000  # not a hard limit on the whole call: a call took 14 s at 5000
 
 REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6386/0")
-INGEST_QUEUE = "ingest:queue"
-INGEST_PROCESSING = "ingest:processing"
+INGEST_VISIBILITY_TIMEOUT_S = int(os.getenv("INGEST_VISIBILITY_TIMEOUT_S", "3600"))  # longer than any ingestion job, or Redis runs it twice
 
 KEYCLOAK_ISSUER = os.getenv(
     "KEYCLOAK_ISSUER", "http://localhost:8086/realms/ai-learning"

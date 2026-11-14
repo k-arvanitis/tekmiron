@@ -7,22 +7,24 @@ from unittest.mock import Mock
 
 import pytest
 
+from ai_learning_project.celery_app import app
 from ai_learning_project.db import documents
 
 
 @pytest.fixture
 def worker(monkeypatch):
-    # The real modules load the embedding model and open a Redis client at import.
+    # The real modules load the embedding models at import.
     service = ModuleType("ai_learning_project.services.ingestion")
     service.ingest_document = Mock()
-    service.redis = Mock()
     retriever = ModuleType("ai_learning_project.retrieval.retriever")
     retriever.warm_up = Mock()
     monkeypatch.setitem(sys.modules, service.__name__, service)
     monkeypatch.setitem(sys.modules, retriever.__name__, retriever)
     monkeypatch.delitem(sys.modules, "ai_learning_project.worker", raising=False)
+    monkeypatch.delitem(app.tasks, "ingest", raising=False)  # else Celery reuses the first import
     monkeypatch.setattr(documents, "get", Mock(return_value={"original_path": "/x/a.pdf"}))
     monkeypatch.setattr(documents, "set_status", Mock())
+    monkeypatch.setattr(documents, "set_processing_time", Mock())
 
     module = importlib.import_module("ai_learning_project.worker")
 
@@ -37,7 +39,7 @@ def statuses():
 def test_successful_job_goes_processing_then_done(worker):
     worker.handle("d1")
 
-    assert statuses() == [("processing",), ("done",)]
+    assert statuses() == [("processing",), ("done", None)]
     assert str(worker.service.ingest_document.call_args.args[0]) == "/x/a.pdf"
 
 
@@ -58,12 +60,13 @@ def test_job_for_a_deleted_document_is_skipped(worker):
     documents.set_status.assert_not_called()
 
 
-def test_unfinished_jobs_go_back_to_the_queue_on_start(worker):
-    worker.redis.lmove.side_effect = ["d1", "d2", None]
+def test_processing_time_is_saved_before_the_final_status(worker, monkeypatch):
+    calls = Mock()
+    calls.attach_mock(documents.set_status, "status")
+    monkeypatch.setattr(documents, "set_processing_time", calls.time)
 
-    worker.requeue_unfinished()
+    worker.handle("d1")
 
-    assert worker.redis.lmove.call_count == 3
-    worker.redis.lmove.assert_called_with(
-        "ingest:processing", "ingest:queue", "LEFT", "RIGHT"
-    )
+    assert [c[0] for c in calls.mock_calls] == ["status", "time", "status"]
+    assert calls.time.call_args.args[0] == "d1"
+    assert isinstance(calls.time.call_args.args[1], float)
