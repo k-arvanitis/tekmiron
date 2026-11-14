@@ -18,7 +18,7 @@ services:
     memswap_limit: 1g
     pids_limit: 256
   qdrant:
-    image: qdrant/qdrant:latest
+    image: qdrant/qdrant:v1.17.0
     container_name: ai-learning-qdrant
     ports:
       - "127.0.0.1:6336:6333"
