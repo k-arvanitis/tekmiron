@@ -36,7 +36,7 @@ class Evidence(BaseModel):
 class AgentBlock(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
 
-    status: Literal["answered", "abstained"]
+    status: Literal["answered", "abstained", "declined"]
     # Flat on purpose: the provider streams a top-level string token by token, but
     # sends a nested list in one piece (measured on qwen3.6-flash, 2026-11-06).
     # The answer comes before the evidence so that it streams first.
@@ -47,7 +47,7 @@ class AgentBlock(BaseModel):
     def validate_status(self) -> Self:
         if self.status == "answered" and not (self.answer.strip() and self.evidence):
             raise ValueError("Answered responses require an answer and evidence.")
-        if self.status == "abstained" and (self.answer or self.evidence):
-            raise ValueError("Abstained responses must have no answer or evidence.")
+        if self.status != "answered" and (self.answer or self.evidence):
+            raise ValueError("Abstained and declined responses must have no answer or evidence.")
 
         return self

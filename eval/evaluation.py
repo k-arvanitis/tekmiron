@@ -351,7 +351,7 @@ def _answer_text(result: dict) -> str:
     response = result.get("structured_response")
     if response is None:
         return ""
-    if response.status == "abstained":
+    if response.status != "answered":
         return REFUSAL_SENTENCE
     return remove_markers(response.answer)
 

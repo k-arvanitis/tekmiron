@@ -44,7 +44,7 @@ def quote_in_source(quote: str, content: str) -> bool:
 
 
 def finalize_answer(response, sources, ref_to_id):
-    if response.status == "abstained":
+    if response.status != "answered":
         return finalize_citations(REFUSAL_SENTENCE, sources, ref_to_id)
 
     registry = {make_source_id(s["id"]): s for s in sources}

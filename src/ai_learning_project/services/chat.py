@@ -1,4 +1,5 @@
 import logging
+import re
 import time
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
@@ -11,7 +12,7 @@ from ai_learning_project.answer_stream import answer_events
 from ai_learning_project.citations import finalize_answer, finalize_citations
 from ai_learning_project.db import chats, documents
 from ai_learning_project.errors import AnswerGenerationError
-from ai_learning_project.prompts import GREETING_REPLY
+from ai_learning_project.prompts import ACTION_REQUEST, DECLINE_REPLY, GREETING_REPLY
 from ai_learning_project.sources import collect_sources
 from ai_learning_project.tools.schemas import Access
 from ai_learning_project.verification import find_unsupported
@@ -20,6 +21,8 @@ logger = logging.getLogger(__name__)
 
 # In the background: the check can take many seconds and the user must not wait for it.
 answer_checks = ThreadPoolExecutor(max_workers=2)
+
+IMAGE_MARKDOWN = re.compile(r"!\[[^\]]*\]\([^)]*\)")  # ![alt](url)
 
 
 class CostHandler(BaseCallbackHandler):
@@ -99,8 +102,12 @@ def _finish_turn(result: dict, message: str, user_id: str, thread_id: str) -> di
         sources=retrieved_sources,
         ref_to_id=result.get("ref_to_id", {}),
     )
-    if response.status == "abstained" and not _used_tool_this_turn(result["messages"]):
-        final_answer = finalize_citations(GREETING_REPLY, [], {})
+    if response.status != "answered" and not _used_tool_this_turn(result["messages"]):
+        declined = response.status == "declined" or ACTION_REQUEST.search(message)
+        final_answer = finalize_citations(DECLINE_REPLY if declined else GREETING_REPLY, [], {})
+
+    # A markdown image is fetched by whatever shows the answer, which can leak data in its URL.
+    final_answer["answer"] = IMAGE_MARKDOWN.sub("", final_answer["answer"]).strip()
 
     # Knowledge-base sources carry the file name, table sources the document name.
     ids = {}
