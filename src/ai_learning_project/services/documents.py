@@ -1,10 +1,14 @@
 """Remove a document from every place it is stored."""
 
+import shutil
+
 from qdrant_client import models
 
 from ai_learning_project.config import (
+    PROCESSED_DIR,
     QDRANT_CHUNKS_COLLECTION,
     QDRANT_SUMMARIES_COLLECTION,
+    UPLOADS_DIR,
 )
 from ai_learning_project.db import documents
 from ai_learning_project.retrieval.vector_store import get_qdrant_client
@@ -17,10 +21,10 @@ def _match(key: str, value: str) -> models.Filter:
 
 
 def delete_document(doc_id: str) -> bool:
-    """Delete a document's Qdrant points and registry row; False if the ID is unknown.
+    """Delete a document's Qdrant points, files and registry row; False if the ID is unknown.
 
-    The row goes last: if Qdrant fails, the row is still there to retry from,
-    and both steps are safe to repeat.
+    The row goes last: if a step fails, the row is still there to retry from,
+    and every step is safe to repeat.
     """
     doc = documents.get(doc_id)
     if doc is None:
@@ -36,7 +40,8 @@ def delete_document(doc_id: str) -> bool:
         QDRANT_SUMMARIES_COLLECTION,
         points_selector=_match("document_name", doc["name"]),
     )
-    # ponytail: files stay on disk (processed artifacts took model calls to build);
-    # add rmtree of PROCESSED_DIR/<name> and UPLOADS_DIR/<id> when disk cleanup is wanted.
+    # Without these, re-uploading the same name is refused as a duplicate.
+    shutil.rmtree(PROCESSED_DIR / doc["name"], ignore_errors=True)
+    shutil.rmtree(UPLOADS_DIR / doc["id"], ignore_errors=True)
     documents.delete(doc_id)
     return True

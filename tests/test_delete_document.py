@@ -9,7 +9,9 @@ from ai_learning_project.services import documents as service
 
 
 @pytest.fixture
-def calls(monkeypatch):
+def calls(monkeypatch, tmp_path):
+    monkeypatch.setattr(service, "PROCESSED_DIR", tmp_path / "processed")
+    monkeypatch.setattr(service, "UPLOADS_DIR", tmp_path / "uploads")
     parent = Mock()  # one parent mock, so call order across Qdrant and Postgres is visible
     monkeypatch.setattr(service, "get_qdrant_client", Mock(return_value=parent.client))
     monkeypatch.setattr(documents, "get", Mock(return_value={
@@ -31,22 +33,25 @@ def test_removes_qdrant_points_then_the_row(calls):
     assert (summary_filter.key, summary_filter.match.value) == ("document_name", "report")
 
 
-def test_files_on_disk_are_left_alone(calls, monkeypatch):
-    rmtree = Mock()
-    monkeypatch.setattr("shutil.rmtree", rmtree)
+def test_removes_the_processed_folder_and_the_original(calls, tmp_path):
+    for folder in ("processed/report", "processed/other", "uploads/doc_1", "uploads/doc_2"):
+        (tmp_path / folder).mkdir(parents=True)
 
     service.delete_document("doc_1")
 
-    rmtree.assert_not_called()
+    assert sorted(p.name for p in (tmp_path / "processed").iterdir()) == ["other"]
+    assert sorted(p.name for p in (tmp_path / "uploads").iterdir()) == ["doc_2"]
 
 
-def test_failure_in_qdrant_keeps_the_row_so_delete_can_be_retried(calls):
+def test_failure_in_qdrant_keeps_the_row_and_the_files_so_delete_can_be_retried(calls, tmp_path):
+    (tmp_path / "uploads" / "doc_1").mkdir(parents=True)
     calls.client.delete.side_effect = RuntimeError("qdrant down")
 
     with pytest.raises(RuntimeError):
         service.delete_document("doc_1")
 
     calls.row_delete.assert_not_called()
+    assert (tmp_path / "uploads" / "doc_1").exists()
 
 
 def test_unknown_id_touches_nothing(calls, monkeypatch):
