@@ -2,9 +2,12 @@
 
 import argparse
 import logging
+import shutil
 from pathlib import Path
+from uuid import uuid4
 
-from ai_learning_project.config import PROCESSED_DIR
+from ai_learning_project.config import PROCESSED_DIR, UPLOADS_DIR
+from ai_learning_project.db import documents
 from ai_learning_project.ingestion.enrichment import (
     enrich_document_chunks,
     generate_document_summary,
@@ -60,6 +63,19 @@ def process_file(
     return document_dir
 
 
+def keep_original(path: Path) -> None:
+    """Copy a folder-ingested file to data/uploads/<id>/ and register it, as an API upload does."""
+    if documents.get_by_name(path.stem):
+        return
+    doc_id = str(uuid4())
+    kept = UPLOADS_DIR / doc_id / path.name
+    kept.parent.mkdir(parents=True)
+    shutil.copy2(path, kept)
+    doc_type = "spreadsheet" if path.suffix.lower() in SPREADSHEET_EXTENSIONS else "document"
+    documents.insert(doc_id, path.stem, path.name, doc_type, str(kept))
+    documents.set_status(doc_id, "done")
+
+
 def process_folder(
     model,
     client,
@@ -74,6 +90,7 @@ def process_folder(
             continue
         try:
             process_file(path, model, client, output_dir, override)
+            keep_original(path)
         except FileExistsError:
             logger.info("Skipping already processed: %s", path.name)
         except Exception:
