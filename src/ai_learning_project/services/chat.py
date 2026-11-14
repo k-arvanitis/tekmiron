@@ -76,6 +76,16 @@ def _used_tool_this_turn(messages: list) -> bool:
     return any(m.type == "tool" and m.name != "AgentBlock" for m in messages[last_human:])
 
 
+def tool_calls_this_turn(messages: list) -> list[dict]:
+    """Each tool the agent called this turn, with its arguments (the query or question).
+
+    The final answer is itself a tool call (AgentBlock), which does not count.
+    """
+    last_human = max(i for i, m in enumerate(messages) if m.type == "human")
+    calls = [tc for m in messages[last_human:] if m.type == "ai" for tc in m.tool_calls]
+    return [{"tool": c["name"], "args": c["args"]} for c in calls if c["name"] != "AgentBlock"]
+
+
 def _finish_turn(result: dict, message: str, user_id: str, thread_id: str) -> dict[str, Any]:
     """Check the agent's final state, save the turn and return its answer and sources."""
     response = result.get("structured_response")

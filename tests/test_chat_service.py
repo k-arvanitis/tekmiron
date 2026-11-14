@@ -308,3 +308,26 @@ def test_abstaining_after_a_search_keeps_the_refusal(chat):
     answer = service.run_chat("A question", "alice", "thread-1", [])["answer"]
 
     assert answer == REFUSAL_SENTENCE
+
+
+def test_tool_calls_this_turn_lists_the_tools_after_the_last_question(chat):
+    service, _ = chat
+
+    def call(name, **args):
+        return AIMessage(content="", tool_calls=[{"name": name, "args": args, "id": name + str(args)}])
+
+    messages = [
+        HumanMessage("old question"),
+        call("search_knowledge_base", query="an earlier turn"),
+        HumanMessage("new question"),
+        call("search_knowledge_base", query="remote work 2026"),
+        call("search_knowledge_base", query="remote work 2025"),
+        call("answer_from_tables", question="headcount"),
+        call("AgentBlock", answer="done"),
+    ]
+
+    assert service.tool_calls_this_turn(messages) == [
+        {"tool": "search_knowledge_base", "args": {"query": "remote work 2026"}},
+        {"tool": "search_knowledge_base", "args": {"query": "remote work 2025"}},
+        {"tool": "answer_from_tables", "args": {"question": "headcount"}},
+    ]
