@@ -16,10 +16,12 @@ AGENT_MODEL = os.getenv("AGENT_MODEL", "qwen/qwen3.6-flash")
 AGENT_REASONING_EFFORT = os.getenv("AGENT_REASONING_EFFORT", "none") or None
 EMPTY_REPLY_RETRIES = 2  # extra model calls when a reply has no text and no tool call
 JUDGE_MODEL = "qwen/qwen3-235b-a22b-2507"
-DOCUMENT_SUMMARY_MODEL = "~z-ai/glm-flash-latest"
-EXCEL_CLEANUP_MODEL = "~z-ai/glm-flash-latest"
-EXCEL_TOOL_MODEL = "~z-ai/glm-flash-latest"
-CONTEXTUAL_ENRICHMENT_MODEL = "~z-ai/glm-flash-latest"
+# Pinned: the "~z-ai/glm-flash-latest" alias moves to whatever model is newest (it resolved to this one on 2026-11-14).
+FLASH_MODEL = "z-ai/glm-5.3-flash"
+DOCUMENT_SUMMARY_MODEL = FLASH_MODEL
+EXCEL_CLEANUP_MODEL = FLASH_MODEL
+EXCEL_TOOL_MODEL = FLASH_MODEL
+CONTEXTUAL_ENRICHMENT_MODEL = FLASH_MODEL
 EMBEDDING_MODEL_NAME = "BAAI/bge-small-en-v1.5"
 RERANK_MODEL_NAME = "BAAI/bge-reranker-base"
 
@@ -69,7 +71,7 @@ FAITHFULNESS_ENABLED = os.getenv("FAITHFULNESS_ENABLED", "1") == "1"
 
 DATABASE_URL = os.environ["DATABASE_URL"]
 
-VERIFIER_MODEL = "~z-ai/glm-flash-latest"
+VERIFIER_MODEL = FLASH_MODEL
 VERIFIER_TIMEOUT_MS = 30000  # not a hard limit on the whole call: a call took 14 s at 5000
 
 REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6386/0")
