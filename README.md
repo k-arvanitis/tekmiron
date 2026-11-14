@@ -1,14 +1,21 @@
 ## Run
 
-Start the services (Qdrant, Postgres, Redis, Keycloak), then the API and the ingestion worker:
+Start the services (Qdrant, Postgres, Redis, Keycloak), then the API and the ingestion worker, each in its own terminal:
 
 ```bash
-docker compose up -d
-uv run uvicorn ai_learning_project.api.app:app --env-file .env --host 127.0.0.1 --port 8011
-uv run --env-file .env python -m ai_learning_project.worker
+make up
+make api
+make worker
 ```
 
+`make` lists all targets (`test`, `lint`, `down` too).
+
 Swagger UI: http://localhost:8011/docs. Keycloak setup: [docs/keycloak.md](docs/keycloak.md).
+
+## Design decisions
+
+- **Spreadsheet questions use DuckDB, not Postgres.** Each cleaned sheet is a CSV (6 sheets, a few MB). For each question the agent loads the sheets it found into a throwaway in-memory DuckDB (`read_csv`, no import step) and runs one model-written SELECT there. The copy is discarded afterwards, so the model's SQL never touches Postgres, which holds the document registry, chat history and audit log. It runs with a 1 GB memory limit, 2 threads, a 10 s timeout and file access off. Postgres would put model-written SQL next to that data and would need its own read-only role and group filtering. Revisit if sheets grow so large that loading them per question is slow, or if users must edit rows.
+- **No answer cache.** A cached answer to a similar question can cite a document that has since been replaced, and a close question can have a different correct answer.
 
 ## Security
 
