@@ -297,6 +297,9 @@ def update_citation_sources(state: CitationState, runtime):
     }
 
 
+# Read-only on purpose: nothing the agent can call changes or deletes data.
+AGENT_TOOLS = [search_knowledge_base, answer_from_tables]
+
 try:
     model = ChatOpenRouter(
         # max_tokens also covers the model's reasoning text. At 2048 a long
@@ -314,7 +317,7 @@ try:
 
     agent = create_agent(
         model=model,
-        tools=[search_knowledge_base, answer_from_tables],
+        tools=AGENT_TOOLS,
         system_prompt=AGENT_SYSTEM_PROMPT,
         middleware=[
             add_source_hints,
