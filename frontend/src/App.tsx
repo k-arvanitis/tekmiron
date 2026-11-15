@@ -5,6 +5,7 @@ import { Conversations, type Conversation } from "@/components/Conversations"
 import { DocumentsPane } from "@/components/DocumentsPane"
 import { SheetInspector } from "@/components/SheetInspector"
 import { UploadDialog } from "@/components/UploadDialog"
+import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent } from "@/components/ui/dialog"
@@ -19,34 +20,41 @@ export function App() {
   const [user, setUser] = useState<User | null>(null)
   const [conversations, setConversations] = useState<Conversation[]>([])
   const [threadId, setThreadId] = useState<string>(() => crypto.randomUUID())
-  const [docs, setDocs] = useState<Doc[]>([])
+  const [docs, setDocs] = useState<Doc[] | null>(null) // null until loaded
   const [inspected, setInspected] = useState<Doc | null>(null)
   const [session, setSession] = useState<Answered[]>([])
+  const [error, setError] = useState<string | null>(null)
+  const fail = (e: Error) => setError(`Could not load: ${e.message}`)
 
   const loadConversations = () =>
     api("/v1/conversations")
       .then((r) => r.json())
       .then(setConversations)
+      .catch(fail)
 
   const loadDocs = () =>
     api("/v1/documents")
       .then((r) => r.json())
       .then(setDocs)
+      .catch(fail)
 
   // Re-check every 5 s while a document is still being ingested (30 calls/min limit).
   useEffect(() => {
-    if (!docs.some((d) => d.status === "queued" || d.status === "processing"))
+    if (!docs?.some((d) => d.status === "queued" || d.status === "processing"))
       return
     const timer = setTimeout(loadDocs, 5000)
     return () => clearTimeout(timer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when the list changes, not the loader
   }, [docs])
 
   useEffect(() => {
     api("/me")
       .then((r) => r.json())
       .then(setUser)
+      .catch(fail)
     loadConversations()
     loadDocs()
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on mount
   }, [])
 
   const isAdmin = user?.roles.includes("rag-admin") ?? false
@@ -70,6 +78,24 @@ export function App() {
           </Button>
         </div>
       </header>
+      {error && (
+        <Alert
+          variant="destructive"
+          className="rounded-none border-x-0 border-t-0"
+        >
+          <AlertDescription className="flex items-center gap-2">
+            {error}
+            <Button
+              variant="ghost"
+              size="sm"
+              className="ml-auto"
+              onClick={() => setError(null)}
+            >
+              Dismiss
+            </Button>
+          </AlertDescription>
+        </Alert>
+      )}
       <div className="flex min-h-0 flex-1">
         <aside className="flex w-75 shrink-0 flex-col gap-4 border-r bg-sidebar p-2">
           <div className="min-h-0 flex-1 overflow-y-auto">
@@ -78,6 +104,7 @@ export function App() {
               isAdmin={isAdmin}
               onOpen={setInspected}
               onChanged={loadDocs}
+              onError={setError}
             />
           </div>
           {isAdmin && <UploadDialog onUploaded={loadDocs} />}
@@ -88,6 +115,7 @@ export function App() {
               onOpen={setThreadId}
               onNew={() => setThreadId(crypto.randomUUID())}
               onChanged={loadConversations}
+              onError={setError}
             />
           </div>
         </aside>

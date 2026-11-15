@@ -35,7 +35,7 @@ export type Round = {
   hits: {
     chunk_id: string
     document_id: string | null
-    source: string
+    source: string | null // null when the SQL read no sheet
     page_no: number | null
     score: number | null
     cited: boolean

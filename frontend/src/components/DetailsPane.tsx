@@ -104,7 +104,7 @@ function Details({ turn }: { turn?: Turn }) {
                       {h.cited ? "✓" : "–"}
                     </span>
                     <span className="min-w-0 flex-1 truncate">
-                      {h.source}
+                      {h.source ?? "Spreadsheet query (no sheet)"}
                       {h.page_no && ` · p.${h.page_no}`}
                     </span>
                     {h.score != null && (

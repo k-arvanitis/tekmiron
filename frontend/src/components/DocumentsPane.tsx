@@ -14,6 +14,7 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Skeleton } from "@/components/ui/skeleton"
 import { api, type Doc } from "@/lib/api"
 
 const STATUS_DOT = {
@@ -28,28 +29,33 @@ export function DocumentsPane({
   isAdmin,
   onOpen,
   onChanged,
+  onError,
 }: {
-  docs: Doc[]
+  docs: Doc[] | null // null while loading
   isAdmin: boolean
   onOpen: (doc: Doc) => void
   onChanged: () => void
+  onError: (message: string) => void
 }) {
   const [query, setQuery] = useState("")
   const [pending, setPending] = useState<Doc | null>(null)
-  const shown = docs.filter((d) =>
+  const shown = (docs ?? []).filter((d) =>
     d.name.toLowerCase().includes(query.toLowerCase())
   )
 
   async function remove(doc: Doc) {
     setPending(null)
     await api(`/v1/documents/${doc.id}`, { method: "DELETE" })
-    onChanged()
+      .catch((e: Error) =>
+        onError(`Could not delete ${doc.name}: ${e.message}`)
+      )
+      .finally(onChanged) // refresh either way: the list may be stale
   }
 
   return (
     <div className="flex flex-col gap-1">
       <h2 className="px-2 text-xs font-medium text-muted-foreground">
-        Knowledge base · {docs.length}
+        Knowledge base{docs && ` · ${docs.length}`}
       </h2>
       <Input
         value={query}
@@ -57,6 +63,15 @@ export function DocumentsPane({
         className="mb-1 h-8"
         onChange={(e) => setQuery(e.target.value)}
       />
+      {!docs &&
+        [1, 2, 3, 4].map((i) => (
+          <Skeleton key={i} className="h-12 rounded-lg" />
+        ))}
+      {docs && shown.length === 0 && (
+        <p className="px-2 py-1 text-xs text-muted-foreground">
+          {docs.length ? "No documents match." : "No documents yet."}
+        </p>
+      )}
       {shown.map((d) => (
         <div
           key={d.id}

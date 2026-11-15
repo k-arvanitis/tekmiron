@@ -26,18 +26,26 @@ export function Conversations({
   onOpen,
   onNew,
   onChanged,
+  onError,
 }: {
   conversations: Conversation[]
   activeId: string
   onOpen: (threadId: string) => void
   onNew: () => void
   onChanged: () => void
+  onError: (message: string) => void
 }) {
   const [pending, setPending] = useState<Conversation | null>(null)
 
   async function remove(threadId: string) {
     setPending(null)
-    await api(`/v1/conversations/${threadId}`, { method: "DELETE" })
+    try {
+      await api(`/v1/conversations/${threadId}`, { method: "DELETE" })
+    } catch (e) {
+      onError(`Could not delete the conversation: ${(e as Error).message}`)
+      onChanged() // the list may be stale (e.g. deleted elsewhere): show what is there now
+      return
+    }
     if (threadId === activeId) onNew()
     onChanged()
   }
@@ -53,6 +61,11 @@ export function Conversations({
           New chat
         </Button>
       </div>
+      {conversations.length === 0 && (
+        <p className="px-2 py-1 text-xs text-muted-foreground">
+          No conversations yet.
+        </p>
+      )}
       {conversations.map((c) => (
         <div
           key={c.thread_id}

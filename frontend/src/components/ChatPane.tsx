@@ -117,6 +117,17 @@ export function ChatPane({
           <MessageScroller>
             <MessageScrollerViewport>
               <MessageScrollerContent className="mx-auto w-full max-w-3xl p-4">
+                {turns.length === 0 && !existing && (
+                  <div className="m-auto flex flex-col items-center gap-1 text-center text-sm text-muted-foreground">
+                    <p className="font-medium text-foreground">
+                      Ask about your documents
+                    </p>
+                    <p>
+                      Answers cite their sources; click one to see the passage
+                      on the page.
+                    </p>
+                  </div>
+                )}
                 {turns.map((t, i) => (
                   <MessageScrollerItem
                     key={i}

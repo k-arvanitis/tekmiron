@@ -12,6 +12,22 @@ make worker
 
 Swagger UI: http://localhost:8011/docs. Keycloak setup: [docs/keycloak.md](docs/keycloak.md).
 
+### UI
+
+```bash
+make ui   # Vite dev server on 127.0.0.1:5173
+```
+
+Open http://localhost:5173 and log in through Keycloak (client `rag-ui`, PKCE). From another machine, forward all three ports: `ssh -L 5173:localhost:5173 -L 8011:localhost:8011 -L 8086:localhost:8086 <host>`. API and Keycloak addresses are in `frontend/.env`.
+
+- Chat with streamed answers; each `[n]` opens the cited PDF page with the quoted lines boxed.
+- Sources list the exact quote the answer relied on; spreadsheet sources show the SQL and its raw result.
+- Technical details per answer (latency, first token, cost, every search and its hits) and session totals.
+- Knowledge base with a page-by-page view of what ingestion made of each document, and raw vs cleaned rows for sheets.
+- Admins (`rag-admin`) upload documents with the groups that may read them, and delete them.
+
+The access token stays in memory (never in browser storage). Answers render as markdown without raw HTML or images, so a model-written image URL cannot send data to another server. Tests: `cd frontend && npm test` (vitest).
+
 ## Design decisions
 
 - **Spreadsheet questions use DuckDB, not Postgres.** Each cleaned sheet is a CSV (6 sheets, a few MB). For each question the agent loads the sheets it found into a throwaway in-memory DuckDB (`read_csv`, no import step) and runs one model-written SELECT there. The copy is discarded afterwards, so the model's SQL never touches Postgres, which holds the document registry, chat history and audit log. It runs with a 1 GB memory limit, 2 threads, a 10 s timeout and file access off. Postgres would put model-written SQL next to that data and would need its own read-only role and group filtering. Revisit if sheets grow so large that loading them per question is slow, or if users must edit rows.
