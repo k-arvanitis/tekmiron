@@ -8,7 +8,7 @@ up: ## start Qdrant, Postgres, Redis, Keycloak
 down: ## stop the services (data volumes are kept)
 	docker compose down
 api: ## run the API on 127.0.0.1:8011
-	uv run uvicorn ai_learning_project.api.app:app --env-file .env --host 127.0.0.1 --port 8011
+	uv run uvicorn ai_learning_project.api.app:app --env-file .env --host 127.0.0.1 --port 8011 --reload
 worker: ## run the ingestion worker
 	uv run --env-file .env celery -A ai_learning_project.worker worker --pool=solo --loglevel=info
 test: ## run the tests
