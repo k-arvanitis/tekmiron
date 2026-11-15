@@ -16,7 +16,7 @@ from ai_learning_project.config import (
     UPLOADS_DIR,
 )
 from ai_learning_project.db import audit, documents
-from ai_learning_project.services.documents import delete_document
+from ai_learning_project.services.documents import delete_document, parsed_pages, sheets
 
 router = APIRouter(prefix="/v1", tags=["documents"])
 
@@ -62,6 +62,24 @@ def get_document_file(document_id: str, user: User) -> FileResponse:
     if path is None or not path.is_relative_to(UPLOADS_DIR) or not path.is_file():
         raise HTTPException(status_code=404, detail="Original file not available.")
     return FileResponse(path, filename=row["file_name"])
+
+
+@router.get("/documents/{document_id}/parsed")
+def get_parsed(document_id: str, user: User) -> dict:
+    """The text ingestion extracted (OCR for scans), page by page, and the summary."""
+    row = _get_or_404(document_id, user)
+    if row["doc_type"] != "document" or row["status"] != "done":
+        raise HTTPException(status_code=404, detail="Parsed text not available.")
+    return parsed_pages(row["name"])
+
+
+@router.get("/documents/{document_id}/sheets")
+def get_sheets(document_id: str, user: User) -> list[dict]:
+    """Each sheet's raw rows from the original file next to the cleaned table SQL runs on."""
+    row = _get_or_404(document_id, user)
+    if row["doc_type"] != "spreadsheet" or row["status"] != "done" or not row["original_path"]:
+        raise HTTPException(status_code=404, detail="Sheets not available.")
+    return sheets(row["name"], Path(row["original_path"]))
 
 
 @router.delete("/documents/{document_id}", status_code=204)

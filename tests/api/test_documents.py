@@ -136,3 +136,64 @@ def test_groups_chosen_at_upload_decide_who_can_read(client):
     documents.get.return_value = row(allowed_groups=["/Employees"])
 
     assert client.get("/v1/documents/doc_1").status_code == 200
+
+
+def test_parsed_text_is_returned_page_by_page(client, monkeypatch, tmp_path):
+    from docling_core.types.doc import (
+        BoundingBox,
+        DocItemLabel,
+        DoclingDocument,
+        ProvenanceItem,
+        Size,
+    )
+
+    from ai_learning_project.services import documents as service
+
+    document = DoclingDocument(name="report")
+    for page_no, text in ((1, "First page text."), (2, "Second page text.")):
+        document.add_page(page_no=page_no, size=Size(width=600, height=800))
+        prov = ProvenanceItem(page_no=page_no, bbox=BoundingBox(l=0, t=20, r=100, b=0), charspan=(0, len(text)))
+        document.add_text(label=DocItemLabel.TEXT, text=text, prov=prov)
+    folder = tmp_path / "report"
+    folder.mkdir()
+    document.save_as_json(folder / "document.json")
+    (folder / "document_summary.json").write_text('{"content": "A short report."}')
+    monkeypatch.setattr(service, "PROCESSED_DIR", tmp_path)
+
+    body = client.get("/v1/documents/doc_1/parsed").json()
+
+    assert body["summary"] == "A short report."
+    assert [(p["page_no"], p["markdown"]) for p in body["pages"]] == [
+        (1, "First page text."),
+        (2, "Second page text."),
+    ]
+
+
+def test_sheets_show_raw_rows_next_to_the_cleaned_table(client, monkeypatch, tmp_path):
+    from ai_learning_project.services import documents as service
+
+    original = tmp_path / "sales.csv"
+    original.write_text("Sales report,\nRegion,Revenue\nNorth,10\nSouth,\n")
+    folder = tmp_path / "processed" / "sales" / "sales"
+    folder.mkdir(parents=True)
+    (folder / "cleaned.csv").write_text("Region,Revenue\nNorth,10\nSouth,\n")
+    (folder / "metadata.json").write_text('{"header_rows": [1], "data_start_row": 2}')
+    monkeypatch.setattr(service, "PROCESSED_DIR", tmp_path / "processed")
+    documents.get.return_value = row(
+        name="sales", file_name="sales.csv", doc_type="spreadsheet", original_path=str(original)
+    )
+
+    [sheet] = client.get("/v1/documents/doc_1/sheets").json()
+
+    assert sheet["sheet"] == "sales"
+    assert sheet["metadata"]["data_start_row"] == 2
+    assert sheet["raw_rows"][0] == ["Sales report", None]
+    assert sheet["cleaned_columns"] == ["Region", "Revenue"]
+    assert sheet["cleaned_rows"] == [["North", 10.0], ["South", None]]
+    assert sheet["total_rows"] == 2
+
+
+def test_parsed_and_sheets_are_404_for_the_wrong_type_or_unfinished(client):
+    assert client.get("/v1/documents/doc_1/sheets").status_code == 404
+    documents.get.return_value = row(status="processing")
+    assert client.get("/v1/documents/doc_1/parsed").status_code == 404

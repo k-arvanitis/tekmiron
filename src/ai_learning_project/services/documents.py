@@ -1,17 +1,60 @@
-"""Remove a document from every place it is stored."""
+"""Show what ingestion made of a document, and remove a document from every place it is stored."""
 
+import json
 import shutil
+from pathlib import Path
 
+import pandas as pd
+from docling_core.types.doc import DoclingDocument
 from qdrant_client import models
 
 from ai_learning_project.config import (
     PROCESSED_DIR,
     QDRANT_CHUNKS_COLLECTION,
     QDRANT_SUMMARIES_COLLECTION,
+    SHEET_PREVIEW_ROWS,
     UPLOADS_DIR,
 )
 from ai_learning_project.db import documents
+from ai_learning_project.ingestion.excel import read_sheets
+from ai_learning_project.ingestion.ocr import to_markdown
 from ai_learning_project.retrieval.vector_store import get_qdrant_client
+
+
+def parsed_pages(name: str) -> dict:
+    """The parsed text of a PDF, DOCX or PPTX page by page, and its summary."""
+    folder = PROCESSED_DIR / name
+    document = DoclingDocument.load_from_json(folder / "document.json")
+    summary = json.loads((folder / "document_summary.json").read_text())["content"]
+    # A DOCX has no pages: its whole text is then one page.
+    page_numbers = sorted(document.pages) or [None]
+    return {
+        "summary": summary,
+        "pages": [{"page_no": p, "markdown": to_markdown(document, p)} for p in page_numbers],
+    }
+
+
+def _rows(frame: pd.DataFrame) -> list[list]:
+    # to_json turns NaN into null and dates into text, which plain json.dumps cannot.
+    return json.loads(frame.head(SHEET_PREVIEW_ROWS).to_json(orient="values", date_format="iso"))
+
+
+def sheets(name: str, original: Path) -> list[dict]:
+    """Each sheet as it is in the file and as cleaned for SQL (first rows only)."""
+    result = []
+    for sheet, raw in read_sheets(original).items():
+        folder = PROCESSED_DIR / name / sheet
+        cleaned = pd.read_csv(folder / "cleaned.csv")
+        result.append({
+            "sheet": sheet,
+            # header_rows, data_start_row, notes, table_description
+            "metadata": json.loads((folder / "metadata.json").read_text()),
+            "raw_rows": _rows(raw),
+            "cleaned_columns": list(cleaned.columns),
+            "cleaned_rows": _rows(cleaned),
+            "total_rows": len(cleaned),
+        })
+    return result
 
 
 def _match(key: str, value: str) -> models.Filter:

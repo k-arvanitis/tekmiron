@@ -29,6 +29,7 @@ RETRIEVAL_LIMIT = 50
 RETRIEVAL_PREFETCH_LIMIT = 50
 RERANK_LIMIT = 10
 MAX_SQL_ROWS = 50
+SHEET_PREVIEW_ROWS = 50  # rows per sheet in the raw vs cleaned view
 # Model-written SQL runs on the shared server: cap its RAM and CPU.
 DUCKDB_MEMORY_LIMIT = "1GB"
 DUCKDB_THREADS = 2
