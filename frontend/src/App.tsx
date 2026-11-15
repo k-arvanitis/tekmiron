@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent } from "@/components/ui/dialog"
 import { api, type Doc, type User } from "@/lib/api"
+import type { Answered } from "@/lib/session"
 import { keycloak } from "@/lib/auth"
 
 // Uses pdf.js: loaded on first open, like the citation viewer.
@@ -20,6 +21,7 @@ export function App() {
   const [threadId, setThreadId] = useState<string>(() => crypto.randomUUID())
   const [docs, setDocs] = useState<Doc[]>([])
   const [inspected, setInspected] = useState<Doc | null>(null)
+  const [session, setSession] = useState<Answered[]>([])
 
   const loadConversations = () =>
     api("/v1/conversations")
@@ -93,7 +95,11 @@ export function App() {
           key={threadId}
           threadId={threadId}
           existing={conversations.some((c) => c.thread_id === threadId)}
-          onAnswered={loadConversations}
+          session={session}
+          onAnswered={(answered) => {
+            loadConversations()
+            if (answered) setSession((s) => [...s, answered])
+          }}
         />
       </div>
       <Dialog

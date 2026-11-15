@@ -18,6 +18,7 @@ import {
 import { Dialog, DialogContent } from "@/components/ui/dialog"
 import { Textarea } from "@/components/ui/textarea"
 import { api } from "@/lib/api"
+import type { Answered } from "@/lib/session"
 import { readEvents, type Metrics, type Round, type Source } from "@/lib/stream"
 
 // pdf.js is large: load the viewer only when a source is first opened.
@@ -36,11 +37,13 @@ export type Turn = {
 export function ChatPane({
   threadId,
   existing,
+  session,
   onAnswered,
 }: {
   threadId: string
   existing: boolean
-  onAnswered: () => void
+  session: Answered[]
+  onAnswered: (answered?: Answered) => void
 }) {
   const [turns, setTurns] = useState<Turn[]>([])
   const [draft, setDraft] = useState("")
@@ -71,6 +74,7 @@ export function ChatPane({
     setController(ctl)
     setDraft("")
     setTurns((ts) => [...ts, { question, answer: "", sources: [] }])
+    let answered: Answered | undefined
     try {
       const response = await api("/v1/chat/stream", {
         method: "POST",
@@ -85,6 +89,7 @@ export function ChatPane({
         else if (e.type === "reset") updateLast(() => ({ answer: "" }))
         else if (e.type === "final") {
           const { answer, sources, metrics, rounds } = e
+          answered = { metrics, rounds }
           updateLast(() => ({
             answer,
             sources,
@@ -94,7 +99,7 @@ export function ChatPane({
           }))
         } else updateLast(() => ({ error: e.detail, status: undefined }))
       })
-      onAnswered()
+      onAnswered(answered)
     } catch (err) {
       updateLast(() => ({
         error: ctl.signal.aborted ? "Stopped." : String(err),
@@ -205,7 +210,10 @@ export function ChatPane({
           )}
         </form>
       </div>
-      <DetailsPane turn={turns[selected ?? turns.length - 1]} />
+      <DetailsPane
+        turn={turns[selected ?? turns.length - 1]}
+        session={session}
+      />
       {/* The dialog stays mounted so it animates open and closed; only its contents load lazily. */}
       <Dialog
         open={opened !== null}

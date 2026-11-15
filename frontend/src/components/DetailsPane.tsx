@@ -1,11 +1,67 @@
 import type { Turn } from "@/components/ChatPane"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { sessionTotals, type Answered } from "@/lib/session"
 
-export function DetailsPane({ turn }: { turn?: Turn }) {
+export function DetailsPane({
+  turn,
+  session,
+}: {
+  turn?: Turn
+  session: Answered[]
+}) {
+  return (
+    <aside className="flex w-90 shrink-0 flex-col gap-4 overflow-y-auto border-l bg-sidebar p-4 text-xs">
+      <Tabs defaultValue="details" className="gap-4">
+        <TabsList>
+          <TabsTrigger value="details">Technical details</TabsTrigger>
+          <TabsTrigger value="session">Session</TabsTrigger>
+        </TabsList>
+        <TabsContent value="details" className="flex flex-col gap-4">
+          <Details turn={turn} />
+        </TabsContent>
+        <TabsContent value="session">
+          <Session answers={session} />
+        </TabsContent>
+      </Tabs>
+    </aside>
+  )
+}
+
+function Session({ answers }: { answers: Answered[] }) {
+  const t = sessionTotals(answers)
+  if (!t)
+    return (
+      <p className="text-muted-foreground">
+        Totals over the answers you get in this browser session.
+      </p>
+    )
+  const seconds = (s: number | null) => (s != null ? `${s.toFixed(1)} s` : "–")
+  const unknown = t.costUnknown ? ` (+${t.costUnknown} unknown)` : ""
+  const rows: [string, string][] = [
+    ["Answers", String(t.answers)],
+    ["Average latency", seconds(t.avgLatency)],
+    ["Slowest", seconds(t.maxLatency)],
+    ["Average first token", seconds(t.avgFirstToken)],
+    ["Total cost", "$" + t.cost.toFixed(4) + unknown],
+    ["Searches per answer", t.avgSearches.toFixed(1)],
+  ]
+  return (
+    <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+      {rows.map(([label, value]) => (
+        <div key={label} className="contents">
+          <dt className="text-muted-foreground">{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+function Details({ turn }: { turn?: Turn }) {
   const m = turn?.metrics
 
   return (
-    <aside className="flex w-90 shrink-0 flex-col gap-4 overflow-y-auto border-l bg-sidebar p-4 text-xs">
-      <h2 className="text-sm font-medium">Technical details</h2>
+    <>
       {!m ? (
         <p className="text-muted-foreground">
           Details are shown for answers given in this session. Click an answer
@@ -68,6 +124,6 @@ export function DetailsPane({ turn }: { turn?: Turn }) {
           ))}
         </>
       )}
-    </aside>
+    </>
   )
 }
