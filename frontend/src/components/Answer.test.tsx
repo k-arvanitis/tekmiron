@@ -12,14 +12,18 @@ test("never renders an image, so nothing is fetched from evil.example", () => {
 })
 
 test("drops raw HTML", () => {
-  const out = html('<img src="http://evil.example/a.png"><script>alert(1)</script> ok')
+  const out = html(
+    '<img src="http://evil.example/a.png"><script>alert(1)</script> ok'
+  )
   expect(out).not.toContain("<img")
   expect(out).not.toContain("<script")
   expect(out).toContain("ok")
 })
 
 test("keeps http links with noopener and drops javascript: links", () => {
-  expect(html("[site](https://example.com)")).toContain('rel="noopener noreferrer"')
+  expect(html("[site](https://example.com)")).toContain(
+    'rel="noopener noreferrer"'
+  )
   expect(html("[x](javascript:alert(1))")).not.toContain("javascript:")
 })
 

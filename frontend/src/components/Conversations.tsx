@@ -14,7 +14,11 @@ import {
 import { Button } from "@/components/ui/button"
 import { api } from "@/lib/api"
 
-export type Conversation = { thread_id: string; title: string; created_at: string }
+export type Conversation = {
+  thread_id: string
+  title: string
+  created_at: string
+}
 
 export function Conversations({
   conversations,
@@ -41,7 +45,9 @@ export function Conversations({
   return (
     <div className="flex flex-col gap-1">
       <div className="flex items-center justify-between px-2">
-        <h2 className="text-xs font-medium text-muted-foreground">Conversations</h2>
+        <h2 className="text-xs font-medium text-muted-foreground">
+          Conversations
+        </h2>
         <Button variant="ghost" size="sm" onClick={onNew}>
           <PlusIcon data-icon="inline-start" />
           New chat
@@ -53,7 +59,10 @@ export function Conversations({
           data-active={c.thread_id === activeId}
           className="group flex items-center rounded-md text-sm hover:bg-muted data-[active=true]:bg-muted"
         >
-          <button className="min-w-0 flex-1 truncate px-2 py-1.5 text-left" onClick={() => onOpen(c.thread_id)}>
+          <button
+            className="min-w-0 flex-1 truncate px-2 py-1.5 text-left"
+            onClick={() => onOpen(c.thread_id)}
+          >
             {c.title}
           </button>
           <Button
@@ -67,7 +76,10 @@ export function Conversations({
           </Button>
         </div>
       ))}
-      <AlertDialog open={pending !== null} onOpenChange={(open) => !open && setPending(null)}>
+      <AlertDialog
+        open={pending !== null}
+        onOpenChange={(open) => !open && setPending(null)}
+      >
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Delete this conversation?</AlertDialogTitle>
@@ -77,7 +89,10 @@ export function Conversations({
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction variant="destructive" onClick={() => remove(pending!.thread_id)}>
+            <AlertDialogAction
+              variant="destructive"
+              onClick={() => remove(pending!.thread_id)}
+            >
               Delete
             </AlertDialogAction>
           </AlertDialogFooter>

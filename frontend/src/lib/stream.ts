@@ -1,7 +1,13 @@
 // Shapes of POST /v1/chat/stream events (see the API's chat route).
 export type Location = {
   page_no: number | null
-  bbox: { l: number; t: number; r: number; b: number; coord_origin: string } | null
+  bbox: {
+    l: number
+    t: number
+    r: number
+    b: number
+    coord_origin: string
+  } | null
   label: string
 }
 export type Source = {
@@ -10,9 +16,18 @@ export type Source = {
   source: string
   headings: string[]
   locations: Location[]
-  passages: { source_ref: string; chunk_id: string; content: string; locations: Location[] }[]
+  passages: {
+    source_ref: string
+    chunk_id: string
+    content: string
+    locations: Location[]
+  }[]
 }
-export type Metrics = { latency_s: number; first_token_s: number | null; cost_usd: number | null }
+export type Metrics = {
+  latency_s: number
+  first_token_s: number | null
+  cost_usd: number | null
+}
 export type Round = {
   tool: "search_knowledge_base" | "answer_from_tables"
   args: { query?: string; question?: string }
@@ -30,11 +45,20 @@ export type ChatEvent =
   | { type: "status"; text: string }
   | { type: "token"; text: string }
   | { type: "reset" }
-  | { type: "final"; answer: string; sources: Source[]; metrics: Metrics; rounds: Round[] }
+  | {
+      type: "final"
+      answer: string
+      sources: Source[]
+      metrics: Metrics
+      rounds: Round[]
+    }
   | { type: "error"; detail: string }
 
 // The stream is a POST, so no EventSource: read the body and split on the blank line after each event.
-export async function readEvents(body: ReadableStream<Uint8Array>, onEvent: (e: ChatEvent) => void) {
+export async function readEvents(
+  body: ReadableStream<Uint8Array>,
+  onEvent: (e: ChatEvent) => void
+) {
   const reader = body.getReader()
   const decoder = new TextDecoder()
   let buffer = ""
