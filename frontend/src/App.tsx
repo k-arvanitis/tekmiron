@@ -4,6 +4,7 @@ import { ChatPane } from "@/components/ChatPane"
 import { Conversations, type Conversation } from "@/components/Conversations"
 import { DocumentsPane } from "@/components/DocumentsPane"
 import { SheetInspector } from "@/components/SheetInspector"
+import { UploadDialog } from "@/components/UploadDialog"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent } from "@/components/ui/dialog"
@@ -29,6 +30,14 @@ export function App() {
     api("/v1/documents")
       .then((r) => r.json())
       .then(setDocs)
+
+  // Re-check every 5 s while a document is still being ingested (30 calls/min limit).
+  useEffect(() => {
+    if (!docs.some((d) => d.status === "queued" || d.status === "processing"))
+      return
+    const timer = setTimeout(loadDocs, 5000)
+    return () => clearTimeout(timer)
+  }, [docs])
 
   useEffect(() => {
     api("/me")
@@ -69,6 +78,7 @@ export function App() {
               onChanged={loadDocs}
             />
           </div>
+          {isAdmin && <UploadDialog onUploaded={loadDocs} />}
           <div className="max-h-[40%] overflow-y-auto">
             <Conversations
               conversations={conversations}

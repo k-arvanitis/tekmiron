@@ -69,11 +69,19 @@ export function DocumentsPane({
             onClick={() => onOpen(d)}
           >
             <span className="truncate">{d.name}</span>
+            {d.error && (
+              <span className="line-clamp-2 text-xs text-destructive">
+                {d.error}
+              </span>
+            )}
             <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
               <span
                 className={`size-1.5 rounded-full ${STATUS_DOT[d.status]}`}
               />
               {d.status}
+              {d.status === "done" &&
+                d.processing_s != null &&
+                ` · ${Math.round(d.processing_s)} s`}
               <Badge variant="outline" className="h-4 px-1 text-[10px]">
                 {d.file_name.split(".").pop()?.toUpperCase()}
               </Badge>

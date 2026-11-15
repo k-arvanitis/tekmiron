@@ -18,8 +18,17 @@ export async function api(path: string, init: RequestInit = {}) {
   }
   if (response.status === 429)
     throw new Error("Too many requests, wait a minute")
-  if (!response.ok)
-    throw new Error(`${response.status} ${await response.text()}`)
+  if (!response.ok) {
+    // FastAPI errors are {"detail": "..."}: show the sentence, not the JSON.
+    const body = await response.text()
+    let detail = body
+    try {
+      detail = JSON.parse(body).detail ?? body
+    } catch {
+      // not JSON: keep the text
+    }
+    throw new Error(`${response.status} ${detail}`)
+  }
   return response
 }
 
