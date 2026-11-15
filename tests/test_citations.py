@@ -46,6 +46,15 @@ def test_finalize_citations_reuses_number_for_repeated_source():
     assert len(result["sources"]) == 1
 
 
+def test_finalize_citations_merges_repeated_marker_across_newline():
+    sources = [make_source("aaa"), make_source("bbb")]
+    answer = "Done.\n[[cite:S1]]\n[[cite:S2]]"
+
+    result = finalize_citations(answer, sources, {"S1": "kb:aaa", "S2": "kb:bbb"})
+
+    assert result["answer"] == "Done.\n[1]"
+
+
 def test_finalize_citations_raises_on_hallucinated_source_id():
     sources = [make_source("aaa")]
     answer = "Made up [[cite:S99]]."

@@ -155,8 +155,8 @@ def finalize_citations(
 
     answer = CITATION_PATTERN.sub(replace_citation, answer)
 
-    # Multiple chunks from one document can produce adjacent [1] [1].
-    answer = re.sub(r"(\[\d+\])(?:[ \t]*\1)+", r"\1", answer)
+    # Multiple chunks from one document can produce adjacent [1] [1] (also across lines).
+    answer = re.sub(r"(\[\d+\])(?:\s*\1)+", r"\1", answer)
 
     return {
         "answer": answer,
