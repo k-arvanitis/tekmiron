@@ -36,3 +36,5 @@ class ChatResponse(BaseModel):
     answer: str
     sources: list[CitedSource]
     metrics: ChatMetrics
+    # Each search this turn and all its hits, cited or not (see rounds_this_turn).
+    rounds: list[dict] = Field(default_factory=list)

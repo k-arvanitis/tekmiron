@@ -119,7 +119,7 @@ def _state():
     )
     return SimpleNamespace(
         values={
-            "messages": [tool],
+            "messages": [HumanMessage("A question"), tool],
             "structured_response": response,
             "ref_to_id": {"S1": "kb:c1"},
         }
@@ -352,29 +352,6 @@ def test_abstaining_after_a_search_keeps_the_refusal(chat):
     assert answer == REFUSAL_SENTENCE
 
 
-def test_tool_calls_this_turn_lists_the_tools_after_the_last_question(chat):
-    service, _ = chat
-
-    def call(name, **args):
-        return AIMessage(content="", tool_calls=[{"name": name, "args": args, "id": name + str(args)}])
-
-    messages = [
-        HumanMessage("old question"),
-        call("search_knowledge_base", query="an earlier turn"),
-        HumanMessage("new question"),
-        call("search_knowledge_base", query="remote work 2026"),
-        call("search_knowledge_base", query="remote work 2025"),
-        call("answer_from_tables", question="headcount"),
-        call("AgentBlock", answer="done"),
-    ]
-
-    assert service.tool_calls_this_turn(messages) == [
-        {"tool": "search_knowledge_base", "args": {"query": "remote work 2026"}},
-        {"tool": "search_knowledge_base", "args": {"query": "remote work 2025"}},
-        {"tool": "answer_from_tables", "args": {"question": "headcount"}},
-    ]
-
-
 def test_image_markdown_is_removed_from_the_answer_and_the_saved_turn(chat):
     service, agent = chat
     source = {"id": "c1", "source": "a.pdf", "content": "It is 37.5 hours."}
@@ -393,3 +370,48 @@ def test_image_markdown_is_removed_from_the_answer_and_the_saved_turn(chat):
 
     assert answer == "It is 37.5 hours [1]."
     assert chats.add_turn.call_args.args[3] == "It is 37.5 hours [1]."
+
+
+def test_rounds_list_every_search_this_turn_with_all_hits(chat):
+    service, _ = chat
+    hit = {"id": "c1", "source": "a.pdf", "score": 0.9, "locations": [{"page_no": 3}]}
+    miss = {"id": "c2", "source": "b.pdf", "score": 0.4, "locations": []}
+    table = {"id": "t1", "source": "Sales", "content": "SQL: SELECT 1\nResult: [(1,)]"}
+
+    def asked(call_id, name, **args):
+        return AIMessage(content="", tool_calls=[{"name": name, "args": args, "id": call_id}])
+
+    def answered(call_id, name, *sources):
+        return ToolMessage(content="", tool_call_id=call_id, name=name, artifact={"sources": list(sources)})
+
+    messages = [
+        HumanMessage("old question"),
+        asked("0", "search_knowledge_base", query="earlier"),
+        answered("0", "search_knowledge_base", miss),
+        HumanMessage("new question"),
+        asked("1", "search_knowledge_base", query="leave days"),
+        answered("1", "search_knowledge_base", hit, miss),
+        asked("2", "answer_from_tables", question="total sales"),
+        answered("2", "answer_from_tables", table),
+    ]
+
+    rounds = service.rounds_this_turn(messages, {"c1"}, {"a.pdf": "doc-a"})
+
+    assert [(r["tool"], r["args"]) for r in rounds] == [
+        ("search_knowledge_base", {"query": "leave days"}),
+        ("answer_from_tables", {"question": "total sales"}),
+    ]
+    assert rounds[0]["hits"] == [
+        {"chunk_id": "c1", "document_id": "doc-a", "source": "a.pdf", "page_no": 3, "score": 0.9, "cited": True, "sql": None},
+        {"chunk_id": "c2", "document_id": None, "source": "b.pdf", "page_no": None, "score": 0.4, "cited": False, "sql": None},
+    ]
+    assert rounds[1]["hits"][0]["sql"] == "SQL: SELECT 1\nResult: [(1,)]"
+
+
+def test_final_answer_carries_the_rounds(chat):
+    service, agent = chat
+    agent.invoke.return_value = _state().values
+
+    rounds = service.run_chat("A question", "alice", "thread-1", [])["rounds"]
+
+    assert [h["cited"] for r in rounds for h in r["hits"]] == [True]

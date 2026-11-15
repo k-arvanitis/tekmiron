@@ -13,7 +13,7 @@ from ai_learning_project.citations import finalize_answer, finalize_citations
 from ai_learning_project.db import chats, documents
 from ai_learning_project.errors import AnswerGenerationError
 from ai_learning_project.prompts import ACTION_REQUEST, DECLINE_REPLY, GREETING_REPLY
-from ai_learning_project.sources import collect_sources
+from ai_learning_project.sources import CITABLE_TOOLS, collect_sources
 from ai_learning_project.tools.schemas import Access
 from ai_learning_project.verification import find_unsupported
 
@@ -79,14 +79,31 @@ def _used_tool_this_turn(messages: list) -> bool:
     return any(m.type == "tool" and m.name != "AgentBlock" for m in messages[last_human:])
 
 
-def tool_calls_this_turn(messages: list) -> list[dict]:
-    """Each tool the agent called this turn, with its arguments (the query or question).
+def rounds_this_turn(messages: list, cited_ids: set[str], document_ids: dict) -> list[dict]:
+    """Each search the agent ran this turn: what it asked and every chunk it got back.
 
-    The final answer is itself a tool call (AgentBlock), which does not count.
+    No passage text, to keep the event small; a table hit keeps its SQL and result.
     """
     last_human = max(i for i, m in enumerate(messages) if m.type == "human")
-    calls = [tc for m in messages[last_human:] if m.type == "ai" for tc in m.tool_calls]
-    return [{"tool": c["name"], "args": c["args"]} for c in calls if c["name"] != "AgentBlock"]
+    args = {c["id"]: c["args"] for m in messages[last_human:] if m.type == "ai" for c in m.tool_calls}
+    rounds = []
+    for m in messages[last_human:]:
+        if m.type != "tool" or m.name not in CITABLE_TOOLS:
+            continue
+        hits = [
+            {
+                "chunk_id": str(s["id"]),
+                "document_id": document_ids.get(s.get("source")),
+                "source": s.get("source"),
+                "page_no": next((loc["page_no"] for loc in s.get("locations") or []), None),
+                "score": s.get("score"),
+                "cited": str(s["id"]) in cited_ids,
+                "sql": s.get("content") if m.name == "answer_from_tables" else None,
+            }
+            for s in (m.artifact or {}).get("sources", [])
+        ]
+        rounds.append({"tool": m.name, "args": args.get(m.tool_call_id, {}), "hits": hits})
+    return rounds
 
 
 def _finish_turn(result: dict, message: str, user_id: str, thread_id: str) -> dict[str, Any]:
@@ -115,6 +132,9 @@ def _finish_turn(result: dict, message: str, user_id: str, thread_id: str) -> di
         ids[row["file_name"]] = ids[row["name"]] = row["id"]
     for source in final_answer["sources"]:
         source["document_id"] = ids.get(source["source"])
+
+    cited = {str(p["chunk_id"]) for s in final_answer["sources"] for p in s["passages"]}
+    final_answer["rounds"] = rounds_this_turn(result["messages"], cited, ids)
 
     answer_checks.submit(_log_answer_check, final_answer, thread_id)
 

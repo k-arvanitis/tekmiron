@@ -60,6 +60,7 @@ def test_chat_returns_cited_answer_and_passages(chat_client):
         "sources": [source],
         "retrieved_sources": [{"id": "internal-only"}],
         "metrics": {"latency_s": 1.5, "first_token_s": 0.4, "cost_usd": 0.002},
+        "rounds": [],
     }
 
     response = client.post(
@@ -68,7 +69,7 @@ def test_chat_returns_cited_answer_and_passages(chat_client):
 
     assert response.status_code == 200
     body = response.json()
-    assert set(body) == {"answer", "sources", "metrics"}
+    assert set(body) == {"answer", "sources", "metrics", "rounds"}
     assert body["metrics"] == run_chat.return_value["metrics"]
     assert body["answer"] == run_chat.return_value["answer"]
     assert len(body["sources"]) == 1
@@ -94,6 +95,7 @@ def test_chat_returns_abstention_without_sources(chat_client):
         "answer": REFUSAL_SENTENCE,
         "sources": [],
         "metrics": {"latency_s": 2.0},
+        "rounds": [],
     }
 
     response = client.post(
@@ -105,6 +107,7 @@ def test_chat_returns_abstention_without_sources(chat_client):
         "answer": REFUSAL_SENTENCE,
         "sources": [],
         "metrics": {"latency_s": 2.0, "first_token_s": None, "cost_usd": None},
+        "rounds": [],
     }
 
 
@@ -185,7 +188,7 @@ def test_stream_sends_events_and_hides_internal_fields(chat_client):
     def events(*_):
         yield {"type": "status", "text": "Searching documents..."}
         yield {"type": "token", "text": "Soon"}
-        yield {"type": "final", "answer": "Soon [1]", "sources": [], "metrics": {"latency_s": 1.5, "first_token_s": 0.4, "cost_usd": 0.002}, "retrieved_sources": ["internal"]}
+        yield {"type": "final", "answer": "Soon [1]", "sources": [], "metrics": {"latency_s": 1.5, "first_token_s": 0.4, "cost_usd": 0.002}, "rounds": [], "retrieved_sources": ["internal"]}
 
     client = _stream_chat_client(chat_client, events)
 
@@ -196,7 +199,7 @@ def test_stream_sends_events_and_hides_internal_fields(chat_client):
     assert _events(response) == [
         {"type": "status", "text": "Searching documents..."},
         {"type": "token", "text": "Soon"},
-        {"type": "final", "answer": "Soon [1]", "sources": [], "metrics": {"latency_s": 1.5, "first_token_s": 0.4, "cost_usd": 0.002}},
+        {"type": "final", "answer": "Soon [1]", "sources": [], "metrics": {"latency_s": 1.5, "first_token_s": 0.4, "cost_usd": 0.002}, "rounds": []},
     ]
 
 

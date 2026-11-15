@@ -45,6 +45,7 @@ def handle_chat(
         answer=result["answer"],
         sources=result["sources"],
         metrics=result["metrics"],
+        rounds=result["rounds"],
     )
 
 
@@ -63,6 +64,7 @@ def _stream_events(request: ChatRequest, user: AuthenticatedUser) -> Iterator[st
                     answer=event["answer"],
                     sources=event["sources"],
                     metrics=event["metrics"],
+                    rounds=event["rounds"],
                 )
                 event = {"type": "final", **response.model_dump(mode="json")}
             yield _sse(event)
