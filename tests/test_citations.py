@@ -123,3 +123,32 @@ def test_format_source_reference_missing_filename_and_locations():
     source = make_source("aaa", citation_id=1, source=None, locations=[], headings=[])
 
     assert format_source_reference(source) == "[1] Unknown source"
+
+
+def test_quoted_locations_keeps_only_the_quoted_lines(tmp_path, monkeypatch):
+    import json
+
+    from tekmiron import citations
+
+    folder = tmp_path / "po"
+    folder.mkdir()
+    texts = ["Total (GBP):", "12,300.00", "check total"]
+    cells = ["Item", "A", "Laptop, standard config", "10,200.00"]
+    (folder / "document.json").write_text(json.dumps({
+        "texts": [{"self_ref": f"#/texts/{i}", "text": t} for i, t in enumerate(texts)],
+        "tables": [{"self_ref": "#/tables/0", "data": {"table_cells": [{"text": c} for c in cells]}}],
+    }))
+    monkeypatch.setattr(citations, "PROCESSED_DIR", tmp_path)
+    source = {"source": "po.pdf", "locations": [{"self_ref": f"#/texts/{i}"} for i in range(3)]}
+
+    kept = citations.quoted_locations(source, ["Total (GBP):\n12,300.00"])
+    assert [loc["self_ref"] for loc in kept] == ["#/texts/0", "#/texts/1"]
+
+    table = {**source, "locations": [*source["locations"], {"self_ref": "#/tables/0"}]}
+    kept = citations.quoted_locations(table, ["Laptop, standard config, A = 10,200.00"])
+    assert [loc["self_ref"] for loc in kept] == ["#/tables/0"]
+
+    # Nothing matches, or the parsed document is missing: keep every location.
+    assert citations.quoted_locations(source, ["unrelated words here"]) == source["locations"]
+    missing = {**source, "source": "gone.pdf"}
+    assert citations.quoted_locations(missing, ["Total (GBP):"]) == source["locations"]

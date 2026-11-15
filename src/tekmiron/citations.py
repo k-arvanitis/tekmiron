@@ -1,10 +1,14 @@
 """Validate, renumber, and format citations included in generated answers."""
 
+import json
 import logging
 import re
+from functools import lru_cache
+from pathlib import Path
 
 from langchain_core.utils.json import parse_partial_json
 
+from tekmiron.config import PROCESSED_DIR
 from tekmiron.errors import AnswerValidationError
 from tekmiron.prompts import REFUSAL_SENTENCE
 from tekmiron.sources import make_source_id
@@ -41,6 +45,48 @@ def quote_in_source(quote: str, content: str) -> bool:
     return any(len(p.split()) >= MIN_ANCHOR_WORDS for p in pieces) and all(
         f" {p} " in haystack for p in pieces
     )
+
+
+@lru_cache(maxsize=32)
+def _item_texts(path: str, mtime: float) -> dict[str, str]:
+    """Words of each text and table in a parsed document, by reference ("#/texts/9").
+
+    `mtime` is only part of the cache key, so a re-ingested document is read again.
+    """
+    document = json.loads(Path(path).read_text(encoding="utf-8"))
+    texts = {item["self_ref"]: _words(item.get("text") or "") for item in document.get("texts", [])}
+    for table in document.get("tables", []):
+        cells = " ".join(cell["text"] for cell in table["data"]["table_cells"])
+        texts[table["self_ref"]] = _words(cells)
+    return texts
+
+
+def quoted_locations(source: dict, quotes: list[str]) -> list[dict]:
+    """The locations whose text the quotes use, so the viewer boxes the quoted lines only.
+
+    Falls back to every location of the chunk when no location matches or the
+    parsed document is missing.
+    """
+    locations = source.get("locations") or []
+    path = PROCESSED_DIR / Path(source.get("source") or "").stem / "document.json"
+    if not quotes or not locations or not path.is_file():
+        return locations
+
+    texts = _item_texts(str(path), path.stat().st_mtime)
+    quoted = [_words(q) for q in quotes]
+
+    def used(location: dict) -> bool:
+        item = texts.get(location.get("self_ref"), "")
+        # One-word items ("12", "A") would match almost any quote.
+        if len(item.split()) < 2:
+            return False
+        # The item is a line inside the quote, or every quote word is in the item
+        # (a table quote is written row by row, not in cell order).
+        return any(
+            f" {item} " in f" {q} " or set(q.split()) <= set(item.split()) for q in quoted
+        )
+
+    return [loc for loc in locations if used(loc)] or locations
 
 
 def finalize_answer(response, sources, ref_to_id):
@@ -144,18 +190,21 @@ def finalize_citations(
         source["citation_id"] = document["citation_id"]
 
         if not any(p["source_ref"] == ref for p in document["passages"]):
+            passage_quotes = (quotes or {}).get(ref, [])
             document["passages"].append({
                 "source_ref": ref,
                 "chunk_id": source["id"],
                 "content": source.get("content"),
-                "quotes": (quotes or {}).get(ref, []),
-                "locations": source.get("locations") or [],
+                "quotes": passage_quotes,
+                "locations": quoted_locations(source, passage_quotes),
             })
 
-            for field in ("headings", "locations"):
-                for value in source.get(field) or []:
-                    if value not in document[field]:
-                        document[field].append(value)
+            for value in source.get("headings") or []:
+                if value not in document["headings"]:
+                    document["headings"].append(value)
+            for value in document["passages"][-1]["locations"]:
+                if value not in document["locations"]:
+                    document["locations"].append(value)
 
         return f"[{document['citation_id']}]"
 
