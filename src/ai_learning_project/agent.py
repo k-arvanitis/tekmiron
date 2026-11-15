@@ -25,9 +25,9 @@ from ai_learning_project.config import (
     AGENT_REASONING_EFFORT,
     EMPTY_REPLY_RETRIES,
     MODEL_CALL_LIMIT,
-    TABLE_CALL_LIMIT,
     SEARCH_CALL_LIMIT,
     SUFFICIENCY_ENABLED,
+    TABLE_CALL_LIMIT,
 )
 from ai_learning_project.errors import AnswerGenerationError
 from ai_learning_project.prompts import (
