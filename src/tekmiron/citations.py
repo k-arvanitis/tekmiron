@@ -50,6 +50,7 @@ def finalize_answer(response, sources, ref_to_id):
     registry = {make_source_id(s["id"]): s for s in sources}
     verified = []
     failed = []
+    quotes = {}
 
     for evidence in response.evidence:
         source = registry.get(ref_to_id.get(evidence.source_ref))
@@ -63,8 +64,10 @@ def finalize_answer(response, sources, ref_to_id):
                 evidence.source_ref, evidence.quote, (source.get("content") or "")[:500],
             )
             failed.append(evidence.source_ref)
-        elif evidence.source_ref not in verified:
+            continue
+        if evidence.source_ref not in verified:
             verified.append(evidence.source_ref)
+        quotes.setdefault(evidence.source_ref, []).append(evidence.quote)
 
     # The answer is kept if at least one of its quotes is real
     if not verified:
@@ -81,7 +84,7 @@ def finalize_answer(response, sources, ref_to_id):
     if not CITATION_PATTERN.search(answer):
         answer += " " + " ".join(f"[[cite:{ref}]]" for ref in verified)
 
-    return {**finalize_citations(answer, sources, ref_to_id), "failed_quotes": failed}
+    return {**finalize_citations(answer, sources, ref_to_id, quotes), "failed_quotes": failed}
 
 
 def remove_markers(text: str) -> str:
@@ -104,7 +107,9 @@ def finalize_citations(
     answer: str,
     sources: list[dict],
     ref_to_id: dict[str, str],
+    quotes: dict[str, list[str]] | None = None,
 ) -> dict:
+    """Number the cited sources; `quotes` (verified quotes per source ref) go on each passage."""
     registry = {make_source_id(s["id"]): s for s in sources}
     documents = {}
 
@@ -143,6 +148,7 @@ def finalize_citations(
                 "source_ref": ref,
                 "chunk_id": source["id"],
                 "content": source.get("content"),
+                "quotes": (quotes or {}).get(ref, []),
                 "locations": source.get("locations") or [],
             })
 

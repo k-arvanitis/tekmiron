@@ -14,6 +14,8 @@ class CitedPassage(BaseModel):
     source_ref: str
     chunk_id: str | int | UUID
     content: str | None = None
+    # The exact words the agent quoted from this passage (checked against `content`).
+    quotes: list[str] = Field(default_factory=list)
     locations: list[SourceLocation] = Field(default_factory=list)
 
 

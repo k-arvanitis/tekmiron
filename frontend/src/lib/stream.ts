@@ -20,6 +20,7 @@ export type Source = {
     source_ref: string
     chunk_id: string
     content: string
+    quotes?: string[] // missing on chats saved before quotes were sent
     locations: Location[]
   }[]
 }

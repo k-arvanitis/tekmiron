@@ -39,6 +39,27 @@ def test_valid_quote_produces_public_citation_and_passage(sources):
     assert result["sources"][0]["passages"][0]["chunk_id"] == "chunk-1"
 
 
+def test_verified_quotes_reach_their_passage_and_failed_ones_do_not():
+    sources = [
+        {"id": "chunk-1", "source": "policy.pdf", "content": "Claims are due within 30 days."},
+        {"id": "chunk-2", "source": "other.pdf", "content": "Refunds take ten working days."},
+    ]
+    block = AgentBlock(
+        status="answered",
+        answer="Within 30 days [[cite:S1]], refunds in 5 [[cite:S2]].",
+        evidence=[
+            Evidence(source_ref="S1", quote="Claims are due within 30 days."),
+            Evidence(source_ref="S2", quote="Refunds take five working days."),
+        ],
+    )
+
+    result = finalize_answer(block, sources, {"S1": "kb:chunk-1", "S2": "kb:chunk-2"})
+
+    assert [p["quotes"] for s in result["sources"] for p in s["passages"]] == [
+        ["Claims are due within 30 days."]
+    ]
+
+
 def test_unknown_source_is_rejected(sources):
     with pytest.raises(ValueError, match="Unknown source: S99"):
         finalize_answer(answer(source_ref="S99"), sources, {"S1": "kb:chunk-1"})

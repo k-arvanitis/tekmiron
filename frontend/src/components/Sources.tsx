@@ -46,6 +46,7 @@ export function Sources({
           )
         }
         const page = s.locations.find((l) => l.page_no)?.page_no
+        const quotes = s.passages.flatMap((p) => p.quotes ?? [])
         return (
           <button
             key={s.citation_id}
@@ -59,6 +60,14 @@ export function Sources({
                 Open with highlight
               </span>
             </span>
+            {quotes.map((q, i) => (
+              <span
+                key={i}
+                className="whitespace-pre-line text-muted-foreground italic"
+              >
+                “{q}”
+              </span>
+            ))}
           </button>
         )
       })}
