@@ -4,7 +4,7 @@ export function DetailsPane({ turn }: { turn?: Turn }) {
   const m = turn?.metrics
 
   return (
-    <aside className="flex w-90 shrink-0 flex-col gap-4 overflow-y-auto border-l p-4 text-xs">
+    <aside className="flex w-90 shrink-0 flex-col gap-4 overflow-y-auto border-l bg-sidebar p-4 text-xs">
       <h2 className="text-sm font-medium">Technical details</h2>
       {!m ? (
         <p className="text-muted-foreground">

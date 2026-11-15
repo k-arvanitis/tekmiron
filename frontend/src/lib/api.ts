@@ -16,9 +16,42 @@ export async function api(path: string, init: RequestInit = {}) {
     response = await send(path, init)
     if (response.status === 401) keycloak.login()
   }
-  if (response.status === 429) throw new Error("Too many requests, wait a minute")
-  if (!response.ok) throw new Error(`${response.status} ${await response.text()}`)
+  if (response.status === 429)
+    throw new Error("Too many requests, wait a minute")
+  if (!response.ok)
+    throw new Error(`${response.status} ${await response.text()}`)
   return response
 }
 
-export type User = { user_id: string; username: string; groups: string[]; roles: string[] }
+export type User = {
+  user_id: string
+  username: string
+  groups: string[]
+  roles: string[]
+}
+
+// The file route needs the token, so files are fetched as blobs instead of linked.
+export const fetchFile = (documentId: string) =>
+  api(`/v1/documents/${documentId}/file`).then((r) => r.blob())
+
+export function downloadBlob(blob: Blob, name: string) {
+  const link = document.createElement("a")
+  link.href = URL.createObjectURL(blob)
+  link.download = name
+  link.click()
+  URL.revokeObjectURL(link.href)
+}
+
+export type Doc = {
+  id: string
+  name: string
+  file_name: string
+  doc_type: "document" | "spreadsheet"
+  status: "queued" | "processing" | "done" | "failed"
+  error: string | null
+  issued: string | null
+  processing_s: number | null
+  created_at: string
+  has_file: boolean
+  allowed_groups?: string[] | null // admins only
+}

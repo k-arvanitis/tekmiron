@@ -128,7 +128,7 @@ export function ChatPane({
                       </Message>
                       <Message
                         data-selected={i === (selected ?? turns.length - 1)}
-                        className="rounded-lg data-[selected=true]:bg-muted/30"
+                        className="rounded-xl border bg-card p-4 data-[selected=true]:ring-1 data-[selected=true]:ring-ring"
                         onClick={() => setSelected(i)}
                       >
                         <MessageContent>
