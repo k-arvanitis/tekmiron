@@ -1,6 +1,6 @@
 from langchain.messages import ToolMessage
 
-from ai_learning_project.sources import (
+from tekmiron.sources import (
     build_table_sources,
     collect_sources,
     format_sources_for_model,

@@ -2,14 +2,14 @@
 
 from qdrant_client import models
 
-from ai_learning_project.config import (
+from tekmiron.config import (
     DEFAULT_ACCESS,
     DOCUMENT_ACCESS,
     PROCESSED_DIR,
     QDRANT_CHUNKS_COLLECTION,
     QDRANT_SUMMARIES_COLLECTION,
 )
-from ai_learning_project.retrieval.vector_store import (
+from tekmiron.retrieval.vector_store import (
     create_access_index,
     get_qdrant_client,
 )

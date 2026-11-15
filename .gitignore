@@ -23,3 +23,6 @@ eval/runs/partial_*.jsonl
 
 # Personal task list
 todo.md
+
+# Local handoff notes for the next working session
+docs/handoff-ui.md

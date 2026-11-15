@@ -1,9 +1,9 @@
 import pytest
 from langchain.messages import HumanMessage, ToolMessage
 
-from ai_learning_project import agent
-from ai_learning_project.prompts import SUFFICIENCY_NOTE
-from ai_learning_project.retrieval import sufficiency
+from tekmiron import agent
+from tekmiron.prompts import SUFFICIENCY_NOTE
+from tekmiron.retrieval import sufficiency
 
 
 def _no_llm(*args):

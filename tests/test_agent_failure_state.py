@@ -10,7 +10,7 @@ from langchain_core.outputs import ChatGeneration, ChatResult
 from langgraph.checkpoint.memory import InMemorySaver
 from pydantic import Field
 
-from ai_learning_project.schemas import AgentBlock
+from tekmiron.schemas import AgentBlock
 
 
 @tool
@@ -100,7 +100,7 @@ def test_failed_turn_leaves_no_dangling_tool_calls_and_next_turn_works():
 
 
 def test_turn_that_hits_the_limit_abstains_instead_of_failing():
-    from ai_learning_project.agent import abstain_if_no_answer
+    from tekmiron.agent import abstain_if_no_answer
 
     model = ScriptedModel()
     agent = create_agent(

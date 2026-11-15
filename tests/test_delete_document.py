@@ -4,8 +4,8 @@ from unittest.mock import Mock
 
 import pytest
 
-from ai_learning_project.db import documents
-from ai_learning_project.services import documents as service
+from tekmiron.db import documents
+from tekmiron.services import documents as service
 
 
 @pytest.fixture

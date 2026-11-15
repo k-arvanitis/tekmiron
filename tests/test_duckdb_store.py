@@ -5,8 +5,8 @@ from types import SimpleNamespace
 import duckdb
 import pytest
 
-from ai_learning_project.retrieval import duckdb_store
-from ai_learning_project.retrieval.duckdb_store import (
+from tekmiron.retrieval import duckdb_store
+from tekmiron.retrieval.duckdb_store import (
     describe_table,
     load_tables,
     table_name,
@@ -27,14 +27,14 @@ def run_sql(monkeypatch):
     """A run_sql tool bound to a small table, with the retriever stubbed."""
     monkeypatch.setitem(
         sys.modules,
-        "ai_learning_project.retrieval.retriever",
+        "tekmiron.retrieval.retriever",
         SimpleNamespace(search_summaries=None),
     )
-    sys.modules.pop("ai_learning_project.tools.excel", None)
-    excel = importlib.import_module("ai_learning_project.tools.excel")
+    sys.modules.pop("tekmiron.tools.excel", None)
+    excel = importlib.import_module("tekmiron.tools.excel")
     con = _con()
     yield excel, con, excel.make_run_sql(con).func
-    sys.modules.pop("ai_learning_project.tools.excel", None)
+    sys.modules.pop("tekmiron.tools.excel", None)
 
 
 def test_table_name_replaces_unsafe_characters():

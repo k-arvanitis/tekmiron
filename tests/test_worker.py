@@ -7,26 +7,26 @@ from unittest.mock import Mock
 
 import pytest
 
-from ai_learning_project.celery_app import app
-from ai_learning_project.db import documents
+from tekmiron.celery_app import app
+from tekmiron.db import documents
 
 
 @pytest.fixture
 def worker(monkeypatch):
     # The real modules load the embedding models at import.
-    service = ModuleType("ai_learning_project.services.ingestion")
+    service = ModuleType("tekmiron.services.ingestion")
     service.ingest_document = Mock()
-    retriever = ModuleType("ai_learning_project.retrieval.retriever")
+    retriever = ModuleType("tekmiron.retrieval.retriever")
     retriever.warm_up = Mock()
     monkeypatch.setitem(sys.modules, service.__name__, service)
     monkeypatch.setitem(sys.modules, retriever.__name__, retriever)
-    monkeypatch.delitem(sys.modules, "ai_learning_project.worker", raising=False)
+    monkeypatch.delitem(sys.modules, "tekmiron.worker", raising=False)
     monkeypatch.delitem(app.tasks, "ingest", raising=False)  # else Celery reuses the first import
     monkeypatch.setattr(documents, "get", Mock(return_value={"original_path": "/x/a.pdf"}))
     monkeypatch.setattr(documents, "set_status", Mock())
     monkeypatch.setattr(documents, "set_processing_time", Mock())
 
-    module = importlib.import_module("ai_learning_project.worker")
+    module = importlib.import_module("tekmiron.worker")
 
     module.service = service
     return module

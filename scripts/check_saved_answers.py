@@ -6,8 +6,8 @@ Reads chat_turns and calls the verifier model once per sampled answer; changes n
 
 import sys
 
-from ai_learning_project.db.documents import _connect
-from ai_learning_project.verification import find_unsupported
+from tekmiron.db.documents import _connect
+from tekmiron.verification import find_unsupported
 
 sample = int(sys.argv[1]) if len(sys.argv) > 1 else 50
 

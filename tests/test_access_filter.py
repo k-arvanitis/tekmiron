@@ -8,19 +8,19 @@ from qdrant_client import models
 def _retriever():
     """retriever.py loads models on import; stub them."""
     stubs = {
-        "ai_learning_project.retrieval.embeddings": SimpleNamespace(
+        "tekmiron.retrieval.embeddings": SimpleNamespace(
             embed_texts=None, load_embedding_model=lambda: None
         ),
-        "ai_learning_project.retrieval.rerank": SimpleNamespace(
+        "tekmiron.retrieval.rerank": SimpleNamespace(
             load_reranker=lambda: None, rerank=None
         ),
-        "ai_learning_project.retrieval.vector_store": SimpleNamespace(
+        "tekmiron.retrieval.vector_store": SimpleNamespace(
             get_qdrant_client=lambda: None
         ),
     }
     with patch.dict(sys.modules, stubs):
-        sys.modules.pop("ai_learning_project.retrieval.retriever", None)
-        from ai_learning_project.retrieval import retriever
+        sys.modules.pop("tekmiron.retrieval.retriever", None)
+        from tekmiron.retrieval import retriever
     return retriever
 
 
@@ -46,7 +46,7 @@ def test_no_groups_means_no_filter_but_empty_groups_match_nothing():
 
 
 def test_groups_of_reads_the_access_context_and_defaults_to_no_filter():
-    from ai_learning_project.tools.schemas import Access, groups_of
+    from tekmiron.tools.schemas import Access, groups_of
 
     assert groups_of(SimpleNamespace(context=Access(["/HR"]))) == ["/HR"]
     assert groups_of(SimpleNamespace(context=None)) is None

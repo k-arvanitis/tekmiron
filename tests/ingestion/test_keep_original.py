@@ -2,7 +2,7 @@
 
 from unittest.mock import patch
 
-from ai_learning_project.ingestion import pipeline
+from tekmiron.ingestion import pipeline
 
 
 def test_process_folder_copies_the_file_and_registers_it(tmp_path):

@@ -2,7 +2,7 @@
 
 from unittest.mock import MagicMock
 
-from ai_learning_project.db import audit
+from tekmiron.db import audit
 
 
 def test_record_passes_values_as_parameters(monkeypatch):

@@ -11,7 +11,7 @@ def ev(monkeypatch):
     """eval/evaluation.py with the retriever stubbed (it loads models on import)."""
     monkeypatch.setitem(
         sys.modules,
-        "ai_learning_project.retrieval.retriever",
+        "tekmiron.retrieval.retriever",
         SimpleNamespace(retrieve=None),
     )
     path = Path(__file__).parents[1] / "eval" / "evaluation.py"
@@ -24,7 +24,7 @@ def ev(monkeypatch):
 def fake_tool(monkeypatch, func):
     monkeypatch.setitem(
         sys.modules,
-        "ai_learning_project.tools.excel",
+        "tekmiron.tools.excel",
         SimpleNamespace(answer_from_tables=SimpleNamespace(func=func)),
     )
 

@@ -3,8 +3,8 @@
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from ai_learning_project.api.cors import add_cors
-from ai_learning_project.config import UI_ORIGIN
+from tekmiron.api.cors import add_cors
+from tekmiron.config import UI_ORIGIN
 
 
 def _preflight(origin):

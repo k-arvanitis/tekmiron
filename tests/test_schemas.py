@@ -3,7 +3,7 @@
 import pytest
 from pydantic import ValidationError
 
-from ai_learning_project.schemas import AgentBlock
+from tekmiron.schemas import AgentBlock
 
 
 def test_declined_is_valid_when_empty():

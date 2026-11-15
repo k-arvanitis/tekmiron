@@ -5,7 +5,7 @@ Retrieval evals (`--eval kb`, `--eval kb-multi`) call no LLM, so they are free t
 
 ## 1. Reranker sees the chunk context and file name (2026-10-13)
 
-**Change** ([rerank.py](../src/ai_learning_project/retrieval/rerank.py)): the cross-encoder
+**Change** ([rerank.py](../src/tekmiron/retrieval/rerank.py)): the cross-encoder
 scored `(query, content)`. It now scores `(query, "<file name>\n<vector_text>")`, where
 `vector_text` is the chunk's `CONTEXT: ...` summary plus its `CONTENT: ...`.
 
@@ -69,7 +69,7 @@ own queries.
 ## 4. Pool 50, `DOCUMENT:` header, label fixes and any-of gold (2026-10-14)
 
 **Change**:
-- `RETRIEVAL_LIMIT` 20 to 50 ([config.py](../src/ai_learning_project/config.py)).
+- `RETRIEVAL_LIMIT` 20 to 50 ([config.py](../src/tekmiron/config.py)).
 - Every indexed chunk text starts with `DOCUMENT: <title>`. The 19 `enriched_chunks.jsonl` files were patched in place (no LLM calls) and re-indexed; backup in `data/processed_backup_pre_header/`.
 - Gold labels: `ns_date_2` lost its 2025 quote (the 2026 chunk alone answers it); `ns_crossdoc_11` uses the Delivery Note chunk with the quantities instead of the 85-character "Reference PO" chunk; `ns_crossdoc_7` accepts any of three InfoSec quotes (password, MFA, incident reporting).
 - Eval code: quotes sharing an `any_of_group` count as one requirement, rank = best member ([evaluation.py](../eval/evaluation.py) `_gold_ranks`).
@@ -98,7 +98,7 @@ recall@5 is not comparable: `ns_date_2` went from 2 to 1 requirements and `ns_cr
 
 ## 5. Sufficiency check as a `before_model` hook (2026-10-16)
 
-**Change** ([agent.py](../src/ai_learning_project/agent.py) `check_sufficiency`, [sufficiency.py](../src/ai_learning_project/retrieval/sufficiency.py)): the check was a `wrap_tool_call` hook, graded right after each search. It is now a `before_model` hook. It runs once per step, after all tool calls have finished, and grades the union of chunks from every search so far (`collect_sources`). The verdict goes into `additional_kwargs["sufficiency"] = {"sufficient", "p"}` on each new search message. If insufficient, `SUFFICIENCY_NOTE` is appended to the last one. Any exception fails open: it is logged and the message gets no tag. `jev_score` has `timeout=30` and `raise_for_status()`.
+**Change** ([agent.py](../src/tekmiron/agent.py) `check_sufficiency`, [sufficiency.py](../src/tekmiron/retrieval/sufficiency.py)): the check was a `wrap_tool_call` hook, graded right after each search. It is now a `before_model` hook. It runs once per step, after all tool calls have finished, and grades the union of chunks from every search so far (`collect_sources`). The verdict goes into `additional_kwargs["sufficiency"] = {"sufficient", "p"}` on each new search message. If insufficient, `SUFFICIENCY_NOTE` is appended to the last one. Any exception fails open: it is logged and the message gets no tag. `jev_score` has `timeout=30` and `raise_for_status()`.
 
 **Why**: the agent issues parallel searches (2 tool calls in one AI message). With `wrap_tool_call`, each check ran before the other result was in state, so it graded only its own 10 chunks. Many of those looked insufficient on their own, though together they answered the question.
 
@@ -124,7 +124,7 @@ recall@5 is not comparable: `ns_date_2` went from 2 to 1 requirements and `ns_cr
 
 ## 6. Sufficiency check on the 25-question failing set: no accuracy gain, switched off (2026-10-16)
 
-**Change**: none to the retrieval. `SUFFICIENCY_ENABLED` and `FAITHFULNESS_ENABLED` switches in [config.py](../src/ai_learning_project/config.py) (read from the environment), the verdict stored per e2e row (`sufficiency`, last search verdict) with `sufficiency_vs_correct` and `sufficiency_disagreements` in the run metrics. The check is **off by default** after this entry.
+**Change**: none to the retrieval. `SUFFICIENCY_ENABLED` and `FAITHFULNESS_ENABLED` switches in [config.py](../src/tekmiron/config.py) (read from the environment), the verdict stored per e2e row (`sufficiency`, last search verdict) with `sufficiency_vs_correct` and `sufficiency_disagreements` in the run metrics. The check is **off by default** after this entry.
 
 **Set**: 25 questions, `ns_crossdoc_1..13`, `ns_date_1..6`, `ns_refusal_1..6`. Agent `qwen/qwen3.6-flash`, no reasoning effort, judge `qwen/qwen3-235b-a22b-2507`, faithfulness off. One run per arm (planned two; the batch was stopped after the first pair because the gap was a defect, not noise).
 

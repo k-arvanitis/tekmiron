@@ -2,13 +2,13 @@
 
 import pytest
 
-from ai_learning_project.citations import (
+from tekmiron.citations import (
     finalize_answer,
     remove_markers,
     visible_answer,
 )
-from ai_learning_project.prompts import REFUSAL_SENTENCE
-from ai_learning_project.schemas import AgentBlock, Evidence
+from tekmiron.prompts import REFUSAL_SENTENCE
+from tekmiron.schemas import AgentBlock, Evidence
 
 
 def answer(source_ref="S1", quote="Claims are due within 30 days."):

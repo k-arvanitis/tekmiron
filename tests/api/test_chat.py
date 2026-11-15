@@ -11,21 +11,21 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from ai_learning_project.errors import AnswerGenerationError, AnswerValidationError
+from tekmiron.errors import AnswerGenerationError, AnswerValidationError
 
 
 @pytest.fixture
 def chat_client(monkeypatch):
-    service = ModuleType("ai_learning_project.services.chat")
+    service = ModuleType("tekmiron.services.chat")
     service.run_chat = Mock()
     service.stream_chat = Mock()
     monkeypatch.setitem(sys.modules, service.__name__, service)
-    from ai_learning_project.api.auth import AuthenticatedUser, require_user
+    from tekmiron.api.auth import AuthenticatedUser, require_user
 
     # Load only this router: importing the application also initializes ingestion.
     path = (
         Path(__file__).resolve().parents[2]
-        / "src/ai_learning_project/api/routes/chat.py"
+        / "src/tekmiron/api/routes/chat.py"
     )
     spec = importlib.util.spec_from_file_location("chat_router_under_test", path)
     module = importlib.util.module_from_spec(spec)
@@ -88,7 +88,7 @@ def test_chat_returns_cited_answer_and_passages(chat_client):
 
 
 def test_chat_returns_abstention_without_sources(chat_client):
-    from ai_learning_project.prompts import REFUSAL_SENTENCE
+    from tekmiron.prompts import REFUSAL_SENTENCE
 
     client, run_chat = chat_client
     run_chat.return_value = {
@@ -176,7 +176,7 @@ def _events(response):
 
 def _stream_chat_client(chat_client, events):
     client, _ = chat_client
-    service = sys.modules["ai_learning_project.services.chat"]
+    service = sys.modules["tekmiron.services.chat"]
     service.stream_chat.side_effect = events
     return client
 

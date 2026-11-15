@@ -6,8 +6,8 @@ from types import SimpleNamespace
 import pytest
 from langchain.messages import ToolMessage
 
-from ai_learning_project.prompts import REFUSAL_SENTENCE
-from ai_learning_project.schemas import AgentBlock, Evidence
+from tekmiron.prompts import REFUSAL_SENTENCE
+from tekmiron.schemas import AgentBlock, Evidence
 
 
 @pytest.fixture
@@ -15,7 +15,7 @@ def ev(monkeypatch, tmp_path):
     """eval/evaluation.py with the retriever stubbed (it loads models on import)."""
     monkeypatch.setitem(
         sys.modules,
-        "ai_learning_project.retrieval.retriever",
+        "tekmiron.retrieval.retriever",
         SimpleNamespace(retrieve=lambda query, limit=10: []),
     )
     path = Path(__file__).parents[1] / "eval" / "evaluation.py"
@@ -80,7 +80,7 @@ def fake_agent(monkeypatch):
 
     monkeypatch.setitem(
         sys.modules,
-        "ai_learning_project.agent",
+        "tekmiron.agent",
         SimpleNamespace(agent=SimpleNamespace(invoke=invoke, stream=stream, get_state=get_state)),
     )
     fake_agent.chunks = []

@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from ai_learning_project.prompts import REFUSAL_SENTENCE
+from tekmiron.prompts import REFUSAL_SENTENCE
 
 
 @pytest.fixture
@@ -13,7 +13,7 @@ def ev(monkeypatch):
     """eval/evaluation.py with the retriever stubbed (it loads models on import)."""
     monkeypatch.setitem(
         sys.modules,
-        "ai_learning_project.retrieval.retriever",
+        "tekmiron.retrieval.retriever",
         SimpleNamespace(retrieve=None),
     )
     path = Path(__file__).parents[1] / "eval" / "evaluation.py"

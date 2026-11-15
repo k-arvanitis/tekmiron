@@ -6,9 +6,9 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from ai_learning_project.api.auth import AuthenticatedUser, require_user
-from ai_learning_project.api.routes import documents as routes
-from ai_learning_project.db import audit, documents
+from tekmiron.api.auth import AuthenticatedUser, require_user
+from tekmiron.api.routes import documents as routes
+from tekmiron.db import audit, documents
 
 
 def row(**overrides):
@@ -147,7 +147,7 @@ def test_parsed_text_is_returned_page_by_page(client, monkeypatch, tmp_path):
         Size,
     )
 
-    from ai_learning_project.services import documents as service
+    from tekmiron.services import documents as service
 
     document = DoclingDocument(name="report")
     for page_no, text in ((1, "First page text."), (2, "Second page text.")):
@@ -170,7 +170,7 @@ def test_parsed_text_is_returned_page_by_page(client, monkeypatch, tmp_path):
 
 
 def test_sheets_show_raw_rows_next_to_the_cleaned_table(client, monkeypatch, tmp_path):
-    from ai_learning_project.services import documents as service
+    from tekmiron.services import documents as service
 
     original = tmp_path / "sales.csv"
     original.write_text("Sales report,\nRegion,Revenue\nNorth,10\nSouth,\n")

@@ -1,6 +1,6 @@
 import json
 
-from ai_learning_project.ingestion.enrichment import (
+from tekmiron.ingestion.enrichment import (
     build_figure_prefix,
     find_chunk_picture_refs,
     load_figure_registry,

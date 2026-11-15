@@ -1,3 +1,6 @@
+# Compose names volumes after the project; pinned so renaming the folder keeps the data.
+name: ai-learning-project
+
 services:
   # Local development only; production needs PostgreSQL and HTTPS.
   keycloak:

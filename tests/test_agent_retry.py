@@ -5,9 +5,9 @@ import pytest
 from langchain.messages import AIMessage
 from openrouter.errors import OpenRouterError
 
-from ai_learning_project.agent import retry_empty_reply
-from ai_learning_project.errors import AnswerGenerationError
-from ai_learning_project.prompts import INVALID_TOOL_CALL_NOTE, NO_TOOL_CALL_NOTE
+from tekmiron.agent import retry_empty_reply
+from tekmiron.errors import AnswerGenerationError
+from tekmiron.prompts import INVALID_TOOL_CALL_NOTE, NO_TOOL_CALL_NOTE
 
 TOOL_CALL = {"name": "AgentBlock", "args": {}, "id": "call-1"}
 

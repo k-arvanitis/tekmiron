@@ -19,7 +19,7 @@ def reply(text):
 @pytest.fixture
 def excel(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "test")
-    from ai_learning_project.ingestion import excel
+    from tekmiron.ingestion import excel
 
     monkeypatch.setattr(excel, "client", Mock())
     return excel

@@ -3,8 +3,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from ai_learning_project.db import documents
-from ai_learning_project.ingestion.indexer import (
+from tekmiron.db import documents
+from tekmiron.ingestion.indexer import (
     find_issued_date,
     upsert_chunks,
     upsert_summary,

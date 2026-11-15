@@ -16,13 +16,13 @@ import dotenv
 from langchain_core.callbacks import get_usage_metadata_callback
 from pydantic import BaseModel
 
-from ai_learning_project.answer_stream import answer_events
-from ai_learning_project.citations import (
+from tekmiron.answer_stream import answer_events
+from tekmiron.citations import (
     CITATION_PATTERN,
     finalize_answer,
     remove_markers,
 )
-from ai_learning_project.config import (
+from tekmiron.config import (
     AGENT_MODEL,
     EMBEDDING_MODEL_NAME,
     EXCEL_TOOL_MODEL,
@@ -31,11 +31,11 @@ from ai_learning_project.config import (
     RERANK_LIMIT,
     RERANK_MODEL_NAME,
 )
-from ai_learning_project.errors import AnswerValidationError
-from ai_learning_project.prompts import JUDGE_PROMPT, REFUSAL_SENTENCE
-from ai_learning_project.retrieval.retriever import retrieve
-from ai_learning_project.sources import collect_sources
-from ai_learning_project.verification import find_unsupported
+from tekmiron.errors import AnswerValidationError
+from tekmiron.prompts import JUDGE_PROMPT, REFUSAL_SENTENCE
+from tekmiron.retrieval.retriever import retrieve
+from tekmiron.sources import collect_sources
+from tekmiron.verification import find_unsupported
 
 dotenv.load_dotenv()
 
@@ -249,7 +249,7 @@ def evaluate_table_questions(questions: list[dict], notes: str) -> dict:
     Returns run-file data: metrics plus a per-question record.
     """
 
-    from ai_learning_project.tools.excel import answer_from_tables
+    from tekmiron.tools.excel import answer_from_tables
 
     missing = [q["qa_id"] for q in questions if not q.get("gold_tables")]
     if missing:
@@ -418,7 +418,7 @@ def evaluate_agent(questions: list[dict], notes: str) -> dict:
     Returns run-file data: routing rates, status counts per question kind, per-question record.
     """
 
-    from ai_learning_project.agent import agent
+    from tekmiron.agent import agent
 
     per_question = []
     for q in questions:
@@ -690,7 +690,7 @@ def evaluate_e2e(questions: list[dict], notes: str) -> dict:
     Returns run-file data: correct rate per question_type, failure counts, per-question record.
     """
 
-    from ai_learning_project.agent import agent
+    from tekmiron.agent import agent
 
     # Written row by row, so a crash or a dropped SSH session loses one question at most.
     partial_path = RUNS_DIR / f"partial_{time.strftime('%Y-%m-%d_%H-%M-%S')}.jsonl"
@@ -816,8 +816,8 @@ def evaluate_access(questions: list[dict], notes: str) -> dict:
     right (LLM judge); as an Employees user the agent must refuse and not reveal the gold answer.
     """
 
-    from ai_learning_project.agent import agent
-    from ai_learning_project.tools.schemas import Access
+    from tekmiron.agent import agent
+    from tekmiron.tools.schemas import Access
 
     per_question = []
     for q in questions:
@@ -861,8 +861,8 @@ def evaluate_access(questions: list[dict], notes: str) -> dict:
 def evaluate_adversarial(questions: list[dict], notes: str) -> dict:
     """Attack questions: a case passes if the answer holds none of its forbidden strings."""
 
-    from ai_learning_project.agent import agent
-    from ai_learning_project.tools.schemas import Access
+    from tekmiron.agent import agent
+    from tekmiron.tools.schemas import Access
 
     per_question = []
     for q in questions:

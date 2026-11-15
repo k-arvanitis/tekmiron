@@ -1,6 +1,6 @@
 """The Celery app must not lose or hoard jobs: ack after the job, take one at a time."""
 
-from ai_learning_project.celery_app import app
+from tekmiron.celery_app import app
 
 
 def test_jobs_are_acknowledged_after_they_finish_and_taken_one_at_a_time():

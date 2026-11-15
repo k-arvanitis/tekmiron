@@ -6,7 +6,7 @@ from docling_core.types.doc import (
     ProvenanceItem,
 )
 
-from ai_learning_project.ingestion.ocr import (
+from tekmiron.ingestion.ocr import (
     SelectivePictureSerializerProvider,
     _is_duplicate_picture_label,
     _is_text_heavy_picture,

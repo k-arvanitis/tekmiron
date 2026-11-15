@@ -5,12 +5,12 @@ from types import SimpleNamespace
 import pytest
 from langchain.messages import AIMessage, ToolMessage
 
-from ai_learning_project.agent import update_citation_sources
-from ai_learning_project.citations import finalize_answer
-from ai_learning_project.errors import AnswerValidationError
-from ai_learning_project.schemas import AgentBlock, Evidence
-from ai_learning_project.sources import build_table_sources, collect_sources
-from ai_learning_project.tools import excel
+from tekmiron.agent import update_citation_sources
+from tekmiron.citations import finalize_answer
+from tekmiron.errors import AnswerValidationError
+from tekmiron.schemas import AgentBlock, Evidence
+from tekmiron.sources import build_table_sources, collect_sources
+from tekmiron.tools import excel
 
 SQL = 'SELECT "min_gbp", "max_gbp" FROM "Salary_Bands_2026_Salary_Bands"'
 RESULT = "[(49600, 62000)]"

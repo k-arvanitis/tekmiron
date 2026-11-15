@@ -8,22 +8,22 @@ from unittest.mock import Mock
 import pytest
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 
-from ai_learning_project.db import chats, documents
-from ai_learning_project.errors import AnswerGenerationError, AnswerValidationError
-from ai_learning_project.prompts import DECLINE_REPLY, GREETING_REPLY, REFUSAL_SENTENCE
-from ai_learning_project.schemas import AgentBlock, Evidence
+from tekmiron.db import chats, documents
+from tekmiron.errors import AnswerGenerationError, AnswerValidationError
+from tekmiron.prompts import DECLINE_REPLY, GREETING_REPLY, REFUSAL_SENTENCE
+from tekmiron.schemas import AgentBlock, Evidence
 
 
 @pytest.fixture
 def chat(monkeypatch):
-    fake = ModuleType("ai_learning_project.agent")
+    fake = ModuleType("tekmiron.agent")
     fake.agent = Mock()
     monkeypatch.setitem(sys.modules, fake.__name__, fake)
-    monkeypatch.delitem(sys.modules, "ai_learning_project.services.chat", raising=False)
+    monkeypatch.delitem(sys.modules, "tekmiron.services.chat", raising=False)
     for function in ("add_turn", "get_turns", "delete_turns"):
         monkeypatch.setattr(chats, function, Mock())
     monkeypatch.setattr(documents, "list_all", Mock(return_value=[]))
-    service = importlib.import_module("ai_learning_project.services.chat")
+    service = importlib.import_module("tekmiron.services.chat")
     monkeypatch.setattr(service, "find_unsupported", Mock(return_value=[]))
     # Run the background check at once, so tests can look at what it did.
     run_now = Mock(submit=lambda function, *args: function(*args))

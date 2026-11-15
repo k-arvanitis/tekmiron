@@ -12,7 +12,7 @@ def ev(monkeypatch):
     """eval/evaluation.py with the retriever stubbed (it loads models on import)."""
     monkeypatch.setitem(
         sys.modules,
-        "ai_learning_project.retrieval.retriever",
+        "tekmiron.retrieval.retriever",
         SimpleNamespace(retrieve=lambda query, limit=10: []),
     )
     path = Path(__file__).parents[1] / "eval" / "evaluation.py"

@@ -1,6 +1,6 @@
 import pytest
 
-from ai_learning_project.citations import finalize_citations, format_source_reference
+from tekmiron.citations import finalize_citations, format_source_reference
 
 
 def make_source(source_id, **overrides):

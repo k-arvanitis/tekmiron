@@ -15,13 +15,13 @@ from pathlib import Path
 
 import psycopg
 
-from ai_learning_project.config import (
+from tekmiron.config import (
     DATABASE_URL,
     PROCESSED_DIR,
     PROJECT_ROOT,
     UPLOADS_DIR,
 )
-from ai_learning_project.ingestion.indexer import find_issued_date
+from tekmiron.ingestion.indexer import find_issued_date
 
 SPREADSHEET_SUFFIXES = {".csv", ".xlsx", ".xls"}
 

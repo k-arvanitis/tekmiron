@@ -33,75 +33,6 @@ wheels = [
 ]
 
 [[package]]
-name = "ai-learning-project"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "celery", extra = ["redis"] },
-    { name = "deepeval" },
-    { name = "docling" },
-    { name = "docling-core", extra = ["chunking"] },
-    { name = "duckdb" },
-    { name = "fastapi" },
-    { name = "ipykernel" },
-    { name = "langchain" },
-    { name = "langchain-openrouter" },
-    { name = "langgraph" },
-    { name = "langgraph-checkpoint-postgres" },
-    { name = "openai" },
-    { name = "openpyxl" },
-    { name = "pandas" },
-    { name = "psycopg", extra = ["binary"] },
-    { name = "pydantic" },
-    { name = "pyjwt", extra = ["crypto"] },
-    { name = "python-dotenv" },
-    { name = "python-multipart" },
-    { name = "qdrant-client", extra = ["fastembed"] },
-    { name = "redis" },
-    { name = "sentence-transformers" },
-    { name = "uvicorn", extra = ["standard"] },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "pytest" },
-    { name = "ruff" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "celery", extras = ["redis"], specifier = ">=5.7.0" },
-    { name = "deepeval", specifier = "==4.2.8" },
-    { name = "docling", specifier = ">=2.126.0" },
-    { name = "docling-core", extras = ["chunking"], specifier = ">=2.96.0" },
-    { name = "duckdb", specifier = ">=1.5.6" },
-    { name = "fastapi", specifier = ">=0.151.0" },
-    { name = "ipykernel", specifier = ">=7.3.0" },
-    { name = "langchain", specifier = ">=1.4.0" },
-    { name = "langchain-openrouter", specifier = ">=0.2.8" },
-    { name = "langgraph", specifier = ">=1.2.11" },
-    { name = "langgraph-checkpoint-postgres", specifier = ">=3.2.0" },
-    { name = "openai", specifier = ">=3.11.0" },
-    { name = "openpyxl", specifier = ">=3.1.5" },
-    { name = "pandas", specifier = ">=3.0.5" },
-    { name = "psycopg", extras = ["binary"], specifier = ">=3.3.8" },
-    { name = "pydantic", specifier = ">=2.12.5" },
-    { name = "pyjwt", extras = ["crypto"], specifier = "==2.15.1" },
-    { name = "python-dotenv", specifier = ">=1.2.3" },
-    { name = "python-multipart", specifier = ">=0.0.32" },
-    { name = "qdrant-client", extras = ["fastembed"], specifier = ">=1.19.0" },
-    { name = "redis", specifier = ">=8.1.0" },
-    { name = "sentence-transformers", specifier = ">=6.0.1" },
-    { name = "uvicorn", extras = ["standard"], specifier = ">=0.54.0" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pytest", specifier = ">=9.1.1" },
-    { name = "ruff", specifier = ">=0.16.7" },
-]
-
-[[package]]
 name = "aiohappyeyeballs"
 version = "2.7.1"
 source = { registry = "https://pypi.org/simple" }
@@ -5388,6 +5319,75 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/ec/fe/802052aecb21e3797b8f7902564ab6ea0d60ff8ca23952079064155d1ae1/tabulate-0.9.0.tar.gz", hash = "sha256:0095b12bf5966de529c0feb1fa08671671b3368eec77d7ef7ab114be2c068b3c", size = 81090, upload-time = "2022-10-06T17:21:48.54Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/40/44/4a5f08c96eb108af5cb50b41f76142f0afa346dfa99d5296fe7202a11854/tabulate-0.9.0-py3-none-any.whl", hash = "sha256:024ca478df22e9340661486f85298cff5f6dcdba14f3813e8830015b9ed1948f", size = 35252, upload-time = "2022-10-06T17:21:44.262Z" },
+]
+
+[[package]]
+name = "tekmiron"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "celery", extra = ["redis"] },
+    { name = "deepeval" },
+    { name = "docling" },
+    { name = "docling-core", extra = ["chunking"] },
+    { name = "duckdb" },
+    { name = "fastapi" },
+    { name = "ipykernel" },
+    { name = "langchain" },
+    { name = "langchain-openrouter" },
+    { name = "langgraph" },
+    { name = "langgraph-checkpoint-postgres" },
+    { name = "openai" },
+    { name = "openpyxl" },
+    { name = "pandas" },
+    { name = "psycopg", extra = ["binary"] },
+    { name = "pydantic" },
+    { name = "pyjwt", extra = ["crypto"] },
+    { name = "python-dotenv" },
+    { name = "python-multipart" },
+    { name = "qdrant-client", extra = ["fastembed"] },
+    { name = "redis" },
+    { name = "sentence-transformers" },
+    { name = "uvicorn", extra = ["standard"] },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "pytest" },
+    { name = "ruff" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "celery", extras = ["redis"], specifier = ">=5.7.0" },
+    { name = "deepeval", specifier = "==4.2.8" },
+    { name = "docling", specifier = ">=2.126.0" },
+    { name = "docling-core", extras = ["chunking"], specifier = ">=2.96.0" },
+    { name = "duckdb", specifier = ">=1.5.6" },
+    { name = "fastapi", specifier = ">=0.151.0" },
+    { name = "ipykernel", specifier = ">=7.3.0" },
+    { name = "langchain", specifier = ">=1.4.0" },
+    { name = "langchain-openrouter", specifier = ">=0.2.8" },
+    { name = "langgraph", specifier = ">=1.2.11" },
+    { name = "langgraph-checkpoint-postgres", specifier = ">=3.2.0" },
+    { name = "openai", specifier = ">=3.11.0" },
+    { name = "openpyxl", specifier = ">=3.1.5" },
+    { name = "pandas", specifier = ">=3.0.5" },
+    { name = "psycopg", extras = ["binary"], specifier = ">=3.3.8" },
+    { name = "pydantic", specifier = ">=2.12.5" },
+    { name = "pyjwt", extras = ["crypto"], specifier = "==2.15.1" },
+    { name = "python-dotenv", specifier = ">=1.2.3" },
+    { name = "python-multipart", specifier = ">=0.0.32" },
+    { name = "qdrant-client", extras = ["fastembed"], specifier = ">=1.19.0" },
+    { name = "redis", specifier = ">=8.1.0" },
+    { name = "sentence-transformers", specifier = ">=6.0.1" },
+    { name = "uvicorn", extras = ["standard"], specifier = ">=0.54.0" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest", specifier = ">=9.1.1" },
+    { name = "ruff", specifier = ">=0.16.7" },
 ]
 
 [[package]]

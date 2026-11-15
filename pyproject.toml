@@ -1,5 +1,5 @@
 [project]
-name = "ai-learning-project"
+name = "tekmiron"
 version = "0.1.0"
 description = "A retrieval-augmented generation application with agentic tool use and source citations."
 readme = "README.md"

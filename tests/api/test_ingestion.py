@@ -11,21 +11,21 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from ai_learning_project.api.auth import AuthenticatedUser, require_user
-from ai_learning_project.db import audit, documents
-from ai_learning_project.ingestion import pipeline
+from tekmiron.api.auth import AuthenticatedUser, require_user
+from tekmiron.db import audit, documents
+from tekmiron.ingestion import pipeline
 
 
 @pytest.fixture
 def upload(monkeypatch, tmp_path):
-    service = ModuleType("ai_learning_project.services.ingestion")
+    service = ModuleType("tekmiron.services.ingestion")
     service.enqueue = Mock()
     monkeypatch.setitem(sys.modules, service.__name__, service)
 
     # Load only this router: importing the application also initializes the agent.
     path = (
         Path(__file__).resolve().parents[2]
-        / "src/ai_learning_project/api/routes/ingestion.py"
+        / "src/tekmiron/api/routes/ingestion.py"
     )
     spec = importlib.util.spec_from_file_location("ingestion_router_under_test", path)
     module = importlib.util.module_from_spec(spec)

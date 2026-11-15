@@ -2,9 +2,9 @@
 
 from unittest.mock import Mock
 
-from ai_learning_project import verification
-from ai_learning_project.config import VERIFIER_TIMEOUT_MS
-from ai_learning_project.verification import (
+from tekmiron import verification
+from tekmiron.config import VERIFIER_TIMEOUT_MS
+from tekmiron.verification import (
     AnswerCheck,
     SentenceCheck,
     find_unsupported,

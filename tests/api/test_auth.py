@@ -11,8 +11,8 @@ from fastapi.testclient import TestClient
 from jwt.exceptions import PyJWKClientConnectionError
 from redis.exceptions import ConnectionError as RedisConnectionError
 
-from ai_learning_project.api import auth
-from ai_learning_project.api.routes.authentication import router
+from tekmiron.api import auth
+from tekmiron.api.routes.authentication import router
 
 
 @pytest.fixture(scope="module")

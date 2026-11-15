@@ -10,13 +10,13 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from ai_learning_project.api.auth import AuthenticatedUser, require_user
-from ai_learning_project.db import chats
+from tekmiron.api.auth import AuthenticatedUser, require_user
+from tekmiron.db import chats
 
 
 @pytest.fixture
 def client(monkeypatch):
-    service = ModuleType("ai_learning_project.services.chat")
+    service = ModuleType("tekmiron.services.chat")
     service.delete_conversation = Mock(return_value=True)
     monkeypatch.setitem(sys.modules, service.__name__, service)
     for function in ("list_conversations", "get_turns"):
@@ -25,7 +25,7 @@ def client(monkeypatch):
     # Load only this router: importing the application also initializes the agent.
     path = (
         Path(__file__).resolve().parents[2]
-        / "src/ai_learning_project/api/routes/conversations.py"
+        / "src/tekmiron/api/routes/conversations.py"
     )
     spec = importlib.util.spec_from_file_location("conversations_router_under_test", path)
     module = importlib.util.module_from_spec(spec)

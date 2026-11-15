@@ -4,7 +4,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from ai_learning_project.db import documents
+from tekmiron.db import documents
 
 
 @pytest.fixture
