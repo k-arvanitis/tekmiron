@@ -466,6 +466,24 @@ def rechunk_document_dir(document_dir: str | Path) -> int:
     return write_raw_chunks(document, document_dir)
 
 
+def to_markdown(document: DoclingDocument, page_no: int | None = None) -> str:
+    """Markdown of the whole document, or of one page (OCR text of pictures included)."""
+    serializer = MarkdownDocSerializer(
+        doc=document,
+        text_serializer=SelectiveTextSerializer(),
+        picture_serializer=SelectivePictureSerializer(),
+        params=MarkdownParams(
+            traverse_pictures=False,
+            image_placeholder="<!-- image -->",
+            # See SelectivePictureSerializerProvider.get_serializer for why we
+            # include FURNITURE (headers/footers) here too.
+            layers={ContentLayer.BODY, ContentLayer.FURNITURE},
+            pages={page_no} if page_no else None,
+        ),
+    )
+    return serializer.serialize().text
+
+
 def ingest_pdf(
     input_path: str | Path,
     output_dir: str | Path = PROCESSED_DIR,  # Override?
@@ -556,20 +574,7 @@ def ingest_pdf(
 
     # Save markdown
     markdown_path = document_dir / "markdown.md"
-    markdown_serializer = MarkdownDocSerializer(
-        doc=document,
-        text_serializer=SelectiveTextSerializer(),
-        picture_serializer=SelectivePictureSerializer(),
-        params=MarkdownParams(
-            traverse_pictures=False,
-            image_placeholder="<!-- image -->",
-            # See SelectivePictureSerializerProvider.get_serializer for why we
-            # include FURNITURE (headers/footers) here too.
-            layers={ContentLayer.BODY, ContentLayer.FURNITURE},
-        ),
-    )
-
-    markdown = markdown_serializer.serialize().text
+    markdown = to_markdown(document)
     markdown_path.write_text(markdown, encoding="utf-8")
 
     logger.info("Markdown saved to: %s", markdown_path)

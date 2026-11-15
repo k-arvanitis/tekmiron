@@ -83,17 +83,16 @@ def _sheet_metadata(prompt: str, sheet_name: str, file_stem: str) -> ExcelSheetM
                 raise
 
 
+def read_sheets(path: Path) -> dict[str, pd.DataFrame]:
+    """Every sheet exactly as in the file, no header row; a CSV is one sheet named after the file."""
+    if path.suffix.lower() == ".csv":
+        return {path.stem: read_csv_with_fallback(path)}
+    return pd.read_excel(path, sheet_name=None, header=None)
+
+
 def ingest_excel(excel_path: str | Path, output_dir: Path = PROCESSED_DIR) -> Path:
     excel_path = Path(excel_path)
-
-    if excel_path.suffix.lower() == ".csv":
-        raw_by_sheet = {excel_path.stem: read_csv_with_fallback(excel_path)}
-    else:
-        xl = pd.ExcelFile(excel_path)
-        raw_by_sheet = {
-            sheet_name: xl.parse(sheet_name, header=None)
-            for sheet_name in xl.sheet_names
-        }
+    raw_by_sheet = read_sheets(excel_path)
 
     document_dir = output_dir / excel_path.stem
     document_dir.mkdir(parents=True, exist_ok=True)
