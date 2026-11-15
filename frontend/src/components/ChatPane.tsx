@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { LoaderIcon, SendIcon, SquareIcon } from "lucide-react"
 
+import { Answer } from "@/components/Answer"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Message, MessageContent } from "@/components/ui/message"
@@ -102,13 +103,13 @@ export function ChatPane({
                     </Message>
                     <Message>
                       <MessageContent>
-                        {t.status && (
+                        {t.status && !t.answer && (
                           <div className="flex items-center gap-2 text-muted-foreground">
                             <LoaderIcon className="size-4 animate-spin" />
                             {t.status}
                           </div>
                         )}
-                        {t.answer && <div className="whitespace-pre-wrap">{t.answer}</div>}
+                        {t.answer && <Answer text={t.answer} />}
                         {t.error && (
                           <Alert variant="destructive">
                             <AlertDescription>{t.error}</AlertDescription>
