@@ -65,6 +65,28 @@ def test_only_admins_see_the_access_groups(client):
     assert client.get("/v1/documents").json()[0]["allowed_groups"] == ["/Employees"]
 
 
+def test_admins_see_the_groups_that_apply_for_older_documents(client):
+    # Documents ingested before upload-time groups have none stored: the config decides.
+    documents.list_all.return_value = [row(name="Salary_Bands_2026"), row(name="report")]
+    client.app.dependency_overrides[require_user] = lambda: AuthenticatedUser(
+        user_id="root", groups=["/Employees", "/HR"], roles=["rag-admin"]
+    )
+
+    body = client.get("/v1/documents").json()
+
+    assert [d["allowed_groups"] for d in body] == [["/HR"], ["/Employees", "/HR"]]
+
+
+def test_admins_see_every_document_even_outside_their_groups(client):
+    # Admins manage documents; chat search still filters them by their own groups.
+    documents.list_all.return_value = [row(name="Salary_Bands_2026")]
+    documents.get.return_value = row(name="Salary_Bands_2026")
+    as_admin(client)  # /Employees only
+
+    assert [d["name"] for d in client.get("/v1/documents").json()] == ["Salary_Bands_2026"]
+    assert client.get("/v1/documents/doc_1").status_code == 200
+
+
 def test_get_unknown_document_is_a_404(client):
     documents.get.return_value = None
 

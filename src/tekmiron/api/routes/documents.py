@@ -23,17 +23,22 @@ router = APIRouter(prefix="/v1", tags=["documents"])
 User = Annotated[AuthenticatedUser, Depends(require_user)]
 
 
+def _groups(row: dict) -> list[str]:
+    """Groups that may read the document; older documents have none stored and use the config."""
+    return row["allowed_groups"] or DOCUMENT_ACCESS.get(row["name"], DEFAULT_ACCESS)
+
+
 def _public(row: dict, user: AuthenticatedUser) -> dict:
     """Hide the server path (and the access groups, from non-admins); say if the original is downloadable."""
-    hidden = {"original_path"} | (set() if ADMIN_ROLE in user.roles else {"allowed_groups"})
-    return {k: v for k, v in row.items() if k not in hidden} | {
-        "has_file": row["original_path"] is not None
-    }
+    public = {k: v for k, v in row.items() if k not in {"original_path", "allowed_groups"}}
+    if ADMIN_ROLE in user.roles:
+        public["allowed_groups"] = _groups(row)
+    return public | {"has_file": row["original_path"] is not None}
 
 
 def _can_read(row: dict, user: AuthenticatedUser) -> bool:
-    groups = row["allowed_groups"] or DOCUMENT_ACCESS.get(row["name"], DEFAULT_ACCESS)
-    return bool(set(groups) & set(user.groups))
+    # Admins manage every document here; chat search still filters them by their own groups.
+    return ADMIN_ROLE in user.roles or bool(set(_groups(row)) & set(user.groups))
 
 
 def _get_or_404(document_id: str, user: AuthenticatedUser) -> dict:
