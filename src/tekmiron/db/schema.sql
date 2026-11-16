@@ -40,3 +40,28 @@ CREATE TABLE IF NOT EXISTS audit_log (
     created_at    timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS audit_log_created_at ON audit_log (created_at);
+
+-- One row of metrics per attempted chat turn (answered or not). No question or answer text.
+CREATE TABLE IF NOT EXISTS turn_log (
+    id             bigserial PRIMARY KEY,
+    user_id        text NOT NULL,
+    thread_id      text NOT NULL,
+    groups         text[],
+    status         text NOT NULL CHECK (status IN
+                   ('answered', 'abstained', 'declined', 'validation_failed', 'error', 'cancelled')),
+    error_type     text,
+    error_detail   text,
+    latency_s      real,
+    first_status_s real,
+    first_token_s  real,
+    cost_usd       real,
+    tokens         jsonb,
+    search_calls   int,
+    rounds         jsonb,
+    agent_model    text,
+    prompt_version text,
+    unsupported    jsonb,
+    created_at     timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS turn_log_created_at ON turn_log (created_at);
+CREATE INDEX IF NOT EXISTS turn_log_status_created_at ON turn_log (status, created_at);

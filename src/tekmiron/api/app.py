@@ -11,6 +11,7 @@ from psycopg_pool import ConnectionPool
 from tekmiron.agent import agent
 from tekmiron.api.auth import SWAGGER_OAUTH_CONFIG, require_user
 from tekmiron.api.cors import add_cors
+from tekmiron.api.routes.admin import router as admin_router
 from tekmiron.api.routes.authentication import (
     router as authentication_router,
 )
@@ -71,3 +72,5 @@ app.include_router(ingestion_router, dependencies=[Depends(require_user)])
 app.include_router(documents_router, dependencies=[Depends(require_user)])
 
 app.include_router(conversations_router, dependencies=[Depends(require_user)])
+
+app.include_router(admin_router, dependencies=[Depends(require_user)])

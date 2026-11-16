@@ -8,7 +8,7 @@ from unittest.mock import Mock
 import pytest
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 
-from tekmiron.db import chats, documents
+from tekmiron.db import chats, documents, turn_log
 from tekmiron.errors import AnswerGenerationError, AnswerValidationError
 from tekmiron.prompts import DECLINE_REPLY, GREETING_REPLY, REFUSAL_SENTENCE
 from tekmiron.schemas import AgentBlock, Evidence
@@ -23,6 +23,8 @@ def chat(monkeypatch):
     for function in ("add_turn", "get_turns", "delete_turns"):
         monkeypatch.setattr(chats, function, Mock())
     monkeypatch.setattr(documents, "list_all", Mock(return_value=[]))
+    monkeypatch.setattr(turn_log, "add", Mock(return_value=1))
+    monkeypatch.setattr(turn_log, "set_unsupported", Mock())
     service = importlib.import_module("tekmiron.services.chat")
     monkeypatch.setattr(service, "find_unsupported", Mock(return_value=[]))
     # Run the background check at once, so tests can look at what it did.
@@ -415,3 +417,91 @@ def test_final_answer_carries_the_rounds(chat):
     rounds = service.run_chat("A question", "alice", "thread-1", [])["rounds"]
 
     assert [h["cited"] for r in rounds for h in r["hits"]] == [True]
+
+
+def _logged_row():
+    return turn_log.add.call_args.args[0]
+
+
+def test_answered_turn_writes_one_metrics_row(chat):
+    service, agent = chat
+    _answered_turn(agent)
+
+    service.run_chat("A question", "alice", "thread-1", ["/HR"])
+
+    row = _logged_row()
+    turn_log.add.assert_called_once()
+    assert (row["user_id"], row["thread_id"], row["groups"]) == ("alice", "thread-1", ["/HR"])
+    assert (row["status"], row["error_type"], row["search_calls"]) == ("answered", None, 1)
+    assert row["prompt_version"] == service.PROMPT_VERSION
+    assert "question" not in row and "answer" not in row
+
+
+def test_failed_turn_is_logged_as_an_error_and_still_raises(chat):
+    service, agent = chat
+    agent.invoke.side_effect = RuntimeError("provider down")
+
+    with pytest.raises(RuntimeError):
+        service.run_chat("A question", "alice", "thread-1", [])
+
+    row = _logged_row()
+    assert (row["status"], row["error_type"], row["error_detail"]) == ("error", "RuntimeError", "provider down")
+    assert row["rounds"] is None
+
+
+def test_bad_quotes_are_logged_as_validation_failed(chat):
+    service, agent = chat
+    state = _state()
+    state.values["structured_response"].evidence[0].quote = "Invented quote here"
+    agent.stream.return_value = []
+    agent.get_state.return_value = state
+
+    with pytest.raises(AnswerValidationError):
+        list(service.stream_chat("A question", "alice", "thread-1", []))
+
+    assert _logged_row()["status"] == "validation_failed"
+
+
+def test_a_stopped_stream_is_logged_as_cancelled(chat):
+    service, agent = chat
+    agent.stream.return_value = _stream(_tool_chunk("search_knowledge_base", '{"query": "x"}'))
+
+    events = service.stream_chat("A question", "alice", "thread-1", [])
+    next(events)
+    events.close()
+
+    assert _logged_row()["status"] == "cancelled"
+    assert _logged_row()["first_status_s"] is not None
+
+
+def test_a_broken_metrics_table_does_not_break_the_chat(chat):
+    service, agent = chat
+    _answered_turn(agent)
+    turn_log.add.side_effect = RuntimeError("table missing")
+
+    result = service.run_chat("A question", "alice", "thread-1", [])
+
+    assert result["answer"] == "It is 30 days [1]."
+
+
+def test_the_check_result_is_added_to_the_logged_row(chat):
+    service, agent = chat
+    _answered_turn(agent)
+    service.find_unsupported.return_value = ["It is 30 days [1]."]
+
+    service.run_chat("A question", "alice", "thread-1", [])
+
+    turn_log.set_unsupported.assert_called_once_with(1, ["It is 30 days [1]."])
+
+
+def test_cost_handler_sums_tokens(chat):
+    from langchain_core.messages import AIMessage
+    from langchain_core.outputs import ChatGeneration, LLMResult
+
+    usage = {"input_tokens": 10, "output_tokens": 5, "total_tokens": 15}
+    message = AIMessage("x", usage_metadata=usage)
+    cost = chat[0].CostHandler()
+    cost.on_llm_end(LLMResult(generations=[[ChatGeneration(message=message)]]))
+    cost.on_llm_end(LLMResult(generations=[[ChatGeneration(message=message)]]))
+
+    assert cost.tokens == {"input": 20, "output": 10, "total": 30}

@@ -1,3 +1,4 @@
+import hashlib
 import logging
 import re
 import time
@@ -10,9 +11,15 @@ from langchain_core.callbacks import BaseCallbackHandler
 from tekmiron.agent import agent
 from tekmiron.answer_stream import answer_events
 from tekmiron.citations import finalize_answer, finalize_citations
-from tekmiron.db import chats, documents
-from tekmiron.errors import AnswerGenerationError
-from tekmiron.prompts import ACTION_REQUEST, DECLINE_REPLY, GREETING_REPLY
+from tekmiron.config import AGENT_MODEL
+from tekmiron.db import chats, documents, turn_log
+from tekmiron.errors import AnswerGenerationError, AnswerValidationError
+from tekmiron.prompts import (
+    ACTION_REQUEST,
+    AGENT_SYSTEM_PROMPT,
+    DECLINE_REPLY,
+    GREETING_REPLY,
+)
 from tekmiron.sources import CITABLE_TOOLS, collect_sources
 from tekmiron.tools.schemas import Access
 from tekmiron.verification import find_unsupported
@@ -24,12 +31,16 @@ answer_checks = ThreadPoolExecutor(max_workers=2)
 
 IMAGE_MARKDOWN = re.compile(r"!\[[^\]]*\]\([^)]*\)")  # ![alt](url)
 
+# Tells which prompt produced a turn in turn_log
+PROMPT_VERSION = hashlib.sha1(AGENT_SYSTEM_PROMPT.encode()).hexdigest()[:8]
+
 
 class CostHandler(BaseCallbackHandler):
-    """Sum the OpenRouter cost (USD) of every model call in a turn, table tool included."""
+    """Sum the OpenRouter cost (USD) and tokens of every model call in a turn, table tool included."""
 
     def __init__(self) -> None:
         self.usd: float | None = None
+        self.tokens = {"input": 0, "output": 0, "total": 0}
 
     def on_llm_end(self, response, **kwargs) -> None:
         for generations in response.generations:
@@ -37,6 +48,10 @@ class CostHandler(BaseCallbackHandler):
                 cost = generation.message.response_metadata.get("cost")
                 if cost is not None:
                     self.usd = (self.usd or 0) + cost
+                usage = getattr(generation.message, "usage_metadata", None) or {}
+                self.tokens["input"] += usage.get("input_tokens", 0)
+                self.tokens["output"] += usage.get("output_tokens", 0)
+                self.tokens["total"] += usage.get("total_tokens", 0)
 
 
 def _config(user_id: str, thread_id: str, cost: CostHandler) -> dict:
@@ -57,7 +72,7 @@ def _user_input(message: str) -> dict:
     return {"messages": [{"role": "user", "content": message}]}
 
 
-def _log_answer_check(final_answer: dict, thread_id: str) -> None:
+def _log_answer_check(final_answer: dict, thread_id: str, turn_log_id: int | None = None) -> None:
     """Log only for now: measure the check on real answers before it changes any."""
     try:
         unsupported = find_unsupported(final_answer)
@@ -68,6 +83,11 @@ def _log_answer_check(final_answer: dict, thread_id: str) -> None:
         logger.warning("Unsupported sentences in %s: %s", thread_id, unsupported)
     else:
         logger.info("All sentences supported in %s", thread_id)
+    if turn_log_id is not None:
+        try:
+            turn_log.set_unsupported(turn_log_id, unsupported)
+        except Exception:
+            logger.exception("turn_log update failed for %s", thread_id)
 
 
 def _used_tool_this_turn(messages: list) -> bool:
@@ -136,11 +156,55 @@ def _finish_turn(result: dict, message: str, user_id: str, thread_id: str) -> di
     cited = {str(p["chunk_id"]) for s in final_answer["sources"] for p in s["passages"]}
     final_answer["rounds"] = rounds_this_turn(result["messages"], cited, ids)
 
-    answer_checks.submit(_log_answer_check, final_answer, thread_id)
-
     chats.add_turn(user_id, thread_id, message, final_answer["answer"], final_answer["sources"])
 
+    final_answer["status"] = response.status
     return final_answer
+
+
+def _end_turn(
+    user_id: str, thread_id: str, groups: list[str], start: float, cost: CostHandler,
+    final: dict | None, error: BaseException | None, first_status: float | None = None,
+    first_token: float | None = None,
+) -> None:
+    """Save the turn's metrics, then start the background answer check.
+
+    Runs for every attempted turn, also a failed or cancelled one. It never raises:
+    a logging problem must not break the chat.
+    """
+    if final:
+        status, error_type = final["status"], None
+    else:
+        error_type = type(error).__name__
+        status = (
+            "cancelled" if isinstance(error, GeneratorExit)
+            else "validation_failed" if isinstance(error, AnswerValidationError)
+            else "error"
+        )
+    rounds = final["rounds"] if final else None
+    turn_log_id = None
+    try:
+        turn_log_id = turn_log.add({
+            "user_id": user_id,
+            "thread_id": thread_id,
+            "groups": groups,
+            "status": status,
+            "error_type": error_type,
+            "error_detail": str(error)[:300] if error else None,
+            "latency_s": round(time.perf_counter() - start, 2),
+            "first_status_s": first_status,
+            "first_token_s": first_token,
+            "cost_usd": cost.usd,
+            "tokens": cost.tokens,
+            "search_calls": sum(r["tool"] == "search_knowledge_base" for r in rounds) if rounds else 0,
+            "rounds": rounds,
+            "agent_model": AGENT_MODEL,
+            "prompt_version": PROMPT_VERSION,
+        })
+    except Exception:
+        logger.exception("turn_log write failed for %s", thread_id)
+    if final:
+        answer_checks.submit(_log_answer_check, final, thread_id, turn_log_id)
 
 
 def run_chat(
@@ -148,10 +212,17 @@ def run_chat(
 ) -> dict[str, Any]:
     """Run one chat turn and return its answer and source information."""
     cost, start = CostHandler(), time.perf_counter()
-    result = agent.invoke(
-        _user_input(message), config=_config(user_id, thread_id, cost), context=Access(groups)
-    )
-    final = _finish_turn(result, message, user_id, thread_id)
+    final = error = None
+    try:
+        result = agent.invoke(
+            _user_input(message), config=_config(user_id, thread_id, cost), context=Access(groups)
+        )
+        final = _finish_turn(result, message, user_id, thread_id)
+    except Exception as e:
+        error = e
+        raise
+    finally:
+        _end_turn(user_id, thread_id, groups, start, cost, final, error)
     return {**final, "metrics": _metrics(start, None, cost)}
 
 
@@ -163,19 +234,29 @@ def stream_chat(
     Quotes are checked only after generation: tokens are a draft until the "final"
     event replaces them.
     """
-    cost, start, first_token = CostHandler(), time.perf_counter(), None
+    cost, start = CostHandler(), time.perf_counter()
+    first_status = first_token = final = error = None
     config = _config(user_id, thread_id, cost)
-    for event in answer_events(
-        agent.stream(
-            _user_input(message), config, context=Access(groups), stream_mode="messages"
-        )
-    ):
-        if event["type"] == "token" and first_token is None:
-            first_token = round(time.perf_counter() - start, 2)
-        yield event
-    state = agent.get_state(config).values
-    final = _finish_turn(state, message, user_id, thread_id)
-    yield {"type": "final", **final, "metrics": _metrics(start, first_token, cost)}
+    try:
+        for event in answer_events(
+            agent.stream(
+                _user_input(message), config, context=Access(groups), stream_mode="messages"
+            )
+        ):
+            elapsed = round(time.perf_counter() - start, 2)
+            if event["type"] == "status" and first_status is None:
+                first_status = elapsed
+            if event["type"] == "token" and first_token is None:
+                first_token = elapsed
+            yield event
+        state = agent.get_state(config).values
+        final = _finish_turn(state, message, user_id, thread_id)
+        yield {"type": "final", **final, "metrics": _metrics(start, first_token, cost)}
+    except BaseException as e:  # BaseException: a client that disconnects raises GeneratorExit here
+        error = e
+        raise
+    finally:
+        _end_turn(user_id, thread_id, groups, start, cost, final, error, first_status, first_token)
 
 
 def delete_conversation(user_id: str, thread_id: str) -> bool:
