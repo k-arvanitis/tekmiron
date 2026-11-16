@@ -1,11 +1,11 @@
 # Compose names volumes after the project; pinned so renaming the folder keeps the data.
-name: ai-learning-project
+name: tekmiron
 
 services:
   # Local development only; production needs PostgreSQL and HTTPS.
   keycloak:
     image: quay.io/keycloak/keycloak:26.8.2
-    container_name: ai-learning-keycloak
+    container_name: tekmiron-keycloak
     command: ["start-dev"]
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USERNAME:-admin}
@@ -15,21 +15,21 @@ services:
     ports:
       - "127.0.0.1:8086:8080"
     volumes:
-      - ai_learning_keycloak_data:/opt/keycloak/data
+      - keycloak_data:/opt/keycloak/data
     cpus: 1.0
     mem_limit: 1g
     memswap_limit: 1g
     pids_limit: 256
   qdrant:
     image: qdrant/qdrant:v1.19.2
-    container_name: ai-learning-qdrant
+    container_name: tekmiron-qdrant
     ports:
       - "127.0.0.1:6336:6333"
     volumes:
-      - ai_learning_qdrant_data:/qdrant/storage
+      - qdrant_data:/qdrant/storage
   postgres:
     image: postgres:18
-    container_name: ai-learning-postgres
+    container_name: tekmiron-postgres
     environment:
       POSTGRES_DB: app
       POSTGRES_USER: ${POSTGRES_USER}
@@ -37,14 +37,14 @@ services:
     ports:
       - "127.0.0.1:5436:5432"
     volumes:
-      - ai_learning_postgres_data:/var/lib/postgresql
+      - postgres_data:/var/lib/postgresql
   redis:
     image: redis:7.4-alpine
-    container_name: ai-learning-redis
+    container_name: tekmiron-redis
     ports:
       - "127.0.0.1:6386:6379"
 
 volumes:
-  ai_learning_keycloak_data:
-  ai_learning_qdrant_data:
-  ai_learning_postgres_data:
+  keycloak_data:
+  qdrant_data:
+  postgres_data:

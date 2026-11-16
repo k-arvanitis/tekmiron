@@ -79,7 +79,7 @@ REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6386/0")
 INGEST_VISIBILITY_TIMEOUT_S = int(os.getenv("INGEST_VISIBILITY_TIMEOUT_S", "3600"))  # longer than any ingestion job, or Redis runs it twice
 
 KEYCLOAK_ISSUER = os.getenv(
-    "KEYCLOAK_ISSUER", "http://localhost:8086/realms/ai-learning"
+    "KEYCLOAK_ISSUER", "http://localhost:8086/realms/tekmiron"
 ).rstrip("/")
 KEYCLOAK_AUDIENCE = os.getenv("KEYCLOAK_AUDIENCE", "rag-api")
 KEYCLOAK_SWAGGER_CLIENT_ID = os.getenv("KEYCLOAK_SWAGGER_CLIENT_ID", "rag-swagger")

@@ -31,7 +31,7 @@ uptime
 docker compose config --quiet
 docker compose up -d --no-deps keycloak
 docker compose logs --tail=100 keycloak
-docker stats --no-stream ai-learning-keycloak
+docker stats --no-stream tekmiron-keycloak
 ```
 
 During the smoke test, monitor host MemAvailable, swapping and memory pressure
@@ -49,12 +49,12 @@ If Docker runs on a remote server, forward local port 8086 to port 8086 on that
 server using your SSH client or IDE, then open the same URL locally.
 
 The port binds only to the server's loopback interface. Users, realms, and settings
-persist in the `ai_learning_keycloak_data` volume when the container is recreated.
+persist in the `tekmiron_keycloak_data` volume when the container is recreated.
 Deleting that volume deletes this identity data.
 
 ## Connect Swagger and FastAPI
 
-In realm `ai-learning`, configure the public OpenID Connect client `rag-swagger`:
+In realm `tekmiron`, configure the public OpenID Connect client `rag-swagger`:
 
 - Client authentication off, Standard flow on, Require PKCE on with S256.
 - Direct access grants and implicit flow off.
@@ -69,7 +69,7 @@ The API settings below have these development defaults and can be overridden in
 the existing `.env`:
 
 ```dotenv
-KEYCLOAK_ISSUER=http://localhost:8086/realms/ai-learning
+KEYCLOAK_ISSUER=http://localhost:8086/realms/tekmiron
 KEYCLOAK_AUDIENCE=rag-api
 KEYCLOAK_SWAGGER_CLIENT_ID=rag-swagger
 ```
