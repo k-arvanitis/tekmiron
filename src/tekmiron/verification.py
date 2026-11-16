@@ -30,14 +30,15 @@ def find_unsupported(final_answer: dict) -> list[str]:
     if not passages:
         return []
 
-    # No retries: a missed check only costs one log line. Thinking off: with the model
-    # default, calls took up to 99 s and 1.5% had no usable output (2026-11-09 test).
+    # No retries: a missed check only costs one log line. Thinking "low": the model
+    # default took up to 99 s and 1.5% had no usable output (2026-11-09 test), and
+    # glm-5.3-flash refuses "none" on every provider (400, checked 2026-11-16).
     checker = ChatOpenRouter(
         model=VERIFIER_MODEL,
         temperature=0,
         timeout=VERIFIER_TIMEOUT_MS,
         max_retries=0,
-        reasoning={"effort": "none"},
+        reasoning={"effort": "low"},
     ).with_structured_output(AnswerCheck)
     check = checker.invoke(
         VERIFIER_PROMPT.format(

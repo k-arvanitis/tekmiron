@@ -59,7 +59,7 @@ def test_timeout_comes_from_config_retries_and_thinking_are_off(monkeypatch):
 
     assert constructor.call_args.kwargs["timeout"] == VERIFIER_TIMEOUT_MS
     assert constructor.call_args.kwargs["max_retries"] == 0
-    assert constructor.call_args.kwargs["reasoning"] == {"effort": "none"}
+    assert constructor.call_args.kwargs["reasoning"] == {"effort": "low"}
 
 
 def test_a_refusal_is_not_checked(monkeypatch):
