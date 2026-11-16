@@ -1,4 +1,8 @@
-"""Metrics of every attempted chat turn, answered or not. No question or answer text."""
+"""Metrics of every attempted chat turn, answered or not.
+
+No question or answer text, but rounds hold the agent's search queries and
+unsupported the flagged answer sentences.
+"""
 
 import json
 

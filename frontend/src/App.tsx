@@ -1,5 +1,7 @@
+import { ActivityIcon } from "lucide-react"
 import { lazy, Suspense, useEffect, useState } from "react"
 
+import { AdminDialog } from "@/components/AdminDialog"
 import { ChatPane } from "@/components/ChatPane"
 import { Conversations, type Conversation } from "@/components/Conversations"
 import { DocumentsPane } from "@/components/DocumentsPane"
@@ -24,6 +26,7 @@ export function App() {
   const [inspected, setInspected] = useState<Doc | null>(null)
   const [session, setSession] = useState<Answered[]>([])
   const [error, setError] = useState<string | null>(null)
+  const [adminOpen, setAdminOpen] = useState(false)
   const fail = (e: Error) => setError(`Could not load: ${e.message}`)
 
   const loadConversations = () =>
@@ -71,6 +74,16 @@ export function App() {
           ))}
           {isAdmin && (
             <Badge className="bg-amber-500/15 text-amber-500">rag-admin</Badge>
+          )}
+          {isAdmin && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setAdminOpen(true)}
+            >
+              <ActivityIcon data-icon="inline-start" />
+              Metrics
+            </Button>
           )}
           <span className="text-muted-foreground">{user?.username}</span>
           <Button variant="ghost" size="sm" onClick={() => keycloak.logout()}>
@@ -130,6 +143,7 @@ export function App() {
           }}
         />
       </div>
+      {isAdmin && <AdminDialog open={adminOpen} onOpenChange={setAdminOpen} />}
       <Dialog
         open={inspected !== null}
         onOpenChange={(open) => !open && setInspected(null)}

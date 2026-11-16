@@ -41,7 +41,8 @@ CREATE TABLE IF NOT EXISTS audit_log (
 );
 CREATE INDEX IF NOT EXISTS audit_log_created_at ON audit_log (created_at);
 
--- One row of metrics per attempted chat turn (answered or not). No question or answer text.
+-- One row of metrics per attempted chat turn (answered or not). No question or answer text;
+-- rounds keep the agent's search queries and unsupported the flagged answer sentences.
 CREATE TABLE IF NOT EXISTS turn_log (
     id             bigserial PRIMARY KEY,
     user_id        text NOT NULL,

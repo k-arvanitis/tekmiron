@@ -6,7 +6,7 @@ from tekmiron.api.auth import require_admin
 from tekmiron.config import ADMIN_DAYS, ADMIN_ROWS, MANY_SEARCHES
 from tekmiron.db import turn_log
 
-# Metrics only: turn_log holds no question or answer text.
+# Metrics only: no question or answer text. Rounds (search queries) are not returned.
 router = APIRouter(prefix="/v1/admin", tags=["admin"], dependencies=[Depends(require_admin)])
 
 
