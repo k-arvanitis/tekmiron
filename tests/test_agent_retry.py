@@ -25,8 +25,9 @@ class FakeRequest:
 
 
 class FakeProviderError(OpenRouterError):
-    def __init__(self):
-        pass
+    def __init__(self, message="Provider returned error"):
+        object.__setattr__(self, "message", message)
+        object.__setattr__(self, "body", message)
 
 
 def _reply(text, tool_calls=(), finish_reason="stop"):
@@ -94,6 +95,14 @@ def test_cutoff_is_retried_with_thinking_off():
 def test_provider_error_is_retried():
     out, _ = _run([FakeProviderError(), _reply("", [TOOL_CALL])])
     assert out.result[-1].tool_calls
+
+
+def test_reasoning_mandatory_error_is_retried_with_low_reasoning():
+    seen = []
+    error = FakeProviderError("Reasoning is mandatory for this endpoint and cannot be disabled.")
+    out, _ = _run([error, _reply("", [TOOL_CALL])], seen)
+    assert out.result[-1].tool_calls
+    assert seen[1].model_settings["reasoning"] == {"effort": "low"}
 
 
 def test_provider_error_every_time_is_raised():

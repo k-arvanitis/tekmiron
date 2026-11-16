@@ -111,11 +111,16 @@ def retry_empty_reply(request, handler):
     for attempt in range(EMPTY_REPLY_RETRIES + 1):
         try:
             response = handler(request)
-        except (OpenRouterError, httpx.TimeoutException):
+        except (OpenRouterError, httpx.TimeoutException) as error:
             # e.g. a one-off 400 "Provider returned error", or a read timeout (ns_crossdoc_11)
             if attempt == EMPTY_REPLY_RETRIES:
                 raise
             logger.warning("Provider error, retrying", exc_info=True)
+            # The only provider of the agent model sometimes refuses reasoning "none"
+            if "Reasoning is mandatory" in f"{error} {getattr(error, 'body', '')}":
+                request = request.override(
+                    model_settings={**request.model_settings, "reasoning": {"effort": "low"}}
+                )
             continue
         reply = next(
             (
