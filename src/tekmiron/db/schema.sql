@@ -64,5 +64,7 @@ CREATE TABLE IF NOT EXISTS turn_log (
     unsupported    jsonb,
     created_at     timestamptz NOT NULL DEFAULT now()
 );
+-- The LangSmith trace of the turn; the table was created without it.
+ALTER TABLE turn_log ADD COLUMN IF NOT EXISTS trace_id uuid;
 CREATE INDEX IF NOT EXISTS turn_log_created_at ON turn_log (created_at);
 CREATE INDEX IF NOT EXISTS turn_log_status_created_at ON turn_log (status, created_at);

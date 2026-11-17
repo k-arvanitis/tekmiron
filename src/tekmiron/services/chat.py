@@ -5,6 +5,7 @@ import time
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
+from uuid import UUID, uuid4
 
 from langchain_core.callbacks import BaseCallbackHandler
 
@@ -56,7 +57,12 @@ class CostHandler(BaseCallbackHandler):
 
 def _config(user_id: str, thread_id: str, cost: CostHandler) -> dict:
     # The agent memory is keyed by thread id alone, so scope it by user.
-    return {"configurable": {"thread_id": f"{user_id}:{thread_id}"}, "callbacks": [cost]}
+    # run_id becomes the LangSmith trace id, stored in turn_log so an admin can open the trace.
+    return {
+        "configurable": {"thread_id": f"{user_id}:{thread_id}"},
+        "callbacks": [cost],
+        "run_id": uuid4(),
+    }
 
 
 def _metrics(start: float, first_token: float | None, cost: CostHandler) -> dict:
@@ -165,7 +171,7 @@ def _finish_turn(result: dict, message: str, user_id: str, thread_id: str) -> di
 def _end_turn(
     user_id: str, thread_id: str, groups: list[str], start: float, cost: CostHandler,
     final: dict | None, error: BaseException | None, first_status: float | None = None,
-    first_token: float | None = None,
+    first_token: float | None = None, trace_id: UUID | None = None,
 ) -> None:
     """Save the turn's metrics, then start the background answer check.
 
@@ -200,6 +206,7 @@ def _end_turn(
             "rounds": rounds,
             "agent_model": AGENT_MODEL,
             "prompt_version": PROMPT_VERSION,
+            "trace_id": trace_id,
         })
     except Exception:
         logger.exception("turn_log write failed for %s", thread_id)
@@ -213,16 +220,15 @@ def run_chat(
     """Run one chat turn and return its answer and source information."""
     cost, start = CostHandler(), time.perf_counter()
     final = error = None
+    config = _config(user_id, thread_id, cost)
     try:
-        result = agent.invoke(
-            _user_input(message), config=_config(user_id, thread_id, cost), context=Access(groups)
-        )
+        result = agent.invoke(_user_input(message), config=config, context=Access(groups))
         final = _finish_turn(result, message, user_id, thread_id)
     except Exception as e:
         error = e
         raise
     finally:
-        _end_turn(user_id, thread_id, groups, start, cost, final, error)
+        _end_turn(user_id, thread_id, groups, start, cost, final, error, trace_id=config["run_id"])
     return {**final, "metrics": _metrics(start, None, cost)}
 
 
@@ -256,7 +262,10 @@ def stream_chat(
         error = e
         raise
     finally:
-        _end_turn(user_id, thread_id, groups, start, cost, final, error, first_status, first_token)
+        _end_turn(
+            user_id, thread_id, groups, start, cost, final, error, first_status, first_token,
+            config["run_id"],
+        )
 
 
 def delete_conversation(user_id: str, thread_id: str) -> bool:

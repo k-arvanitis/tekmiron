@@ -423,6 +423,16 @@ def _logged_row():
     return turn_log.add.call_args.args[0]
 
 
+def test_the_turn_run_id_is_logged_as_its_trace_id(chat):
+    service, agent = chat
+    _answered_turn(agent)
+
+    service.run_chat("A question", "alice", "thread-1", [])
+
+    run_id = agent.invoke.call_args.kwargs["config"]["run_id"]
+    assert _logged_row()["trace_id"] == run_id
+
+
 def test_answered_turn_writes_one_metrics_row(chat):
     service, agent = chat
     _answered_turn(agent)

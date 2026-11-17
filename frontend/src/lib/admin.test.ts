@@ -1,6 +1,6 @@
 import { expect, test } from "vitest"
 
-import { isFailure, seconds, statusLabel, usd } from "@/lib/admin"
+import { isFailure, seconds, share, statusLabel, usd } from "@/lib/admin"
 
 test("unknown latency and cost show a dash", () => {
   expect(seconds(null)).toBe("–")
@@ -22,4 +22,9 @@ test("only errors and failed citation checks count as failures", () => {
 test("an unknown status is shown as it is", () => {
   expect(statusLabel("abstained")).toBe("No answer found")
   expect(statusLabel("new_status")).toBe("new_status")
+})
+
+test("a share is a whole percent and a dash when there are no turns", () => {
+  expect(share(1, 3)).toBe("33%")
+  expect(share(0, 0)).toBe("–")
 })

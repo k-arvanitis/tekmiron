@@ -10,6 +10,7 @@ export type Turn = {
   cost_usd: number | null
   search_calls: number | null
   unsupported: string[] | null
+  trace_id: string | null
 }
 
 export type ErrorDay = {
@@ -42,3 +43,22 @@ export const statusLabel = (status: string) => STATUS_LABELS[status] ?? status
 
 export const isFailure = (status: string) =>
   status === "error" || status === "validation_failed"
+
+// Aggregates of GET /v1/admin/overview: one object per day and one for the whole window.
+export type Totals = {
+  turns: number
+  users: number
+  answered: number
+  abstained: number
+  failed: number
+  unsupported: number
+  latency_p50: number | null
+  latency_p95: number | null
+  cost_p50: number | null
+  cost_total: number
+}
+
+export type Overview = { days: (Totals & { day: string })[]; total: Totals }
+
+export const share = (part: number, whole: number) =>
+  whole === 0 ? "–" : `${Math.round((part / whole) * 100)}%`

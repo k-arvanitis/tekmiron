@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react"
+import { lazy, Suspense, useEffect, useState } from "react"
 
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import {
   Card,
   CardContent,
@@ -42,6 +43,9 @@ import {
   type Turn,
 } from "@/lib/admin"
 import { api } from "@/lib/api"
+
+// recharts is large: load it only when the dialog is opened
+const Overview = lazy(() => import("@/components/Overview"))
 
 // One tab per admin endpoint; the numbers (14 days, 20 rows, 3 searches) are in config.py.
 const TABS = [
@@ -130,45 +134,85 @@ function detail(t: Turn) {
   return ""
 }
 
+// Opens the turn's LangSmith trace. The tab is opened first, in the click, so the browser
+// does not block it; it gets the address once the API has answered.
+function openTrace(id: string, onError: (message: string) => void) {
+  const tab = window.open("about:blank", "_blank")
+  if (tab) tab.opener = null
+  api(`/v1/admin/trace/${id}`)
+    .then((r) => r.json())
+    .then((d) => {
+      if (tab) tab.location.href = d.url
+    })
+    .catch((e: Error) => {
+      tab?.close()
+      onError(e.message)
+    })
+}
+
 function TurnTable({ rows }: { rows: Turn[] }) {
+  const [problem, setProblem] = useState<string | null>(null)
   return (
-    <Table>
-      <TableHeader>
-        <TableRow>
-          <TableHead>When</TableHead>
-          <TableHead>What happened</TableHead>
-          <TableHead className="text-right">Time</TableHead>
-          <TableHead className="text-right">Cost</TableHead>
-          <TableHead className="text-right">Searches</TableHead>
-          <TableHead>User</TableHead>
-          <TableHead>Details</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {rows.map((t) => (
-          <TableRow key={t.id}>
-            <TableCell className="whitespace-nowrap">
-              {when(t.created_at)}
-            </TableCell>
-            <TableCell>
-              <StatusBadge status={t.status} />
-            </TableCell>
-            <TableCell className="text-right">{seconds(t.latency_s)}</TableCell>
-            <TableCell className="text-right">{usd(t.cost_usd)}</TableCell>
-            <TableCell className="text-right">{t.search_calls ?? "–"}</TableCell>
-            <TableCell className="font-mono text-xs text-muted-foreground">
-              {t.user_id.slice(0, 8)}
-            </TableCell>
-            <TableCell
-              className="max-w-xs truncate text-muted-foreground"
-              title={detail(t)}
-            >
-              {detail(t)}
-            </TableCell>
+    <>
+      {problem && (
+        <Alert variant="destructive" className="mb-2">
+          <AlertDescription>{problem}</AlertDescription>
+        </Alert>
+      )}
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>When</TableHead>
+            <TableHead>What happened</TableHead>
+            <TableHead className="text-right">Time</TableHead>
+            <TableHead className="text-right">Cost</TableHead>
+            <TableHead className="text-right">Searches</TableHead>
+            <TableHead>User</TableHead>
+            <TableHead>Details</TableHead>
+            <TableHead>Trace</TableHead>
           </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+        </TableHeader>
+        <TableBody>
+          {rows.map((t) => (
+            <TableRow key={t.id}>
+              <TableCell className="whitespace-nowrap">
+                {when(t.created_at)}
+              </TableCell>
+              <TableCell>
+                <StatusBadge status={t.status} />
+              </TableCell>
+              <TableCell className="text-right">
+                {seconds(t.latency_s)}
+              </TableCell>
+              <TableCell className="text-right">{usd(t.cost_usd)}</TableCell>
+              <TableCell className="text-right">
+                {t.search_calls ?? "–"}
+              </TableCell>
+              <TableCell className="font-mono text-xs text-muted-foreground">
+                {t.user_id.slice(0, 8)}
+              </TableCell>
+              <TableCell
+                className="max-w-xs truncate text-muted-foreground"
+                title={detail(t)}
+              >
+                {detail(t)}
+              </TableCell>
+              <TableCell>
+                {t.trace_id && (
+                  <Button
+                    variant="outline"
+                    size="xs"
+                    onClick={() => openTrace(t.trace_id!, setProblem)}
+                  >
+                    LangSmith
+                  </Button>
+                )}
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </>
   )
 }
 
@@ -233,7 +277,7 @@ export function AdminDialog({
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex h-[85svh] flex-col sm:max-w-5xl">
+      <DialogContent className="flex h-[94svh] flex-col sm:max-w-[94vw]">
         <DialogHeader>
           <DialogTitle>Answer metrics</DialogTitle>
           <DialogDescription>
@@ -241,14 +285,23 @@ export function AdminDialog({
             ended. Question and answer text are not shown here.
           </DialogDescription>
         </DialogHeader>
-        <Tabs defaultValue="errors" className="flex min-h-0 flex-1 flex-col">
+        <Tabs defaultValue="overview" className="flex min-h-0 flex-1 flex-col">
           <TabsList>
+            <TabsTrigger value="overview">Overview</TabsTrigger>
             {TABS.map((t) => (
               <TabsTrigger key={t.id} value={t.id}>
                 {t.label}
               </TabsTrigger>
             ))}
           </TabsList>
+          <TabsContent
+            value="overview"
+            className="flex min-h-0 flex-1 flex-col"
+          >
+            <Suspense fallback={<Skeleton className="h-64" />}>
+              <Overview />
+            </Suspense>
+          </TabsContent>
           {TABS.map((t) => (
             <TabsContent
               key={t.id}
