@@ -26,10 +26,12 @@ function Table({
   header,
   rows,
   rowClass,
+  offset = 0,
 }: {
   header?: string[]
   rows: Cell[][]
   rowClass?: (i: number) => string
+  offset?: number // row number of the first row shown
 }) {
   return (
     <table className="w-max border-collapse font-mono text-[11px] [&_td,&_th]:border [&_td,&_th]:px-1.5 [&_td,&_th]:py-0.5 [&_th]:text-left">
@@ -46,7 +48,7 @@ function Table({
       <tbody>
         {rows.map((row, i) => (
           <tr key={i} className={rowClass?.(i)}>
-            <td className="text-muted-foreground">{i}</td>
+            <td className="text-muted-foreground">{offset + i}</td>
             {row.map((cell, j) => (
               <td key={j}>{cell === null ? "" : String(cell)}</td>
             ))}
@@ -58,14 +60,22 @@ function Table({
 }
 
 // A spreadsheet as it is in the file (left) and as cleaned for SQL (right), first rows only.
-export function SheetInspector({ doc }: { doc: Doc }) {
+// With focus (opened from a citation) the cleaned table starts just above the cited rows and marks them.
+export function SheetInspector({
+  doc,
+  focus,
+}: {
+  doc: Doc
+  focus?: { sheet: string; rows: number[] } | null
+}) {
   const [sheets, setSheets] = useState<Sheet[] | null>(null)
+  const start = focus ? Math.max(0, Math.min(...focus.rows) - 5) : 0
 
   useEffect(() => {
-    api(`/v1/documents/${doc.id}/sheets`)
+    api(`/v1/documents/${doc.id}/sheets?start=${start}`)
       .then((r) => r.json())
       .then(setSheets)
-  }, [doc])
+  }, [doc, start])
 
   return (
     <>
@@ -73,7 +83,10 @@ export function SheetInspector({ doc }: { doc: Doc }) {
         <DialogTitle>{doc.file_name}</DialogTitle>
       </DialogHeader>
       {sheets && (
-        <Tabs defaultValue={sheets[0].sheet} className="min-h-0 flex-1">
+        <Tabs
+          defaultValue={focus?.sheet ?? sheets[0].sheet}
+          className="min-h-0 flex-1"
+        >
           <TabsList>
             {sheets.map((s) => (
               <TabsTrigger key={s.sheet} value={s.sheet}>
@@ -92,6 +105,16 @@ export function SheetInspector({ doc }: { doc: Doc }) {
                 <p className="text-xs text-muted-foreground">
                   {m.table_description}
                 </p>
+                {m.notes.length > 0 && (
+                  <div className="rounded-md border px-3 py-2 text-xs">
+                    <h3 className="font-medium">Extracted notes</h3>
+                    <ul className="mt-1 list-disc pl-4 text-muted-foreground">
+                      {m.notes.map((note, i) => (
+                        <li key={i}>{note}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 <div className="flex flex-wrap gap-1">
                   <Badge variant="outline">
                     notes rows {m.metadata_rows.join(", ") || "none"}
@@ -103,7 +126,8 @@ export function SheetInspector({ doc }: { doc: Doc }) {
                     data from row {m.data_start_row}
                   </Badge>
                   <Badge variant="outline">
-                    {s.total_rows} rows · showing first {s.cleaned_rows.length}
+                    {s.total_rows} rows · showing {start}–
+                    {start + s.cleaned_rows.length - 1}
                   </Badge>
                 </div>
                 <div className="grid min-h-0 flex-1 grid-cols-2 gap-4">
@@ -125,7 +149,17 @@ export function SheetInspector({ doc }: { doc: Doc }) {
                   <div className="flex min-h-0 flex-col gap-1">
                     <h3 className="text-xs font-medium">Cleaned for SQL</h3>
                     <div className="min-h-0 overflow-auto">
-                      <Table header={s.cleaned_columns} rows={s.cleaned_rows} />
+                      <Table
+                        header={s.cleaned_columns}
+                        rows={s.cleaned_rows}
+                        offset={start}
+                        rowClass={(i) =>
+                          focus?.sheet === s.sheet &&
+                          focus.rows.includes(start + i)
+                            ? "bg-yellow-300/15"
+                            : ""
+                        }
+                      />
                     </div>
                   </div>
                 </div>

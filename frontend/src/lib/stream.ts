@@ -21,6 +21,13 @@ export type Source = {
     chunk_id: string
     content: string
     quotes?: string[] // missing on chats saved before quotes were sent
+    // spreadsheet lookups: the rows that were read, with their row number in the cleaned sheet
+    table?: {
+      columns: string[]
+      rows: { row: number; cells: (string | number | boolean | null)[] }[]
+    } | null
+    // what the query returned, e.g. a sum: shown when no single row was read
+    result?: { columns: string[]; rows: (string | number | boolean | null)[][] } | null
     locations: Location[]
   }[]
 }

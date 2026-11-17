@@ -1,16 +1,30 @@
+import { XIcon } from "lucide-react"
+
 import type { Turn } from "@/components/ChatPane"
+import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { sessionTotals, type Answered } from "@/lib/session"
 
 export function DetailsPane({
   turn,
   session,
+  onClose,
 }: {
   turn?: Turn
   session: Answered[]
+  onClose: () => void
 }) {
   return (
-    <aside className="flex w-90 shrink-0 flex-col gap-4 overflow-y-auto border-l bg-sidebar p-4 text-xs">
+    <aside className="relative flex w-90 shrink-0 flex-col gap-4 overflow-y-auto border-l bg-sidebar p-4 text-xs">
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        aria-label="Close details"
+        className="absolute top-3 right-3"
+        onClick={onClose}
+      >
+        <XIcon />
+      </Button>
       <Tabs defaultValue="details" className="gap-4">
         <TabsList>
           <TabsTrigger value="details">Technical details</TabsTrigger>

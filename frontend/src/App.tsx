@@ -11,6 +11,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent } from "@/components/ui/dialog"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { api, type Doc, type User } from "@/lib/api"
 import type { Answered } from "@/lib/session"
 import { keycloak } from "@/lib/auth"
@@ -24,6 +25,10 @@ export function App() {
   const [threadId, setThreadId] = useState<string>(() => crypto.randomUUID())
   const [docs, setDocs] = useState<Doc[] | null>(null) // null until loaded
   const [inspected, setInspected] = useState<Doc | null>(null)
+  // set when a spreadsheet is opened from a citation: the sheet and the rows to highlight
+  const [focus, setFocus] = useState<{ sheet: string; rows: number[] } | null>(
+    null
+  )
   const [session, setSession] = useState<Answered[]>([])
   const [error, setError] = useState<string | null>(null)
   const [adminOpen, setAdminOpen] = useState(false)
@@ -110,27 +115,38 @@ export function App() {
         </Alert>
       )}
       <div className="flex min-h-0 flex-1">
-        <aside className="flex w-75 shrink-0 flex-col gap-4 border-r bg-sidebar p-2">
-          <div className="min-h-0 flex-1 overflow-y-auto">
-            <DocumentsPane
-              docs={docs}
-              isAdmin={isAdmin}
-              onOpen={setInspected}
-              onChanged={loadDocs}
-              onError={setError}
-            />
-          </div>
-          {isAdmin && <UploadDialog onUploaded={loadDocs} />}
-          <div className="max-h-[40%] overflow-y-auto">
-            <Conversations
-              conversations={conversations}
-              activeId={threadId}
-              onOpen={setThreadId}
-              onNew={() => setThreadId(crypto.randomUUID())}
-              onChanged={loadConversations}
-              onError={setError}
-            />
-          </div>
+        <aside className="flex w-90 shrink-0 flex-col border-r bg-sidebar p-2">
+          <Tabs defaultValue="docs" className="min-h-0 flex-1">
+            <TabsList className="w-full">
+              <TabsTrigger value="docs">Documents</TabsTrigger>
+              <TabsTrigger value="chats">Chats</TabsTrigger>
+            </TabsList>
+            <TabsContent value="chats" className="min-h-0 overflow-y-auto">
+              <Conversations
+                conversations={conversations}
+                activeId={threadId}
+                onOpen={setThreadId}
+                onNew={() => setThreadId(crypto.randomUUID())}
+                onChanged={loadConversations}
+                onError={setError}
+              />
+            </TabsContent>
+            <TabsContent value="docs" className="flex min-h-0 flex-col gap-2">
+              <div className="min-h-0 flex-1 overflow-y-auto">
+                <DocumentsPane
+                  docs={docs}
+                  isAdmin={isAdmin}
+                  onOpen={(doc) => {
+                    setFocus(null)
+                    setInspected(doc)
+                  }}
+                  onChanged={loadDocs}
+                  onError={setError}
+                />
+              </div>
+              {isAdmin && <UploadDialog onUploaded={loadDocs} />}
+            </TabsContent>
+          </Tabs>
         </aside>
         <ChatPane
           key={threadId}
@@ -141,6 +157,12 @@ export function App() {
             loadConversations()
             if (answered) setSession((s) => [...s, answered])
           }}
+          onOpenSheet={(documentId, sheet, rows) => {
+            const doc = docs?.find((d) => d.id === documentId)
+            if (!doc) return
+            setFocus({ sheet, rows })
+            setInspected(doc)
+          }}
         />
       </div>
       {isAdmin && <AdminDialog open={adminOpen} onOpenChange={setAdminOpen} />}
@@ -150,7 +172,11 @@ export function App() {
       >
         <DialogContent className="flex h-[94svh] flex-col sm:max-w-[94vw]">
           {inspected?.doc_type === "spreadsheet" && (
-            <SheetInspector key={inspected.id} doc={inspected} />
+            <SheetInspector
+              key={`${inspected.id}-${focus?.sheet}-${focus?.rows[0]}`}
+              doc={inspected}
+              focus={focus}
+            />
           )}
           {inspected?.doc_type === "document" && (
             <Suspense>

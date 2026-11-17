@@ -52,15 +52,10 @@ export function Conversations({
 
   return (
     <div className="flex flex-col gap-1">
-      <div className="flex items-center justify-between px-2">
-        <h2 className="text-xs font-medium text-muted-foreground">
-          Conversations
-        </h2>
-        <Button variant="ghost" size="sm" onClick={onNew}>
-          <PlusIcon data-icon="inline-start" />
-          New chat
-        </Button>
-      </div>
+      <Button variant="outline" size="sm" onClick={onNew}>
+        <PlusIcon data-icon="inline-start" />
+        New chat
+      </Button>
       {conversations.length === 0 && (
         <p className="px-2 py-1 text-xs text-muted-foreground">
           No conversations yet.

@@ -6,14 +6,54 @@ function splitTable(content: string) {
   return { sql: content.slice(5, i), result: content.slice(i + 9) }
 }
 
+type Cell = string | number | boolean | null
+
+// Rows a spreadsheet citation read (tinted) or what its query returned.
+function MiniTable({
+  columns,
+  rows,
+  tint,
+}: {
+  columns: string[]
+  rows: Cell[][]
+  tint: boolean
+}) {
+  return (
+    <div className="mt-1 overflow-x-auto">
+      <table className="w-max border-collapse text-[11px] [&_td,&_th]:border [&_td,&_th]:px-1.5 [&_td,&_th]:py-0.5 [&_th]:text-left">
+        <thead>
+          <tr>
+            {columns.map((c, i) => (
+              <th key={i} className="text-muted-foreground">
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, i) => (
+            <tr key={i} className={tint ? "bg-yellow-300/10" : ""}>
+              {row.map((cell, j) => (
+                <td key={j}>{cell === null ? "" : String(cell)}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 export function Sources({
   sources,
   rounds,
   onOpen,
+  onOpenSheet,
 }: {
   sources: Source[]
   rounds?: Round[]
   onOpen: (s: Source) => void
+  onOpenSheet: (documentId: string, sheet: string, rows: number[]) => void
 }) {
   const unused =
     rounds?.flatMap((r) => r.hits).filter((h) => !h.cited).length ?? 0
@@ -27,21 +67,47 @@ export function Sources({
       {sources.map((s) => {
         const content = s.passages[0]?.content ?? ""
         if (content.startsWith("SQL: ")) {
-          const { sql, result } = splitTable(content)
+          const { result: raw } = splitTable(content)
+          const table = s.passages[0]?.table
+          const shown = s.passages[0]?.result
           return (
             <details
               key={s.citation_id}
               className="rounded-md border px-2 py-1"
             >
               <summary className="cursor-pointer">
-                [{s.citation_id}] {s.source} · spreadsheet query
+                [{s.citation_id}] {s.source}
+                {s.headings[0] && ` · sheet ${s.headings[0]}`}
               </summary>
-              <pre className="mt-1 overflow-x-auto font-mono whitespace-pre-wrap text-muted-foreground">
-                {sql}
-              </pre>
-              <pre className="mt-1 overflow-x-auto font-mono whitespace-pre-wrap">
-                {result}
-              </pre>
+              {table || shown ? (
+                <>
+                  <MiniTable
+                    columns={(table ?? shown!).columns}
+                    rows={
+                      table ? table.rows.map((r) => r.cells) : shown!.rows
+                    }
+                    tint={!!table}
+                  />
+                  {table && s.document_id && s.headings[0] && (
+                    <button
+                      className="mt-1 text-muted-foreground underline"
+                      onClick={() =>
+                        onOpenSheet(
+                          s.document_id!,
+                          s.headings[0],
+                          table.rows.map((r) => r.row)
+                        )
+                      }
+                    >
+                      Open in spreadsheet
+                    </button>
+                  )}
+                </>
+              ) : (
+                <pre className="mt-1 overflow-x-auto font-mono whitespace-pre-wrap">
+                  {raw}
+                </pre>
+              )}
             </details>
           )
         }

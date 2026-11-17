@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react"
-import { LoaderIcon, SendIcon, SquareIcon } from "lucide-react"
+import { ArrowUpIcon, InfoIcon, LoaderIcon, SquareIcon } from "lucide-react"
 
 import { Answer } from "@/components/Answer"
 import { DetailsPane } from "@/components/DetailsPane"
@@ -39,17 +39,20 @@ export function ChatPane({
   existing,
   session,
   onAnswered,
+  onOpenSheet,
 }: {
   threadId: string
   existing: boolean
   session: Answered[]
   onAnswered: (answered?: Answered) => void
+  onOpenSheet: (documentId: string, sheet: string, rows: number[]) => void
 }) {
   const [turns, setTurns] = useState<Turn[]>([])
   const [draft, setDraft] = useState("")
   const [controller, setController] = useState<AbortController | null>(null)
   const [selected, setSelected] = useState<number | null>(null)
   const [opened, setOpened] = useState<Source | null>(null)
+  const [detailsOpen, setDetailsOpen] = useState(false)
 
   // The parent remounts this pane per thread (key), so this runs once per opened chat.
   useEffect(() => {
@@ -113,6 +116,17 @@ export function ChatPane({
   return (
     <div className="flex min-h-0 flex-1">
       <div className="flex min-h-0 flex-1 flex-col">
+        <div className="flex justify-end px-4 pt-2">
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-muted-foreground"
+            onClick={() => setDetailsOpen((open) => !open)}
+          >
+            <InfoIcon data-icon="inline-start" />
+            Details
+          </Button>
+        </div>
         <MessageScrollerProvider autoScroll>
           <MessageScroller>
             <MessageScrollerViewport>
@@ -143,8 +157,14 @@ export function ChatPane({
                         </MessageContent>
                       </Message>
                       <Message
-                        data-selected={i === (selected ?? turns.length - 1)}
-                        className="rounded-xl border bg-card p-4 data-[selected=true]:ring-1 data-[selected=true]:ring-ring"
+                        data-selected={
+                          detailsOpen && i === (selected ?? turns.length - 1)
+                        }
+                        className={
+                          t.answer || t.error
+                            ? "rounded-xl border border-border bg-card p-4 data-[selected=true]:border-foreground/30"
+                            : "px-1"
+                        }
                         onClick={() => setSelected(i)}
                       >
                         <MessageContent>
@@ -169,11 +189,26 @@ export function ChatPane({
                             sources={t.sources}
                             rounds={t.rounds}
                             onOpen={setOpened}
+                            onOpenSheet={onOpenSheet}
                           />
                           {t.error && (
                             <Alert variant="destructive">
                               <AlertDescription>{t.error}</AlertDescription>
                             </Alert>
+                          )}
+                          {t.metrics && (
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className="w-fit text-muted-foreground"
+                              onClick={() => {
+                                setSelected(i)
+                                setDetailsOpen(true)
+                              }}
+                            >
+                              <InfoIcon data-icon="inline-start" />
+                              Details
+                            </Button>
                           )}
                         </MessageContent>
                       </Message>
@@ -186,13 +221,14 @@ export function ChatPane({
           </MessageScroller>
         </MessageScrollerProvider>
         <form
-          className="mx-auto flex w-full max-w-3xl items-end gap-2 p-4"
+          className="relative mx-auto w-full max-w-3xl p-4"
           onSubmit={(e) => {
             e.preventDefault()
             send()
           }}
         >
           <Textarea
+            className="max-h-60 min-h-12 resize-none py-3 pr-14"
             value={draft}
             maxLength={2000}
             placeholder="Ask about your documents..."
@@ -207,30 +243,40 @@ export function ChatPane({
           {controller ? (
             <Button
               type="button"
+              size="icon"
               variant="secondary"
+              aria-label="Stop"
+              className="absolute right-6 bottom-6"
               onClick={() => controller.abort()}
             >
-              <SquareIcon data-icon="inline-start" />
-              Stop
+              <SquareIcon />
             </Button>
           ) : (
-            <Button type="submit" disabled={!draft.trim()}>
-              <SendIcon data-icon="inline-start" />
-              Send
+            <Button
+              type="submit"
+              size="icon"
+              aria-label="Send"
+              className="absolute right-6 bottom-6"
+              disabled={!draft.trim()}
+            >
+              <ArrowUpIcon />
             </Button>
           )}
         </form>
       </div>
-      <DetailsPane
-        turn={turns[selected ?? turns.length - 1]}
-        session={session}
-      />
+      {detailsOpen && (
+        <DetailsPane
+          turn={turns[selected ?? turns.length - 1]}
+          session={session}
+          onClose={() => setDetailsOpen(false)}
+        />
+      )}
       {/* The dialog stays mounted so it animates open and closed; only its contents load lazily. */}
       <Dialog
         open={opened !== null}
         onOpenChange={(open) => !open && setOpened(null)}
       >
-        <DialogContent className="max-h-[92svh] overflow-y-auto sm:max-w-[808px]">
+        <DialogContent className="max-h-[92svh] overflow-y-auto sm:max-w-[min(1240px,94vw)]">
           {opened && (
             <Suspense>
               <PdfViewer key={opened.passages[0]?.chunk_id} source={opened} />

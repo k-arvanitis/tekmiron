@@ -23,11 +23,14 @@ export default function DocumentInspector({ doc }: { doc: Doc }) {
     api(`/v1/documents/${doc.id}/parsed`)
       .then((r) => r.json())
       .then(setParsed)
-    if (doc.has_file) fetchFile(doc.id).then(setFile)
+    // Word and PowerPoint originals are drawn from their PDF copy.
+    if (doc.has_file)
+      fetchFile(doc.id, !doc.file_name.toLowerCase().endsWith(".pdf"))
+        .then(setFile)
+        .catch(() => {}) // no copy: the parsed text still shows
   }, [doc])
 
   const page = parsed?.pages[index]
-  const isPdf = doc.file_name.toLowerCase().endsWith(".pdf")
 
   return (
     <>
@@ -35,11 +38,15 @@ export default function DocumentInspector({ doc }: { doc: Doc }) {
         <DialogTitle>{doc.file_name}</DialogTitle>
       </DialogHeader>
       <div className="flex items-center gap-2">
-        {file && (
+        {doc.has_file && (
           <Button
             variant="outline"
             size="sm"
-            onClick={() => downloadBlob(file, doc.file_name)}
+            onClick={() =>
+              fetchFile(doc.id).then((original) =>
+                downloadBlob(original, doc.file_name)
+              )
+            }
           >
             <DownloadIcon data-icon="inline-start" />
             Download original
@@ -78,9 +85,9 @@ export default function DocumentInspector({ doc }: { doc: Doc }) {
         </details>
       )}
       <div className="flex min-h-0 flex-1 gap-4 overflow-hidden">
-        {file && isPdf && page?.page_no && (
+        {file && page?.page_no && (
           <div className="shrink-0 overflow-y-auto">
-            <PdfPage file={file} pageNo={page.page_no} width={560} />
+            <PdfPage file={file} pageNo={page.page_no} width={820} />
           </div>
         )}
         <div className="min-w-0 flex-1 overflow-y-auto rounded-md border p-3 text-xs">

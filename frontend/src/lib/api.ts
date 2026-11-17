@@ -40,8 +40,11 @@ export type User = {
 }
 
 // The file route needs the token, so files are fetched as blobs instead of linked.
-export const fetchFile = (documentId: string) =>
-  api(`/v1/documents/${documentId}/file`).then((r) => r.blob())
+// preview: the PDF copy the server makes of Word and PowerPoint files.
+export const fetchFile = (documentId: string, preview = false) =>
+  api(`/v1/documents/${documentId}/file${preview ? "?preview=true" : ""}`).then(
+    (r) => r.blob()
+  )
 
 export function downloadBlob(blob: Blob, name: string) {
   const link = document.createElement("a")

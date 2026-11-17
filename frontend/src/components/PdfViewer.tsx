@@ -35,6 +35,7 @@ export function PdfPage({
         <Page
           pageNumber={pageNo}
           width={width}
+          devicePixelRatio={Math.max(2, window.devicePixelRatio)} // draw at 2x: sharper on a normal screen
           renderTextLayer={false}
           renderAnnotationLayer={false}
           onLoadSuccess={(p) =>
@@ -45,7 +46,7 @@ export function PdfPage({
           boxes.map((l, i) => (
             <div
               key={i}
-              className="absolute rounded-sm border-2 border-yellow-400 bg-yellow-300/25"
+              className="absolute rounded-[2px] bg-yellow-300/40 ring-1 ring-yellow-500/50 mix-blend-multiply"
               style={highlightBox(l.bbox!, page.height, width / page.width)}
             />
           ))}
@@ -58,14 +59,20 @@ export function PdfPage({
 // Rendered inside the dialog that ChatPane keeps mounted.
 export default function PdfViewer({ source }: { source: Source }) {
   const [file, setFile] = useState<Blob | null>(null)
+  const [missing, setMissing] = useState(false)
+  const isPdf = source.source.toLowerCase().endsWith(".pdf")
 
   // The parent mounts one viewer per opened source (key), so this runs once per source.
+  // Word and PowerPoint originals are drawn from their PDF copy.
   useEffect(() => {
-    fetchFile(source.document_id!).then(setFile)
-  }, [source])
+    fetchFile(source.document_id!, !isPdf)
+      .then(setFile)
+      .catch(() => setMissing(true))
+  }, [source, isPdf])
 
   const pageNo = source.locations.find((l) => l.page_no)?.page_no ?? 1
   const boxes = source.locations.filter((l) => l.page_no === pageNo && l.bbox)
+  const quotes = source.passages.flatMap((p) => p.quotes ?? [])
 
   return (
     <>
@@ -74,20 +81,42 @@ export default function PdfViewer({ source }: { source: Source }) {
           {source.source} · page {pageNo}
         </DialogTitle>
       </DialogHeader>
-      {file && (
-        <Button
-          variant="outline"
-          size="sm"
-          className="w-fit"
-          onClick={() => downloadBlob(file, source.source)}
-        >
-          <DownloadIcon data-icon="inline-start" />
-          Download original
-        </Button>
-      )}
-      {file && source.source.toLowerCase().endsWith(".pdf") && (
-        <PdfPage file={file} pageNo={pageNo} width={760} boxes={boxes} />
-      )}
+      <Button
+        variant="outline"
+        size="sm"
+        className="w-fit"
+        onClick={() =>
+          fetchFile(source.document_id!).then((original) =>
+            downloadBlob(original, source.source)
+          )
+        }
+      >
+        <DownloadIcon data-icon="inline-start" />
+        Download original
+      </Button>
+      <div className="flex items-start gap-4">
+        {file && (
+          <PdfPage file={file} pageNo={pageNo} width={780} boxes={boxes} />
+        )}
+        {missing && (
+          <p className="w-[780px] text-sm text-muted-foreground">
+            No page view for this file. Download the original to read it.
+          </p>
+        )}
+        <div className="flex min-w-0 flex-1 flex-col gap-2 text-sm">
+          <h3 className="text-xs font-medium text-muted-foreground">
+            Cited text
+          </h3>
+          {quotes.map((q, i) => (
+            <blockquote
+              key={i}
+              className="border-l-2 border-yellow-500/60 pl-3 whitespace-pre-line"
+            >
+              {q}
+            </blockquote>
+          ))}
+        </div>
+      </div>
     </>
   )
 }
