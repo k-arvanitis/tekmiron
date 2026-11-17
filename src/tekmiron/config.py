@@ -41,8 +41,8 @@ OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 OPENROUTER_MAX_RETRIES = 3
 OPENROUTER_TIMEOUT = 60
 
-QDRANT_HOST = "localhost"
-QDRANT_PORT = 6336
+QDRANT_HOST = os.getenv("QDRANT_HOST", "localhost")
+QDRANT_PORT = int(os.getenv("QDRANT_PORT", "6336"))
 QDRANT_CHUNKS_COLLECTION = "rag-chunks"
 QDRANT_SUMMARIES_COLLECTION = "rag-summaries"
 # Must match EMBEDDING_MODEL_NAME's output dimension.
@@ -85,6 +85,10 @@ INGEST_VISIBILITY_TIMEOUT_S = int(os.getenv("INGEST_VISIBILITY_TIMEOUT_S", "3600
 KEYCLOAK_ISSUER = os.getenv(
     "KEYCLOAK_ISSUER", "http://localhost:8086/realms/tekmiron"
 ).rstrip("/")
+# Where the API downloads signing keys; in Docker it reaches Keycloak by service name, not by the issuer's localhost.
+KEYCLOAK_JWKS_URL = os.getenv(
+    "KEYCLOAK_JWKS_URL", f"{KEYCLOAK_ISSUER}/protocol/openid-connect/certs"
+)
 KEYCLOAK_AUDIENCE = os.getenv("KEYCLOAK_AUDIENCE", "rag-api")
 KEYCLOAK_SWAGGER_CLIENT_ID = os.getenv("KEYCLOAK_SWAGGER_CLIENT_ID", "rag-swagger")
 UI_ORIGIN = os.getenv("UI_ORIGIN", "http://localhost:5173")

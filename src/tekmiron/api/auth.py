@@ -15,6 +15,7 @@ from tekmiron.config import (
     ADMIN_ROLE,
     KEYCLOAK_AUDIENCE,
     KEYCLOAK_ISSUER,
+    KEYCLOAK_JWKS_URL,
     KEYCLOAK_SWAGGER_CLIENT_ID,
     RATE_LIMIT_PER_MINUTE,
     REDIS_URL,
@@ -32,9 +33,7 @@ SWAGGER_OAUTH_CONFIG = {
     "usePkceWithAuthorizationCodeGrant": True,
     "scopes": "openid profile email",
 }
-jwks_client = jwt.PyJWKClient(
-    f"{KEYCLOAK_ISSUER}/protocol/openid-connect/certs", timeout=5, lifespan=300
-)
+jwks_client = jwt.PyJWKClient(KEYCLOAK_JWKS_URL, timeout=5, lifespan=300)
 
 
 class AuthenticatedUser(BaseModel):
