@@ -1,0 +1,15 @@
+.git
+.venv
+.env
+data
+frontend
+eval
+notebooks
+docs
+tests
+scripts
+keycloak
+.deepeval
+.pytest_cache
+.ruff_cache
+**/__pycache__

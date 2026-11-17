@@ -1,0 +1,31 @@
+FROM python:3.11-slim
+
+# libraries docling / opencv need at runtime
+RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=ghcr.io/astral-sh/uv:0.9.24 /uv /usr/local/bin/uv
+ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_NO_CACHE=1 HF_HOME=/models PATH="/app/.venv/bin:$PATH"
+
+WORKDIR /app
+
+# Dependencies first: cached until pyproject.toml or uv.lock change.
+# The lock pins the CUDA torch (several GB of nvidia-* packages). The container has
+# no GPU, so install everything from the lock except torch, then torch from the CPU index.
+COPY pyproject.toml uv.lock ./
+RUN uv export --frozen --no-dev --no-emit-project --no-hashes -o requirements.txt \
+    && grep -vE '^(torch|torchvision|triton|nvidia-)' requirements.txt > rest.txt \
+    && uv venv \
+    && uv pip install --no-deps -r rest.txt \
+    && uv pip install --no-deps --index-url https://download.pytorch.org/whl/cpu \
+        $(grep -E '^(torch|torchvision)==' requirements.txt)
+
+COPY README.md ./
+COPY src ./src
+RUN uv pip install --no-deps -e .
+
+RUN useradd -m app && mkdir -p /models /app/data && chown -R app /models /app/data
+USER app
+
+EXPOSE 8011
+CMD ["uvicorn", "tekmiron.api.app:app", "--host", "0.0.0.0", "--port", "8011"]
