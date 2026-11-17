@@ -196,6 +196,8 @@ def finalize_citations(
                 "chunk_id": source["id"],
                 "content": source.get("content"),
                 "quotes": passage_quotes,
+                "table": source.get("table"),
+                "result": source.get("result"),
                 "locations": quoted_locations(source, passage_quotes),
             })
 

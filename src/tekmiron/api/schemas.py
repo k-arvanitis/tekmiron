@@ -16,6 +16,8 @@ class CitedPassage(BaseModel):
     content: str | None = None
     # The exact words the agent quoted from this passage (checked against `content`).
     quotes: list[str] = Field(default_factory=list)
+    table: dict | None = None  # spreadsheet sources: the rows a lookup read
+    result: dict | None = None  # spreadsheet sources: what the query returned
     locations: list[SourceLocation] = Field(default_factory=list)
 
 

@@ -20,6 +20,7 @@ from tekmiron.ingestion.indexer import (
     index_processed_document,
 )
 from tekmiron.ingestion.ocr import ingest_pdf
+from tekmiron.preview import make_preview
 from tekmiron.retrieval.embeddings import load_embedding_model
 from tekmiron.retrieval.vector_store import get_qdrant_client
 
@@ -87,6 +88,7 @@ def keep_original(path: Path, seconds: float) -> None:
         return
     doc_id, kept = new_upload_path(path.name)
     shutil.copy2(path, kept)
+    make_preview(kept)
     register(doc_id, kept)
     documents.finish(doc_id, "done", None, seconds)
 

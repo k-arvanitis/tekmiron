@@ -4,6 +4,7 @@ from uuid import NAMESPACE_URL, uuid5
 
 from langchain.messages import ToolMessage
 
+from tekmiron.retrieval.duckdb_store import query_result, used_rows
 from tekmiron.schemas import Source
 
 CITABLE_TOOLS = ("search_knowledge_base", "answer_from_tables")
@@ -60,15 +61,19 @@ def collect_sources(messages) -> list[dict]:
     return list(source_registry.values())
 
 
-def build_table_sources(sql_queries, tool_results, tables) -> list[dict]:
-    """One citable source per successful query: the SQL and its raw result."""
+def build_table_sources(sql_queries, tool_results, tables, con=None) -> list[dict]:
+    """One citable source per successful query: the SQL and its raw result.
+
+    With the DuckDB connection, a simple lookup also carries the rows it read."""
     sources = []
     for sql, result in zip(sql_queries, tool_results):
         if result.startswith(("SQL error", "Only a single", "0 rows")):
             continue
         # ponytail: first table named in the SQL; a join cites only that one
-        file, sheet = next(
-            (v for t, v in tables.items() if t in sql), (None, None))
+        table, (file, sheet) = next(
+            ((t, v) for t, v in tables.items() if t in sql), (None, (None, None)))
+        rows = used_rows(con, sql, table) if con and table else None
+        result_table = query_result(con, sql) if con else None
         content = f"SQL: {sql}\nResult: {result}"
         sources.append(
             Source(
@@ -77,6 +82,8 @@ def build_table_sources(sql_queries, tool_results, tables) -> list[dict]:
                 content=content,
                 source=file,
                 headings=[sheet] if sheet else None,
+                table=rows,
+                result=result_table,
             ).model_dump()
         )
     return sources

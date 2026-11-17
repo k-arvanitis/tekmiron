@@ -99,7 +99,7 @@ def answer_from_tables(question: str, runtime: ToolRuntime = None) -> tuple[str,
         tables=tables,
         sql_queries=sql_queries,
         tool_results=tool_results,
-        sources=build_table_sources(sql_queries, tool_results, sheets),
+        sources=build_table_sources(sql_queries, tool_results, sheets, con),
     ).model_dump()
 
     return answer, artifact

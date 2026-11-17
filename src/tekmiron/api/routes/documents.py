@@ -1,7 +1,7 @@
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import FileResponse
 
 from tekmiron.api.auth import (
@@ -16,6 +16,7 @@ from tekmiron.config import (
     UPLOADS_DIR,
 )
 from tekmiron.db import audit, documents
+from tekmiron.preview import preview_path
 from tekmiron.services.documents import delete_document, parsed_pages, sheets
 
 router = APIRouter(prefix="/v1", tags=["documents"])
@@ -60,13 +61,16 @@ def get_document(document_id: str, user: User) -> dict:
 
 
 @router.get("/documents/{document_id}/file")
-def get_document_file(document_id: str, user: User) -> FileResponse:
+def get_document_file(document_id: str, user: User, preview: bool = False) -> FileResponse:
+    """The original, or with ?preview=true the PDF copy made for Word and PowerPoint files."""
     row = _get_or_404(document_id, user)
     path = Path(row["original_path"]) if row["original_path"] else None
+    if path is not None and preview:
+        path = preview_path(path)
     # The path comes from the database row, never from the URL.
     if path is None or not path.is_relative_to(UPLOADS_DIR) or not path.is_file():
         raise HTTPException(status_code=404, detail="Original file not available.")
-    return FileResponse(path, filename=row["file_name"])
+    return FileResponse(path, filename=path.name if preview else row["file_name"])
 
 
 @router.get("/documents/{document_id}/parsed")
@@ -79,12 +83,12 @@ def get_parsed(document_id: str, user: User) -> dict:
 
 
 @router.get("/documents/{document_id}/sheets")
-def get_sheets(document_id: str, user: User) -> list[dict]:
-    """Each sheet's raw rows from the original file next to the cleaned table SQL runs on."""
+def get_sheets(document_id: str, user: User, start: Annotated[int, Query(ge=0)] = 0) -> list[dict]:
+    """Each sheet's raw rows from the original file next to the cleaned table SQL runs on (from row `start`)."""
     row = _get_or_404(document_id, user)
     if row["doc_type"] != "spreadsheet" or row["status"] != "done" or not row["original_path"]:
         raise HTTPException(status_code=404, detail="Sheets not available.")
-    return sheets(row["name"], Path(row["original_path"]))
+    return sheets(row["name"], Path(row["original_path"]), start)
 
 
 @router.delete("/documents/{document_id}", status_code=204)

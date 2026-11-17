@@ -104,3 +104,51 @@ def test_loaded_connection_has_a_memory_and_thread_limit(tmp_path, monkeypatch):
 
     assert con.execute("SELECT current_setting('threads')").fetchone()[0] == 1
     assert "MiB" in con.execute("SELECT current_setting('memory_limit')").fetchone()[0]
+
+
+def _numbered_con():
+    con = duckdb.connect()
+    con.execute(
+        "CREATE TABLE t AS SELECT * FROM (VALUES ('IT', 'Senior', 49600), ('IT', 'Junior', 30000), "
+        "('HR', 'Senior', 45000)) AS v(department, level, min_gbp)"
+    )
+    return con
+
+
+def test_used_rows_finds_the_rows_a_lookup_read():
+    found = duckdb_store.used_rows(
+        _numbered_con(), "SELECT min_gbp FROM t WHERE department = 'IT' AND level = 'Senior'", "t"
+    )
+
+    assert found["columns"] == ["department", "level", "min_gbp"]
+    assert found["rows"] == [{"row": 0, "cells": ["IT", "Senior", 49600]}]
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        "SELECT SUM(min_gbp) FROM t",
+        "SELECT COUNT(*) FROM t WHERE department = 'IT'",
+        "SELECT department FROM t GROUP BY department",
+        "SELECT * FROM t WHERE min_gbp > (SELECT AVG(min_gbp) FROM t)",
+        "SELECT * FROM t WHERE nonexistent = 1",
+        "SELECT * FROM t WHERE department = 'nobody'",
+    ],
+)
+def test_used_rows_is_none_without_a_single_source_row(sql):
+    assert duckdb_store.used_rows(_numbered_con(), sql, "t") is None
+
+
+def test_used_rows_is_none_over_the_limit():
+    assert duckdb_store.used_rows(_numbered_con(), "SELECT * FROM t", "t", limit=2) is None
+
+
+def test_query_result_has_column_names_for_a_sum():
+    result = duckdb_store.query_result(_numbered_con(), "SELECT SUM(min_gbp) AS total FROM t")
+
+    assert result == {"columns": ["total"], "rows": [[124600]]}
+
+
+def test_query_result_is_none_for_a_failing_or_empty_query():
+    assert duckdb_store.query_result(_numbered_con(), "SELECT nope FROM t") is None
+    assert duckdb_store.query_result(_numbered_con(), "SELECT * FROM t WHERE min_gbp < 0") is None

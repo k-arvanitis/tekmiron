@@ -11,6 +11,7 @@ from celery.signals import worker_ready
 
 from tekmiron.celery_app import app
 from tekmiron.db import documents
+from tekmiron.preview import make_preview
 from tekmiron.retrieval.retriever import warm_up
 from tekmiron.services.ingestion import ingest_document
 
@@ -31,6 +32,7 @@ def handle(doc_id: str) -> None:
     start = time.perf_counter()
     try:
         ingest_document(Path(doc["original_path"]))
+        make_preview(Path(doc["original_path"]))
         status, error = "done", None
     except Exception as exc:
         logger.exception("Ingestion failed for %s", doc_id)

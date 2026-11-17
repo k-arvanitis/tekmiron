@@ -112,3 +112,20 @@ def test_answer_from_tables_artifact_includes_citable_sources(monkeypatch):
     assert message.artifact["sql_queries"] == [SQL]
     [source] = message.artifact["sources"]
     assert source["content"] == f"SQL: {SQL}\nResult: {RESULT}"
+
+
+def test_a_lookup_citation_carries_the_rows_it_read():
+    import duckdb
+
+    con = duckdb.connect()
+    con.execute(
+        'CREATE TABLE "Salary_Bands_2026_Salary_Bands" AS SELECT * FROM (VALUES '
+        "('IT', 'Senior', 49600, 62000), ('IT', 'Junior', 30000, 40000)) AS v(department, level, min_gbp, max_gbp)"
+    )
+    lookup = 'SELECT min_gbp, max_gbp FROM "Salary_Bands_2026_Salary_Bands" WHERE level = \'Senior\''
+    total = 'SELECT SUM(min_gbp) FROM "Salary_Bands_2026_Salary_Bands"'
+
+    [looked_up, summed] = build_table_sources([lookup, total], [RESULT, "[(79600,)]"], TABLES, con)
+
+    assert looked_up["table"]["rows"] == [{"row": 0, "cells": ["IT", "Senior", 49600, 62000]}]
+    assert summed["table"] is None

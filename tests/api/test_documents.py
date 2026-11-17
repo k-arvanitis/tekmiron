@@ -106,6 +106,22 @@ def test_file_is_served_under_its_original_name(client, tmp_path):
     assert "report.pdf" in response.headers["content-disposition"]
 
 
+def test_preview_serves_the_pdf_copy_and_404s_without_one(client, tmp_path):
+    original = tmp_path / "doc_1" / "deck.pptx"
+    original.parent.mkdir()
+    original.write_bytes(b"pptx")
+    documents.get.return_value = row(file_name="deck.pptx", original_path=str(original))
+
+    assert client.get("/v1/documents/doc_1/file?preview=true").status_code == 404
+
+    (original.parent / "deck.preview.pdf").write_bytes(b"%PDF-1.4")
+    response = client.get("/v1/documents/doc_1/file?preview=true")
+
+    assert response.status_code == 200
+    assert response.content == b"%PDF-1.4"
+    assert client.get("/v1/documents/doc_1/file").content == b"pptx"
+
+
 def test_file_is_a_404_when_no_original_was_kept(client):
     assert client.get("/v1/documents/doc_1/file").status_code == 404
 
@@ -213,6 +229,11 @@ def test_sheets_show_raw_rows_next_to_the_cleaned_table(client, monkeypatch, tmp
     assert sheet["cleaned_columns"] == ["Region", "Revenue"]
     assert sheet["cleaned_rows"] == [["North", 10.0], ["South", None]]
     assert sheet["total_rows"] == 2
+
+    [later] = client.get("/v1/documents/doc_1/sheets?start=1").json()
+    assert later["cleaned_rows"] == [["South", None]]
+    assert later["raw_rows"] == sheet["raw_rows"]
+    assert client.get("/v1/documents/doc_1/sheets?start=-1").status_code == 422
 
 
 def test_parsed_and_sheets_are_404_for_the_wrong_type_or_unfinished(client):

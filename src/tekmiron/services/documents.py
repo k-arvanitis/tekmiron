@@ -34,13 +34,14 @@ def parsed_pages(name: str) -> dict:
     }
 
 
-def _rows(frame: pd.DataFrame) -> list[list]:
+def _rows(frame: pd.DataFrame, start: int = 0) -> list[list]:
     # to_json turns NaN into null and dates into text, which plain json.dumps cannot.
-    return json.loads(frame.head(SHEET_PREVIEW_ROWS).to_json(orient="values", date_format="iso"))
+    window = frame.iloc[start : start + SHEET_PREVIEW_ROWS]
+    return json.loads(window.to_json(orient="values", date_format="iso"))
 
 
-def sheets(name: str, original: Path) -> list[dict]:
-    """Each sheet as it is in the file and as cleaned for SQL (first rows only)."""
+def sheets(name: str, original: Path, start: int = 0) -> list[dict]:
+    """Each sheet as it is in the file (first rows) and as cleaned for SQL (rows from `start`)."""
     result = []
     for sheet, raw in read_sheets(original).items():
         folder = PROCESSED_DIR / name / sheet
@@ -51,7 +52,7 @@ def sheets(name: str, original: Path) -> list[dict]:
             "metadata": json.loads((folder / "metadata.json").read_text()),
             "raw_rows": _rows(raw),
             "cleaned_columns": list(cleaned.columns),
-            "cleaned_rows": _rows(cleaned),
+            "cleaned_rows": _rows(cleaned, start),
             "total_rows": len(cleaned),
         })
     return result

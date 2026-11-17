@@ -24,6 +24,10 @@ class Source(BaseModel):
     issued: str | None = None
     headings: list[str] | None = None
     locations: list[SourceLocation] = Field(default_factory=list)
+    # Table sources: the rows a lookup read, {columns, rows: [{row, cells}]}
+    table: dict | None = None
+    # Table sources: what the query returned, {columns, rows: [[cell, ...]]}
+    result: dict | None = None
 
 
 class Evidence(BaseModel):
