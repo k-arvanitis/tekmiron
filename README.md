@@ -1,3 +1,7 @@
+# Tekmiron
+
+[![ci](https://github.com/k-arvanitis/tekmiron/actions/workflows/ci.yml/badge.svg)](https://github.com/k-arvanitis/tekmiron/actions/workflows/ci.yml)
+
 ## Run
 
 Start the services (Qdrant, Postgres, Redis, Keycloak), then the API and the ingestion worker, each in its own terminal:

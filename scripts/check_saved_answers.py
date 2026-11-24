@@ -21,7 +21,7 @@ flagged = 0
 for turn in turns:
     try:
         unsupported = find_unsupported(turn)
-    except Exception as error:  # one failed check must not stop the run
+    except Exception as error:  # noqa: BLE001 - one failed check must not stop the run
         print(f"check failed for {turn['question']!r}: {error}")
         continue
     if unsupported:

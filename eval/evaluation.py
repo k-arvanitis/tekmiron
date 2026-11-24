@@ -1068,7 +1068,7 @@ def main():
         )
 
     RUNS_DIR.mkdir(parents=True, exist_ok=True)
-    timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    timestamp = datetime.now().astimezone().strftime("%Y-%m-%d_%H-%M-%S")
     save_path = RUNS_DIR / f"{timestamp}_{args.eval}.json"
 
     with save_path.open("w", encoding="utf-8") as f:
