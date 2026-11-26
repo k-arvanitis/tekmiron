@@ -124,7 +124,7 @@ export function ChatPane({
             onClick={() => setDetailsOpen((open) => !open)}
           >
             <InfoIcon data-icon="inline-start" />
-            Details
+            Technical details
           </Button>
         </div>
         <MessageScrollerProvider autoScroll>
@@ -207,7 +207,7 @@ export function ChatPane({
                               }}
                             >
                               <InfoIcon data-icon="inline-start" />
-                              Details
+                              Technical details
                             </Button>
                           )}
                         </MessageContent>
@@ -269,6 +269,7 @@ export function ChatPane({
           turn={turns[selected ?? turns.length - 1]}
           session={session}
           onClose={() => setDetailsOpen(false)}
+          onOpenSource={(s) => setOpened(s)}
         />
       )}
       {/* The dialog stays mounted so it animates open and closed; only its contents load lazily. */}

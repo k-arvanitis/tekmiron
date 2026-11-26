@@ -65,6 +65,17 @@ export function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on mount
   }, [])
 
+  // Warm the lazy PDF chunks (pdf.js is ~650 kB) shortly after load, so the first
+  // click on a document does not wait for the chunk download. Same specifiers as
+  // the lazy() calls, so the browser cache is reused.
+  useEffect(() => {
+    const t = setTimeout(() => {
+      void import("@/components/DocumentInspector")
+      void import("@/components/PdfViewer")
+    }, 1500)
+    return () => clearTimeout(t)
+  }, [])
+
   const isAdmin = user?.roles.includes("rag-admin") ?? false
 
   return (
@@ -73,12 +84,21 @@ export function App() {
         <h1 className="font-medium">Tekmiron</h1>
         <div className="ml-auto flex items-center gap-2 text-sm">
           {user?.groups.map((g) => (
-            <Badge key={g} variant="outline">
-              {g}
+            <Badge
+              key={g}
+              variant="outline"
+              title={`Your group: you can read documents shared with ${g.replace("/", "")}`}
+            >
+              {g.replace("/", "")}
             </Badge>
           ))}
           {isAdmin && (
-            <Badge className="bg-amber-500/15 text-amber-500">rag-admin</Badge>
+            <Badge
+              className="bg-amber-500/15 text-amber-500"
+              title="Admin role (rag-admin): upload and delete documents, open Observability"
+            >
+              Admin
+            </Badge>
           )}
           {isAdmin && (
             <Button
@@ -87,7 +107,7 @@ export function App() {
               onClick={() => setAdminOpen(true)}
             >
               <ActivityIcon data-icon="inline-start" />
-              Metrics
+              Observability
             </Button>
           )}
           <span className="text-muted-foreground">{user?.username}</span>

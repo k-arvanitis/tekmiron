@@ -87,7 +87,7 @@ export default function DocumentInspector({ doc }: { doc: Doc }) {
       <div className="flex min-h-0 flex-1 gap-4 overflow-hidden">
         {file && page?.page_no && (
           <div className="shrink-0 overflow-y-auto">
-            <PdfPage file={file} pageNo={page.page_no} width={820} />
+            <PdfPage file={file} pageNo={page.page_no} width={900} />
           </div>
         )}
         <div className="min-w-0 flex-1 overflow-y-auto rounded-md border p-3 text-xs">

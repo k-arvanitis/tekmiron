@@ -132,7 +132,7 @@ export function SheetInspector({
                 </div>
                 <div className="grid min-h-0 flex-1 grid-cols-2 gap-4">
                   <div className="flex min-h-0 flex-col gap-1">
-                    <h3 className="text-xs font-medium">As in the file</h3>
+                    <h3 className="text-xs font-medium">Original sheet</h3>
                     <div className="min-h-0 overflow-auto">
                       <Table
                         rows={s.raw_rows}
@@ -147,7 +147,7 @@ export function SheetInspector({
                     </div>
                   </div>
                   <div className="flex min-h-0 flex-col gap-1">
-                    <h3 className="text-xs font-medium">Cleaned for SQL</h3>
+                    <h3 className="text-xs font-medium">Cleaned sheet</h3>
                     <div className="min-h-0 overflow-auto">
                       <Table
                         header={s.cleaned_columns}

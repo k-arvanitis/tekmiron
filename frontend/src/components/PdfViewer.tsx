@@ -35,7 +35,8 @@ export function PdfPage({
         <Page
           pageNumber={pageNo}
           width={width}
-          devicePixelRatio={Math.max(2, window.devicePixelRatio)} // draw at 2x: sharper on a normal screen
+          // draw at up to 2x: sharper on hidpi, but never more (a 3x render of a full page is slow)
+          devicePixelRatio={Math.min(2, Math.max(1.5, window.devicePixelRatio))}
           renderTextLayer={false}
           renderAnnotationLayer={false}
           onLoadSuccess={(p) =>
@@ -46,7 +47,8 @@ export function PdfPage({
           boxes.map((l, i) => (
             <div
               key={i}
-              className="absolute rounded-[2px] bg-yellow-300/40 ring-1 ring-yellow-500/50 mix-blend-multiply"
+              // highlighter look: light translucent yellow, no hard outline
+              className="absolute rounded-[3px] bg-yellow-300/50 mix-blend-multiply"
               style={highlightBox(l.bbox!, page.height, width / page.width)}
             />
           ))}
