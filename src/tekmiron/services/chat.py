@@ -132,7 +132,9 @@ def rounds_this_turn(messages: list, cited_ids: set[str], document_ids: dict) ->
     return rounds
 
 
-def _finish_turn(result: dict, message: str, user_id: str, thread_id: str) -> dict[str, Any]:
+def _finish_turn(
+    result: dict, message: str, user_id: str, thread_id: str, metrics: dict | None = None
+) -> dict[str, Any]:
     """Check the agent's final state, save the turn and return its answer and sources."""
     response = result.get("structured_response")
     if response is None:
@@ -162,7 +164,10 @@ def _finish_turn(result: dict, message: str, user_id: str, thread_id: str) -> di
     cited = {str(p["chunk_id"]) for s in final_answer["sources"] for p in s["passages"]}
     final_answer["rounds"] = rounds_this_turn(result["messages"], cited, ids)
 
-    chats.add_turn(user_id, thread_id, message, final_answer["answer"], final_answer["sources"])
+    chats.add_turn(
+        user_id, thread_id, message, final_answer["answer"], final_answer["sources"],
+        metrics=metrics, rounds=final_answer.get("rounds"),
+    )
 
     final_answer["status"] = response.status
     return final_answer
@@ -223,13 +228,14 @@ def run_chat(
     config = _config(user_id, thread_id, cost)
     try:
         result = agent.invoke(_user_input(message), config=config, context=Access(groups))
-        final = _finish_turn(result, message, user_id, thread_id)
+        metrics = _metrics(start, None, cost)
+        final = _finish_turn(result, message, user_id, thread_id, metrics)
     except Exception as e:
         error = e
         raise
     finally:
         _end_turn(user_id, thread_id, groups, start, cost, final, error, trace_id=config["run_id"])
-    return {**final, "metrics": _metrics(start, None, cost)}
+    return {**final, "metrics": metrics}
 
 
 def stream_chat(
@@ -256,8 +262,9 @@ def stream_chat(
                 first_token = elapsed
             yield event
         state = agent.get_state(config).values
-        final = _finish_turn(state, message, user_id, thread_id)
-        yield {"type": "final", **final, "metrics": _metrics(start, first_token, cost)}
+        metrics = _metrics(start, first_token, cost)
+        final = _finish_turn(state, message, user_id, thread_id, metrics)
+        yield {"type": "final", **final, "metrics": metrics}
     except BaseException as e:  # BaseException: a client that disconnects raises GeneratorExit here
         error = e
         raise

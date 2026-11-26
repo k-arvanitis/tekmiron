@@ -52,7 +52,8 @@ def test_answered_turn_is_saved_as_the_user_saw_it(chat):
     result = service.run_chat("A question", "alice", "thread-1", [])
 
     chats.add_turn.assert_called_once_with(
-        "alice", "thread-1", "A question", result["answer"], result["sources"]
+        "alice", "thread-1", "A question", result["answer"], result["sources"],
+        metrics=result["metrics"], rounds=result["rounds"],
     )
 
 
@@ -144,7 +145,8 @@ def test_stream_sends_status_then_tokens_then_checked_answer(chat):
     assert "".join(e["text"] for e in events if e["type"] == "token") == "It is 30 days."
     assert events[-1]["answer"] == "It is 30 days [1]."
     chats.add_turn.assert_called_once_with(
-        "alice", "thread-1", "A question", "It is 30 days [1].", events[-1]["sources"]
+        "alice", "thread-1", "A question", "It is 30 days [1].", events[-1]["sources"],
+        metrics=events[-1]["metrics"], rounds=events[-1]["rounds"],
     )
 
 

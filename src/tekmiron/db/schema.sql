@@ -28,6 +28,10 @@ CREATE TABLE IF NOT EXISTS chat_turns (
 -- Turns saved before per-user chats have no owner and are no longer listed.
 ALTER TABLE chat_turns ADD COLUMN IF NOT EXISTS user_id text;
 CREATE INDEX IF NOT EXISTS chat_turns_user_thread ON chat_turns (user_id, thread_id, id);
+-- Metrics and search rounds per turn, so a reopened chat can still show Technical details.
+-- Older rows have NULL: the UI falls back to "this session only" for them.
+ALTER TABLE chat_turns ADD COLUMN IF NOT EXISTS metrics jsonb;
+ALTER TABLE chat_turns ADD COLUMN IF NOT EXISTS rounds jsonb;
 
 CREATE TABLE IF NOT EXISTS audit_log (
     id            bigserial PRIMARY KEY,
