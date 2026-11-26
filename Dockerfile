@@ -26,7 +26,8 @@ COPY README.md ./
 COPY src ./src
 RUN uv pip install --no-deps -e .
 
-RUN useradd -m app && mkdir -p /models /app/data && chown -R app /models /app/data
+ARG APP_UID=1000
+RUN useradd -m -u $APP_UID app && mkdir -p /models /app/data && chown -R app /models /app/data
 USER app
 
 EXPOSE 8011
