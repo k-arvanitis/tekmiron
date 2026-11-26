@@ -1,4 +1,4 @@
-import { ActivityIcon } from "lucide-react"
+import { ActivityIcon, MoonIcon, SunIcon } from "lucide-react"
 import { lazy, Suspense, useEffect, useState } from "react"
 
 import { AdminDialog } from "@/components/AdminDialog"
@@ -10,6 +10,7 @@ import { UploadDialog } from "@/components/UploadDialog"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { useTheme } from "@/components/theme-provider"
 import { Dialog, DialogContent } from "@/components/ui/dialog"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { api, type Doc, type User } from "@/lib/api"
@@ -77,6 +78,10 @@ export function App() {
   }, [])
 
   const isAdmin = user?.roles.includes("rag-admin") ?? false
+  const { theme, setTheme } = useTheme()
+  const dark =
+    theme === "dark" ||
+    (theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches)
 
   return (
     <div className="flex h-svh flex-col">
@@ -110,6 +115,14 @@ export function App() {
               Observability
             </Button>
           )}
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label="Switch between light and dark mode"
+            onClick={() => setTheme(dark ? "light" : "dark")}
+          >
+            {dark ? <SunIcon /> : <MoonIcon />}
+          </Button>
           <span className="text-muted-foreground">{user?.username}</span>
           <Button variant="ghost" size="sm" onClick={() => keycloak.logout()}>
             Log out
