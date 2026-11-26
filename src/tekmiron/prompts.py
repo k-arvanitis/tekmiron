@@ -196,6 +196,10 @@ without losing information.
 Provide a complete description within approximately 500 tokens. Prioritize
 meaningful relationships, highlighted elements, and numerical values over
 repeating every visible label.
+
+Style: start directly with the subject, for example "A bar chart comparing ...".
+Never begin with meta phrasing such as "This is ...", "The image shows ...",
+"The figure displays ...".
 """
 
 EXCEL_CLEANUP_PROMPT = """

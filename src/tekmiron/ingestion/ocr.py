@@ -367,8 +367,10 @@ class SelectivePictureSerializer(MarkdownPictureSerializer):
             if item.meta is None or item.meta.description is None:
                 return picture_result
 
+            # No "Visual description:" label: the placeholder above already marks the
+            # figure, and the VLM prompt is told to start with the subject ("A bar chart ...").
             description_result = create_ser_result(
-                text=(f"Visual description: {item.meta.description.text}"),
+                text=item.meta.description.text or "",
                 span_source=item,
             )
 
