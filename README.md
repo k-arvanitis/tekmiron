@@ -60,6 +60,7 @@ The access token stays in memory (never in browser storage). Answers render as m
 - Limits: message 2000 characters, upload 50 MB, 30 requests per minute per user, model-written SQL capped at 1 GB RAM, 2 threads and 10 s.
 - Model-written SQL: one SELECT/WITH only, run on a throwaway in-memory copy with file access off. A regex guard rejects anything else, and the sandbox contains what the regex misses.
 - Services listen on localhost only; secrets live in a gitignored `.env`.
+- The demo logins (`alice`, `bob`, `admin-demo`) ship in the Keycloak realm import for local use only. Never expose port 8086 or run this stack on a public address with them.
 
 ### Prompt injection
 
