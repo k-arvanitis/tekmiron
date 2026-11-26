@@ -39,7 +39,6 @@ import {
   statusLabel,
   usd,
   when,
-  type ErrorDay,
   type Turn,
 } from "@/lib/admin"
 import { api } from "@/lib/api"
@@ -47,21 +46,14 @@ import { api } from "@/lib/api"
 // recharts is large: load it only when the dialog is opened
 const Overview = lazy(() => import("@/components/Overview"))
 
-// One tab per admin endpoint; the numbers (14 days, 20 rows, 3 searches) are in config.py.
+// One tab per admin endpoint; the numbers (20 rows, 3 searches) are in config.py.
 const TABS = [
   {
-    id: "errors",
-    label: "Errors",
-    path: "/v1/admin/errors",
-    hint: "Turns that failed, per day, for the last 14 days.",
-    empty: "No errors in the last 14 days.",
-  },
-  {
     id: "failures",
-    label: "Latest failures",
+    label: "Errors",
     path: "/v1/admin/failures",
-    hint: "The 20 most recent turns that ended in an error.",
-    empty: "No failed turns yet.",
+    hint: "The 20 most recent turns that ended in an error, newest first.",
+    empty: "No errors yet.",
   },
   {
     id: "slowest",
@@ -93,35 +85,6 @@ function StatusBadge({ status }: { status: string }) {
       ? "secondary"
       : "outline"
   return <Badge variant={variant}>{statusLabel(status)}</Badge>
-}
-
-function ErrorTable({ rows }: { rows: ErrorDay[] }) {
-  return (
-    <Table>
-      <TableHeader>
-        <TableRow>
-          <TableHead>Day</TableHead>
-          <TableHead>What happened</TableHead>
-          <TableHead>Error type</TableHead>
-          <TableHead className="text-right">Turns</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {rows.map((r) => (
-          <TableRow key={r.day + r.status + r.error_type}>
-            <TableCell>{r.day}</TableCell>
-            <TableCell>
-              <StatusBadge status={r.status} />
-            </TableCell>
-            <TableCell className="text-muted-foreground">
-              {r.error_type}
-            </TableCell>
-            <TableCell className="text-right">{r.turns}</TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </Table>
-  )
 }
 
 // The error, or how many answer sentences the check did not find in the sources
@@ -257,12 +220,7 @@ function Panel({ tab }: { tab: (typeof TABS)[number] }) {
             </EmptyHeader>
           </Empty>
         )}
-        {rows && rows.length > 0 && tab.id === "errors" && (
-          <ErrorTable rows={rows as ErrorDay[]} />
-        )}
-        {rows && rows.length > 0 && tab.id !== "errors" && (
-          <TurnTable rows={rows as Turn[]} />
-        )}
+        {rows && rows.length > 0 && <TurnTable rows={rows as Turn[]} />}
       </CardContent>
     </Card>
   )
@@ -279,7 +237,7 @@ export function AdminDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="flex h-[94svh] flex-col sm:max-w-[94vw]">
         <DialogHeader>
-          <DialogTitle>Answer metrics</DialogTitle>
+          <DialogTitle>Observability</DialogTitle>
           <DialogDescription>
             One row per chat turn: how long it took, what it cost and how it
             ended. Question and answer text are not shown here.

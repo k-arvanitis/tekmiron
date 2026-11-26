@@ -13,13 +13,6 @@ export type Turn = {
   trace_id: string | null
 }
 
-export type ErrorDay = {
-  day: string
-  status: string
-  error_type: string | null
-  turns: number
-}
-
 export const seconds = (s: number | null) =>
   s === null ? "–" : `${s.toFixed(1)} s`
 

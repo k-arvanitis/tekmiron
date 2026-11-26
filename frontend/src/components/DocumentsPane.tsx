@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Trash2Icon } from "lucide-react"
+import { ChevronDownIcon, Trash2Icon } from "lucide-react"
 
 import {
   AlertDialog,
@@ -39,9 +39,16 @@ export function DocumentsPane({
 }) {
   const [query, setQuery] = useState("")
   const [pending, setPending] = useState<Doc | null>(null)
-  const shown = (docs ?? []).filter((d) =>
-    d.name.toLowerCase().includes(query.toLowerCase())
-  )
+  const [sort, setSort] = useState<"oldest" | "newest" | "name">("oldest")
+  const shown = (docs ?? [])
+    .filter((d) => d.name.toLowerCase().includes(query.toLowerCase()))
+    .sort((a, b) =>
+      sort === "name"
+        ? a.name.localeCompare(b.name)
+        : sort === "newest"
+          ? b.created_at.localeCompare(a.created_at)
+          : a.created_at.localeCompare(b.created_at)
+    )
 
   async function remove(doc: Doc) {
     setPending(null)
@@ -57,12 +64,27 @@ export function DocumentsPane({
       <h2 className="px-2 text-xs font-medium text-muted-foreground">
         Knowledge base{docs && ` · ${docs.length}`}
       </h2>
-      <Input
-        value={query}
-        placeholder="Search documents..."
-        className="mb-1 h-8"
-        onChange={(e) => setQuery(e.target.value)}
-      />
+      <div className="mb-1 flex gap-1">
+        <Input
+          value={query}
+          placeholder="Search documents..."
+          className="h-8 min-w-0 flex-1"
+          onChange={(e) => setQuery(e.target.value)}
+        />
+        <div className="relative w-28 shrink-0">
+          <select
+            value={sort}
+            aria-label="Sort documents"
+            className="h-8 w-full appearance-none rounded-lg border bg-background pr-7 pl-2 text-xs"
+            onChange={(e) => setSort(e.target.value as typeof sort)}
+          >
+            <option value="oldest">Oldest first</option>
+            <option value="newest">Newest first</option>
+            <option value="name">Name A–Z</option>
+          </select>
+          <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+        </div>
+      </div>
       {!docs &&
         [1, 2, 3, 4].map((i) => (
           <Skeleton key={i} className="h-12 rounded-lg" />
@@ -75,13 +97,17 @@ export function DocumentsPane({
       {shown.map((d) => (
         <div
           key={d.id}
-          className="group flex items-center gap-1 rounded-lg border bg-card hover:bg-muted"
+          className="group flex items-center gap-1 rounded-lg border bg-card hover:bg-muted has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring/50"
         >
           <button
-            className="flex min-w-0 flex-1 flex-col gap-1 px-2 py-1.5 text-left text-sm"
+            className="flex min-w-0 flex-1 flex-col gap-1 px-2 py-1.5 text-left text-sm outline-none"
             disabled={d.status !== "done"}
             title={d.error ?? undefined}
-            onClick={() => onOpen(d)}
+            onClick={(e) => {
+              // a mouse click should not leave a focus ring behind when the dialog closes; keyboard (detail 0) keeps it
+              if (e.detail > 0) e.currentTarget.blur()
+              onOpen(d)
+            }}
           >
             <span className="truncate">{d.name}</span>
             {d.error && (
