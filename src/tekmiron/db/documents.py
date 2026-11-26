@@ -1,5 +1,7 @@
 """Document registry: one row per uploaded document in Postgres."""
 
+from pathlib import Path
+
 import psycopg
 from psycopg.rows import dict_row
 
@@ -8,6 +10,12 @@ from tekmiron.config import DATABASE_URL, DEFAULT_ACCESS, DOCUMENT_ACCESS
 
 def _connect() -> psycopg.Connection:
     return psycopg.connect(DATABASE_URL, row_factory=dict_row)
+
+
+def locate(original_path: str, uploads: Path) -> Path:
+    """Rows hold the path from whichever machine or container ingested them; files always sit at <uploads>/<id>/<file>."""
+    p = Path(original_path)
+    return uploads / p.parent.name / p.name
 
 
 def insert(

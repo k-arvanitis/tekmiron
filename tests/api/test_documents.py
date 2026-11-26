@@ -210,7 +210,8 @@ def test_parsed_text_is_returned_page_by_page(client, monkeypatch, tmp_path):
 def test_sheets_show_raw_rows_next_to_the_cleaned_table(client, monkeypatch, tmp_path):
     from tekmiron.services import documents as service
 
-    original = tmp_path / "sales.csv"
+    original = tmp_path / "doc_1" / "sales.csv"
+    original.parent.mkdir()
     original.write_text("Sales report,\nRegion,Revenue\nNorth,10\nSouth,\n")
     folder = tmp_path / "processed" / "sales" / "sales"
     folder.mkdir(parents=True)

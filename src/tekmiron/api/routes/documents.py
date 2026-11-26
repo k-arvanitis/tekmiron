@@ -1,4 +1,3 @@
-from pathlib import Path
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -64,7 +63,7 @@ def get_document(document_id: str, user: User) -> dict:
 def get_document_file(document_id: str, user: User, preview: bool = False) -> FileResponse:
     """The original, or with ?preview=true the PDF copy made for Word and PowerPoint files."""
     row = _get_or_404(document_id, user)
-    path = Path(row["original_path"]) if row["original_path"] else None
+    path = documents.locate(row["original_path"], UPLOADS_DIR) if row["original_path"] else None
     if path is not None and preview:
         path = preview_path(path)
     # The path comes from the database row, never from the URL.
@@ -88,7 +87,7 @@ def get_sheets(document_id: str, user: User, start: Annotated[int, Query(ge=0)] 
     row = _get_or_404(document_id, user)
     if row["doc_type"] != "spreadsheet" or row["status"] != "done" or not row["original_path"]:
         raise HTTPException(status_code=404, detail="Sheets not available.")
-    return sheets(row["name"], Path(row["original_path"]), start)
+    return sheets(row["name"], documents.locate(row["original_path"], UPLOADS_DIR), start)
 
 
 @router.delete("/documents/{document_id}", status_code=204)

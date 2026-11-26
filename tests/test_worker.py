@@ -40,7 +40,7 @@ def test_successful_job_goes_processing_then_done(worker):
     worker.handle("d1")
 
     assert statuses() == [("processing",), ("done", None)]
-    assert str(worker.service.ingest_document.call_args.args[0]) == "/x/a.pdf"
+    assert str(worker.service.ingest_document.call_args.args[0]) == str(worker.UPLOADS_DIR / "x" / "a.pdf")
 
 
 def test_failed_job_is_marked_failed_with_the_error(worker):

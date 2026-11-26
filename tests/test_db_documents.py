@@ -40,3 +40,9 @@ def test_set_processing_time_updates_the_row(conn):
     documents.set_processing_time("id1", 12.3)
 
     assert conn.execute.call_args.args[1] == (12.3, "id1")
+
+
+def test_locate_remaps_a_path_from_another_machine(tmp_path):
+    host = "/home/someone/tekmiron/data/uploads/doc_104/Customers.csv"
+
+    assert documents.locate(host, tmp_path) == tmp_path / "doc_104" / "Customers.csv"

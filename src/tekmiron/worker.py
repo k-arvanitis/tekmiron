@@ -5,11 +5,11 @@ Run with: make worker
 
 import logging
 import time
-from pathlib import Path
 
 from celery.signals import worker_ready
 
 from tekmiron.celery_app import app
+from tekmiron.config import UPLOADS_DIR
 from tekmiron.db import documents
 from tekmiron.preview import make_preview
 from tekmiron.retrieval.retriever import warm_up
@@ -31,8 +31,9 @@ def handle(doc_id: str) -> None:
     documents.set_status(doc_id, "processing")
     start = time.perf_counter()
     try:
-        ingest_document(Path(doc["original_path"]))
-        make_preview(Path(doc["original_path"]))
+        original = documents.locate(doc["original_path"], UPLOADS_DIR)
+        ingest_document(original)
+        make_preview(original)
         status, error = "done", None
     except Exception as exc:
         logger.exception("Ingestion failed for %s", doc_id)
