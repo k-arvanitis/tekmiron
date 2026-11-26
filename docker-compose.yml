@@ -74,6 +74,8 @@ services:
       QDRANT_HOST: qdrant
       QDRANT_PORT: "6333"
       KEYCLOAK_JWKS_URL: http://keycloak:8080/realms/tekmiron/protocol/openid-connect/certs
+      # torch sizes its thread pool from the host's 24 cores; inside a 4-CPU quota that gets throttled and is ~2.4x slower
+      OMP_NUM_THREADS: "4"
     ports:
       - "127.0.0.1:8011:8011"
     volumes:
@@ -89,7 +91,7 @@ services:
       interval: 15s
       start_period: 120s
       retries: 5
-    cpus: 2.0
+    cpus: 4.0
     mem_limit: 4g
     pids_limit: 512
   # No healthcheck: with --pool=solo the worker cannot answer a ping while it ingests.
