@@ -15,7 +15,7 @@ Employees
 90 Sales • 60 IT • 35 Finance
 <!-- image -->
 
-Visual description: This image displays a rectangular card with rounded corners, presenting information about employees.
+A rectangular card with rounded corners, presenting information about employees.
 
 The card has a light gray background and contains three lines of text.
 
@@ -44,7 +44,7 @@ Offices
 Manchester • Dublin • Warsaw
 <!-- image -->
 
-Visual description: The image displays a rectangular card with rounded corners, containing text information.
+A rectangular card with rounded corners, containing text information.
 
 The card is organized into three lines of text:
 1.  The first line, positioned in the top-left corner, features a large, bold number "3".
@@ -67,7 +67,7 @@ Products
 Atlas and Nova
 <!-- image -->
 
-Visual description: This image displays a rectangular card with rounded corners, containing text information.
+A rectangular card with rounded corners, containing text information.
 
 The card has a light gray background and a thin, slightly darker gray border.
 

@@ -1106,7 +1106,7 @@
       "meta": {
         "description": {
           "created_by": "not-implemented",
-          "text": "This image displays a rectangular card with rounded corners, presenting information about employees.\n\nThe card has a light gray background and contains three lines of text.\n\nThe first line, prominently displayed in a larger, bold, dark blue font, shows the number \"240\".\n\nThe second line, in a smaller, regular dark gray font, reads \"Employees\".\n\nThe third line, in an even smaller, regular dark gray font, provides a breakdown of employees by department: \"90 Sales \u2022 60 IT \u2022 35 Finance\". The departments are separated by a small, dark gray circular bullet point.\n\nThe overall layout is hierarchical, with the total number of employees at the top, followed by the general category, and then a detailed breakdown.",
+          "text": "A rectangular card with rounded corners, presenting information about employees.\n\nThe card has a light gray background and contains three lines of text.\n\nThe first line, prominently displayed in a larger, bold, dark blue font, shows the number \"240\".\n\nThe second line, in a smaller, regular dark gray font, reads \"Employees\".\n\nThe third line, in an even smaller, regular dark gray font, provides a breakdown of employees by department: \"90 Sales \u2022 60 IT \u2022 35 Finance\". The departments are separated by a small, dark gray circular bullet point.\n\nThe overall layout is hierarchical, with the total number of employees at the top, followed by the general category, and then a detailed breakdown.",
           "docling__usage": {
             "prompt_tokens": 450,
             "completion_tokens": 153,
@@ -1164,7 +1164,7 @@
       "annotations": [
         {
           "kind": "description",
-          "text": "This image displays a rectangular card with rounded corners, presenting information about employees.\n\nThe card has a light gray background and contains three lines of text.\n\nThe first line, prominently displayed in a larger, bold, dark blue font, shows the number \"240\".\n\nThe second line, in a smaller, regular dark gray font, reads \"Employees\".\n\nThe third line, in an even smaller, regular dark gray font, provides a breakdown of employees by department: \"90 Sales \u2022 60 IT \u2022 35 Finance\". The departments are separated by a small, dark gray circular bullet point.\n\nThe overall layout is hierarchical, with the total number of employees at the top, followed by the general category, and then a detailed breakdown.",
+          "text": "A rectangular card with rounded corners, presenting information about employees.\n\nThe card has a light gray background and contains three lines of text.\n\nThe first line, prominently displayed in a larger, bold, dark blue font, shows the number \"240\".\n\nThe second line, in a smaller, regular dark gray font, reads \"Employees\".\n\nThe third line, in an even smaller, regular dark gray font, provides a breakdown of employees by department: \"90 Sales \u2022 60 IT \u2022 35 Finance\". The departments are separated by a small, dark gray circular bullet point.\n\nThe overall layout is hierarchical, with the total number of employees at the top, followed by the general category, and then a detailed breakdown.",
           "provenance": "not-implemented"
         }
       ]
@@ -1189,7 +1189,7 @@
       "meta": {
         "description": {
           "created_by": "not-implemented",
-          "text": "The image displays a rectangular card with rounded corners, containing text information.\n\nThe card is organized into three lines of text:\n1.  The first line, positioned in the top-left corner, features a large, bold number \"3\".\n2.  The second line, below the number \"3\", reads \"Offices\".\n3.  The third line, below \"Offices\", lists three cities separated by bullet points: \"Manchester \u2022 Dublin \u2022 Warsaw\".\n\nThe text is left-aligned. The number \"3\" is in a dark blue color, while \"Offices\" and the city names are in a dark gray color. The background of the card is a light gray or off-white color.",
+          "text": "A rectangular card with rounded corners, containing text information.\n\nThe card is organized into three lines of text:\n1.  The first line, positioned in the top-left corner, features a large, bold number \"3\".\n2.  The second line, below the number \"3\", reads \"Offices\".\n3.  The third line, below \"Offices\", lists three cities separated by bullet points: \"Manchester \u2022 Dublin \u2022 Warsaw\".\n\nThe text is left-aligned. The number \"3\" is in a dark blue color, while \"Offices\" and the city names are in a dark gray color. The background of the card is a light gray or off-white color.",
           "docling__usage": {
             "prompt_tokens": 450,
             "completion_tokens": 148,
@@ -1247,7 +1247,7 @@
       "annotations": [
         {
           "kind": "description",
-          "text": "The image displays a rectangular card with rounded corners, containing text information.\n\nThe card is organized into three lines of text:\n1.  The first line, positioned in the top-left corner, features a large, bold number \"3\".\n2.  The second line, below the number \"3\", reads \"Offices\".\n3.  The third line, below \"Offices\", lists three cities separated by bullet points: \"Manchester \u2022 Dublin \u2022 Warsaw\".\n\nThe text is left-aligned. The number \"3\" is in a dark blue color, while \"Offices\" and the city names are in a dark gray color. The background of the card is a light gray or off-white color.",
+          "text": "A rectangular card with rounded corners, containing text information.\n\nThe card is organized into three lines of text:\n1.  The first line, positioned in the top-left corner, features a large, bold number \"3\".\n2.  The second line, below the number \"3\", reads \"Offices\".\n3.  The third line, below \"Offices\", lists three cities separated by bullet points: \"Manchester \u2022 Dublin \u2022 Warsaw\".\n\nThe text is left-aligned. The number \"3\" is in a dark blue color, while \"Offices\" and the city names are in a dark gray color. The background of the card is a light gray or off-white color.",
           "provenance": "not-implemented"
         }
       ]
@@ -1272,7 +1272,7 @@
       "meta": {
         "description": {
           "created_by": "not-implemented",
-          "text": "This image displays a rectangular card with rounded corners, containing text information.\n\nThe card has a light gray background and a thin, slightly darker gray border.\n\nInside the card, there are three lines of text:\n1.  The top line features a large, bold number \"2\" in a dark blue color.\n2.  The second line, positioned below the number \"2\", reads \"Products\" in a smaller, dark gray font.\n3.  The third line, below \"Products\", reads \"Atlas and Nova\" in an even smaller, lighter gray font.\n\nThe text is left-aligned within the card. The number \"2\" is significantly larger than the other text elements, suggesting it might be a step number or a count. \"Products\" appears to be a category label, and \"Atlas and Nova\" are specific items or examples within that category.",
+          "text": "A rectangular card with rounded corners, containing text information.\n\nThe card has a light gray background and a thin, slightly darker gray border.\n\nInside the card, there are three lines of text:\n1.  The top line features a large, bold number \"2\" in a dark blue color.\n2.  The second line, positioned below the number \"2\", reads \"Products\" in a smaller, dark gray font.\n3.  The third line, below \"Products\", reads \"Atlas and Nova\" in an even smaller, lighter gray font.\n\nThe text is left-aligned within the card. The number \"2\" is significantly larger than the other text elements, suggesting it might be a step number or a count. \"Products\" appears to be a category label, and \"Atlas and Nova\" are specific items or examples within that category.",
           "docling__usage": {
             "prompt_tokens": 450,
             "completion_tokens": 180,
@@ -1330,7 +1330,7 @@
       "annotations": [
         {
           "kind": "description",
-          "text": "This image displays a rectangular card with rounded corners, containing text information.\n\nThe card has a light gray background and a thin, slightly darker gray border.\n\nInside the card, there are three lines of text:\n1.  The top line features a large, bold number \"2\" in a dark blue color.\n2.  The second line, positioned below the number \"2\", reads \"Products\" in a smaller, dark gray font.\n3.  The third line, below \"Products\", reads \"Atlas and Nova\" in an even smaller, lighter gray font.\n\nThe text is left-aligned within the card. The number \"2\" is significantly larger than the other text elements, suggesting it might be a step number or a count. \"Products\" appears to be a category label, and \"Atlas and Nova\" are specific items or examples within that category.",
+          "text": "A rectangular card with rounded corners, containing text information.\n\nThe card has a light gray background and a thin, slightly darker gray border.\n\nInside the card, there are three lines of text:\n1.  The top line features a large, bold number \"2\" in a dark blue color.\n2.  The second line, positioned below the number \"2\", reads \"Products\" in a smaller, dark gray font.\n3.  The third line, below \"Products\", reads \"Atlas and Nova\" in an even smaller, lighter gray font.\n\nThe text is left-aligned within the card. The number \"2\" is significantly larger than the other text elements, suggesting it might be a step number or a count. \"Products\" appears to be a category label, and \"Atlas and Nova\" are specific items or examples within that category.",
           "provenance": "not-implemented"
         }
       ]

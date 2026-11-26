@@ -40,7 +40,7 @@ charge
 128,000.00
 <!-- image -->
 
-Visual description: This figure displays a handwritten note or a digital rendering mimicking a handwritten note, presenting financial information.
+A handwritten note or a digital rendering mimicking a handwritten note, presenting financial information.
 
 The primary visible components are:
 1.  **Handwritten Text:** On the left side, vertically aligned and enclosed by a large, hand-drawn curly brace, are the words "reverse" and "charge". "Charge" is underlined.
@@ -90,7 +90,7 @@ Pay by
 14/05
 <!-- image -->
 
-Visual description: This image displays a handwritten note on a textured, light-colored surface.
+A handwritten note on a textured, light-colored surface.
 
 The central element of the note is the text "Pay by 14/05", written in blue ink. The text is enclosed within a hand-drawn oval shape, also in blue ink, which highlights it. Below the oval and slightly to the right, there is a short, straight line, also in blue ink, which appears to be an underline or a separate mark.
 
@@ -107,7 +107,7 @@ amounts
 Check
 <!-- image -->
 
-Visual description: The image displays a handwritten note on a light gray, textured surface, possibly paper. The writing is in blue ink.
+A handwritten note on a light gray, textured surface, possibly paper. The writing is in blue ink.
 
 On the left side of the image, there is a large number "7" enclosed within a hand-drawn circle. The circle is slightly irregular.
 

@@ -18,7 +18,7 @@ Atlas: £1,983,245 (96.7%)
 Nova: £66,755 (3.3%)
 <!-- image -->
 
-Visual description: The image displays a donut chart with a legend, illustrating the distribution of two categories: "Atlas" and "Nova."
+A donut chart with a legend, illustrating the distribution of two categories: "Atlas" and "Nova."
 
 The donut chart is predominantly filled by the "Atlas" category, represented by a teal color, which occupies a very large portion of the circle. The "Nova" category, represented by a light orange/tan color, occupies a much smaller segment of the donut chart.
 

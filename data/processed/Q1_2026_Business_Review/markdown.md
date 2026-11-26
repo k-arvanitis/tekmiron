@@ -46,7 +46,7 @@ Total
 100.0%
 <!-- image -->
 
-Visual description: This figure presents a "Financial snapshot" titled "Q1 2026 revenue by region," consisting of a bar chart and a table.
+This figure presents a "Financial snapshot" titled "Q1 2026 revenue by region," consisting of a bar chart and a table.
 
 The bar chart displays Q1 2026 revenue for different regions. The y-axis represents revenue, ranging from 0 to 1,200,000 in increments of 300,000. The x-axis labels the regions: UK, Ireland, Poland, and Other EU. There is a legend in the top right corner indicating that the teal-colored bars represent "Q1 2026."
 - The UK bar is the tallest, reaching approximately 1,050,000.

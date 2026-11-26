@@ -12,7 +12,7 @@ Figure 1: Customer count by segment, Q2 2026.
 
 <!-- image -->
 
-Visual description: The image displays a pie chart illustrating the distribution across three categories: SMB, Mid-Market, and Enterprise.
+A pie chart illustrating the distribution across three categories: SMB, Mid-Market, and Enterprise.
 
 The pie chart is divided into three distinct segments, each represented by a different color and labeled with its corresponding category.
 

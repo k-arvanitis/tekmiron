@@ -33,7 +33,7 @@ Total (GBP):
 12,300.00
 <!-- image -->
 
-Visual description: This image displays a numerical value, "12,300.00", written in a dark font against a light, textured background that resembles paper or a similar surface. The number is centrally located within the frame.
+A numerical value, "12,300.00", written in a dark font against a light, textured background that resembles paper or a similar surface. The number is centrally located within the frame.
 
 The entire numerical value is enclosed within a hand-drawn, irregular oval shape, which appears to be drawn with a dark blue or purple pen. This oval highlights the number. Below the oval, there is a single, short, hand-drawn line, also in dark blue or purple, extending from the lower left towards the lower right, further emphasizing the area.
 
@@ -50,7 +50,7 @@ pls. call IT dept
 22 488 77 33
 <!-- image -->
 
-Visual description: The image displays a handwritten note on a light-colored, textured surface, possibly paper. The writing is in blue ink.
+A handwritten note on a light-colored, textured surface, possibly paper. The writing is in blue ink.
 
 In the top left corner, there is the number "12" enclosed within a hand-drawn circle.
 

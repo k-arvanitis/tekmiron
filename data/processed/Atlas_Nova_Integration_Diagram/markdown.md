@@ -38,7 +38,7 @@ Principles
 • No standalone backend or billing
 <!-- image -->
 
-Visual description: This image is a flowchart illustrating a system architecture with several components and their interactions.
+This image is a flowchart illustrating a system architecture with several components and their interactions.
 
 **Components and Relationships:**
 

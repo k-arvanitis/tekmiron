@@ -32,7 +32,7 @@ Other EU
 Q2 2026
 <!-- image -->
 
-Visual description: The image displays a bar chart titled "Q2 2026" in the legend, indicating the data represents the second quarter of 2026.
+A bar chart titled "Q2 2026" in the legend, indicating the data represents the second quarter of 2026.
 
 The chart has a vertical y-axis labeled with numerical values ranging from 0 to 1,200,000, with major tick marks at intervals of 300,000. The horizontal x-axis is categorical, displaying four labels: "UK", "Ireland", "Poland", and "Other EU".
 

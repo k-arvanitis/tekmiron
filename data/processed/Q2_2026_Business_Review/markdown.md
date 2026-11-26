@@ -23,7 +23,7 @@ Q1 2026
 Q2 2026
 <!-- image -->
 
-Visual description: This is a bar chart displaying numerical values for different geographical regions across two quarters of 2026.
+A bar chart displaying numerical values for different geographical regions across two quarters of 2026.
 
 The chart has a vertical y-axis labeled from 0 to 1,200,000 in increments of 300,000. The horizontal x-axis is divided into four categories: "UK", "Ireland", "Poland", and "Other EU".
 
@@ -88,7 +88,7 @@ Q2 revenue
 10.8% QoQ growth
 <!-- image -->
 
-Visual description: This image displays a data card or a summary box, presenting key financial metrics. The card has rounded corners and a light gray border, set against a plain white background.
+A data card or a summary box, presenting key financial metrics. The card has rounded corners and a light gray border, set against a plain white background.
 
 The card contains three lines of text, providing information about revenue and growth:
 

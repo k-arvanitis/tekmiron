@@ -36,7 +36,7 @@ Reason: Warsaw regional sales team expansion, Q1 2026
 OK to process
 <!-- image -->
 
-Visual description: This figure is a close-up image of a handwritten note on a textured, light-colored surface, likely paper.
+This figure is a close-up image of a handwritten note on a textured, light-colored surface, likely paper.
 
 The most prominent feature is a hand-drawn blue oval shape, roughly centered in the image. Inside this oval, there are two lines of handwritten text, also in blue ink. The top line reads "OK to" and the bottom line reads "process". The letters are in a casual, slightly slanted script.
 
@@ -58,7 +58,7 @@ prices
 unit
 <!-- image -->
 
-Visual description: This image displays a handwritten note on a textured, light gray background, resembling paper.
+A handwritten note on a textured, light gray background, resembling paper.
 
 The note consists of a circled number and a phrase, both written in blue ink.
 
