@@ -1,0 +1,40 @@
+name: release
+# On a version tag (git tag v1.0 && git push origin v1.0), publish the images to GHCR.
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      # api and worker share this image (CPU torch)
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository }}-backend:${{ github.ref_name }}
+            ghcr.io/${{ github.repository }}-backend:latest
+      # the URLs are baked in at build time, so this image is for the local stack only
+      - uses: docker/build-push-action@v6
+        with:
+          context: ./frontend
+          push: true
+          build-args: |
+            VITE_API_URL=http://localhost:8011
+            VITE_KEYCLOAK_URL=http://localhost:8086
+            VITE_KEYCLOAK_REALM=tekmiron
+            VITE_KEYCLOAK_CLIENT_ID=rag-ui
+          tags: |
+            ghcr.io/${{ github.repository }}-ui:${{ github.ref_name }}
+            ghcr.io/${{ github.repository }}-ui:latest
