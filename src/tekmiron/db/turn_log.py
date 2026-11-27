@@ -42,16 +42,6 @@ def set_unsupported(turn_log_id: int, sentences: list[str]):
         )
 
 
-def errors_per_day(days: int) -> list[dict]:
-    with _connect() as conn:
-        return conn.execute(
-            f"SELECT created_at::date AS day, status, error_type, count(*)::int AS turns FROM turn_log "
-            f"WHERE {FAILED} AND created_at > now() - make_interval(days => %s) "
-            "GROUP BY 1, 2, 3 ORDER BY 1 DESC, 4 DESC",
-            (days,),
-        ).fetchall()
-
-
 def latest_failures(limit: int) -> list[dict]:
     with _connect() as conn:
         return conn.execute(

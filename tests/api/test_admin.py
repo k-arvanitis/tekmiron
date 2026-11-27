@@ -9,15 +9,15 @@ from fastapi.testclient import TestClient
 from tekmiron.api.auth import AuthenticatedUser, require_user
 from tekmiron.api.routes import admin
 from tekmiron.api.routes.admin import router
-from tekmiron.config import ADMIN_DAYS, ADMIN_ROWS, MANY_SEARCHES
+from tekmiron.config import ADMIN_ROWS, MANY_SEARCHES
 from tekmiron.db import turn_log
 
-PATHS = ["/v1/admin/errors", "/v1/admin/failures", "/v1/admin/slowest", "/v1/admin/flagged", "/v1/admin/overview"]
+PATHS = ["/v1/admin/failures", "/v1/admin/slowest", "/v1/admin/flagged", "/v1/admin/overview"]
 
 
 @pytest.fixture
 def make_client(monkeypatch):
-    for function in ("errors_per_day", "latest_failures", "slowest", "flagged"):
+    for function in ("latest_failures", "slowest", "flagged"):
         monkeypatch.setattr(turn_log, function, Mock(return_value=[{"id": 1}]))
     monkeypatch.setattr(turn_log, "overview", Mock(return_value={"days": [], "total": {}}))
 
@@ -41,11 +41,9 @@ def test_only_admins_can_read_the_metrics(make_client, path):
 def test_routes_pass_the_configured_window_and_row_count(make_client):
     http = make_client(["rag-admin"])
 
-    http.get("/v1/admin/errors")
     http.get("/v1/admin/failures")
     http.get("/v1/admin/flagged")
 
-    turn_log.errors_per_day.assert_called_once_with(ADMIN_DAYS)
     turn_log.latest_failures.assert_called_once_with(ADMIN_ROWS)
     turn_log.flagged.assert_called_once_with(MANY_SEARCHES, ADMIN_ROWS)
 
