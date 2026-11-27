@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { Bar, BarChart, CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts"
 
 import { Alert, AlertDescription } from "@/components/ui/alert"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   ChartContainer,
   ChartLegend,
@@ -20,12 +20,10 @@ const RANGES = [7, 30, 90]
 
 // The theme's chart colours are all grey, so the series get their own.
 const BLUE = "oklch(0.68 0.14 250)"
-const VIOLET = "oklch(0.68 0.14 300)"
 const GREEN = "oklch(0.7 0.13 160)"
 
 const latencyConfig = {
-  latency_p50: { label: "Median", color: BLUE },
-  latency_p95: { label: "Slowest 5%", color: VIOLET },
+  latency_p50: { label: "Typical answer", color: BLUE },
 } satisfies ChartConfig
 const costConfig = { cost_p50: { label: "Median per answer", color: GREEN } } satisfies ChartConfig
 const turnsConfig = { turns: { label: "Turns", color: BLUE } } satisfies ChartConfig
@@ -41,11 +39,12 @@ function Tile({ label, value }: { label: string; value: string }) {
   )
 }
 
-function Chart({ title, children }: { title: string; children: React.ReactNode }) {
+function Chart({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) {
   return (
     <Card size="sm">
       <CardHeader>
         <CardTitle>{title}</CardTitle>
+        {note && <CardDescription>{note}</CardDescription>}
       </CardHeader>
       <CardContent>{children}</CardContent>
     </Card>
@@ -98,14 +97,17 @@ export default function Overview() {
             <Tile label="Questions per user" value={(t.turns / t.users).toFixed(1)} />
             <Tile label="No answer found" value={share(t.abstained, t.turns)} />
             <Tile label="Failed" value={share(t.failed, t.turns)} />
-            <Tile label="Median time" value={seconds(t.latency_p50)} />
-            <Tile label="Slowest 5%" value={seconds(t.latency_p95)} />
+            <Tile label="Typical time" value={seconds(t.latency_p50)} />
+            <Tile label="Slow cases (1 in 20)" value={seconds(t.latency_p95)} />
             <Tile label="Median cost" value={usd(t.cost_p50)} />
             <Tile label="Total cost" value={usd(t.cost_total)} />
             <Tile label="Answers with unsupported claims" value={share(t.unsupported, t.answered)} />
           </div>
           <div className="grid gap-3 lg:grid-cols-3">
-            <Chart title="Time to answer (seconds)">
+            <Chart
+              title="Time to answer (seconds)"
+              note="How long a usual answer takes: half of the answers are faster than the line."
+            >
               <ChartContainer config={latencyConfig} className="h-60 w-full">
                 <LineChart data={data.days}>
                   <CartesianGrid vertical={false} />
@@ -114,7 +116,6 @@ export default function Overview() {
                   <ChartTooltip content={<ChartTooltipContent />} />
                   <ChartLegend content={<ChartLegendContent />} />
                   <Line dataKey="latency_p50" stroke="var(--color-latency_p50)" dot />
-                  <Line dataKey="latency_p95" stroke="var(--color-latency_p95)" dot />
                 </LineChart>
               </ChartContainer>
             </Chart>
