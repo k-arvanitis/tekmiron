@@ -160,6 +160,12 @@ In `.env`, set `APP_UID` to the output of `id -u`, and use the same Postgres pas
 
 Open http://localhost:5173. Keycloak needs about a minute to start. The knowledge base starts empty: log in as the admin and upload your own files.
 
+With an NVIDIA GPU and the NVIDIA container toolkit, run the embedding and rerank models on it by adding the override file. Reranking 50 chunks took 1.84 s on 4 CPU threads and 0.08 s on the GPU, using about 1.3 GB of GPU memory:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml --profile app up -d --build
+```
+
 After a code change, rebuild the image that contains it: `docker compose --profile app up -d --build api worker` (backend) or `... --build ui` (frontend).
 
 ### Development mode
@@ -231,7 +237,7 @@ The agent has two tools, both read-only (`search_knowledge_base`, `answer_from_t
 - **The streamed draft is unfiltered.** Only the final answer has images stripped and quotes verified, so a client must never load remote images from the draft.
 - **"List all documents" is not answered by chat.** Search over chunks would give a partial list that looks complete. The documents pane is the answer.
 - **Citations on tables are narrower than on text.** A join cites only its first table, aggregates have no single row to highlight, and PowerPoint citations open the page without highlight boxes.
-- **CPU reranking adds latency.** About 10 s per answer in Docker on CPU versus about 5 s with a GPU. A GPU override for Compose is not included.
+- **CPU reranking adds latency.** About 10 s per answer in Docker on CPU versus about 5 s with a GPU. The GPU override (below) is an 11.8 GB image against 4.3 GB for CPU.
 - **Answers can omit a secondary fact.** The two remaining dev failures are of this kind.
 - **Admins' chat search is still filtered by their own groups**, even though the documents pane shows them everything.
 

@@ -1,0 +1,16 @@
+# GPU for the local embedding and rerank models (needs the NVIDIA container toolkit):
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml --profile app up -d --build
+# The models need about 2 GB of GPU memory; Compose cannot cap GPU memory or compute.
+services:
+  api: &gpu
+    build:
+      args:
+        TORCH: cuda
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+  worker: *gpu

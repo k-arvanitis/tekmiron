@@ -12,15 +12,18 @@ ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_NO_CACHE=1 HF_HOME=/models PATH="
 WORKDIR /app
 
 # Dependencies first: cached until pyproject.toml or uv.lock change.
-# The lock pins the CUDA torch (several GB of nvidia-* packages). The container has
-# no GPU, so install everything from the lock except torch, then torch from the CPU index.
+# The lock pins the CUDA torch (several GB of nvidia-* packages). By default the container
+# has no GPU, so install everything from the lock except torch, then torch from the CPU index.
+# --build-arg TORCH=cuda (docker-compose.gpu.yml) keeps the locked CUDA packages instead.
+ARG TORCH=cpu
 COPY pyproject.toml uv.lock ./
 RUN uv export --frozen --no-dev --no-emit-project --no-hashes -o requirements.txt \
-    && grep -vE '^(torch|torchvision|triton|nvidia-)' requirements.txt > rest.txt \
+    && if [ "$TORCH" = cuda ]; then cp requirements.txt rest.txt; \
+       else grep -vE '^(torch|torchvision|triton|nvidia-)' requirements.txt > rest.txt; fi \
     && uv venv \
     && uv pip install --no-deps -r rest.txt \
-    && uv pip install --no-deps --index-url https://download.pytorch.org/whl/cpu \
-        $(grep -E '^(torch|torchvision)==' requirements.txt)
+    && if [ "$TORCH" = cpu ]; then uv pip install --no-deps --index-url https://download.pytorch.org/whl/cpu \
+        $(grep -E '^(torch|torchvision)==' requirements.txt); fi
 
 COPY README.md ./
 COPY src ./src
