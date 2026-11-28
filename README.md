@@ -19,7 +19,9 @@ Answers employee questions from a company's own PDFs, Word, PowerPoint, Excel an
 
 ![An answer with numbered citations and the quoted source lines](assets/answer-with-citations.jpg)
 
-https://github.com/user-attachments/assets/a29991bb-ce53-413d-a479-d6a32c79d57d
+
+https://github.com/user-attachments/assets/908a9a26-3b8d-422f-82e0-4ed47d2787ed
+
 
 ## What it does
 
