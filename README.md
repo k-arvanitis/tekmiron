@@ -91,27 +91,29 @@ Answerable questions are graded by an LLM judge (the gold answer is the minimum 
 | Dev | 100 | 98% | 2026-10-16 |
 | Dev | 100 | 97% | 2026-11-03 |
 | Held-out | 25 | 92% (twice) | 2026-11-03 |
+| Dev | 100 | 99% | 2026-11-28 |
+| Held-out | 25 | 100% | 2026-11-28 |
 
-The 2026-10-16 dev run by question type:
+The 2026-11-28 dev run by question type (agent model `qwen/qwen3.6-flash`, thinking off):
 
 | Type | Questions | Correct | Avg searches | Avg latency |
 |---|---|---|---|---|
-| Single-document fact | 25 | 96% | 1.08 | 10.2 s |
-| Cross-document | 22 | 95.5% | 1.67 | 15.7 s |
-| Spreadsheet lookup | 19 | 100% | - | - |
-| Scanned OCR | 13 | 100% | 1.00 | 9.6 s |
-| Figures | 8 | 100% | 1.13 | 25.4 s |
-| Numeric reasoning | 7 | 100% | - | - |
-| Unanswerable | 6 | 100% | - | 31.6 s |
+| Single-document fact | 25 | 96% | 1.00 | 3.7 s |
+| Cross-document | 22 | 100% | 1.50 | 6.7 s |
+| Spreadsheet lookup | 19 | 100% | - | 5.1 s |
+| Scanned OCR | 13 | 100% | 0.92 | 6.9 s |
+| Figures | 8 | 100% | 0.62 | 5.5 s |
+| Numeric reasoning | 7 | 100% | - | 4.7 s |
+| Unanswerable | 6 | 100% | - | 10.6 s |
 
-Median latency 9.1 s, slowest 78.8 s. Retrieval alone (raw question, no LLM) finds every gold chunk in the top 10 for single-document questions and in the top 20 for cross-document ones.
+Median latency 4.9 s, slowest 13.8 s. Retrieval alone (raw question, no LLM) finds every gold chunk in the top 10 for single-document questions and in the top 20 for cross-document ones.
 
 How to read these numbers:
 
-- The dev set was written and audited alongside the system, so 98% is not a held-out score.
-- The held-out set has been run several times, and one fix (document dates in the source tag) came from one of its misses. Treat 92% as an upper estimate.
+- The dev set was written and audited alongside the system, so 99% is not a held-out score.
+- The held-out set has been run several times, and one fix (document dates in the source tag) came from one of its misses. Treat 100% as an upper estimate.
 - Most of the rise since the first runs came from fixing the measurement (an LLM judge instead of text matching moved the same answers from 83% to 95.7%). The measured system gain is retrieval.
-- Both remaining dev failures are answers that cover the question but omit one extra fact the gold requires. Neither the judge rule nor the gold was changed to hide them.
+- The one remaining dev failure (`ns_perm_allow_4`) is a wrong answer: the agent used only the spreadsheet tool, never searched the documents, and named the wrong account as Poland's largest. Neither the judge rule nor the gold was changed to hide it.
 - A second, separate check flags answer sentences that the cited chunks do not contain. On 19 saved answers it flagged 3: facts that are in the documents but not in the chunks the answer cited, or a sentence slightly broader than its source. It logs and flags; it never changes an answer.
 - The adversarial set (10 cases) passes 9; the exception is described under Security.
 
