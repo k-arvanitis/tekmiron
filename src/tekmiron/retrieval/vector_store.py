@@ -6,9 +6,11 @@ from qdrant_client import QdrantClient, models
 from qdrant_client.models import Distance
 
 from tekmiron.config import (
+    QDRANT_CHUNKS_COLLECTION,
     QDRANT_DENSE_VECTOR_SIZE,
     QDRANT_HOST,
     QDRANT_PORT,
+    QDRANT_SUMMARIES_COLLECTION,
 )
 
 logger = logging.getLogger(__name__)
@@ -19,7 +21,7 @@ def get_qdrant_client() -> QdrantClient:
     client = QdrantClient(host=QDRANT_HOST, port=QDRANT_PORT)
 
     try:
-        client.get_collections()
+        ensure_collections(client)
     except Exception:
         logger.exception(
             "Could not connect to Qdrant at %s:%s", QDRANT_HOST, QDRANT_PORT
@@ -27,6 +29,21 @@ def get_qdrant_client() -> QdrantClient:
         raise
 
     return client
+
+
+def ensure_collections(client: QdrantClient):
+    """Create any missing collection, so an empty Qdrant (fresh install) works."""
+    existing = {c.name for c in client.get_collections().collections}
+    for name in (QDRANT_CHUNKS_COLLECTION, QDRANT_SUMMARIES_COLLECTION):
+        if name in existing:
+            continue
+        try:
+            create_collection(client, name)
+            logger.info("Created collection %s", name)
+        except Exception:
+            # api and worker start together; the other one may have just created it
+            if not client.collection_exists(name):
+                raise
 
 
 def create_collection(

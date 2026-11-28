@@ -441,6 +441,8 @@
   "users" : [ {
     "id" : "72629924-6fbd-4acc-b06f-63d99b5ddd23",
     "username" : "admin-demo",
+    "firstName" : "Admin",
+    "lastName" : "Demo",
     "email" : "admin@example.com",
     "emailVerified" : false,
     "enabled" : true,

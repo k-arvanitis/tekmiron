@@ -42,6 +42,17 @@ def test_every_verdict_other_than_supported_counts(monkeypatch):
     assert find_unsupported(FINAL) == ["It is free [1].", "It is 90 days [1]."]
 
 
+def test_a_bare_citation_marker_is_not_a_claim(monkeypatch):
+    _fake_model(
+        monkeypatch,
+        ("[1]", "not_found"),
+        ("[1] [2]", "not_found"),
+        ("It is free [1].", "not_found"),
+    )
+
+    assert find_unsupported(FINAL) == ["It is free [1]."]
+
+
 def test_the_model_sees_the_file_name_the_passage_and_the_answer(monkeypatch):
     _, model = _fake_model(monkeypatch)
 

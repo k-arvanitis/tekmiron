@@ -1,5 +1,6 @@
 """Check that each sentence of an answer is supported by its cited sources."""
 
+import re
 from typing import Literal
 
 from langchain_openrouter import ChatOpenRouter
@@ -45,4 +46,9 @@ def find_unsupported(final_answer: dict) -> list[str]:
             sources="\n\n".join(passages), answer=final_answer["answer"]
         )
     )
-    return [s.sentence for s in check.sentences if s.verdict != "supported"]
+    # The splitter sometimes returns a lone "[1]" as a sentence; it carries no claim.
+    return [
+        s.sentence
+        for s in check.sentences
+        if s.verdict != "supported" and re.sub(r"\[\d+\]|\W", "", s.sentence)
+    ]

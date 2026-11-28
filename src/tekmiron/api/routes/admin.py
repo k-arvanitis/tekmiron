@@ -6,16 +6,11 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from langsmith import Client
 
 from tekmiron.api.auth import require_admin
-from tekmiron.config import ADMIN_DAYS, ADMIN_ROWS, MANY_SEARCHES
+from tekmiron.config import ADMIN_ROWS, MANY_SEARCHES
 from tekmiron.db import turn_log
 
 # Metrics only: no question or answer text. Rounds (search queries) are not returned.
 router = APIRouter(prefix="/v1/admin", tags=["admin"], dependencies=[Depends(require_admin)])
-
-
-@router.get("/errors")
-def errors_per_day() -> list[dict]:
-    return turn_log.errors_per_day(ADMIN_DAYS)
 
 
 @router.get("/failures")

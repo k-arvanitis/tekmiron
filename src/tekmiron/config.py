@@ -52,8 +52,7 @@ ACCESS_GROUPS = ["/Employees", "/HR"]
 DEFAULT_ACCESS = ["/Employees", "/HR"]
 DOCUMENT_ACCESS = {"Salary_Bands_2026": ["/HR"], "Employee_Directory": ["/HR"]}
 ADMIN_ROLE = "rag-admin"
-# Admin metrics pages: how far back and how many rows they show; a turn with this many searches is flagged.
-ADMIN_DAYS = 14
+# Admin metrics pages: how many rows they show; a turn with this many searches is flagged.
 ADMIN_ROWS = 20
 MANY_SEARCHES = 3
 VLM_MODEL = "google/gemini-2.5-flash"
