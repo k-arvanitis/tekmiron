@@ -19,6 +19,8 @@ Answers employee questions from a company's own PDFs, Word, PowerPoint, Excel an
 
 ![An answer with numbered citations and the quoted source lines](assets/answer-with-citations.jpg)
 
+https://github.com/user-attachments/assets/a29991bb-ce53-413d-a479-d6a32c79d57d
+
 ## What it does
 
 - Answers questions over mixed documents with streamed text, in about 10 s end to end on CPU (first status line 1.3 s, first token 4.2 s, p50 on the 100-question dev set).
