@@ -20,7 +20,7 @@ Answers employee questions from a company's own PDFs, Word, PowerPoint, Excel an
 ![An answer with numbered citations and the quoted source lines](assets/answer-with-citations.jpg)
 
 
-https://github.com/user-attachments/assets/908a9a26-3b8d-422f-82e0-4ed47d2787ed
+https://github.com/user-attachments/assets/63540cf2-2bb3-4ed1-8174-c5dceabbb1c4
 
 
 ## What it does
