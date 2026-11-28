@@ -143,7 +143,7 @@ Run them with `uv run --env-file .env python eval/evaluation.py "<notes>" --eval
 
 ## Demo
 
-[Watch the walkthrough](assets/tekmiron-demo.mp4) (under 4 minutes, no sound): login, document inspectors, cited answers, SQL on spreadsheets, a scanned invoice, past chats, Observability and per-group access.
+[Watch the walkthrough](assets/tekmiron-demo.mp4) (under 4 minutes, no sound): cited answers, SQL on spreadsheets, a scanned invoice, past chats, Observability and per-group access.
 
 ![Source page with the cited lines highlighted in yellow](assets/citation-highlight.jpg)
 *Clicking a citation opens the PDF page with the quoted lines highlighted. Table sources show the SQL and its result instead.*
