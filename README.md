@@ -32,6 +32,16 @@ https://github.com/user-attachments/assets/63540cf2-2bb3-4ed1-8174-c5dceabbb1c4
 - Ingests uploads in a background worker: OCR for scanned pages, figure descriptions, a summary and a context sentence per chunk, then indexing. A one-page PDF is searchable after about 37 s.
 - Logs every turn (latency, cost, searches, errors) to an admin-only Observability page, with a link to the LangSmith trace.
 
+## Demo
+
+[Watch the walkthrough](assets/tekmiron-demo.mp4) (under 4 minutes, no sound): cited answers, SQL on spreadsheets, a scanned invoice, past chats, Observability and per-group access.
+
+![Source page with the cited lines highlighted in yellow](assets/citation-highlight.jpg)
+*Clicking a citation opens the PDF page with the quoted lines highlighted. Table sources show the SQL and its result instead.*
+
+![A scanned invoice with the cited total highlighted](assets/scanned-invoice-highlight.jpg)
+*A scanned invoice is read by OCR and cited the same way: the answer's total and its label are highlighted on the page.*
+
 ## Architecture
 
 ```
@@ -64,37 +74,16 @@ Key engineering decisions:
 
 ## API
 
-Base `http://localhost:8011`. Every route except `/health` needs a Keycloak bearer token. Swagger UI is at `/docs`.
-
-| Route | Who | Notes |
-|---|---|---|
-| `GET /health` | anyone | `{"status":"ok"}` |
-| `GET /me` | user | user id, groups, roles |
-| `POST /v1/chat/stream` | user | Server-sent events: `status`, `token` (draft), `reset`, `final` (verified answer, sources, metrics, searches), `error` |
-| `POST /v1/chat` | user | Non-streaming; 502 when the answer fails validation |
-| `GET /v1/conversations` | user | Own chats, newest first |
-| `GET /v1/conversations/{id}/messages` | user | Turns with sources and technical details |
-| `DELETE /v1/conversations/{id}` | user | Also deletes the agent's memory of it |
-| `GET /v1/documents` | user | Documents the caller's groups can read |
-| `GET /v1/documents/{id}/file` | user | Original file or PDF preview, group-checked |
-| `GET /v1/documents/{id}/parsed` | user | What ingestion made of each page |
-| `GET /v1/documents/{id}/sheets` | user | Raw vs cleaned rows of a sheet |
-| `POST /v1/documents` | admin | Upload with the groups that may read it; 202 and a background job |
-| `DELETE /v1/documents/{id}` | admin | Removes vectors, files and the row; audit-logged |
-| `GET /v1/admin/{overview,failures,slowest,flagged}` | admin | Turn metrics only, no question or answer text |
-| `GET /v1/admin/trace/{id}` | admin | LangSmith link for one turn |
+FastAPI on `:8011` with Swagger UI at `/docs`. Every route except `/health` needs a Keycloak bearer token; upload, delete and Observability need `rag-admin`. The streaming chat endpoint sends server-sent events (`status`, `token`, `reset`, `final`, `error`). Full route table: [docs/api.md](docs/api.md).
 
 ## Evaluation
 
 Answerable questions are graded by an LLM judge (the gold answer is the minimum the answer must contain). Unanswerable questions count as correct only when the reply is the exact refusal sentence, checked in code. Each question type is scored on its own metrics, and component metrics (retrieval recall, MRR) are for debugging, not part of the headline number.
 
-| Set | Questions | Correct | Run |
+| Set | Questions | Correct (2026-11-28) | Earlier runs |
 |---|---|---|---|
-| Dev | 100 | 98% | 2026-10-16 |
-| Dev | 100 | 97% | 2026-11-03 |
-| Held-out | 25 | 92% (twice) | 2026-11-03 |
-| Dev | 100 | 99% | 2026-11-28 |
-| Held-out | 25 | 100% | 2026-11-28 |
+| Dev | 100 | 99% | 98% (2026-10-16), 97% (2026-11-03) |
+| Held-out | 25 | 100% | 92% (2026-11-03, twice) |
 
 The 2026-11-28 dev run by question type (agent model `qwen/qwen3.6-flash`, thinking off):
 
@@ -112,11 +101,10 @@ Median latency 4.9 s, slowest 13.8 s. Retrieval alone (raw question, no LLM) fin
 
 How to read these numbers:
 
-- The dev set was written and audited alongside the system, so 99% is not a held-out score.
-- The held-out set has been run several times, and one fix (document dates in the source tag) came from one of its misses. Treat 100% as an upper estimate.
+- The dev set was written and audited alongside the system, so 99% is not a held-out score. The held-out set has been run several times and one fix (document dates in the source tag) came from one of its misses, so treat 100% as an upper estimate.
 - Most of the rise since the first runs came from fixing the measurement (an LLM judge instead of text matching moved the same answers from 83% to 95.7%). The measured system gain is retrieval.
 - The one remaining dev failure (`ns_perm_allow_4`) is a wrong answer: the agent used only the spreadsheet tool, never searched the documents, and named the wrong account as Poland's largest. Neither the judge rule nor the gold was changed to hide it.
-- A second, separate check flags answer sentences that the cited chunks do not contain. On 19 saved answers it flagged 3: facts that are in the documents but not in the chunks the answer cited, or a sentence slightly broader than its source. It logs and flags; it never changes an answer.
+- A separate check flags answer sentences that the cited chunks do not contain. It logs and flags; it never changes an answer.
 - The adversarial set (10 cases) passes 9; the exception is described under Security.
 
 Run them with `uv run --env-file .env python eval/evaluation.py "<notes>" --eval e2e` (add `--questions eval/northstar_heldout_questions.json` for the held-out set). Run files are in `eval/runs/`.
@@ -140,16 +128,6 @@ Run them with `uv run --env-file .env python eval/evaluation.py "<notes>" --eval
 | Observability | `turn_log` table, LangSmith | Metrics without question text; traces for debugging |
 | Frontend | React 19, Vite, Tailwind 4, shadcn/ui | Streaming chat, citation viewer with highlight boxes, document and sheet inspectors |
 | Quality | pytest (364 tests), vitest (27), ruff, GitHub Actions | External services are mocked; CI runs lint, tests and the frontend build |
-
-## Demo
-
-[Watch the walkthrough](assets/tekmiron-demo.mp4) (under 4 minutes, no sound): cited answers, SQL on spreadsheets, a scanned invoice, past chats, Observability and per-group access.
-
-![Source page with the cited lines highlighted in yellow](assets/citation-highlight.jpg)
-*Clicking a citation opens the PDF page with the quoted lines highlighted. Table sources show the SQL and its result instead.*
-
-![A scanned invoice with the cited total highlighted](assets/scanned-invoice-highlight.jpg)
-*A scanned invoice is read by OCR and cited the same way: the answer's total and its label are highlighted on the page.*
 
 ## Running locally
 
@@ -202,16 +180,7 @@ From another machine, forward all three ports: `ssh -N -L 5173:localhost:5173 -L
 
 ### Environment variables
 
-Copy `.env.example`; every key is listed there with a default or a fake value. The required ones:
-
-| Variable | Description |
-|---|---|
-| `OPENROUTER_API_KEY` | All LLM and VLM calls |
-| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `DATABASE_URL` | Postgres credentials; the URL must use the same ones |
-| `KEYCLOAK_ADMIN_PASSWORD` | Keycloak bootstrap admin; Compose refuses to start without it |
-| `APP_UID` | uid that owns `./data` inside the containers (`id -u`) |
-
-Optional: `LANGSMITH_*` for traces, `AGENT_MODEL`, `AGENT_REASONING_EFFORT`, `SUFFICIENCY_ENABLED`, `FAITHFULNESS_ENABLED`, `HF_TOKEN`.
+Copy `.env.example`; every key is listed there. Required: `OPENROUTER_API_KEY`, the Postgres credentials (`POSTGRES_USER`, `POSTGRES_PASSWORD`, `DATABASE_URL`), `KEYCLOAK_ADMIN_PASSWORD` and `APP_UID`. Details and optional keys: [docs/configuration.md](docs/configuration.md).
 
 Tests: `make test` (pytest), `make lint` (ruff), `cd frontend && npm test` (vitest).
 
