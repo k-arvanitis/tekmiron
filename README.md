@@ -25,7 +25,7 @@ https://github.com/user-attachments/assets/63540cf2-2bb3-4ed1-8174-c5dceabbb1c4
 
 ## What it does
 
-- Answers questions over mixed documents with streamed text, in about 10 s end to end on CPU (first status line 1.3 s, first token 4.2 s, p50 on the 100-question dev set).
+- Answers questions over mixed documents with streamed text, in a median 4.9 s end to end (first status line 1.0 s, first token 4.0 s, p50 on the 100-question dev set of 2026-11-28, GPU reranker; about 10 s with the reranker on CPU).
 - Cites every claim. The backend checks that each quoted line appears in the cited source chunk, and rejects the answer if a quote is invented.
 - Answers spreadsheet questions by writing one SQL query and running it in a throwaway, sandboxed DuckDB. The citation shows the SQL and its result.
 - Limits what each user can read by Keycloak group. The filter runs in the tool code from the verified token, never in the model.
@@ -248,8 +248,8 @@ The agent has two tools, both read-only (`search_knowledge_base`, `answer_from_t
 - **The streamed draft is unfiltered.** Only the final answer has images stripped and quotes verified, so a client must never load remote images from the draft.
 - **"List all documents" is not answered by chat.** Search over chunks would give a partial list that looks complete. The documents pane is the answer.
 - **Citations on tables are narrower than on text.** A join cites only its first table, aggregates have no single row to highlight, and PowerPoint citations open the page without highlight boxes.
-- **CPU reranking adds latency.** About 10 s per answer in Docker on CPU versus about 5 s with a GPU. The GPU override (below) is an 11.8 GB image against 4.3 GB for CPU.
-- **Answers can omit a secondary fact.** The two remaining dev failures are of this kind.
+- **CPU reranking adds latency.** About 10 s per answer in Docker on CPU versus about 5 s with a GPU. The GPU override (above) is an 11.8 GB image against 4.3 GB for CPU.
+- **Answers can omit a secondary fact.** The one remaining dev failure is listed under Evaluation.
 - **Admins' chat search is still filtered by their own groups**, even though the documents pane shows them everything.
 
 ## Project structure
