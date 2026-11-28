@@ -137,8 +137,13 @@ Run them with `uv run --env-file .env python eval/evaluation.py "<notes>" --eval
 
 ## Demo
 
+[Watch the walkthrough](assets/tekmiron-demo.mp4) (under 4 minutes, no sound): login, document inspectors, cited answers, SQL on spreadsheets, a scanned invoice, past chats, Observability and per-group access.
+
 ![Source page with the cited lines highlighted in yellow](assets/citation-highlight.jpg)
 *Clicking a citation opens the PDF page with the quoted lines highlighted. Table sources show the SQL and its result instead.*
+
+![A scanned invoice with the cited total highlighted](assets/scanned-invoice-highlight.jpg)
+*A scanned invoice is read by OCR and cited the same way: the answer's total and its label are highlighted on the page.*
 
 ## Running locally
 
