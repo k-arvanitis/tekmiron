@@ -8,7 +8,7 @@
 
 # Tekmiron
 
-A retrieval-augmented generation (RAG) assistant that answers employee questions from a company's own PDFs, Word, PowerPoint, Excel and CSV files, and shows the exact lines each answer came from. Every claim carries a numbered citation; clicking it opens the source page with the quoted text highlighted. Access is set per group at upload, so an HR-only file never reaches an employee's answer. Built for teams that need an internal knowledge assistant whose answers they can audit.
+A multimodal retrieval-augmented generation (RAG) assistant that answers employee questions from a company's own PDFs, Word (.doc, .docx), PowerPoint (.ppt, .pptx), Excel (.xls, .xlsx) and CSV files, including scans and embedded images, and shows the exact lines each answer came from. Every claim carries a numbered citation; clicking it opens the source page with the quoted text highlighted. Access is set per group at upload, so an HR-only file never reaches an employee's answer. Built for teams that need an internal knowledge assistant whose answers they can audit.
 
 https://github.com/user-attachments/assets/63540cf2-2bb3-4ed1-8174-c5dceabbb1c4
 
@@ -50,6 +50,7 @@ The agent has two read-only tools. Its final answer is a structured block with a
 
 Key engineering decisions:
 
+- **Multimodal ingestion.** Docling parses PDF, Word and PowerPoint, with OCR for scans. A vision-language model (`google/gemini-2.5-flash`) describes each embedded figure, chart and image, and the description is indexed with the surrounding text, so a question can be answered from a chart. Excel and CSV take a separate path: a cleanup model normalises each sheet, and the agent queries it with SQL.
 - **Hybrid search, then rerank.** Dense and BM25 retrieval in one Qdrant call, fused with RRF (pool of 50), then a cross-encoder reranks to the top 10. Showing the reranker the file name and a context sentence per chunk raised multi-document MRR from 0.338 to 0.714 ([experiments](docs/retrieval-experiments.md)).
 - **Quotes are checked, not trusted.** Each quote is verified against the cited chunk before the answer is shown. A real quote that supports a wrong conclusion is not caught.
 - **Access control in code.** Groups from the verified token become a Qdrant and table filter inside the tools. A missing and a forbidden document return the same 404.
