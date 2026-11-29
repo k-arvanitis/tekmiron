@@ -17,6 +17,7 @@ https://github.com/user-attachments/assets/63540cf2-2bb3-4ed1-8174-c5dceabbb1c4
 
 - **Fast.** Streamed answers in a median 4.9 s end to end (first token 4.0 s; 100-question dev set, 2026-11-28, GPU reranker; about 10 s with the reranker on CPU).
 - **Cited and checked.** The backend verifies that each quoted line appears in the cited chunk and rejects the answer if a quote is invented.
+- **Spreadsheet cleanup.** Messy sheets (merged headers, notes, blank rows) are normalised at upload into a clean table plus metadata, and a sheet inspector shows the raw and cleaned rows side by side.
 - **Spreadsheets.** The agent writes one SQL query and runs it in a throwaway, sandboxed DuckDB; the citation shows the SQL and its result.
 - **Per-group access.** Keycloak groups filter every search in the tool code, never in the model.
 - **Background ingestion.** OCR for scans, figure descriptions, a summary and a context sentence per chunk; a one-page PDF is searchable in about 37 s.
@@ -27,6 +28,12 @@ https://github.com/user-attachments/assets/63540cf2-2bb3-4ed1-8174-c5dceabbb1c4
 
 ![A scanned invoice with the cited total highlighted](assets/scanned-invoice-highlight.jpg)
 *Scans are read by OCR and cited the same way.*
+
+![The sheet inspector: original sheet on the left, cleaned table on the right](assets/sheet-cleanup.jpg)
+*Spreadsheet cleanup: the title rows become notes, the header row is found, and the data becomes a clean table.*
+
+![The admin Observability page: latency, cost and questions per day](assets/observability.jpg)
+*Observability: one row per turn, with latency, cost, failures and flagged answers. Question text is not shown.*
 
 ## Architecture
 
