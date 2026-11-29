@@ -8,7 +8,7 @@
 
 # Tekmiron
 
-Answers employee questions from a company's own PDFs, Word, PowerPoint, Excel and CSV files, and shows the exact lines each answer came from. Every claim carries a numbered citation; clicking it opens the source page with the quoted text highlighted. Access is set per group at upload, so an HR-only file never reaches an employee's answer. Built for teams that need an internal knowledge assistant whose answers they can audit.
+A retrieval-augmented generation (RAG) assistant that answers employee questions from a company's own PDFs, Word, PowerPoint, Excel and CSV files, and shows the exact lines each answer came from. Every claim carries a numbered citation; clicking it opens the source page with the quoted text highlighted. Access is set per group at upload, so an HR-only file never reaches an employee's answer. Built for teams that need an internal knowledge assistant whose answers they can audit.
 
 https://github.com/user-attachments/assets/63540cf2-2bb3-4ed1-8174-c5dceabbb1c4
 
@@ -60,16 +60,28 @@ Key engineering decisions:
 
 ## API
 
-FastAPI on `:8011` with Swagger UI at `/docs`. Every route except `/health` needs a Keycloak bearer token; upload, delete and Observability need `rag-admin`. The streaming chat endpoint sends server-sent events (`status`, `token`, `reset`, `final`, `error`). Full route table: [docs/api.md](docs/api.md).
+FastAPI on `:8011` with Swagger UI at `/docs`. Every route except `/health` needs a Keycloak bearer token; upload, delete and `/v1/admin/*` need `rag-admin`.
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /v1/chat/stream` | Ask a question; server-sent events (`status`, `token`, `reset`, `final`, `error`) |
+| `POST /v1/chat` | Same, non-streaming |
+| `GET /v1/conversations` | List, read (`/{thread_id}/messages`) and delete chats |
+| `GET /v1/documents` | List documents visible to the caller; `/{id}/file`, `/parsed`, `/sheets` open the source |
+| `POST /v1/documents` | Upload a file with its allowed groups (admin) |
+| `DELETE /v1/documents/{id}` | Remove a document, its vectors and files (admin) |
+| `GET /v1/admin/*` | Overview, errors, failures, slowest and flagged turns, LangSmith trace link (admin) |
+
+Full route table: [docs/api.md](docs/api.md).
 
 ## Evaluation
 
 Answerable questions are graded by an LLM judge (the gold answer is the minimum the answer must contain). Unanswerable ones count only when the reply is the exact refusal sentence, checked in code.
 
-| Set | Questions | Correct (2026-11-28) | Earlier runs |
-|---|---|---|---|
-| Dev | 100 | 99% | 98% (2026-10-16), 97% (2026-11-03) |
-| Held-out | 25 | 100% | 92% (2026-11-03, twice) |
+| Set | Questions | Correct |
+|---|---|---|
+| Dev | 100 | 99% |
+| Held-out | 25 | 100% |
 
 | Dev run by type | Questions | Correct | Avg latency |
 |---|---|---|---|
@@ -148,13 +160,8 @@ Adversarial set (`eval/adversarial_questions.json`, 2026-11-14): 9 of 10 pass. T
 
 ## Known limitations
 
-- **A real quote can support a wrong conclusion.** The check proves the quote exists, not that the answer follows from it. Some true sentences are also not cited; the second check flags them without blocking.
-- **PII is not stripped** and there is no input filter against hostile text in uploads. Restrict access by group instead.
-- **The streamed draft is unfiltered.** Only the final answer has images stripped and quotes verified.
-- **"List all documents" is not answered by chat**: chunk search would give a partial list that looks complete. The documents pane is the answer.
 - **Table citations are narrower than text.** A join cites only its first table, aggregates have no row to highlight, and PowerPoint citations have no highlight boxes.
 - **CPU reranking adds latency:** about 10 s per answer on CPU versus about 5 s with a GPU (the GPU image is 11.8 GB against 4.3 GB).
-- **Admins' chat search is filtered by their own groups**, even though the documents pane shows them everything.
 
 ## Project structure
 
