@@ -10,9 +10,6 @@
 
 Answers employee questions from a company's own PDFs, Word, PowerPoint, Excel and CSV files, and shows the exact lines each answer came from. Every claim carries a numbered citation; clicking it opens the source page with the quoted text highlighted. Access is set per group at upload, so an HR-only file never reaches an employee's answer. Built for teams that need an internal knowledge assistant whose answers they can audit.
 
-![An answer with numbered citations and the quoted source lines](assets/answer-with-citations.jpg)
-
-
 https://github.com/user-attachments/assets/63540cf2-2bb3-4ed1-8174-c5dceabbb1c4
 
 
